@@ -41,6 +41,13 @@ const (
 	AttemptLast  AttemptRule = "last"
 )
 
+// Multiplier is the range of a whole-number factor each shooter gets per programme, e.g. a card drawn before
+// shooting; the total is the points times the factor.
+type Multiplier struct {
+	Min int `json:"min" minimum:"1" maximum:"1000"`
+	Max int `json:"max" minimum:"1" maximum:"1000"`
+}
+
 // AwardLimit is the total a shooter of an age category needs for an award tier.
 type AwardLimit struct {
 	AgeCategory AgeCategory `json:"ageCategory" enum:"u10,u13,u15,u17,u19,u21,elite,senior,veteran,senior_veteran"`
@@ -69,6 +76,7 @@ type ProgrammeDefinition struct {
 	UnlimitedAttempts        bool        `json:"unlimitedAttempts,omitempty" required:"false" doc:"Any number of attempts; Attempts is ignored"`
 	AttemptRule              AttemptRule `json:"attemptRule,omitempty" required:"false" enum:"best,first,last" doc:"Which attempt counts in the ranking; default best"`
 	AwardCountingOnly        bool        `json:"awardCountingOnly,omitempty" required:"false" doc:"Only the counting attempt receives an award, not every attempt"`
+	Multiplier               *Multiplier `json:"multiplier,omitempty" required:"false" doc:"Every shooter gets a factor in this range; the total is the points times the factor"`
 	Series                   []Series    `json:"series"`
 	Prices                   []Price     `json:"prices"`
 	Awards                   []AwardTier `json:"awards"`
@@ -83,11 +91,14 @@ func (d ProgrammeDefinition) Shots() int {
 	return n
 }
 
-// MaxPoints is the highest possible total over all series.
+// MaxPoints is the highest possible total: all series, times the highest multiplier.
 func (d ProgrammeDefinition) MaxPoints() int {
 	n := 0
 	for _, s := range d.Series {
 		n += s.MaxPoints
+	}
+	if d.Multiplier != nil {
+		n *= d.Multiplier.Max
 	}
 	return n
 }
@@ -155,6 +166,9 @@ func (d ProgrammeDefinition) Validate() []Problem {
 	}
 	if d.Attempts < 0 || d.Attempts > 1000 {
 		errs = append(errs, Problemf("Attempts must be between 1 and 1000"))
+	}
+	if m := d.Multiplier; m != nil && (m.Min < 1 || m.Max < m.Min || m.Max > 1000) {
+		errs = append(errs, Problemf("The multiplier needs a lowest value of at least 1 and a highest of at most 1000, not below the lowest"))
 	}
 	seen := map[AgeCategory]bool{}
 	for _, p := range d.Prices {

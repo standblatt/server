@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-11-14 13:49+0000\n"
+"POT-Creation-Date: 2026-12-12 20:12+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -1235,7 +1235,7 @@ msgstr ""
 #. type: Title ##
 #: ../src/help/en/explanation/rankings.md:33
 #: ../src/help/en/reference/rules.md:71
-#: ../src/help/en/user-guide/programmes.md:51
+#: ../src/help/en/user-guide/programmes.md:61
 #, no-wrap
 msgid "Special prizes {#special-prizes}"
 msgstr "Prix spéciaux {#special-prizes}"
@@ -5734,7 +5734,7 @@ msgstr ""
 ";Max;Muster;1990-02-02;SG Hilltown;Obligatory;;45;;9;10;8\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/csv-import.md:43
+#: ../src/help/en/reference/csv-import.md:44
 #, no-wrap
 msgid ""
 "| Column | Required | Notes |\n"
@@ -5746,6 +5746,7 @@ msgid ""
 "| `s1`, `s2`, … | yes | points per series, decimals with `.` or `,` |\n"
 "| `m1`, `m2`, … | no | mouches per series |\n"
 "| `s1_1`, `s1_2`, … | no | single shots of series 1, for series that record them; the series is their sum |\n"
+"| `multiplier` | for programmes with a [multiplier](../user-guide/programmes.md#multiplier) | the shooter's factor, a whole number in the programme's range; it applies to all the shooter's attempts |\n"
 msgstr ""
 "| Colonne | Obligatoire | Remarques |\n"
 "|---|---|---|\n"
@@ -5756,16 +5757,17 @@ msgstr ""
 "| `s1`, `s2`, … | oui | points par passe, décimales avec `.` ou `,` |\n"
 "| `m1`, `m2`, … | non | mouches par passe |\n"
 "| `s1_1`, `s1_2`, … | non | coups individuels de la passe 1, pour les passes qui les saisissent ; la passe en est la somme |\n"
+"| `multiplier` | pour les programmes avec [multiplicateur](../user-guide/programmes.md#multiplier) | le facteur du tireur, un nombre entier dans la plage du programme ; il vaut pour toutes les tentatives du tireur |\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:47
+#: ../src/help/en/reference/csv-import.md:48
 msgid "Every line is checked first; with any line error nothing is imported."
 msgstr ""
 "Chaque ligne est d’abord vérifiée ; à la moindre erreur de ligne, rien n’est "
 "importé."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:47
+#: ../src/help/en/reference/csv-import.md:48
 msgid ""
 "A shooter can have results in a programme only once; a line for results that "
 "exist already is an error. Programmes with several [attempts](../user-guide/"
@@ -5778,7 +5780,7 @@ msgstr ""
 "tentative, jusqu’à ce que le tireur n’en ait plus."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:47
+#: ../src/help/en/reference/csv-import.md:48
 msgid ""
 "For programmes with several attempts, importing the same file again adds its "
 "lines as further attempts."
@@ -5787,7 +5789,7 @@ msgstr ""
 "fichier ajoute ses lignes comme tentatives supplémentaires."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:47
+#: ../src/help/en/reference/csv-import.md:48
 msgid ""
 "If the shooter is registered for the programme without results, the results "
 "go into that registration."
@@ -6012,7 +6014,7 @@ msgid "Programme forms and wreath cards."
 msgstr "Modèles de programme et cartes-couronnes."
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:42
+#: ../src/help/en/reference/form-placeholders.md:43
 #, no-wrap
 msgid ""
 "| Placeholder | Field | Example |\n"
@@ -6022,6 +6024,7 @@ msgid ""
 "| `{{registration}}` | Registration number | 1042 |\n"
 "| `{{total}}` | Total | 85 |\n"
 "| `{{mouches}}` | Mouches | 3 |\n"
+"| `{{multiplier}}` | Multiplier, for programmes with one | 1 |\n"
 "| `{{s1}}`, `{{s2}}`, … | Series 1, 2, … | 47 |\n"
 "| `{{s1.mouches}}`, … | Mouches series 1, … | 1 |\n"
 "| `{{s1.shot1}}`, `{{s1.shot#}}`, … | single shots of series 1 (series with **Single shots**) | 5 |\n"
@@ -6036,6 +6039,7 @@ msgstr ""
 "| `{{registration}}` | Numéro d’inscription | 1042 |\n"
 "| `{{total}}` | Total | 85 |\n"
 "| `{{mouches}}` | Mouches | 3 |\n"
+"| `{{multiplier}}` | Multiplicateur, pour les programmes qui en ont un | 1 |\n"
 "| `{{s1}}`, `{{s2}}`, … | Passe 1, 2, … | 47 |\n"
 "| `{{s1.mouches}}`, … | Mouches passe 1, … | 1 |\n"
 "| `{{s1.shot1}}`, `{{s1.shot#}}`, … | coups individuels de la passe 1 (passes avec **Coups individuels**) | 5 |\n"
@@ -6044,7 +6048,7 @@ msgstr ""
 "| `{{award.value.words}}` | Valeur en lettres, dans la langue de la manifestation | douze francs |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:44
+#: ../src/help/en/reference/form-placeholders.md:45
 msgid ""
 "`{{award.value}}` and `{{award.value.words}}` stay empty unless *Print the "
 "award value on wreath cards* is on and the award has a value."
@@ -6054,18 +6058,18 @@ msgstr ""
 "distinction a une valeur."
 
 #. type: Title ##
-#: ../src/help/en/reference/form-placeholders.md:45
+#: ../src/help/en/reference/form-placeholders.md:46
 #, no-wrap
 msgid "A registration {#registration}"
 msgstr "Une inscription {#registration}"
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:48
+#: ../src/help/en/reference/form-placeholders.md:49
 msgid "Control strips and registration documents."
 msgstr "Bandes de contrôle et documents d’inscription."
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:57
+#: ../src/help/en/reference/form-placeholders.md:58
 #, no-wrap
 msgid ""
 "| Placeholder | Field | Example |\n"
@@ -6087,18 +6091,18 @@ msgstr ""
 "| `{{passes}}` | Passes : `P1 P2` par programme, `P0` pour un programme qui reprend ses passes d’un autre, `*` sur les passes reprises | P1 P2 + P0 |\n"
 
 #. type: Title ##
-#: ../src/help/en/reference/form-placeholders.md:58
+#: ../src/help/en/reference/form-placeholders.md:59
 #, no-wrap
 msgid "A rank {#rank}"
 msgstr "Un rang {#rank}"
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:61
+#: ../src/help/en/reference/form-placeholders.md:62
 msgid "Certificates."
 msgstr "Diplômes."
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:68
+#: ../src/help/en/reference/form-placeholders.md:69
 #, no-wrap
 msgid ""
 "| Placeholder | Field | Example |\n"
@@ -6116,7 +6120,7 @@ msgstr ""
 "| `{{class}}` | Classe du classement général ; vide pour un programme | Juniors |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:70
+#: ../src/help/en/reference/form-placeholders.md:71
 msgid ""
 "A certificate of a programme also fills every placeholder of [Results of a "
 "programme](#results) from the counting attempt."
@@ -6125,13 +6129,13 @@ msgstr ""
 "d’un programme](#results) à partir de la tentative qui compte."
 
 #. type: Title ##
-#: ../src/help/en/reference/form-placeholders.md:71
+#: ../src/help/en/reference/form-placeholders.md:72
 #, no-wrap
 msgid "Elements {#elements}"
 msgstr "Éléments {#elements}"
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:79
+#: ../src/help/en/reference/form-placeholders.md:80
 #, no-wrap
 msgid ""
 "| Element | Prints |\n"
@@ -6357,7 +6361,7 @@ msgid "Under **Configuration** → **Modules** of an event."
 msgstr "Sous **Configuration** → **Modules** d’une manifestation."
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:23
+#: ../src/help/en/reference/modules.md:24
 #, no-wrap
 msgid ""
 "| Module | What it adds |\n"
@@ -6368,6 +6372,7 @@ msgid ""
 "| Control strip | the control strip printed at registration: the passes the shooter may shoot |\n"
 "| Ammunition desk | the **Ammo** button on the dashboard and for the ammunition desk (see [Helpers](../user-guide/helpers.md#ammunition)); leave it off where shooters bring their own, e.g. air pistol and air rifle |\n"
 "| Attempts | programmes that can be shot several times (see [Programmes](../user-guide/programmes.md#attempts)) |\n"
+"| Multiplier | a factor per shooter and programme that multiplies the total, e.g. a card drawn for a lucky target (see [Programmes](../user-guide/programmes.md#multiplier)) |\n"
 "| Awards | wreath cards, prizes in kind and cash prizes by points per age category |\n"
 "| Special prizes | the best ranks of every age category (switches on Awards, see [Programmes](../user-guide/programmes.md#special-prizes)) |\n"
 "| Club competition | clubs ranked by their shooters' results |\n"
@@ -6383,6 +6388,7 @@ msgstr ""
 "| Bande de contrôle | la bande de contrôle imprimée à l’inscription : les passes que le tireur peut tirer |\n"
 "| Distribution de munition | le bouton **Munition** sur le tableau de bord et pour la distribution de munition (voir [Aides](../user-guide/helpers.md#ammunition)) ; laisse-le désactivé là où les tireurs apportent la leur, p. ex. pistolet et carabine à air |\n"
 "| Tentatives | des programmes qui peuvent être tirés plusieurs fois (voir [Programmes](../user-guide/programmes.md#attempts)) |\n"
+"| Multiplicateur | un facteur par tireur et par programme qui multiplie le total, p. ex. une carte tirée pour une cible chance (voir [Programmes](../user-guide/programmes.md#multiplier)) |\n"
 "| Distinctions | cartes-couronnes, prix en nature et prix en espèces selon les points par catégorie d’âge |\n"
 "| Prix spéciaux | les meilleurs rangs de chaque catégorie d’âge (active Distinctions, voir [Programmes](../user-guide/programmes.md#special-prizes)) |\n"
 "| Concours de sections | les sociétés classées selon les résultats de leurs tireurs |\n"
@@ -6391,13 +6397,13 @@ msgstr ""
 "| Liens d'aide | cibarres, distribution de munition et saisie des résultats sans compte (voir [Aides](../user-guide/helpers.md)) |\n"
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:24
+#: ../src/help/en/reference/modules.md:25
 #, no-wrap
 msgid "Where a module shows {#places}"
 msgstr "Où apparaît un module {#places}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:40
+#: ../src/help/en/reference/modules.md:42
 #, no-wrap
 msgid ""
 "| Module | Pages and sections |\n"
@@ -6408,6 +6414,7 @@ msgid ""
 "| Control strip | *Print control strip* in the registration |\n"
 "| Ammunition desk | **Ammo** button and *ammo* badge on the dashboard and on helper links |\n"
 "| Attempts | section **Attempts** of the programme page; counter per programme in the registration |\n"
+"| Multiplier | section **Multiplier** of the programme page; field **×** on the result card; column **×** in the ranking |\n"
 "| Awards | section **Awards** of the programme page; awards in the results; figures on **Statistics**; reports *Awards* and *Awards to hand out* |\n"
 "| Special prizes | section **Special prizes** of the programme page; report *Special prizes* |\n"
 "| Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |\n"
@@ -6423,6 +6430,7 @@ msgstr ""
 "| Bande de contrôle | *Imprimer la bande de contrôle* dans l’inscription |\n"
 "| Distribution de munition | bouton **Munition** et badge *munition* sur le tableau de bord et sur les liens d’aide |\n"
 "| Tentatives | section **Tentatives** de la page du programme ; compteur par programme dans l’inscription |\n"
+"| Multiplicateur | section **Multiplicateur** de la page du programme ; champ **×** sur la carte de résultat ; colonne **×** dans le classement |\n"
 "| Distinctions | section **Distinctions** de la page du programme ; distinctions dans les résultats ; chiffres sous **Statistiques** ; rapports *Distinctions* et *Distinctions à remettre* |\n"
 "| Prix spéciaux | section **Prix spéciaux** de la page du programme ; rapport *Prix spéciaux* |\n"
 "| Concours de sections | *Compte pour le concours de sections* sur la page du programme ; concours de sections sous **Statistiques** ; rapport *Concours de sections* |\n"
@@ -6431,13 +6439,13 @@ msgstr ""
 "| Liens d'aide | page **Liens d'aide** dans la configuration |\n"
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:41
+#: ../src/help/en/reference/modules.md:43
 #, no-wrap
 msgid "Rules {#rules}"
 msgstr "Règles {#rules}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:57
+#: ../src/help/en/reference/modules.md:60
 #, no-wrap
 msgid ""
 "| Module | Requires | Needs a range | Settings | Cannot be switched off while |\n"
@@ -6448,6 +6456,7 @@ msgid ""
 "| Control strip | – | – | *Print form of the control strips* | – |\n"
 "| Ammunition desk | – | – | – | – |\n"
 "| Attempts | – | – | – | a programme allows more than one attempt |\n"
+"| Multiplier | – | – | – | a programme has a multiplier |\n"
 "| Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |\n"
 "| Special prizes | Awards | – | – | a programme awards special prizes |\n"
 "| Club competition | – | – | *Club excluded from the club competition* | – |\n"
@@ -6463,6 +6472,7 @@ msgstr ""
 "| Bande de contrôle | – | – | *Modèle des bandes de contrôle* | – |\n"
 "| Distribution de munition | – | – | – | – |\n"
 "| Tentatives | – | – | – | un programme permet plus d’une tentative |\n"
+"| Multiplicateur | – | – | – | un programme a un multiplicateur |\n"
 "| Distinctions | – | – | *Imprimer la valeur de la distinction sur les cartes-couronnes* (activé pour une nouvelle manifestation), *Modèle des cartes-couronnes* | un programme a des paliers de distinctions |\n"
 "| Prix spéciaux | Distinctions | – | – | un programme décerne des prix spéciaux |\n"
 "| Concours de sections | – | – | *Société exclue du concours de sections* | – |\n"
@@ -6471,13 +6481,13 @@ msgstr ""
 "| Liens d'aide | – | – | – | la manifestation a un lien d’aide |\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 msgid "A module that another one requires stays on as long as that one is on."
 msgstr ""
 "Un module demandé par un autre reste activé tant que celui-ci est activé."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 msgid ""
 "Modules that need a range are off in an event without a range, whatever is "
 "chosen (see [Events without lanes](../user-guide/events.md#no-lanes))."
@@ -6487,7 +6497,7 @@ msgstr ""
 "user-guide/events.md#no-lanes))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 msgid ""
 "The settings sit on the module's card under **Modules**; *Show lane status "
 "on the rankings* is on the page **Kiosk displays**."
@@ -6497,7 +6507,7 @@ msgstr ""
 "kiosque**."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 msgid ""
 "**Copy for next year** and templates take over the chosen modules and the "
 "modules in use."
@@ -6506,23 +6516,23 @@ msgstr ""
 "choisis et les modules utilisés."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 msgid ""
 "An event created through the API without a list of modules gets every event "
-"module except *Ammunition desk*."
+"module except *Ammunition desk* and *Multiplier*."
 msgstr ""
 "Une manifestation créée par l’API sans liste de modules reçoit tous les "
-"modules de manifestation sauf *Distribution de munition*."
+"modules de manifestation sauf *Distribution de munition* et *Multiplicateur*."
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:64
+#: ../src/help/en/reference/modules.md:67
 #: ../src/help/en/user-guide/events.md:49
 #, no-wrap
 msgid "Club modules {#club-modules}"
 msgstr "Modules de la société {#club-modules}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:67
+#: ../src/help/en/reference/modules.md:70
 msgid ""
 "Under **Club modules** in the club part of the sidebar (permission *Users "
 "and club*)."
@@ -6531,7 +6541,7 @@ msgstr ""
 "(droit *Utilisateurs et société*)."
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:71
+#: ../src/help/en/reference/modules.md:74
 #, no-wrap
 msgid ""
 "| Module | What it adds | Cannot be switched off while |\n"
@@ -6543,7 +6553,7 @@ msgstr ""
 "| Modèles d’impression | des modèles pour feuilles préimprimées et la section *Modèle d’impression* de chaque programme (voir [Modèles d’impression](../user-guide/print-forms.md)) ; page **Modèles d’impression** et droit *Modèles d’impression* | la société a un modèle d’impression ou une image |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:73
+#: ../src/help/en/reference/modules.md:76
 msgid ""
 "A new club starts with *Print forms* on. With it off, events print the built-"
 "in wreath card and control strip."
@@ -6553,19 +6563,19 @@ msgstr ""
 "intégrées."
 
 #. type: Title ##
-#: ../src/help/en/reference/modules.md:74
+#: ../src/help/en/reference/modules.md:77
 #, no-wrap
 msgid "Event kinds {#kinds}"
 msgstr "Genres de manifestations {#kinds}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:77
+#: ../src/help/en/reference/modules.md:80
 #, no-wrap
 msgid "**New event** asks for the kind; it only switches modules on, everything can be changed later.\n"
 msgstr "**Nouvelle manifestation** demande le genre ; il ne fait qu’activer des modules, tout peut être modifié plus tard.\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:85
+#: ../src/help/en/reference/modules.md:88
 #, no-wrap
 msgid ""
 "| Kind | Modules |\n"
@@ -6585,7 +6595,7 @@ msgstr ""
 "| Sélection personnalisée | aucun |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:86
+#: ../src/help/en/reference/modules.md:89
 msgid ""
 "A [template](../user-guide/events.md#templates) of the club brings its own "
 "modules instead."
@@ -9927,8 +9937,77 @@ msgstr ""
 "Pas à pas pour une saison : [Organiser un programme annuel sur la saison](../"
 "how-to/annual-programme.md)."
 
+#. type: Title ##
+#: ../src/help/en/user-guide/programmes.md:51
+#, no-wrap
+msgid "Multiplier {#multiplier}"
+msgstr "Multiplicateur {#multiplier}"
+
 #. type: Plain text
 #: ../src/help/en/user-guide/programmes.md:54
+msgid ""
+"With the module *Multiplier*, **Multiply the total** gives every shooter a "
+"whole-number factor between **Lowest factor** and **Highest factor**, e.g. a "
+"card drawn before a lucky target. The total is the points times the factor, "
+"everywhere: ranking, awards, classifications, reports and print forms."
+msgstr ""
+"Avec le module *Multiplicateur*, **Multiplier le total** donne à chaque "
+"tireur un facteur entier entre **Facteur le plus bas** et **Facteur le plus "
+"élevé**, p. ex. une carte tirée avant une cible chance. Le total correspond "
+"aux points multipliés par le facteur, partout : classement, distinctions, "
+"classements généraux, rapports et modèles d’impression."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+msgid ""
+"The factor is entered with the results, in the field **×** of the result "
+"card, and is required there. It is the shooter's for the programme: it "
+"applies to all their attempts, and changing it on one attempt changes the "
+"others and their awards."
+msgstr ""
+"Le facteur est saisi avec les résultats, dans le champ **×** de la carte de "
+"résultat, où il est obligatoire. Il appartient au tireur pour le programme : "
+"il vaut pour toutes ses tentatives, et le modifier sur une tentative modifie "
+"les autres et leurs distinctions."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+msgid ""
+"The ranking shows it in the column **×** and the total already multiplied; "
+"ties are decided on the points of the series as usual."
+msgstr ""
+"Le classement l’affiche dans la colonne **×** avec le total déjà multiplié ; "
+"en cas d’égalité, les points des passes décident comme d’habitude."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+msgid ""
+"In the [result import](../reference/csv-import.md#results) the column "
+"`multiplier` carries it."
+msgstr ""
+"Dans l’[import des résultats](../reference/csv-import.md#results), la "
+"colonne `multiplier` le contient."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+msgid ""
+"The range cannot change once shooters are registered, and programmes with a "
+"multiplier cannot be combined."
+msgstr ""
+"La plage ne peut plus changer dès que des tireurs sont inscrits, et les "
+"programmes avec multiplicateur ne peuvent pas être combinés."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+msgid ""
+"*My training* takes the points of the series without the factor; only the "
+"rank counts it."
+msgstr ""
+"*Mon entraînement* reprend les points des passes sans le facteur ; seul le "
+"rang en tient compte."
+
+#. type: Plain text
+#: ../src/help/en/user-guide/programmes.md:64
 msgid ""
 "The section **Special prizes** on the programme page awards the best ranks "
 "of every age category, for example ranks 1–3 in every category with at least "
@@ -9947,7 +10026,7 @@ msgstr ""
 "le rapport *Prix spéciaux* sous [Statistiques](statistics-reports.md)."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/programmes.md:56
+#: ../src/help/en/user-guide/programmes.md:66
 msgid ""
 "![Special prizes of a programme](../images/screenshots/special-prizes.png)"
 "{ .screenshot }"
@@ -9956,7 +10035,7 @@ msgstr ""
 "{ .screenshot }"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/programmes.md:57
+#: ../src/help/en/user-guide/programmes.md:67
 #, no-wrap
 msgid "**Save special prizes** stores them; ranks 0 turns special prizes off. The settings can be changed at any time until the event is closed.\n"
 msgstr "**Enregistrer les prix spéciaux** les enregistre ; rangs 0 désactive les prix spéciaux. Les réglages peuvent être modifiés à tout moment jusqu’à la clôture de la manifestation.\n"
@@ -10504,10 +10583,14 @@ msgstr ""
 #: ../src/help/en/user-guide/results-entry.md:14
 msgid ""
 "Type the series, or the single shots for series that record them (see "
-"[Programmes](programmes.md)), and press ++enter++."
+"[Programmes](programmes.md)), and press ++enter++. For a programme with a "
+"[multiplier](programmes.md#multiplier), type the shooter's factor into **×** "
+"first."
 msgstr ""
 "Tape les passes, ou les coups individuels pour les passes qui les saisissent "
-"(voir [Programmes](programmes.md)), et appuie sur ++enter++."
+"(voir [Programmes](programmes.md)), et appuie sur ++enter++. Pour un "
+"programme avec [multiplicateur](programmes.md#multiplier), tape d’abord le "
+"facteur du tireur dans **×**."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/results-entry.md:16

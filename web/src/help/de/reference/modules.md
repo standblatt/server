@@ -18,6 +18,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Kontrollstreifen | der bei der Anmeldung gedruckte Kontrollstreifen: die Passen, die der Schütze schiessen darf |
 | Munitionsausgabe | der Knopf **Munition** im Dashboard und für die Munitionsausgabe (siehe [Helfer](../user-guide/helpers.md#ammunition)); aus lassen, wo die Schützen ihre eigene mitbringen, z. B. Luftpistole und Luftgewehr |
 | Durchgänge | Programme, die mehrmals geschossen werden können (siehe [Programme](../user-guide/programmes.md#attempts)) |
+| Multiplikator | ein Faktor pro Schütze und Programm, der das Total multipliziert, z. B. eine für einen Glücksstich gezogene Karte (siehe [Programme](../user-guide/programmes.md#multiplier)) |
 | Auszeichnungen | Kranzkarten, Naturalgaben und Geldpreise nach Punkten pro Alterskategorie |
 | Sonderpreise | die besten Ränge jeder Alterskategorie (schaltet Auszeichnungen ein, siehe [Programme](../user-guide/programmes.md#special-prizes)) |
 | Vereinskonkurrenz | Vereine nach den Resultaten ihrer Schützen rangiert |
@@ -35,6 +36,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Kontrollstreifen | *Kontrollstreifen drucken* in der Anmeldung |
 | Munitionsausgabe | Knopf **Munition** und Abzeichen *Munition* im Dashboard und auf Helferlinks |
 | Durchgänge | Abschnitt **Durchgänge** der Programmseite; Zähler pro Programm in der Anmeldung |
+| Multiplikator | Abschnitt **Multiplikator** der Programmseite; Feld **×** auf der Resultatkarte; Spalte **×** in der Rangliste |
 | Auszeichnungen | Abschnitt **Auszeichnungen** der Programmseite; Auszeichnungen in den Resultaten; Kennzahlen unter **Statistik**; Berichte *Auszeichnungen* und *Abzugebende Auszeichnungen* |
 | Sonderpreise | Abschnitt **Sonderpreise** der Programmseite; Bericht *Sonderpreise* |
 | Vereinskonkurrenz | *Zählt für die Vereinskonkurrenz* auf der Programmseite; Vereinskonkurrenz unter **Statistik**; Bericht *Vereinskonkurrenz* |
@@ -52,6 +54,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Kontrollstreifen | – | – | *Vorlage der Kontrollstreifen* | – |
 | Munitionsausgabe | – | – | – | – |
 | Durchgänge | – | – | – | ein Programm mehr als einen Durchgang erlaubt |
+| Multiplikator | – | – | – | ein Programm einen Multiplikator hat |
 | Auszeichnungen | – | – | *Wert der Auszeichnung auf Kranzkarten drucken* (bei einem neuen Anlass an), *Vorlage der Kranzkarten* | ein Programm Auszeichnungsstufen hat |
 | Sonderpreise | Auszeichnungen | – | – | ein Programm Sonderpreise vergibt |
 | Vereinskonkurrenz | – | – | *Von der Vereinskonkurrenz ausgeschlossener Verein* | – |
@@ -69,7 +72,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 - **Für nächstes Jahr kopieren** und Vorlagen übernehmen die gewählten
   Module und die Module, die in Gebrauch sind.
 - Ein über die API ohne Liste von Modulen erstellter Anlass erhält jedes
-  Anlassmodul ausser *Munitionsausgabe*.
+  Anlassmodul ausser *Munitionsausgabe* und *Multiplikator*.
 
 ## Vereinsmodule {#club-modules}
 

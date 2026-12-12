@@ -34,17 +34,22 @@ type ProgrammeTemplate struct {
 func loadProgrammes(ctx context.Context, q querier, where string, args ...any) ([]Programme, error) {
 	rows, err := q.Query(ctx, `SELECT id, event_id, active, combinable_with_id, range_id, layout_id, name, variant, description, barcode,
 			counts_for_club_competition, show_on_rankings, prize_ranks, prize_min_category, prize_min_club,
-			EXISTS (SELECT 1 FROM entries e WHERE e.programme_id = p.id), attempts, attempt_rule, award_counting_only
+			EXISTS (SELECT 1 FROM entries e WHERE e.programme_id = p.id), attempts, attempt_rule, award_counting_only,
+			multiplier_min, multiplier_max
 		FROM programmes p WHERE `+where+` ORDER BY lower(name), lower(variant), id`, args...)
 	if err != nil {
 		return nil, err
 	}
 	list, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (Programme, error) {
 		var p Programme
+		var lo, hi *int
 		err := row.Scan(&p.ID, &p.EventID, &p.Active, &p.CombinableWithID, &p.RangeID, &p.LayoutID, &p.Name, &p.Variant, &p.Description, &p.Barcode,
 			&p.CountsForClubCompetition, &p.ShowOnRankings, &p.SpecialPrizes.Ranks, &p.SpecialPrizes.MinCategory, &p.SpecialPrizes.MinClub, &p.InUse,
-			&p.Attempts, &p.AttemptRule, &p.AwardCountingOnly)
+			&p.Attempts, &p.AttemptRule, &p.AwardCountingOnly, &lo, &hi)
 		p.UnlimitedAttempts = p.Attempts == 0
+		if lo != nil && hi != nil {
+			p.Multiplier = &domain.Multiplier{Min: *lo, Max: *hi}
+		}
 		return p, err
 	})
 	if err != nil || len(list) == 0 {
@@ -159,14 +164,30 @@ func insertDefinition(ctx context.Context, tx pgx.Tx, programmeID int64, d domai
 func createProgramme(ctx context.Context, tx pgx.Tx, tenantID, eventID int64, d domain.ProgrammeDefinition) (int64, error) {
 	var id int64
 	err := tx.QueryRow(ctx, `INSERT INTO programmes (tenant_id, event_id, name, variant, description, barcode,
-			counts_for_club_competition, show_on_rankings, attempts, attempt_rule, award_counting_only)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING id`,
+			counts_for_club_competition, show_on_rankings, attempts, attempt_rule, award_counting_only, multiplier_min, multiplier_max)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING id`,
 		tenantID, eventID, d.Name, d.Variant, d.Description, d.Barcode, d.CountsForClubCompetition, d.ShowOnRankings,
-		d.AttemptLimit(), d.Rule(), d.AwardCountingOnly).Scan(&id)
+		d.AttemptLimit(), d.Rule(), d.AwardCountingOnly, multiplierMin(d.Multiplier), multiplierMax(d.Multiplier)).Scan(&id)
 	if err != nil {
 		return 0, err
 	}
 	return id, insertDefinition(ctx, tx, id, d)
+}
+
+// multiplierMin is the lowest factor of a multiplier for the programmes table, nil without one.
+func multiplierMin(m *domain.Multiplier) *int {
+	if m == nil {
+		return nil
+	}
+	return &m.Min
+}
+
+// multiplierMax is the highest factor of a multiplier for the programmes table, nil without one.
+func multiplierMax(m *domain.Multiplier) *int {
+	if m == nil {
+		return nil
+	}
+	return &m.Max
 }
 
 // eventInTenant returns ErrNotFound unless the event belongs to the tenant.
@@ -200,24 +221,29 @@ func (s *Store) CreateProgramme(ctx context.Context, tenantID, eventID int64, d 
 // UpdateProgramme replaces the definition of a programme. Once shooters are registered for it, the series must
 // stay as they are and age categories and awards can be added but not removed (ErrInUse otherwise), so results
 // and given awards keep their meaning. The attempts may change while in use, but not below the most attempts a
-// shooter already has (ErrAttemptsUsed).
+// shooter already has (ErrAttemptsUsed). The multiplier is fixed while in use, like the series.
 func (s *Store) UpdateProgramme(ctx context.Context, tenantID, programmeID int64, d domain.ProgrammeDefinition) error {
 	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
-		var used bool
+		var used, sameMultiplier bool
 		var most int
-		if err := tx.QueryRow(ctx, `SELECT count(*) > 0, coalesce(max(n), 0) FROM (SELECT count(*) AS n FROM entries
-				WHERE tenant_id = $1 AND programme_id = $2 GROUP BY shooter_id) a`,
-			tenantID, programmeID).Scan(&used, &most); err != nil {
+		if err := tx.QueryRow(ctx, `SELECT count(*) > 0, coalesce(max(n), 0),
+				coalesce((SELECT multiplier_min IS NOT DISTINCT FROM $3 AND multiplier_max IS NOT DISTINCT FROM $4 FROM programmes WHERE id = $2), true)
+			FROM (SELECT count(*) AS n FROM entries WHERE tenant_id = $1 AND programme_id = $2 GROUP BY shooter_id) a`,
+			tenantID, programmeID, multiplierMin(d.Multiplier), multiplierMax(d.Multiplier)).Scan(&used, &most, &sameMultiplier); err != nil {
 			return err
 		}
 		if limit := d.AttemptLimit(); limit > 0 && most > limit {
 			return ErrAttemptsUsed
 		}
+		if used && !sameMultiplier {
+			return ErrInUse
+		}
 		tag, err := tx.Exec(ctx, `UPDATE programmes SET name = $3, variant = $4, description = $5, barcode = $6,
-				counts_for_club_competition = $7, show_on_rankings = $8, attempts = $9, attempt_rule = $10, award_counting_only = $11
+				counts_for_club_competition = $7, show_on_rankings = $8, attempts = $9, attempt_rule = $10, award_counting_only = $11,
+				multiplier_min = $12, multiplier_max = $13
 			WHERE tenant_id = $1 AND id = $2`,
 			tenantID, programmeID, d.Name, d.Variant, d.Description, d.Barcode, d.CountsForClubCompetition, d.ShowOnRankings,
-			d.AttemptLimit(), d.Rule(), d.AwardCountingOnly)
+			d.AttemptLimit(), d.Rule(), d.AwardCountingOnly, multiplierMin(d.Multiplier), multiplierMax(d.Multiplier))
 		if err != nil {
 			return err
 		}

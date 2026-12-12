@@ -21,6 +21,9 @@ export class ProgrammeDraft {
 	unlimited = $state(false);
 	attemptRule = $state<'best' | 'first' | 'last'>('best');
 	awardCountingOnly = $state(false);
+	multiplied = $state(false);
+	multiplierMin = $state(1);
+	multiplierMax = $state(6);
 	series = $state<{ shots: number; maxPoints: number; name: string; trackMouches: boolean; trackShots: boolean }[]>([]);
 	prices = $state({} as Record<AgeCategory, { enabled: boolean; price: number; repeat: string }>);
 	awards = $state<AwardDraft[]>([]);
@@ -41,6 +44,9 @@ export class ProgrammeDraft {
 		this.unlimited = start.unlimitedAttempts ?? false;
 		this.attemptRule = start.attemptRule ?? 'best';
 		this.awardCountingOnly = start.awardCountingOnly ?? false;
+		this.multiplied = !!start.multiplier;
+		this.multiplierMin = start.multiplier?.min ?? 1;
+		this.multiplierMax = start.multiplier?.max ?? 6;
 		this.series = start.series.map((s) => ({ shots: s.shots, maxPoints: s.maxPoints, name: s.name ?? '', trackMouches: s.trackMouches ?? false, trackShots: s.trackShots ?? false }));
 		this.prices = Object.fromEntries(
 			ageCategories.map((c) => {
@@ -86,6 +92,7 @@ export class ProgrammeDraft {
 			unlimitedAttempts: this.unlimited,
 			attemptRule: this.attemptRule,
 			awardCountingOnly: repeatable && this.awardCountingOnly,
+			multiplier: this.multiplied ? { min: Number(this.multiplierMin) || 1, max: Number(this.multiplierMax) || 1 } : undefined,
 			series: this.series.map((s) => ({ shots: Number(s.shots), maxPoints: Number(s.maxPoints), name: s.name, trackMouches: s.trackMouches, trackShots: s.trackShots })),
 			prices: ageCategories
 				.filter((c) => this.prices[c].enabled)

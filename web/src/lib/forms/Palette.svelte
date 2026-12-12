@@ -68,6 +68,7 @@
 			entries: [
 				field('total', $t`Total`),
 				field('mouches', $t`Mouches`),
+				field('multiplier', $t`Multiplier`),
 				field('award', $t`Award`),
 				field('award.value', $t`Value of the award`),
 				field('award.value.words', $t`Value in words`),

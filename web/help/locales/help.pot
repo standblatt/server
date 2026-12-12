@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-11-14 13:49+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-12 20:12+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -648,7 +648,7 @@ msgstr ""
 #. type: Title ##
 #: ../src/help/en/explanation/rankings.md:33
 #: ../src/help/en/reference/rules.md:71
-#: ../src/help/en/user-guide/programmes.md:51
+#: ../src/help/en/user-guide/programmes.md:61
 #, markdown-text, no-wrap
 msgid "Special prizes {#special-prizes}"
 msgstr ""
@@ -3634,31 +3634,31 @@ msgid "license;firstname;lastname;birthday;club;programme;s1;s2;m2;s1_1;s1_2;s1_
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/csv-import.md:43
+#: ../src/help/en/reference/csv-import.md:44
 #, markdown-text, no-wrap
-msgid "| Column | Required | Notes |\n|---|---|---|\n| `license` or `firstname` + `lastname` | yes | the shooter: found by licence, else by name (and `birthday`, if several have the name); created when not found, which needs `firstname` and `lastname`: a licence alone that is not found is a line error |\n| `birthday` | no | `YYYY-MM-DD` or `DD.MM.YYYY` |\n| `club` | no | must be in the club list (regardless of upper case and spaces); the shooter joins it |\n| `programme` | yes | barcode, name with variant like `Championship (Sport)`, or the name alone |\n| `s1`, `s2`, … | yes | points per series, decimals with `.` or `,` |\n| `m1`, `m2`, … | no | mouches per series |\n| `s1_1`, `s1_2`, … | no | single shots of series 1, for series that record them; the series is their sum |\n"
+msgid "| Column | Required | Notes |\n|---|---|---|\n| `license` or `firstname` + `lastname` | yes | the shooter: found by licence, else by name (and `birthday`, if several have the name); created when not found, which needs `firstname` and `lastname`: a licence alone that is not found is a line error |\n| `birthday` | no | `YYYY-MM-DD` or `DD.MM.YYYY` |\n| `club` | no | must be in the club list (regardless of upper case and spaces); the shooter joins it |\n| `programme` | yes | barcode, name with variant like `Championship (Sport)`, or the name alone |\n| `s1`, `s2`, … | yes | points per series, decimals with `.` or `,` |\n| `m1`, `m2`, … | no | mouches per series |\n| `s1_1`, `s1_2`, … | no | single shots of series 1, for series that record them; the series is their sum |\n| `multiplier` | for programmes with a [multiplier](../user-guide/programmes.md#multiplier) | the shooter's factor, a whole number in the programme's range; it applies to all the shooter's attempts |\n"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:47
+#: ../src/help/en/reference/csv-import.md:48
 #, markdown-text
 msgid "Every line is checked first; with any line error nothing is imported."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:47
+#: ../src/help/en/reference/csv-import.md:48
 #, markdown-text
 msgid "A shooter can have results in a programme only once; a line for results that exist already is an error. Programmes with several [attempts](../user-guide/programmes.md#attempts) take one line per attempt until the shooter has none left."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:47
+#: ../src/help/en/reference/csv-import.md:48
 #, markdown-text
 msgid "For programmes with several attempts, importing the same file again adds its lines as further attempts."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:47
+#: ../src/help/en/reference/csv-import.md:48
 #, markdown-text
 msgid "If the shooter is registered for the programme without results, the results go into that registration."
 msgstr ""
@@ -3766,67 +3766,67 @@ msgid "Programme forms and wreath cards."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:42
+#: ../src/help/en/reference/form-placeholders.md:43
 #, markdown-text, no-wrap
-msgid "| Placeholder | Field | Example |\n|---|---|---|\n| `{{programme}}` | Programme, with its variant | Obligatory |\n| `{{lane}}` | Lane | 7 |\n| `{{registration}}` | Registration number | 1042 |\n| `{{total}}` | Total | 85 |\n| `{{mouches}}` | Mouches | 3 |\n| `{{s1}}`, `{{s2}}`, … | Series 1, 2, … | 47 |\n| `{{s1.mouches}}`, … | Mouches series 1, … | 1 |\n| `{{s1.shot1}}`, `{{s1.shot#}}`, … | single shots of series 1 (series with **Single shots**) | 5 |\n| `{{award}}` | Award | Card |\n| `{{award.value}}` | Value of the award | CHF 12.00 |\n| `{{award.value.words}}` | Value in words, in the event's language | twelve francs |\n"
+msgid "| Placeholder | Field | Example |\n|---|---|---|\n| `{{programme}}` | Programme, with its variant | Obligatory |\n| `{{lane}}` | Lane | 7 |\n| `{{registration}}` | Registration number | 1042 |\n| `{{total}}` | Total | 85 |\n| `{{mouches}}` | Mouches | 3 |\n| `{{multiplier}}` | Multiplier, for programmes with one | 1 |\n| `{{s1}}`, `{{s2}}`, … | Series 1, 2, … | 47 |\n| `{{s1.mouches}}`, … | Mouches series 1, … | 1 |\n| `{{s1.shot1}}`, `{{s1.shot#}}`, … | single shots of series 1 (series with **Single shots**) | 5 |\n| `{{award}}` | Award | Card |\n| `{{award.value}}` | Value of the award | CHF 12.00 |\n| `{{award.value.words}}` | Value in words, in the event's language | twelve francs |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:44
+#: ../src/help/en/reference/form-placeholders.md:45
 #, markdown-text
 msgid "`{{award.value}}` and `{{award.value.words}}` stay empty unless *Print the award value on wreath cards* is on and the award has a value."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/reference/form-placeholders.md:45
+#: ../src/help/en/reference/form-placeholders.md:46
 #, markdown-text, no-wrap
 msgid "A registration {#registration}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:48
+#: ../src/help/en/reference/form-placeholders.md:49
 #, markdown-text
 msgid "Control strips and registration documents."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:57
+#: ../src/help/en/reference/form-placeholders.md:58
 #, markdown-text, no-wrap
 msgid "| Placeholder | Field | Example |\n|---|---|---|\n| `{{category.short}}` | Age category, short | E |\n| `{{lane}}` | Lane | 7 |\n| `{{registration}}` | Registration number | 1042 |\n| `{{registration.code}}` | QR code of the registration (the [registration code](codes.md)) | REGCODEAAAA1042AAAAL123456 |\n| `{{programmes}}` | Programmes, comma separated | Obligatory, Field match |\n| `{{passes}}` | Passes: `P1 P2` per programme, `P0` for a programme that takes its series from another one, `*` on the series that are taken | P1 P2 + P0 |\n"
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/reference/form-placeholders.md:58
+#: ../src/help/en/reference/form-placeholders.md:59
 #, markdown-text, no-wrap
 msgid "A rank {#rank}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:61
+#: ../src/help/en/reference/form-placeholders.md:62
 #, markdown-text
 msgid "Certificates."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:68
+#: ../src/help/en/reference/form-placeholders.md:69
 #, markdown-text, no-wrap
 msgid "| Placeholder | Field | Example |\n|---|---|---|\n| `{{rank}}` | Rank | 1 |\n| `{{total}}` | Total | 98 |\n| `{{ranking}}` | Ranking: the programme or the classification | Section championship |\n| `{{class}}` | Class of the classification; empty for a programme | Juniors |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:70
+#: ../src/help/en/reference/form-placeholders.md:71
 #, markdown-text
 msgid "A certificate of a programme also fills every placeholder of [Results of a programme](#results) from the counting attempt."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/reference/form-placeholders.md:71
+#: ../src/help/en/reference/form-placeholders.md:72
 #, markdown-text, no-wrap
 msgid "Elements {#elements}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/form-placeholders.md:79
+#: ../src/help/en/reference/form-placeholders.md:80
 #, markdown-text, no-wrap
 msgid "| Element | Prints |\n|---|---|\n| *Own text* | its text, with any placeholders |\n| *QR code* | its value as a QR code |\n| *Barcode* | its value as a Code 128 barcode |\n| *Line* | a line |\n| image | an image of the club's [image library](../user-guide/print-forms.md#images) |\n"
 msgstr ""
@@ -3916,110 +3916,110 @@ msgid "Under **Configuration** → **Modules** of an event."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:23
+#: ../src/help/en/reference/modules.md:24
 #, markdown-text, no-wrap
-msgid "| Module | What it adds |\n|---|---|\n| Lane assignment | shooters are registered on lanes: the lane grid on the dashboard, the lane status on kiosk displays and scorer links (needs a range; see below) |\n| Reservations | lanes reserved for groups and clubs; its page in the configuration switches on the [online booking](../user-guide/online-booking.md), through which clubs ask for lanes with a public link (needs a range) |\n| Lane sheet | the lane sheet printed at registration: shooter, lane, programmes and barcodes |\n| Control strip | the control strip printed at registration: the passes the shooter may shoot |\n| Ammunition desk | the **Ammo** button on the dashboard and for the ammunition desk (see [Helpers](../user-guide/helpers.md#ammunition)); leave it off where shooters bring their own, e.g. air pistol and air rifle |\n| Attempts | programmes that can be shot several times (see [Programmes](../user-guide/programmes.md#attempts)) |\n| Awards | wreath cards, prizes in kind and cash prizes by points per age category |\n| Special prizes | the best ranks of every age category (switches on Awards, see [Programmes](../user-guide/programmes.md#special-prizes)) |\n| Club competition | clubs ranked by their shooters' results |\n| Classifications | rankings over several programmes or attempts (see [Classifications](../user-guide/classifications.md)) |\n| Kiosk displays | rankings on screens in the hall (see [Rankings and kiosk](../user-guide/rankings-kiosk.md)) |\n| Helper links | scorers, ammunition desk and results clerk without an account (see [Helpers](../user-guide/helpers.md)) |\n"
+msgid "| Module | What it adds |\n|---|---|\n| Lane assignment | shooters are registered on lanes: the lane grid on the dashboard, the lane status on kiosk displays and scorer links (needs a range; see below) |\n| Reservations | lanes reserved for groups and clubs; its page in the configuration switches on the [online booking](../user-guide/online-booking.md), through which clubs ask for lanes with a public link (needs a range) |\n| Lane sheet | the lane sheet printed at registration: shooter, lane, programmes and barcodes |\n| Control strip | the control strip printed at registration: the passes the shooter may shoot |\n| Ammunition desk | the **Ammo** button on the dashboard and for the ammunition desk (see [Helpers](../user-guide/helpers.md#ammunition)); leave it off where shooters bring their own, e.g. air pistol and air rifle |\n| Attempts | programmes that can be shot several times (see [Programmes](../user-guide/programmes.md#attempts)) |\n| Multiplier | a factor per shooter and programme that multiplies the total, e.g. a card drawn for a lucky target (see [Programmes](../user-guide/programmes.md#multiplier)) |\n| Awards | wreath cards, prizes in kind and cash prizes by points per age category |\n| Special prizes | the best ranks of every age category (switches on Awards, see [Programmes](../user-guide/programmes.md#special-prizes)) |\n| Club competition | clubs ranked by their shooters' results |\n| Classifications | rankings over several programmes or attempts (see [Classifications](../user-guide/classifications.md)) |\n| Kiosk displays | rankings on screens in the hall (see [Rankings and kiosk](../user-guide/rankings-kiosk.md)) |\n| Helper links | scorers, ammunition desk and results clerk without an account (see [Helpers](../user-guide/helpers.md)) |\n"
 msgstr ""
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:24
+#: ../src/help/en/reference/modules.md:25
 #, markdown-text, no-wrap
 msgid "Where a module shows {#places}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:40
+#: ../src/help/en/reference/modules.md:42
 #, markdown-text, no-wrap
-msgid "| Module | Pages and sections |\n|---|---|\n| Lane assignment | lane grid on the dashboard, lanes in the registration, lane status on kiosk displays, role *Scorer* of helper links |\n| Reservations | page **Reservations** of the event, with the booking requests and their count in the sidebar; page **Reservations** in the configuration (online booking); report *Lane bookings* |\n| Lane sheet | *Print lane sheet* in the registration |\n| Control strip | *Print control strip* in the registration |\n| Ammunition desk | **Ammo** button and *ammo* badge on the dashboard and on helper links |\n| Attempts | section **Attempts** of the programme page; counter per programme in the registration |\n| Awards | section **Awards** of the programme page; awards in the results; figures on **Statistics**; reports *Awards* and *Awards to hand out* |\n| Special prizes | section **Special prizes** of the programme page; report *Special prizes* |\n| Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |\n| Classifications | page **Classifications** in the configuration; tables on **Rankings** and kiosk displays; report *Classifications* |\n| Kiosk displays | page **Kiosk displays** in the configuration; *Show on kiosk displays* on the programme page |\n| Helper links | page **Helper links** in the configuration |\n"
+msgid "| Module | Pages and sections |\n|---|---|\n| Lane assignment | lane grid on the dashboard, lanes in the registration, lane status on kiosk displays, role *Scorer* of helper links |\n| Reservations | page **Reservations** of the event, with the booking requests and their count in the sidebar; page **Reservations** in the configuration (online booking); report *Lane bookings* |\n| Lane sheet | *Print lane sheet* in the registration |\n| Control strip | *Print control strip* in the registration |\n| Ammunition desk | **Ammo** button and *ammo* badge on the dashboard and on helper links |\n| Attempts | section **Attempts** of the programme page; counter per programme in the registration |\n| Multiplier | section **Multiplier** of the programme page; field **×** on the result card; column **×** in the ranking |\n| Awards | section **Awards** of the programme page; awards in the results; figures on **Statistics**; reports *Awards* and *Awards to hand out* |\n| Special prizes | section **Special prizes** of the programme page; report *Special prizes* |\n| Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |\n| Classifications | page **Classifications** in the configuration; tables on **Rankings** and kiosk displays; report *Classifications* |\n| Kiosk displays | page **Kiosk displays** in the configuration; *Show on kiosk displays* on the programme page |\n| Helper links | page **Helper links** in the configuration |\n"
 msgstr ""
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:41
+#: ../src/help/en/reference/modules.md:43
 #, markdown-text, no-wrap
 msgid "Rules {#rules}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:57
+#: ../src/help/en/reference/modules.md:60
 #, markdown-text, no-wrap
-msgid "| Module | Requires | Needs a range | Settings | Cannot be switched off while |\n|---|---|---|---|---|\n| Lane assignment | – | yes | – | a registration has a lane |\n| Reservations | Lane assignment | yes | the online booking on its configuration page | the online booking link is active |\n| Lane sheet | – | – | – | – |\n| Control strip | – | – | *Print form of the control strips* | – |\n| Ammunition desk | – | – | – | – |\n| Attempts | – | – | – | a programme allows more than one attempt |\n| Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |\n| Special prizes | Awards | – | – | a programme awards special prizes |\n| Club competition | – | – | *Club excluded from the club competition* | – |\n| Classifications | – | – | – | the event has a classification |\n| Kiosk displays | – | – | *Show lane status on the rankings* (with Lane assignment) | the event has a kiosk link |\n| Helper links | – | – | – | the event has a helper link |\n"
+msgid "| Module | Requires | Needs a range | Settings | Cannot be switched off while |\n|---|---|---|---|---|\n| Lane assignment | – | yes | – | a registration has a lane |\n| Reservations | Lane assignment | yes | the online booking on its configuration page | the online booking link is active |\n| Lane sheet | – | – | – | – |\n| Control strip | – | – | *Print form of the control strips* | – |\n| Ammunition desk | – | – | – | – |\n| Attempts | – | – | – | a programme allows more than one attempt |\n| Multiplier | – | – | – | a programme has a multiplier |\n| Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |\n| Special prizes | Awards | – | – | a programme awards special prizes |\n| Club competition | – | – | *Club excluded from the club competition* | – |\n| Classifications | – | – | – | the event has a classification |\n| Kiosk displays | – | – | *Show lane status on the rankings* (with Lane assignment) | the event has a kiosk link |\n| Helper links | – | – | – | the event has a helper link |\n"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 #, markdown-text
 msgid "A module that another one requires stays on as long as that one is on."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 #, markdown-text
 msgid "Modules that need a range are off in an event without a range, whatever is chosen (see [Events without lanes](../user-guide/events.md#no-lanes))."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 #, markdown-text
 msgid "The settings sit on the module's card under **Modules**; *Show lane status on the rankings* is on the page **Kiosk displays**."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 #, markdown-text
 msgid "**Copy for next year** and templates take over the chosen modules and the modules in use."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 #, markdown-text
-msgid "An event created through the API without a list of modules gets every event module except *Ammunition desk*."
+msgid "An event created through the API without a list of modules gets every event module except *Ammunition desk* and *Multiplier*."
 msgstr ""
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:64
+#: ../src/help/en/reference/modules.md:67
 #: ../src/help/en/user-guide/events.md:49
 #, markdown-text, no-wrap
 msgid "Club modules {#club-modules}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:67
+#: ../src/help/en/reference/modules.md:70
 #, markdown-text
 msgid "Under **Club modules** in the club part of the sidebar (permission *Users and club*)."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:71
+#: ../src/help/en/reference/modules.md:74
 #, markdown-text, no-wrap
 msgid "| Module | What it adds | Cannot be switched off while |\n|---|---|---|\n| Print forms | forms for pre-printed sheets and the *Print form* section of every programme (see [Print forms](../user-guide/print-forms.md)); page **Print forms** and the permission *Print forms* | the club has a print form or an image |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:73
+#: ../src/help/en/reference/modules.md:76
 #, markdown-text
 msgid "A new club starts with *Print forms* on. With it off, events print the built-in wreath card and control strip."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/reference/modules.md:74
+#: ../src/help/en/reference/modules.md:77
 #, markdown-text, no-wrap
 msgid "Event kinds {#kinds}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:77
+#: ../src/help/en/reference/modules.md:80
 #, markdown-text, no-wrap
 msgid "**New event** asks for the kind; it only switches modules on, everything can be changed later.\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:85
+#: ../src/help/en/reference/modules.md:88
 #, markdown-text, no-wrap
 msgid "| Kind | Modules |\n|---|---|\n| Shooting festival | Lane assignment, Reservations, Lane sheet, Control strip, Awards, Special prizes, Club competition, Kiosk displays, Helper links |\n| Annual programme or training | Attempts, Classifications |\n| Feldschiessen | Lane assignment, Awards, Club competition, Kiosk displays, Helper links |\n| Club championship | Attempts, Classifications, Kiosk displays |\n| Custom selection | none |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:86
+#: ../src/help/en/reference/modules.md:89
 #, markdown-text
 msgid "A [template](../user-guide/events.md#templates) of the club brings its own modules instead."
 msgstr ""
@@ -6006,20 +6006,62 @@ msgstr ""
 msgid "Step by step for a season: [Run an annual programme over the season](../how-to/annual-programme.md)."
 msgstr ""
 
+#. type: Title ##
+#: ../src/help/en/user-guide/programmes.md:51
+#, markdown-text, no-wrap
+msgid "Multiplier {#multiplier}"
+msgstr ""
+
 #. type: Plain text
 #: ../src/help/en/user-guide/programmes.md:54
+#, markdown-text
+msgid "With the module *Multiplier*, **Multiply the total** gives every shooter a whole-number factor between **Lowest factor** and **Highest factor**, e.g. a card drawn before a lucky target. The total is the points times the factor, everywhere: ranking, awards, classifications, reports and print forms."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+#, markdown-text
+msgid "The factor is entered with the results, in the field **×** of the result card, and is required there. It is the shooter's for the programme: it applies to all their attempts, and changing it on one attempt changes the others and their awards."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+#, markdown-text
+msgid "The ranking shows it in the column **×** and the total already multiplied; ties are decided on the points of the series as usual."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+#, markdown-text
+msgid "In the [result import](../reference/csv-import.md#results) the column `multiplier` carries it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+#, markdown-text
+msgid "The range cannot change once shooters are registered, and programmes with a multiplier cannot be combined."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/programmes.md:60
+#, markdown-text
+msgid "*My training* takes the points of the series without the factor; only the rank counts it."
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/user-guide/programmes.md:64
 #, markdown-text
 msgid "The section **Special prizes** on the programme page awards the best ranks of every age category, for example ranks 1–3 in every category with at least 10 participants, counting only shooters whose club has at least 4 participants in this programme. Skipped shooters make room for the next one. The exact rule is in [Competition rules](../reference/rules.md#special-prizes); the winners are in the report *Special prizes* under [Statistics](statistics-reports.md)."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/programmes.md:56
+#: ../src/help/en/user-guide/programmes.md:66
 #, markdown-text
 msgid "![Special prizes of a programme](../images/screenshots/special-prizes.png){ .screenshot }"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/programmes.md:57
+#: ../src/help/en/user-guide/programmes.md:67
 #, markdown-text, no-wrap
 msgid "**Save special prizes** stores them; ranks 0 turns special prizes off. The settings can be changed at any time until the event is closed.\n"
 msgstr ""
@@ -6405,7 +6447,7 @@ msgstr ""
 #. type: Bullet: '3. '
 #: ../src/help/en/user-guide/results-entry.md:14
 #, markdown-text
-msgid "Type the series, or the single shots for series that record them (see [Programmes](programmes.md)), and press ++enter++."
+msgid "Type the series, or the single shots for series that record them (see [Programmes](programmes.md)), and press ++enter++. For a programme with a [multiplier](programmes.md#multiplier), type the shooter's factor into **×** first."
 msgstr ""
 
 #. type: Plain text

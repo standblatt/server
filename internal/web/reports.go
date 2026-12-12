@@ -720,6 +720,9 @@ func (s *Server) registerReports(api huma.API) {
 			cols = append(cols, col(i18n.Tf(l, "S%d", i+1), 1, "R"))
 		}
 		cols = append(cols, col(i18n.T(l, "Total"), 1, "R"), col(i18n.T(l, "Mouches"), 1, "R"))
+		if p.Multiplier != nil {
+			cols = append(cols, col(i18n.T(l, "Multiplier"), 1, "R"))
+		}
 		repeatable := p.AttemptLimit() != 1
 		if repeatable {
 			cols = append(cols, col(i18n.T(l, "Attempt"), 1, "C"), col(i18n.T(l, "Attempts"), 1, "C"))
@@ -739,6 +742,9 @@ func (s *Server) registerReports(api huma.API) {
 					row = append(row, v)
 				}
 				row = append(row, docs.Points(line.Total), strconv.Itoa(line.Mouches))
+				if line.Multiplier != nil {
+					row = append(row, strconv.Itoa(*line.Multiplier))
+				}
 				if repeatable {
 					row = append(row, strconv.Itoa(line.Attempt), strconv.Itoa(line.Attempts))
 				}

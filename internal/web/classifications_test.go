@@ -31,7 +31,7 @@ func TestClassifications(t *testing.T) {
 		for _, p := range points {
 			series = append(series, domain.SeriesResult{Points: p})
 		}
-		if _, err := e.st.SaveResults(ctx, f.tenant, store.EntryRef{ID: reg.Entries[0].ID, RegistrationID: id, EventID: f.event, ProgrammeID: programme}, series); err != nil {
+		if _, err := e.st.SaveResults(ctx, f.tenant, store.EntryRef{ID: reg.Entries[0].ID, RegistrationID: id, EventID: f.event, ProgrammeID: programme}, series, nil); err != nil {
 			t.Fatal(err)
 		}
 	}

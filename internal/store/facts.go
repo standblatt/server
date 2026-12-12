@@ -41,7 +41,7 @@ func (s *Store) ListEntryFacts(ctx context.Context, tenantID, eventID int64) ([]
 	rows, err := s.pool.Query(ctx, `SELECT en.id, en.programme_id, en.attempt, r.id, r.status::text, r.registered_at, en.status::text, sh.id, sh.firstname, sh.lastname,
 			r.age_category, r.club_id, coalesce(c.name, ''), coalesce(c.ssv_number, ''),
 			coalesce(CASE WHEN en.attempt > 1 THEN coalesce(pp.repeat_price, pp.price) ELSE pp.price END, 0)::float8, en.award_tier_id, coalesce(t.name, ''), coalesce(t.kind::text, ''), coalesce(t.value, 0)::float8,
-			coalesce(sum(re.points), 0)::float8, coalesce(sum(re.mouches), 0),
+			(coalesce(sum(re.points), 0) * coalesce(en.multiplier, 1))::float8, coalesce(sum(re.mouches), 0),
 			coalesce(sum(re.points) FILTER (WHERE re.series_number <= 2), 0)::float8, r.awards_issued_at
 		FROM entries en
 		JOIN registrations r ON r.id = en.registration_id

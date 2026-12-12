@@ -106,6 +106,28 @@ mehreren Durchgängen können nicht kombiniert werden.
 Schritt für Schritt für eine Saison: [Ein Jahresprogramm über die Saison
 durchführen](../how-to/annual-programme.md).
 
+## Multiplikator {#multiplier}
+
+Mit dem Modul *Multiplikator* gibt **Total multiplizieren** jedem Schützen
+einen ganzzahligen Faktor zwischen **Tiefster Faktor** und **Höchster
+Faktor**, z. B. eine vor einem Glücksstich gezogene Karte. Das Total ist die
+Punktzahl mal den Faktor, überall: Rangliste, Auszeichnungen, Wertungen,
+Berichte und Druckvorlagen.
+
+- Der Faktor wird mit den Resultaten erfasst, im Feld **×** der
+  Resultatkarte, und ist dort Pflicht. Er gehört dem Schützen für das
+  Programm: Er gilt für alle seine Durchgänge, und eine Änderung bei einem
+  Durchgang ändert die anderen und deren Auszeichnungen.
+- Die Rangliste zeigt ihn in der Spalte **×** und das Total bereits
+  multipliziert; bei Gleichstand entscheiden wie üblich die Punkte der
+  Passen.
+- Im [Resultatimport](../reference/csv-import.md#results) trägt ihn die
+  Spalte `multiplier`.
+- Der Bereich lässt sich nicht mehr ändern, sobald Schützen angemeldet sind,
+  und Programme mit Multiplikator können nicht kombiniert werden.
+- *Mein Training* übernimmt die Punkte der Passen ohne den Faktor; nur der
+  Rang berücksichtigt ihn.
+
 ## Sonderpreise {#special-prizes}
 
 Der Abschnitt **Sonderpreise** auf der Programmseite zeichnet die besten

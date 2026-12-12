@@ -7,6 +7,7 @@ import lanesheet from './lane_sheet';
 import controlstrip from './control_strip';
 import ammo from './ammo';
 import attempts from './attempts';
+import multiplier from './multiplier';
 import awards from './awards';
 import specialprizes from './special_prizes';
 import clubcompetition from './club_competition';
@@ -26,6 +27,7 @@ export const moduleUI: Record<ModuleKey, ModuleUI> = {
 	control_strip: controlstrip,
 	ammo: ammo,
 	attempts: attempts,
+	multiplier: multiplier,
 	awards: awards,
 	special_prizes: specialprizes,
 	club_competition: clubcompetition,

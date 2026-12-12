@@ -36,6 +36,7 @@ type Entry struct {
 	Status         string `json:"status" enum:"pending,completed"`
 	AwardTierID    *int64 `json:"awardTierId,omitempty"`
 	CombinedSeries []int  `json:"combinedSeries"`
+	Multiplier     *int   `json:"multiplier,omitempty" doc:"The shooter's factor at a programme with a multiplier"`
 }
 
 // RegisteredShooter is the shooter as shown on a registration.
@@ -159,7 +160,7 @@ const registrationCols = `r.id, r.event_id, sh.id, coalesce(sh.license_number, '
 	coalesce(sh.birthday::text, ''), r.club_id, coalesce(c.name, ''), r.age_category, r.range_id, r.lane, r.status,
 	r.registered_at, r.started_at, r.completed_at, r.ammo_issued_at, r.awards_issued_at,
 	coalesce((SELECT json_agg(json_build_object('id', en.id, 'programmeId', en.programme_id, 'attempt', en.attempt, 'status', en.status,
-		'awardTierId', en.award_tier_id, 'combinedSeries', coalesce(en.combined_series, '{}')) ORDER BY en.id)
+		'awardTierId', en.award_tier_id, 'combinedSeries', coalesce(en.combined_series, '{}'), 'multiplier', en.multiplier) ORDER BY en.id)
 		FROM entries en WHERE en.registration_id = r.id), '[]')`
 
 const registrationFrom = ` FROM registrations r JOIN shooters sh ON sh.id = r.shooter_id LEFT JOIN clubs c ON c.id = r.club_id `
@@ -204,13 +205,14 @@ func statusFor(lane *int) string {
 }
 
 // insertEntries inserts the attempts of every chosen programme of a registration, numbered after the shooter's
-// last attempt so the numbers stay in order; ErrProgrammeTaken when the shooter would have more attempts than allowed.
+// last attempt so the numbers stay in order and with the multiplier of the earlier attempts; ErrProgrammeTaken when
+// the shooter would have more attempts than allowed.
 func insertEntries(ctx context.Context, tx pgx.Tx, tenantID, registrationID, eventID, shooterID int64, choices []domain.ProgrammeChoice) error {
 	for _, c := range choices {
 		for range c.Attempts() {
-			tag, err := tx.Exec(ctx, `INSERT INTO entries (tenant_id, registration_id, event_id, shooter_id, programme_id, combined_series, attempt)
-				SELECT $1, $2, $3, $4, p.id, $6, n.next
-				FROM programmes p, LATERAL (SELECT coalesce(max(attempt), 0) + 1 AS next, count(*) AS used FROM entries
+			tag, err := tx.Exec(ctx, `INSERT INTO entries (tenant_id, registration_id, event_id, shooter_id, programme_id, combined_series, attempt, multiplier)
+				SELECT $1, $2, $3, $4, p.id, $6, n.next, n.multiplier
+				FROM programmes p, LATERAL (SELECT coalesce(max(attempt), 0) + 1 AS next, count(*) AS used, max(multiplier) AS multiplier FROM entries
 					WHERE event_id = $3 AND shooter_id = $4 AND programme_id = p.id) n
 				WHERE p.id = $5 AND (p.attempts = 0 OR n.used < p.attempts)`,
 				tenantID, registrationID, eventID, shooterID, c.ProgrammeID, nilIfEmpty(c.CombinedSeries))

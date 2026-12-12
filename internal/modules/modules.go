@@ -21,6 +21,7 @@ const (
 	Helpers         = "helpers"
 	Classifications = "classifications"
 	Attempts        = "attempts"
+	Multiplier      = "multiplier"
 	Awards          = "awards"
 	SpecialPrizes   = "special_prizes"
 	ClubCompetition = "club_competition"
@@ -48,6 +49,7 @@ var All = []Module{
 	{Key: ControlStrip, Level: Event, Requires: []string{}},
 	{Key: Ammo, Level: Event, Requires: []string{}, OffByDefault: true},
 	{Key: Attempts, Level: Event, Requires: []string{}},
+	{Key: Multiplier, Level: Event, Requires: []string{}, OffByDefault: true},
 	{Key: Awards, Level: Event, Requires: []string{}},
 	{Key: SpecialPrizes, Level: Event, Requires: []string{Awards}},
 	{Key: ClubCompetition, Level: Event, Requires: []string{}},

@@ -25,6 +25,7 @@
 				<Table.Head class="hidden sm:table-cell">{$t`Cat.`}</Table.Head>
 				<Table.Head class="hidden sm:table-cell">{$t`Club`}</Table.Head>
 				{#each Array(ranking.seriesCount) as _, i (i)}<Table.Head class="hidden sm:table-cell text-right">{$t`S${i + 1}`}</Table.Head>{/each}
+				{#if ranking.multiplier}<Table.Head class="text-right" title={$t`Multiplier`}>×</Table.Head>{/if}
 				<Table.Head class="text-right">{$t`Total`}</Table.Head>
 				{#if ranking.repeatable}<Table.Head class="text-right" title={$t`Counting attempt of the shooter's attempts`}>{$t`Attempt`}</Table.Head>{/if}
 				{#if ranking.tracksMouches}<Table.Head class="text-right">{$t({ message: "M", comment: "Column header: mouches" })}</Table.Head>{/if}
@@ -44,6 +45,7 @@
 					<Table.Cell class="hidden sm:table-cell">{ageCategoryShort[l.category]}</Table.Cell>
 					<Table.Cell class="hidden sm:table-cell max-w-48 truncate">{l.club}</Table.Cell>
 					{#each Array(ranking.seriesCount) as _, i (i)}<Table.Cell class="hidden sm:table-cell text-right text-muted-foreground">{l.series[i] !== undefined ? points(l.series[i]) : '–'}</Table.Cell>{/each}
+					{#if ranking.multiplier}<Table.Cell class="text-right text-muted-foreground">{l.multiplier ?? '–'}</Table.Cell>{/if}
 					<Table.Cell class="text-right font-semibold">{points(l.total)}</Table.Cell>
 					{#if ranking.repeatable}<Table.Cell class="text-right text-muted-foreground" data-testid="attempt">{l.attempt}/{l.attempts}</Table.Cell>{/if}
 					{#if ranking.tracksMouches}<Table.Cell class="text-right">{l.mouches}</Table.Cell>{/if}

@@ -16,19 +16,20 @@ import (
 
 // RankingLine is one ranked result.
 type RankingLine struct {
-	Rank      int                `json:"rank"`
-	EntryID   int64              `json:"entryId"`
-	Firstname string             `json:"firstname"`
-	Lastname  string             `json:"lastname"`
-	BirthYear string             `json:"birthYear"`
-	Category  domain.AgeCategory `json:"category" enum:"u10,u13,u15,u17,u19,u21,elite,senior,veteran,senior_veteran"`
-	Club      string             `json:"club"`
-	Series    []float64          `json:"series"`
-	Total     float64            `json:"total"`
-	Mouches   int                `json:"mouches"`
-	Award     string             `json:"award,omitempty"`
-	Attempt   int                `json:"attempt" doc:"The counting attempt"`
-	Attempts  int                `json:"attempts" doc:"Completed attempts of the shooter"`
+	Rank       int                `json:"rank"`
+	EntryID    int64              `json:"entryId"`
+	Firstname  string             `json:"firstname"`
+	Lastname   string             `json:"lastname"`
+	BirthYear  string             `json:"birthYear"`
+	Category   domain.AgeCategory `json:"category" enum:"u10,u13,u15,u17,u19,u21,elite,senior,veteran,senior_veteran"`
+	Club       string             `json:"club"`
+	Series     []float64          `json:"series"`
+	Total      float64            `json:"total"`
+	Multiplier *int               `json:"multiplier,omitempty" doc:"The shooter's factor; Total is the points times it"`
+	Mouches    int                `json:"mouches"`
+	Award      string             `json:"award,omitempty"`
+	Attempt    int                `json:"attempt" doc:"The counting attempt"`
+	Attempts   int                `json:"attempts" doc:"Completed attempts of the shooter"`
 }
 
 // ProgrammeRanking is the ranking of one programme.
@@ -43,6 +44,7 @@ type ProgrammeRanking struct {
 	RangeID       *int64        `json:"rangeId,omitempty"`
 	RangeName     string        `json:"rangeName,omitempty" doc:"Range the programme is shot on, when tied to one"`
 	Repeatable    bool          `json:"repeatable" doc:"Shooters may shoot several attempts; each line shows its counting one"`
+	Multiplier    bool          `json:"multiplier" doc:"The programme has a multiplier; each line shows its factor"`
 	Lines         []RankingLine `json:"lines"`
 }
 
@@ -92,7 +94,7 @@ func (s *Server) rankings(ctx context.Context, tenantID, eventID int64, publicOn
 		}
 		pr := ProgrammeRanking{
 			ProgrammeID: p.ID, Title: programmeTitle(p.Name, p.Variant), Shots: p.Shots, MaxPoints: p.MaxPoints,
-			SeriesCount: len(p.Series), Public: p.ShowOnRankings, RangeID: p.RangeID, Repeatable: p.AttemptLimit() != 1, Lines: []RankingLine{},
+			SeriesCount: len(p.Series), Public: p.ShowOnRankings, RangeID: p.RangeID, Repeatable: p.AttemptLimit() != 1, Multiplier: p.Multiplier != nil, Lines: []RankingLine{},
 		}
 		if p.RangeID != nil {
 			pr.RangeName = rangeNames[*p.RangeID]
@@ -110,7 +112,7 @@ func (s *Server) rankings(ctx context.Context, tenantID, eventID int64, publicOn
 			line := RankingLine{
 				Rank: rank + 1, EntryID: r.EntryID, Firstname: r.Firstname, Lastname: r.Lastname, Category: r.Category,
 				Club: r.ClubName, Series: r.Series, Total: entries[i].Total, Mouches: r.Mouches, Award: r.AwardName,
-				Attempt: r.Attempt, Attempts: r.Attempts, BirthYear: birthYear(r.Birthday),
+				Attempt: r.Attempt, Attempts: r.Attempts, BirthYear: birthYear(r.Birthday), Multiplier: r.Multiplier,
 			}
 			pr.Lines = append(pr.Lines, line)
 		}

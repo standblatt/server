@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 20:45+0100\n"
+"POT-Creation-Date: 2026-12-12 21:07+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -307,6 +307,10 @@ msgid "Series %d: shots and maximum points must be positive"
 msgstr "Passe %d: Schüsse und Maximalpunkte müssen positiv sein"
 
 #: internal/domain/programme.go
+msgid "The multiplier needs a lowest value of at least 1 and a highest of at most 1000, not below the lowest"
+msgstr "Der Multiplikator braucht einen tiefsten Wert von mindestens 1 und einen höchsten von höchstens 1000, nicht unter dem tiefsten"
+
+#: internal/domain/programme.go
 #, go-format
 msgid "Unknown age category %q"
 msgstr "Unbekannte Alterskategorie %q"
@@ -415,6 +419,19 @@ msgstr "Passe %d: Mouches müssen zwischen 0 und %d liegen"
 #, go-format
 msgid "Series %d: points must be between 0 and %d"
 msgstr "Passe %d: Punkte müssen zwischen 0 und %d liegen"
+
+#: internal/domain/results.go
+msgid "The multiplier is missing"
+msgstr "Der Multiplikator fehlt"
+
+#: internal/domain/results.go
+#, go-format
+msgid "The multiplier must be between %d and %d"
+msgstr "Der Multiplikator muss zwischen %d und %d liegen"
+
+#: internal/domain/results.go
+msgid "The programme has no multiplier"
+msgstr "Das Programm hat keinen Multiplikator"
 
 #: internal/domain/schedule.go internal/web/tenants.go
 msgid "Date must be YYYY-MM-DD"
@@ -1100,6 +1117,10 @@ msgid "Delete the print forms first"
 msgstr "Lösche zuerst die Druckvorlagen"
 
 #: internal/web/modules.go
+msgid "Programmes with a multiplier use this module"
+msgstr "Programme mit Multiplikator verwenden dieses Modul"
+
+#: internal/web/modules.go
 msgid "Programmes with awards use this module"
 msgstr "Programme mit Auszeichnungen verwenden dieses Modul"
 
@@ -1242,8 +1263,8 @@ msgid "Programme or event not found"
 msgstr "Programm oder Anlass nicht gefunden"
 
 #: internal/web/programmes.go
-msgid "Programmes with several attempts cannot be combined"
-msgstr "Programme mit mehreren Durchgängen können nicht kombiniert werden"
+msgid "Programmes with several attempts or a multiplier cannot be combined"
+msgstr "Programme mit mehreren Durchgängen oder einem Multiplikator können nicht kombiniert werden"
 
 #: internal/web/programmes.go
 msgid "Shooters already have more attempts at this programme than the new number allows"
@@ -1421,6 +1442,10 @@ msgstr "Lizenz"
 #: internal/web/reports.go
 msgid "Mouches"
 msgstr "Mouches"
+
+#: internal/web/reports.go
+msgid "Multiplier"
+msgstr "Multiplikator"
 
 #: internal/web/reports.go
 msgid "No club"
@@ -2127,6 +2152,9 @@ msgstr "Dieser Code wurde schon benutzt; warte auf den nächsten."
 #: internal/web/totp.go
 msgid "Wrong code."
 msgstr "Falscher Code."
+
+#~ msgid "Programmes with several attempts cannot be combined"
+#~ msgstr "Programme mit mehreren Durchgängen können nicht kombiniert werden"
 
 #, go-format
 #~ msgid "%s added you on Standblatt"

@@ -34,6 +34,7 @@ var (
 type resultRow struct {
 	line                                                int
 	license, firstname, lastname, birthday, club, title string
+	multiplier                                          string
 	points, mouches                                     map[int]string
 	shots                                               map[[2]int]string
 }
@@ -52,6 +53,9 @@ func parseResultCSV(r io.Reader) ([]resultRow, []ImportLineError, error) {
 		}
 		if h == "programme" || h == "program" {
 			col["programme"] = i
+		}
+		if h == "multiplier" {
+			col["multiplier"] = i
 		}
 	}
 	if _, ok := col["programme"]; !ok {
@@ -85,7 +89,7 @@ func parseResultCSV(r io.Reader) ([]resultRow, []ImportLineError, error) {
 			return ""
 		}
 		row := resultRow{line: line, license: domain.NormalizeLicense(get("license")), firstname: get("firstname"), lastname: get("lastname"),
-			club: get("club"), title: get("programme"), points: map[int]string{}, mouches: map[int]string{}, shots: map[[2]int]string{}}
+			club: get("club"), title: get("programme"), multiplier: get("multiplier"), points: map[int]string{}, mouches: map[int]string{}, shots: map[[2]int]string{}}
 		if row.birthday, err = parseBirthday(get("birthday")); err != nil {
 			errs = append(errs, ImportLineError{Line: line, Message: err.Error()})
 			continue
@@ -263,7 +267,16 @@ func (s *Server) registerResultImport(api huma.API) {
 				continue
 			}
 			domain.NormalizeResults(series)
-			if problems := domain.ValidateResults(p.Series, series); len(problems) > 0 {
+			var multiplier *int
+			if row.multiplier != "" {
+				m, err := strconv.Atoi(row.multiplier)
+				if err != nil {
+					fail(row.line, fmt.Sprintf("Multiplier %q is not a whole number", row.multiplier))
+					continue
+				}
+				multiplier = &m
+			}
+			if problems := append(domain.ValidateResults(p.Series, series), p.Multiplier.Check(multiplier)...); len(problems) > 0 {
 				fail(row.line, domain.Join(problems, "; "))
 				continue
 			}
@@ -302,7 +315,7 @@ func (s *Server) registerResultImport(api huma.API) {
 				continue
 			}
 			seen[key]++
-			plans = append(plans, plan{row: row, shooterID: shooterID, newcomer: newcomer, clubID: clubID, line: ResultLine{ProgrammeID: p.ID, ClubID: clubID, Series: series}})
+			plans = append(plans, plan{row: row, shooterID: shooterID, newcomer: newcomer, clubID: clubID, line: ResultLine{ProgrammeID: p.ID, ClubID: clubID, Series: series, Multiplier: multiplier}})
 		}
 		out := &importOut{Body: ResultImportReport{Errors: errs}}
 		if out.Body.Errors == nil {

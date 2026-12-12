@@ -38,6 +38,7 @@ Modèles de programme et cartes-couronnes.
 | `{{registration}}` | Numéro d’inscription | 1042 |
 | `{{total}}` | Total | 85 |
 | `{{mouches}}` | Mouches | 3 |
+| `{{multiplier}}` | Multiplicateur, pour les programmes qui en ont un | 1 |
 | `{{s1}}`, `{{s2}}`, … | Passe 1, 2, … | 47 |
 | `{{s1.mouches}}`, … | Mouches passe 1, … | 1 |
 | `{{s1.shot1}}`, `{{s1.shot#}}`, … | coups individuels de la passe 1 (passes avec **Coups individuels**) | 5 |

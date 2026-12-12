@@ -2224,6 +2224,14 @@ msgstr "Manifestations, programmes, classements et classements généraux."
 msgid "Every address gets a mail with a link. The person joins the club when accepting it, with a new account or the one they have."
 msgstr "Chaque adresse reçoit un e-mail avec un lien. La personne rejoint la société en l’acceptant, avec un nouveau compte ou celui qu’elle a déjà."
 
+#: src/lib/modules/multiplier/index.ts
+msgid "Every shooter gets a factor per programme, e.g. a card drawn before shooting; the total is the points times the factor."
+msgstr "Chaque tireur reçoit un facteur par programme, p. ex. une carte tirée avant le tir ; le total correspond aux points multipliés par le facteur."
+
+#: src/lib/modules/multiplier/ProgrammeSection.svelte
+msgid "Every shooter gets a whole-number factor, the same for all their attempts; the total is the points times the factor. It cannot change once shooters are registered."
+msgstr "Chaque tireur reçoit un facteur entier, le même pour toutes ses tentatives ; le total correspond aux points multipliés par le facteur. Il ne peut plus changer dès que des tireurs sont inscrits."
+
 #: src/routes/my/log/+page.svelte
 msgid "Every training and competition you logged."
 msgstr "Chaque entraînement et chaque compétition que tu as enregistrés."
@@ -2505,6 +2513,10 @@ msgstr "Nom de l'aide, p. ex. Cibarre stand A"
 #: src/lib/modules/helpers/HelperCodes.svelte
 msgid "Helpers"
 msgstr "Aides"
+
+#: src/lib/modules/multiplier/ProgrammeSection.svelte
+msgid "Highest factor"
+msgstr "Facteur le plus élevé"
 
 #: src/routes/my/settings/+page.svelte
 msgid "Highest value of a shot"
@@ -3058,6 +3070,10 @@ msgstr "Connexion"
 msgid "Logos and other images for print forms (PNG or JPEG, at most 2 MB)."
 msgstr "Logos et autres images pour les modèles d'impression (PNG ou JPEG, 2 Mo au plus)."
 
+#: src/lib/modules/multiplier/ProgrammeSection.svelte
+msgid "Lowest factor"
+msgstr "Facteur le plus bas"
+
 #. Column header: mouches
 #. Column header: mouches
 #: src/lib/programme/Series.svelte
@@ -3202,6 +3218,18 @@ msgstr "Monter"
 #: src/routes/t/[tenantId]/forms/[layoutId]/+page.svelte
 msgid "Moves everything when the printer prints off target; check it with a test print."
 msgstr "Décale tout lorsque l’imprimante imprime à côté ; à vérifier avec une impression test."
+
+#: src/lib/EntryCard.svelte
+#: src/lib/forms/Palette.svelte
+#: src/lib/modules/multiplier/index.ts
+#: src/lib/modules/multiplier/ProgrammeSection.svelte
+#: src/lib/RankingTable.svelte
+msgid "Multiplier"
+msgstr "Multiplicateur"
+
+#: src/lib/modules/multiplier/ProgrammeSection.svelte
+msgid "Multiply the total"
+msgstr "Multiplier le total"
 
 #: src/lib/AppSidebar.svelte
 #: src/lib/help/nav.ts
@@ -5470,6 +5498,12 @@ msgstr "Le lien ne fonctionne plus. Les demandes et les réservations confirmée
 #: src/lib/EventForm.svelte
 msgid "The main day. Age categories follow the SSV rule: competition year minus year of birth, so only the year of this date matters."
 msgstr "Le jour principal. Les catégories d’âge suivent la règle FST : année du concours moins année de naissance, seule l’année de cette date compte donc."
+
+#. placeholder {0}: range.min
+#. placeholder {1}: range.max
+#: src/lib/EntryCard.svelte
+msgid "The multiplier must be between {0} and {1}"
+msgstr "Le multiplicateur doit être compris entre {0} et {1}"
 
 #: src/routes/b/[code]/+page.svelte
 msgid "The organizer confirms by mail. Your personal link lets you change or cancel the request until the deadline."

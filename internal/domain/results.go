@@ -67,6 +67,27 @@ func Totals(results []SeriesResult) (points float64, mouches int) {
 	return Round2(points), mouches
 }
 
+// Check returns a problem unless v is a factor in the range; a programme without a multiplier (nil) takes none.
+func (m *Multiplier) Check(v *int) []Problem {
+	switch {
+	case m == nil && v != nil:
+		return []Problem{Problemf("The programme has no multiplier")}
+	case m != nil && v == nil:
+		return []Problem{Problemf("The multiplier is missing")}
+	case m != nil && (*v < m.Min || *v > m.Max):
+		return []Problem{Problemf("The multiplier must be between %d and %d", m.Min, m.Max)}
+	}
+	return nil
+}
+
+// Multiply returns the total times the multiplier, or the total unchanged without one.
+func Multiply(total float64, m *int) float64 {
+	if m == nil {
+		return total
+	}
+	return Round2(total * float64(*m))
+}
+
 // CombinedResults picks the given series (1-based) of a target programme's results for a combined programme,
 // numbered from 1 in ascending order of the picked series.
 func CombinedResults(target []SeriesResult, picked []int) []SeriesResult {

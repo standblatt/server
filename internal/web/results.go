@@ -33,6 +33,8 @@ type EntryResult struct {
 	CombinedFrom   string                `json:"combinedFrom,omitempty" doc:"Programme the series are taken from"`
 	CombinedSeries []int                 `json:"combinedSeries"`
 	Results        []domain.SeriesResult `json:"results"`
+	Multiplier     *int                  `json:"multiplier,omitempty" doc:"The shooter's factor; the total is the points times it"`
+	Range          *domain.Multiplier    `json:"multiplierRange,omitempty" doc:"The factors the programme allows; unset without a multiplier"`
 	Total          float64               `json:"total"`
 	Mouches        int                   `json:"mouches"`
 	Award          *domain.Tier          `json:"award,omitempty"`
@@ -94,6 +96,7 @@ func (s *Server) resultSheet(ctx context.Context, tenantID, registrationID int64
 			Attempt: e.Attempt, Repeatable: p.AttemptLimit() != 1,
 			Series: p.Series, MaxPoints: p.MaxPoints, CombinedSeries: e.CombinedSeries,
 			Results: results[e.ID], EligibleAwards: []domain.Tier{}, Form: p.LayoutID != nil,
+			Multiplier: e.Multiplier, Range: p.Multiplier,
 		}
 		if er.Results == nil {
 			er.Results = []domain.SeriesResult{}
@@ -103,6 +106,7 @@ func (s *Server) resultSheet(ctx context.Context, tenantID, registrationID int64
 			er.CombinedFrom = programmeTitle(t.Name, t.Variant)
 		}
 		er.Total, er.Mouches = domain.Totals(er.Results)
+		er.Total = domain.Multiply(er.Total, er.Multiplier)
 		if e.Status == "completed" && (!p.AwardCountingOnly || counting[e.ID]) {
 			er.EligibleAwards = domain.EligibleAwards(tiers[p.ID], reg.AgeCategory, er.Total)
 		}
@@ -123,6 +127,7 @@ type ResultLine struct {
 	ClubID      *int64                `json:"clubId,omitempty" required:"false" doc:"One of the shooter's clubs, used when a registration is created"`
 	ProgrammeID int64                 `json:"programmeId"`
 	Series      []domain.SeriesResult `json:"series"`
+	Multiplier  *int                  `json:"multiplier,omitempty" required:"false" doc:"The shooter's factor, for programmes with a multiplier"`
 }
 
 // enterResult saves a result line into the shooter's first attempt at the programme without results, or into a
@@ -146,7 +151,7 @@ func (s *Server) enterResult(ctx context.Context, tenantID, eventID int64, line 
 			}
 		}
 		domain.NormalizeResults(line.Series)
-		if errs := domain.ValidateResults(p.Series, line.Series); len(errs) > 0 {
+		if errs := append(domain.ValidateResults(p.Series, line.Series), p.Multiplier.Check(line.Multiplier)...); len(errs) > 0 {
 			return ResultSheet{}, invalidList(errs)
 		}
 		if _, err := s.register(ctx, tenantID, eventID, RegistrationInput{ShooterID: line.ShooterID, ClubID: line.ClubID,
@@ -159,7 +164,7 @@ func (s *Server) enterResult(ctx context.Context, tenantID, eventID int64, line 
 	default:
 		return ResultSheet{}, err
 	}
-	return s.saveResults(ctx, tenantID, e, line.Series)
+	return s.saveResults(ctx, tenantID, e, line.Series, line.Multiplier)
 }
 
 // attemptsLeft returns a 409 when a shooter with n completed attempts may not shoot the programme again.
@@ -173,9 +178,10 @@ func attemptsLeft(p store.Programme, n int) error {
 	return nil
 }
 
-// saveResults replaces the results of an entry, keeps or picks the default award and tells the event's clients;
-// it returns the result sheet of the registration.
-func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryRef, series []domain.SeriesResult) (ResultSheet, error) {
+// saveResults replaces the results and the multiplier of an entry, keeps or picks the default award, also for the
+// shooter's other attempts when the multiplier changed their totals, and tells the event's clients; it returns the
+// result sheet of the registration.
+func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryRef, series []domain.SeriesResult, multiplier *int) (ResultSheet, error) {
 	if len(e.CombinedSeries) > 0 {
 		return ResultSheet{}, conflict("This programme takes its results from another programme")
 	}
@@ -184,19 +190,33 @@ func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryR
 		return ResultSheet{}, err
 	}
 	domain.NormalizeResults(series)
-	if errs := domain.ValidateResults(p.Series, series); len(errs) > 0 {
+	if errs := append(domain.ValidateResults(p.Series, series), p.Multiplier.Check(multiplier)...); len(errs) > 0 {
 		return ResultSheet{}, invalidList(errs)
 	}
 	before, err := s.resultSheet(ctx, tenantID, e.RegistrationID)
 	if err != nil {
 		return ResultSheet{}, err
 	}
-	completed, err := s.Store.SaveResults(ctx, tenantID, e, series)
+	completed, err := s.Store.SaveResults(ctx, tenantID, e, series, multiplier)
 	if err != nil {
 		return ResultSheet{}, err
 	}
 	if err := s.defaultAwards(ctx, tenantID, e, before); err != nil {
 		return ResultSheet{}, err
+	}
+	if p.Multiplier != nil && !p.AwardCountingOnly {
+		attempts, err := s.Store.Attempts(ctx, tenantID, e.ID)
+		if err != nil {
+			return ResultSheet{}, err
+		}
+		for _, a := range attempts {
+			if a.ID == e.ID {
+				continue
+			}
+			if err := s.defaultAwards(ctx, tenantID, a, ResultSheet{}); err != nil {
+				return ResultSheet{}, err
+			}
+		}
 	}
 	if p.AwardCountingOnly {
 		if err := s.moveAward(ctx, tenantID, e); err != nil {
@@ -287,7 +307,8 @@ func (s *Server) registerResults(api huma.API) {
 	type saveIn struct {
 		EntryPath
 		Body struct {
-			Series []domain.SeriesResult `json:"series"`
+			Series     []domain.SeriesResult `json:"series"`
+			Multiplier *int                  `json:"multiplier,omitempty" required:"false" doc:"The shooter's factor, for programmes with a multiplier; it applies to all the shooter's attempts at the programme"`
 		}
 	}
 	huma.Register(api, huma.Operation{
@@ -302,7 +323,7 @@ func (s *Server) registerResults(api huma.API) {
 		if err != nil {
 			return nil, notFound(err, "Programme of the registration not found")
 		}
-		sheet, err := s.saveResults(ctx, in.TenantID, e, in.Body.Series)
+		sheet, err := s.saveResults(ctx, in.TenantID, e, in.Body.Series, in.Body.Multiplier)
 		return &sheetOut{Body: sheet}, err
 	})
 

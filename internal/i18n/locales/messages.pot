@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 20:45+0100\n"
+"POT-Creation-Date: 2026-12-12 21:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -307,6 +307,10 @@ msgid "Series %d: shots and maximum points must be positive"
 msgstr ""
 
 #: internal/domain/programme.go
+msgid "The multiplier needs a lowest value of at least 1 and a highest of at most 1000, not below the lowest"
+msgstr ""
+
+#: internal/domain/programme.go
 #, go-format
 msgid "Unknown age category %q"
 msgstr ""
@@ -414,6 +418,19 @@ msgstr ""
 #: internal/domain/results.go
 #, go-format
 msgid "Series %d: points must be between 0 and %d"
+msgstr ""
+
+#: internal/domain/results.go
+msgid "The multiplier is missing"
+msgstr ""
+
+#: internal/domain/results.go
+#, go-format
+msgid "The multiplier must be between %d and %d"
+msgstr ""
+
+#: internal/domain/results.go
+msgid "The programme has no multiplier"
 msgstr ""
 
 #: internal/domain/schedule.go internal/web/tenants.go
@@ -1100,6 +1117,10 @@ msgid "Delete the print forms first"
 msgstr ""
 
 #: internal/web/modules.go
+msgid "Programmes with a multiplier use this module"
+msgstr ""
+
+#: internal/web/modules.go
 msgid "Programmes with awards use this module"
 msgstr ""
 
@@ -1242,7 +1263,7 @@ msgid "Programme or event not found"
 msgstr ""
 
 #: internal/web/programmes.go
-msgid "Programmes with several attempts cannot be combined"
+msgid "Programmes with several attempts or a multiplier cannot be combined"
 msgstr ""
 
 #: internal/web/programmes.go
@@ -1420,6 +1441,10 @@ msgstr ""
 
 #: internal/web/reports.go
 msgid "Mouches"
+msgstr ""
+
+#: internal/web/reports.go
+msgid "Multiplier"
 msgstr ""
 
 #: internal/web/reports.go

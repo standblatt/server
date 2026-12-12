@@ -111,6 +111,27 @@ programmes à plusieurs tentatives ne peuvent pas être combinés.
 Pas à pas pour une saison : [Organiser un programme annuel sur la
 saison](../how-to/annual-programme.md).
 
+## Multiplicateur {#multiplier}
+
+Avec le module *Multiplicateur*, **Multiplier le total** donne à chaque
+tireur un facteur entier entre **Facteur le plus bas** et **Facteur le plus
+élevé**, p. ex. une carte tirée avant une cible chance. Le total correspond
+aux points multipliés par le facteur, partout : classement, distinctions,
+classements généraux, rapports et modèles d’impression.
+
+- Le facteur est saisi avec les résultats, dans le champ **×** de la carte
+  de résultat, où il est obligatoire. Il appartient au tireur pour le
+  programme : il vaut pour toutes ses tentatives, et le modifier sur une
+  tentative modifie les autres et leurs distinctions.
+- Le classement l’affiche dans la colonne **×** avec le total déjà multiplié
+  ; en cas d’égalité, les points des passes décident comme d’habitude.
+- Dans l’[import des résultats](../reference/csv-import.md#results), la
+  colonne `multiplier` le contient.
+- La plage ne peut plus changer dès que des tireurs sont inscrits, et les
+  programmes avec multiplicateur ne peuvent pas être combinés.
+- *Mon entraînement* reprend les points des passes sans le facteur ; seul le
+  rang en tient compte.
+
 ## Prix spéciaux {#special-prizes}
 
 La section **Prix spéciaux** de la page du programme récompense les

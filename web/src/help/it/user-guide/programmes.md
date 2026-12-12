@@ -109,6 +109,28 @@ programmi con più tentativi non possono essere combinati.
 Passo per passo per una stagione: [Gestire un programma annuale durante la
 stagione](../how-to/annual-programme.md).
 
+## Moltiplicatore {#multiplier}
+
+Con il modulo *Moltiplicatore*, **Moltiplica il totale** dà a ogni tiratore
+un fattore intero tra **Fattore più basso** e **Fattore più alto**,
+p. es. una carta estratta prima di un bersaglio fortuna. Il totale è il
+punteggio moltiplicato per il fattore, ovunque: classifica, distinzioni,
+classifiche generali, rapporti e modelli di stampa.
+
+- Il fattore si inserisce con i risultati, nel campo **×** della scheda dei
+  risultati, dove è obbligatorio. Appartiene al tiratore per il programma:
+  vale per tutti i suoi tentativi, e modificarlo in un tentativo modifica
+  gli altri e le loro distinzioni.
+- La classifica lo mostra nella colonna **×** con il totale già
+  moltiplicato; in caso di parità decidono come di consueto i punti delle
+  serie.
+- Nell’[importazione dei risultati](../reference/csv-import.md#results) lo
+  contiene la colonna `multiplier`.
+- L’intervallo non può più cambiare una volta iscritti dei tiratori, e i
+  programmi con moltiplicatore non possono essere combinati.
+- *Il mio allenamento* riprende i punti delle serie senza il fattore; solo
+  il rango ne tiene conto.
+
 ## Premi speciali {#special-prizes}
 
 La sezione **Premi speciali** della pagina del programma premia i migliori

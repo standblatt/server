@@ -92,7 +92,7 @@
 	/** An empty result card for the chosen programme; EntryCard fills it. */
 	const blank = $derived<EntryResult | null>(
 		programme
-			? { entryId: 0, programmeId: programme.id, title: programmeTitle(programme), attempt: 1, repeatable: false, status: 'pending', series: programme.series, maxPoints: programme.maxPoints, combinedSeries: [], results: [], total: 0, mouches: 0, eligibleAwards: [], form: false }
+			? { entryId: 0, programmeId: programme.id, title: programmeTitle(programme), attempt: 1, repeatable: false, status: 'pending', series: programme.series, maxPoints: programme.maxPoints, combinedSeries: [], results: [], total: 0, mouches: 0, eligibleAwards: [], form: false, multiplierRange: programme.multiplier }
 			: null
 	);
 
@@ -121,12 +121,12 @@
 	}
 
 	/** Saves the result of the chosen shooter and programme, lists it and gets ready for the next shooter. */
-	async function save(series: SeriesResult[]) {
+	async function save(series: SeriesResult[], multiplier?: number) {
 		const sh = shooter!;
 		const sheet = await call(
 			api.POST('/api/tenants/{tenantId}/events/{eventId}/results', {
 				params: { path: { tenantId, eventId } },
-				body: { shooterId: sh.id, clubId: clubId || undefined, programmeId, series }
+				body: { shooterId: sh.id, clubId: clubId || undefined, programmeId, series, multiplier }
 			})
 		);
 		const entry = sheet.entries.find((e) => e.programmeId === programmeId);

@@ -112,6 +112,8 @@ func moduleUsed(e *store.ModuleUsedError) error {
 		return conflict("Switch the online booking link off first")
 	case modules.Attempts:
 		return conflict("Programmes with several attempts use this module")
+	case modules.Multiplier:
+		return conflict("Programmes with a multiplier use this module")
 	case modules.Awards:
 		return conflict("Programmes with awards use this module")
 	case modules.SpecialPrizes:

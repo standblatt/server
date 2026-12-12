@@ -86,6 +86,9 @@ func formValues(l i18n.Lang, ev store.Event, sh store.Shooter, club store.Club, 
 	if len(er.Results) > 0 {
 		v["total"], v["mouches"] = docs.Points(er.Total), strconv.Itoa(er.Mouches)
 	}
+	if er.Multiplier != nil {
+		v["multiplier"] = strconv.Itoa(*er.Multiplier)
+	}
 	if er.Award != nil {
 		v["award"] = er.Award.Name
 		if ev.Settings.PrintAwardValue && er.Award.Value > 0 {

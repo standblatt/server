@@ -51,6 +51,7 @@ license;firstname;lastname;birthday;club;programme;s1;s2;m2;s1_1;s1_2;s1_3
 | `s1`, `s2`, … | ja | Punkte pro Passe, Dezimalstellen mit `.` oder `,` |
 | `m1`, `m2`, … | nein | Mouchen pro Passe |
 | `s1_1`, `s1_2`, … | nein | Einzelschüsse der Passe 1, für Passen, die sie erfassen; die Passe ist deren Summe |
+| `multiplier` | bei Programmen mit [Multiplikator](../user-guide/programmes.md#multiplier) | der Faktor des Schützen, eine ganze Zahl im Bereich des Programms; er gilt für alle Durchgänge des Schützen |
 
 - Jede Zeile wird zuerst geprüft; bei einem Zeilenfehler wird nichts
   importiert.

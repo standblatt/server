@@ -21,7 +21,9 @@ lassen sie sich mischen:
    funktioniert auch. **Neuer Schütze** erfasst jemanden, der noch nicht in
    den Stammdaten ist.
 3. Tippe die Passen ein, oder die Einzelschüsse bei Passen, die sie erfassen
-   (siehe [Programme](programmes.md)), und drücke ++enter++.
+   (siehe [Programme](programmes.md)), und drücke ++enter++. Bei einem
+   Programm mit [Multiplikator](programmes.md#multiplier) tippe zuerst den
+   Faktor des Schützen in **×**.
 
 Das Resultat wird sofort gespeichert, und der Schütze erscheint unter
 *Soeben erfasst* mit einem Link zu den Resultaten; bei einem Programm mit

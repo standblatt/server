@@ -21,7 +21,10 @@ d’une manifestation :
    fonctionne aussi. **Nouveau tireur** ajoute quelqu’un qui n’est pas
    encore dans les données de base.
 3. Tape les passes, ou les coups individuels pour les passes qui les
-   saisissent (voir [Programmes](programmes.md)), et appuie sur ++enter++.
+   saisissent (voir [Programmes](programmes.md)), et appuie sur
+   ++enter++. Pour un programme avec
+   [multiplicateur](programmes.md#multiplier), tape d’abord le facteur du
+   tireur dans **×**.
 
 Le résultat est enregistré aussitôt, et le tireur apparaît sous *Saisis à
 l’instant* avec un lien vers les résultats ; pour un programme avec un

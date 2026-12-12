@@ -2956,6 +2956,11 @@ export interface components {
             combinedSeries: number[];
             /** Format: int64 */
             id: number;
+            /**
+             * Format: int64
+             * @description The shooter's factor at a programme with a multiplier
+             */
+            multiplier?: number;
             /** Format: int64 */
             programmeId: number;
             /** @enum {string} */
@@ -2980,6 +2985,13 @@ export interface components {
             maxPoints: number;
             /** Format: int64 */
             mouches: number;
+            /**
+             * Format: int64
+             * @description The shooter's factor; the total is the points times it
+             */
+            multiplier?: number;
+            /** @description The factors the programme allows; unset without a multiplier */
+            multiplierRange?: components["schemas"]["Multiplier"];
             /** Format: int64 */
             programmeId: number;
             /** @description The programme allows several attempts */
@@ -3049,9 +3061,9 @@ export interface components {
              */
             locale: "en" | "de" | "fr" | "it";
             /** @description The modules that are on: the chosen ones, the ones with data and what they require */
-            modules: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            modules: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
             /** @description The modules with data; they cannot be switched off */
-            modulesInUse: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            modulesInUse: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
             name: string;
             organizer: string;
             /** @description In the order shown; documents print on the first one */
@@ -3070,8 +3082,8 @@ export interface components {
         EventInput: {
             /** @enum {string} */
             locale?: "en" | "de" | "fr" | "it";
-            /** @description The modules to switch on; left out: all but the ammunition desk when creating, unchanged when updating */
-            modules?: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            /** @description The modules to switch on; left out: all but the ammunition desk and the multiplier when creating, unchanged when updating */
+            modules?: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
             name: string;
             organizer?: string;
             /** @description Empty for an event without lanes: results are entered afterwards */
@@ -3430,6 +3442,12 @@ export interface components {
             needsRange: boolean;
             requires: string[];
         };
+        Multiplier: {
+            /** Format: int64 */
+            max: number;
+            /** Format: int64 */
+            min: number;
+        };
         MyOverview: {
             /**
              * Format: int64
@@ -3643,6 +3661,8 @@ export interface components {
             layoutId?: number;
             /** Format: int64 */
             maxPoints: number;
+            /** @description Every shooter gets a factor in this range; the total is the points times the factor */
+            multiplier?: components["schemas"]["Multiplier"];
             name: string;
             prices: components["schemas"]["Price"][];
             /**
@@ -3686,6 +3706,8 @@ export interface components {
             barcode?: string;
             countsForClubCompetition?: boolean;
             description?: string;
+            /** @description Every shooter gets a factor in this range; the total is the points times the factor */
+            multiplier?: components["schemas"]["Multiplier"];
             name: string;
             prices: components["schemas"]["Price"][];
             series: components["schemas"]["Series"][];
@@ -3708,6 +3730,8 @@ export interface components {
             lines: components["schemas"]["RankingLine"][];
             /** Format: int64 */
             maxPoints: number;
+            /** @description The programme has a multiplier; each line shows its factor */
+            multiplier: boolean;
             /** Format: int64 */
             programmeId: number;
             /** @description Shown on kiosk displays (the programme's showOnRankings) */
@@ -3790,6 +3814,11 @@ export interface components {
             lastname: string;
             /** Format: int64 */
             mouches: number;
+            /**
+             * Format: int64
+             * @description The shooter's factor; Total is the points times it
+             */
+            multiplier?: number;
             /** Format: int64 */
             rank: number;
             series: number[];
@@ -3916,6 +3945,11 @@ export interface components {
              * @description One of the shooter's clubs, used when a registration is created
              */
             clubId?: number;
+            /**
+             * Format: int64
+             * @description The shooter's factor, for programmes with a multiplier
+             */
+            multiplier?: number;
             /** Format: int64 */
             programmeId: number;
             series: components["schemas"]["SeriesResult"][];
@@ -3950,6 +3984,11 @@ export interface components {
             permissions: ("events.view" | "events.operate" | "events.configure" | "reports.view" | "shooters.view" | "shooters.edit" | "shooters.manage" | "ranges.manage" | "forms.manage" | "club.manage")[];
         };
         SaveInBody: {
+            /**
+             * Format: int64
+             * @description The shooter's factor, for programmes with a multiplier; it applies to all the shooter's attempts at the programme
+             */
+            multiplier?: number;
             series: components["schemas"]["SeriesResult"][];
         };
         Schedule: {

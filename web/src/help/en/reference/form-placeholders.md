@@ -33,6 +33,7 @@ Programme forms and wreath cards.
 | `{{registration}}` | Registration number | 1042 |
 | `{{total}}` | Total | 85 |
 | `{{mouches}}` | Mouches | 3 |
+| `{{multiplier}}` | Multiplier, for programmes with one | 1 |
 | `{{s1}}`, `{{s2}}`, … | Series 1, 2, … | 47 |
 | `{{s1.mouches}}`, … | Mouches series 1, … | 1 |
 | `{{s1.shot1}}`, `{{s1.shot#}}`, … | single shots of series 1 (series with **Single shots**) | 5 |

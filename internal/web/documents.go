@@ -272,6 +272,9 @@ func (s *Server) renderRanking(ctx context.Context, tenantID, programmeID int64)
 			if r.Repeatable {
 				line.Note = fmt.Sprintf("(%d/%d)", l.Attempt, l.Attempts)
 			}
+			if l.Multiplier != nil {
+				line.Note = strings.TrimSpace(fmt.Sprintf("%s ×%d", line.Note, *l.Multiplier))
+			}
 			list.Lines = append(list.Lines, line)
 		}
 	}

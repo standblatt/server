@@ -38,6 +38,7 @@ Modelli dei programmi e carte corona.
 | `{{registration}}` | Numero d’iscrizione | 1042 |
 | `{{total}}` | Totale | 85 |
 | `{{mouches}}` | Mouches | 3 |
+| `{{multiplier}}` | Moltiplicatore, per i programmi che ne hanno uno | 1 |
 | `{{s1}}`, `{{s2}}`, … | Serie 1, 2, … | 47 |
 | `{{s1.mouches}}`, … | Mouches serie 1, … | 1 |
 | `{{s1.shot1}}`, `{{s1.shot#}}`, … | colpi singoli della serie 1 (serie con **Colpi singoli**) | 5 |

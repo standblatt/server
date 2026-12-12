@@ -18,6 +18,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Bande de contrôle | la bande de contrôle imprimée à l’inscription : les passes que le tireur peut tirer |
 | Distribution de munition | le bouton **Munition** sur le tableau de bord et pour la distribution de munition (voir [Aides](../user-guide/helpers.md#ammunition)) ; laisse-le désactivé là où les tireurs apportent la leur, p. ex. pistolet et carabine à air |
 | Tentatives | des programmes qui peuvent être tirés plusieurs fois (voir [Programmes](../user-guide/programmes.md#attempts)) |
+| Multiplicateur | un facteur par tireur et par programme qui multiplie le total, p. ex. une carte tirée pour une cible chance (voir [Programmes](../user-guide/programmes.md#multiplier)) |
 | Distinctions | cartes-couronnes, prix en nature et prix en espèces selon les points par catégorie d’âge |
 | Prix spéciaux | les meilleurs rangs de chaque catégorie d’âge (active Distinctions, voir [Programmes](../user-guide/programmes.md#special-prizes)) |
 | Concours de sections | les sociétés classées selon les résultats de leurs tireurs |
@@ -35,6 +36,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Bande de contrôle | *Imprimer la bande de contrôle* dans l’inscription |
 | Distribution de munition | bouton **Munition** et badge *munition* sur le tableau de bord et sur les liens d’aide |
 | Tentatives | section **Tentatives** de la page du programme ; compteur par programme dans l’inscription |
+| Multiplicateur | section **Multiplicateur** de la page du programme ; champ **×** sur la carte de résultat ; colonne **×** dans le classement |
 | Distinctions | section **Distinctions** de la page du programme ; distinctions dans les résultats ; chiffres sous **Statistiques** ; rapports *Distinctions* et *Distinctions à remettre* |
 | Prix spéciaux | section **Prix spéciaux** de la page du programme ; rapport *Prix spéciaux* |
 | Concours de sections | *Compte pour le concours de sections* sur la page du programme ; concours de sections sous **Statistiques** ; rapport *Concours de sections* |
@@ -52,6 +54,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Bande de contrôle | – | – | *Modèle des bandes de contrôle* | – |
 | Distribution de munition | – | – | – | – |
 | Tentatives | – | – | – | un programme permet plus d’une tentative |
+| Multiplicateur | – | – | – | un programme a un multiplicateur |
 | Distinctions | – | – | *Imprimer la valeur de la distinction sur les cartes-couronnes* (activé pour une nouvelle manifestation), *Modèle des cartes-couronnes* | un programme a des paliers de distinctions |
 | Prix spéciaux | Distinctions | – | – | un programme décerne des prix spéciaux |
 | Concours de sections | – | – | *Société exclue du concours de sections* | – |
@@ -69,7 +72,8 @@ Sous **Configuration** → **Modules** d’une manifestation.
 - **Copier pour l’année prochaine** et les modèles reprennent les modules
   choisis et les modules utilisés.
 - Une manifestation créée par l’API sans liste de modules reçoit tous les
-  modules de manifestation sauf *Distribution de munition*.
+  modules de manifestation sauf *Distribution de munition* et
+  *Multiplicateur*.
 
 ## Modules de la société {#club-modules}
 

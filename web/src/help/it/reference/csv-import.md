@@ -51,6 +51,7 @@ license;firstname;lastname;birthday;club;programme;s1;s2;m2;s1_1;s1_2;s1_3
 | `s1`, `s2`, … | sì | punti per serie, decimali con `.` o `,` |
 | `m1`, `m2`, … | no | mouche per serie |
 | `s1_1`, `s1_2`, … | no | colpi singoli della serie 1, per le serie che li registrano; la serie ne è la somma |
+| `multiplier` | per i programmi con [moltiplicatore](../user-guide/programmes.md#multiplier) | il fattore del tiratore, un numero intero nell’intervallo del programma; vale per tutti i tentativi del tiratore |
 
 - Ogni riga viene prima controllata; con un qualsiasi errore di riga non
   viene importato nulla.

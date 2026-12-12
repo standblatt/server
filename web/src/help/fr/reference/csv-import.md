@@ -52,6 +52,7 @@ license;firstname;lastname;birthday;club;programme;s1;s2;m2;s1_1;s1_2;s1_3
 | `s1`, `s2`, … | oui | points par passe, décimales avec `.` ou `,` |
 | `m1`, `m2`, … | non | mouches par passe |
 | `s1_1`, `s1_2`, … | non | coups individuels de la passe 1, pour les passes qui les saisissent ; la passe en est la somme |
+| `multiplier` | pour les programmes avec [multiplicateur](../user-guide/programmes.md#multiplier) | le facteur du tireur, un nombre entier dans la plage du programme ; il vaut pour toutes les tentatives du tireur |
 
 - Chaque ligne est d’abord vérifiée ; à la moindre erreur de ligne, rien
   n’est importé.

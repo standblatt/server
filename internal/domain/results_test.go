@@ -97,3 +97,35 @@ func TestEligibleAwards(t *testing.T) {
 		}
 	}
 }
+
+func TestMultiplier(t *testing.T) {
+	m := &Multiplier{Min: 1, Max: 6}
+	cases := map[string]struct {
+		m    *Multiplier
+		v    *int
+		want string
+	}{
+		"in range":     {m, ptr(6), ""},
+		"missing":      {m, nil, "missing"},
+		"too high":     {m, ptr(7), "between 1 and 6"},
+		"too low":      {m, ptr(0), "between 1 and 6"},
+		"none needed":  {nil, nil, ""},
+		"none allowed": {nil, ptr(2), "no multiplier"},
+	}
+	for name, c := range cases {
+		if got := Join(c.m.Check(c.v), "|"); (c.want == "") != (got == "") || !strings.Contains(got, c.want) {
+			t.Errorf("%s: got %q", name, got)
+		}
+	}
+	if Multiply(63, ptr(6)) != 378 || Multiply(47.5, nil) != 47.5 {
+		t.Fatal("multiply")
+	}
+	d := ProgrammeDefinition{Name: "Luck", Series: []Series{{Shots: 1, MaxPoints: 100}}, Multiplier: m}
+	if d.MaxPoints() != 600 || len(d.Validate()) != 0 {
+		t.Fatalf("max %d, problems %v", d.MaxPoints(), d.Validate())
+	}
+	d.Multiplier = &Multiplier{Min: 3, Max: 2}
+	if len(d.Validate()) == 0 {
+		t.Fatal("max below min accepted")
+	}
+}

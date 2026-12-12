@@ -23,7 +23,7 @@
 		print?: boolean;
 		/** Show the print form button when the programme has a form. */
 		printForm?: boolean;
-		onsave: (series: SeriesResult[]) => Promise<void>;
+		onsave: (series: SeriesResult[], multiplier?: number) => Promise<void>;
 		onaward: (tierId: number | undefined) => Promise<void>;
 	} = $props();
 
@@ -43,6 +43,7 @@
 	const points = (i: number) => (hasShots(i) ? Math.round(rows[i].shots.reduce((n, v) => n + (Number(v) || 0), 0) * 100) / 100 : Number(rows[i].points) || 0);
 
 	let rows = $state<Row[]>(untrack(() => rowsFrom(entry)));
+	let multiplier = $state(untrack(() => (entry.multiplier ? String(entry.multiplier) : '')));
 	let error = $state('');
 	let busy = $state(false);
 	let tier = $state(untrack(() => entry.award?.id ?? entry.eligibleAwards[0]?.id ?? 0));
@@ -52,12 +53,15 @@
 		const e = entry;
 		untrack(() => {
 			rows = rowsFrom(e);
+			multiplier = e.multiplier ? String(e.multiplier) : '';
 			tier = e.award?.id ?? e.eligibleAwards[0]?.id ?? 0;
 		});
 	});
 
 	const readOnly = $derived(entry.combinedSeries.length > 0);
-	const total = $derived(rows.reduce((n, _, i) => n + points(i), 0));
+	const range = $derived(entry.multiplierRange);
+	const factor = $derived(range ? Number(multiplier) || 0 : 1);
+	const total = $derived(Math.round(rows.reduce((n, _, i) => n + points(i), 0) * factor * 100) / 100);
 	/** Whether the points of series i exceed the series maximum. */
 	const tooHigh = (i: number) => points(i) > entry.series[i].maxPoints;
 
@@ -83,6 +87,10 @@
 			error = $t`Enter all series`;
 			return;
 		}
+		if (range && !(Number.isInteger(factor) && factor >= range.min && factor <= range.max)) {
+			error = $t`The multiplier must be between ${range.min} and ${range.max}`;
+			return;
+		}
 		busy = true;
 		try {
 			await onsave(
@@ -90,7 +98,8 @@
 					points: points(i),
 					mouches: entry.series[i].trackMouches && r.mouches !== '' ? Number(r.mouches) : undefined,
 					shots: hasShots(i) ? r.shots.map(Number) : undefined
-				}))
+				})),
+				range ? factor : undefined
 			);
 		} catch (err) {
 			error = (err as Error).message;
@@ -130,6 +139,12 @@
 		{:else}
 			<form bind:this={form} class="flex flex-wrap items-start gap-3" onsubmit={submit}>
 				<fieldset class="contents" disabled={readonly}>
+					{#if range}
+						<label class="grid gap-1.5 text-sm">
+							<span class="font-medium">× <span class="font-normal text-muted-foreground">{range.min}–{range.max}</span></span>
+							<Input class="h-12 w-16 text-center text-xl tabular-nums md:text-xl" data-score inputmode="numeric" aria-label={$t`Multiplier`} bind:value={multiplier} oninput={(e) => advance(e.currentTarget, multiplier, range.max)} />
+						</label>
+					{/if}
 					{#each entry.series as s, i (i)}
 						<div class="grid gap-1.5">
 							<label class="grid gap-1.5 text-sm">

@@ -59,7 +59,7 @@ func programmeErr(err error) error {
 }
 
 // notCombined returns a 409 when the programme takes series from another one or another one takes series from it,
-// because such programmes are shot once.
+// because such programmes are shot once and without a multiplier.
 func (s *Server) notCombined(ctx context.Context, tenantID, programmeID int64) error {
 	p, err := s.Store.GetProgramme(ctx, tenantID, programmeID)
 	if err != nil {
@@ -71,7 +71,7 @@ func (s *Server) notCombined(ctx context.Context, tenantID, programmeID int64) e
 	}
 	for _, q := range list {
 		if p.CombinableWithID != nil || (q.CombinableWithID != nil && *q.CombinableWithID == p.ID) {
-			return conflict("Programmes with several attempts cannot be combined")
+			return conflict("Programmes with several attempts or a multiplier cannot be combined")
 		}
 	}
 	return nil
@@ -223,7 +223,7 @@ func (s *Server) registerProgrammes(api huma.API) {
 		if err := checkDefinition(&in.Body); err != nil {
 			return nil, err
 		}
-		if in.Body.AttemptLimit() != 1 {
+		if in.Body.AttemptLimit() != 1 || in.Body.Multiplier != nil {
 			if err := s.notCombined(ctx, in.TenantID, in.ProgrammeID); err != nil {
 				return nil, err
 			}
@@ -262,8 +262,8 @@ func (s *Server) registerProgrammes(api huma.API) {
 		}
 		if in.Body.CombinableWithID != nil {
 			for _, id := range []int64{in.ProgrammeID, *in.Body.CombinableWithID} {
-				if p, err := s.Store.GetProgramme(ctx, in.TenantID, id); err == nil && p.AttemptLimit() != 1 {
-					return nil, conflict("Programmes with several attempts cannot be combined")
+				if p, err := s.Store.GetProgramme(ctx, in.TenantID, id); err == nil && (p.AttemptLimit() != 1 || p.Multiplier != nil) {
+					return nil, conflict("Programmes with several attempts or a multiplier cannot be combined")
 				}
 			}
 		}

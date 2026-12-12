@@ -67,8 +67,8 @@
 	}
 
 	/** Saves the series results of an entry. */
-	async function save(entryId: number, series: SeriesResult[]) {
-		await changed(await call(api.PUT('/api/tenants/{tenantId}/entries/{entryId}/results', { params: { path: { tenantId, entryId } }, body: { series } })));
+	async function save(entryId: number, series: SeriesResult[], multiplier?: number) {
+		await changed(await call(api.PUT('/api/tenants/{tenantId}/entries/{entryId}/results', { params: { path: { tenantId, entryId } }, body: { series, multiplier } })));
 	}
 
 	/** Marks the awards of the registration as handed out. */
@@ -124,7 +124,7 @@
 		<div bind:this={body} class="grid min-h-0 flex-1 gap-4 overflow-y-auto bg-muted/30 p-4 sm:p-6">
 			{#if sheet.data}
 				{#each sheet.data.entries as entry (entry.entryId)}
-					<EntryCard {entry} {tenantId} readonly={!!event.data?.archivedAt} print={canPrint} printForm={canPrintForm} onsave={(s) => save(entry.entryId, s)} onaward={(t) => award(entry.entryId, t)} />
+					<EntryCard {entry} {tenantId} readonly={!!event.data?.archivedAt} print={canPrint} printForm={canPrintForm} onsave={(s, m) => save(entry.entryId, s, m)} onaward={(t) => award(entry.entryId, t)} />
 				{/each}
 			{:else if sheet.error}
 				<p class="text-sm text-destructive">{sheet.error.message}</p>

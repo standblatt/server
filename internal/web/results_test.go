@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 
@@ -182,7 +183,7 @@ func TestConcurrentSaves(t *testing.T) {
 	errs := make(chan error, 20)
 	for i := range cap(errs) {
 		go func() {
-			_, err := e.st.SaveResults(ctx, tid, entry, []domain.SeriesResult{{Points: float64(80 + i)}, {Points: 90}})
+			_, err := e.st.SaveResults(ctx, tid, entry, []domain.SeriesResult{{Points: float64(80 + i)}, {Points: 90}}, nil)
 			errs <- err
 		}()
 	}
@@ -423,4 +424,123 @@ func TestAttempts(t *testing.T) {
 	if first.Entries[1].Award != nil {
 		t.Fatalf("the card left the earlier registration: %+v", first.Entries[1])
 	}
+}
+
+func TestMultiplier(t *testing.T) {
+	e := newEnv(t)
+	f := e.registrationFixture("Multiplier")
+	e.user("boss", f.tenant, store.RoleAdmin)
+	boss := e.login("boss")
+	ctx := context.Background()
+	def := domain.ProgrammeDefinition{Name: "Luck", Attempts: 2, Multiplier: &domain.Multiplier{Min: 1, Max: 6},
+		Series: []domain.Series{{Shots: 1, MaxPoints: 100}}, Prices: []domain.Price{{AgeCategory: domain.Elite, Price: 10}},
+		Awards: []domain.AwardTier{{Name: "Card", Kind: domain.AwardCard, Value: 5, Limits: []domain.AwardLimit{{AgeCategory: domain.Elite, Points: 200}}}}}
+	code, b := e.do(boss, "POST", fmt.Sprintf("/api/tenants/%d/events/%d/programmes", f.tenant, f.event), def)
+	expect(t, "create a programme with a multiplier", code, 201, b)
+	var p store.Programme
+	json.Unmarshal(b, &p)
+	if p.MaxPoints != 600 || p.Multiplier == nil || p.Multiplier.Max != 6 {
+		t.Fatalf("programme: %s", b)
+	}
+	ev, _ := e.st.GetEvent(ctx, f.tenant, f.event)
+	if !slices.Contains(ev.InUse, "multiplier") {
+		t.Fatalf("module not in use: %v", ev.InUse)
+	}
+
+	code, b = e.do(boss, "POST", fmt.Sprintf("/api/tenants/%d/events/%d/registrations", f.tenant, f.event),
+		web.RegistrationInput{ShooterID: f.shooter, Programmes: []domain.ProgrammeChoice{{ProgrammeID: p.ID}}})
+	expect(t, "register", code, 201, b)
+	var reg store.Registration
+	json.Unmarshal(b, &reg)
+	save := func(entry int64, points float64, multiplier any, want int) web.ResultSheet {
+		t.Helper()
+		body := map[string]any{"series": []map[string]any{{"points": points}}}
+		if multiplier != nil {
+			body["multiplier"] = multiplier
+		}
+		code, b := e.do(boss, "PUT", fmt.Sprintf("/api/tenants/%d/entries/%d/results", f.tenant, entry), body)
+		expect(t, fmt.Sprintf("save %v × %v", points, multiplier), code, want, b)
+		var sheet web.ResultSheet
+		json.Unmarshal(b, &sheet)
+		return sheet
+	}
+	save(reg.Entries[0].ID, 63, nil, 422)
+	save(reg.Entries[0].ID, 63, 7, 422)
+	sheet := save(reg.Entries[0].ID, 63, 3, 200)
+	if er := sheet.Entries[0]; er.Total != 189 || *er.Multiplier != 3 || er.Award != nil || er.Range.Max != 6 || er.MaxPoints != 600 {
+		t.Fatalf("first attempt: %+v", er)
+	}
+
+	code, b = e.do(boss, "POST", fmt.Sprintf("/api/tenants/%d/events/%d/results", f.tenant, f.event),
+		map[string]any{"shooterId": f.shooter, "programmeId": p.ID, "series": []map[string]any{{"points": 64}}})
+	expect(t, "second attempt without the multiplier", code, 422, b)
+	code, b = e.do(boss, "POST", fmt.Sprintf("/api/tenants/%d/events/%d/results", f.tenant, f.event),
+		map[string]any{"shooterId": f.shooter, "programmeId": p.ID, "series": []map[string]any{{"points": 64}}, "multiplier": 4})
+	expect(t, "second attempt", code, 200, b)
+	json.Unmarshal(b, &sheet)
+	second := sheet.Entries[0]
+	if second.Attempt != 2 || second.Total != 256 || second.Award == nil {
+		t.Fatalf("second attempt: %+v", second)
+	}
+	first := func() web.EntryResult {
+		t.Helper()
+		code, b := e.do(boss, "GET", fmt.Sprintf("/api/tenants/%d/registrations/%d/results", f.tenant, reg.ID), nil)
+		expect(t, "first registration", code, 200, b)
+		var sheet web.ResultSheet
+		json.Unmarshal(b, &sheet)
+		return sheet.Entries[0]
+	}
+	if er := first(); *er.Multiplier != 4 || er.Total != 252 || er.Award == nil {
+		t.Fatalf("the first attempt takes the new multiplier and its award: %+v", er)
+	}
+	save(second.EntryID, 64, 1, 200)
+	if er := first(); er.Total != 63 || er.Award != nil {
+		t.Fatalf("the first attempt loses its award: %+v", er)
+	}
+	save(second.EntryID, 64, 6, 200)
+
+	code, b = e.do(boss, "GET", fmt.Sprintf("/api/tenants/%d/events/%d/rankings", f.tenant, f.event), nil)
+	expect(t, "rankings", code, 200, b)
+	var rankings []web.ProgrammeRanking
+	json.Unmarshal(b, &rankings)
+	for _, r := range rankings {
+		if r.ProgrammeID == p.ID && (!r.Multiplier || len(r.Lines) != 1 || r.Lines[0].Total != 384 || *r.Lines[0].Multiplier != 6 || r.Lines[0].Attempt != 2) {
+			t.Fatalf("ranking: %+v", r)
+		}
+	}
+	facts, _ := e.st.ListEntryFacts(ctx, f.tenant, f.event)
+	totals := []float64{}
+	for _, fa := range facts {
+		if fa.ProgrammeID == p.ID {
+			totals = append(totals, fa.Total)
+		}
+	}
+	if fmt.Sprint(totals) != "[378 384]" {
+		t.Fatalf("totals of the facts: %v", totals)
+	}
+
+	path := fmt.Sprintf("/api/tenants/%d/events/%d/results/import", f.tenant, f.event)
+	code, b = e.upload(boss, path, "firstname;lastname;birthday;programme;s1;multiplier\nNeo;Newman;1990-02-02;Luck;50;\nNeo;Newman;1990-02-02;Luck;50;x\n")
+	var rep web.ResultImportReport
+	json.Unmarshal(b, &rep)
+	if code != 200 || len(rep.Errors) != 2 || !strings.Contains(rep.Errors[0].Message, "missing") || !strings.Contains(rep.Errors[1].Message, "whole number") {
+		t.Fatalf("import without multipliers: %d %s", code, b)
+	}
+	code, b = e.upload(boss, path, "firstname;lastname;birthday;programme;s1;multiplier\nNeo;Newman;1990-02-02;Luck;50;3\n")
+	rep = web.ResultImportReport{}
+	json.Unmarshal(b, &rep)
+	if code != 200 || rep.Imported != 1 {
+		t.Fatalf("import: %d %s", code, b)
+	}
+	code, b = e.do(boss, "GET", fmt.Sprintf("/api/tenants/%d/programmes/%d/ranking.csv", f.tenant, p.ID), nil)
+	expect(t, "ranking CSV", code, 200, b)
+	if !strings.Contains(string(b), "Multiplier") || !strings.Contains(string(b), "384") || !strings.Contains(string(b), "150") {
+		t.Fatalf("ranking CSV: %s", b)
+	}
+
+	def.Multiplier = &domain.Multiplier{Min: 1, Max: 11}
+	code, b = e.do(boss, "PUT", fmt.Sprintf("/api/tenants/%d/programmes/%d", f.tenant, p.ID), def)
+	expect(t, "change the multiplier while in use", code, 409, b)
+	code, b = e.do(boss, "PUT", fmt.Sprintf("/api/tenants/%d/programmes/%d/combination", f.tenant, f.main), map[string]any{"combinableWithId": p.ID})
+	expect(t, "combine with a multiplier programme", code, 409, b)
 }

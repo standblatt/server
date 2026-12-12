@@ -18,6 +18,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Striscia di controllo | la striscia di controllo stampata all’iscrizione: le serie che il tiratore può tirare |
 | Distribuzione munizioni | il pulsante **Munizione** sulla dashboard e per la distribuzione munizioni (vedi [Aiutanti](../user-guide/helpers.md#ammunition)); lascialo disattivato dove i tiratori portano le proprie, p. es. pistola e carabina ad aria compressa |
 | Tentativi | programmi che si possono tirare più volte (vedi [Programmi](../user-guide/programmes.md#attempts)) |
+| Moltiplicatore | un fattore per tiratore e programma che moltiplica il totale, p. es. una carta estratta per un bersaglio fortuna (vedi [Programmi](../user-guide/programmes.md#multiplier)) |
 | Distinzioni | carte corona, premi in natura e premi in denaro secondo i punti per categoria d’età |
 | Premi speciali | i migliori ranghi di ogni categoria d’età (attiva Distinzioni, vedi [Programmi](../user-guide/programmes.md#special-prizes)) |
 | Concorso di sezione | le società classificate secondo i risultati dei loro tiratori |
@@ -35,6 +36,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Striscia di controllo | *Stampa striscia di controllo* nell’iscrizione |
 | Distribuzione munizioni | pulsante **Munizione** e badge *munizione* sulla dashboard e sui link aiutante |
 | Tentativi | sezione **Tentativi** della pagina del programma; contatore per programma nell’iscrizione |
+| Moltiplicatore | sezione **Moltiplicatore** della pagina del programma; campo **×** sulla scheda dei risultati; colonna **×** nella classifica |
 | Distinzioni | sezione **Distinzioni** della pagina del programma; distinzioni nei risultati; cifre in **Statistiche**; rapporti *Distinzioni* e *Distinzioni da consegnare* |
 | Premi speciali | sezione **Premi speciali** della pagina del programma; rapporto *Premi speciali* |
 | Concorso di sezione | *Conta per il concorso di sezione* sulla pagina del programma; concorso di sezione in **Statistiche**; rapporto *Concorso di sezione* |
@@ -52,6 +54,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Striscia di controllo | – | – | *Modello delle strisce di controllo* | – |
 | Distribuzione munizioni | – | – | – | – |
 | Tentativi | – | – | – | un programma permette più di un tentativo |
+| Moltiplicatore | – | – | – | un programma ha un moltiplicatore |
 | Distinzioni | – | – | *Stampa il valore della distinzione sulle carte corona* (attivo per una nuova manifestazione), *Modello delle carte corona* | un programma ha livelli di distinzione |
 | Premi speciali | Distinzioni | – | – | un programma assegna premi speciali |
 | Concorso di sezione | – | – | *Società esclusa dal concorso di sezione* | – |
@@ -69,7 +72,8 @@ In **Configurazione** → **Moduli** di una manifestazione.
 - **Copia per l’anno prossimo** e i modelli riprendono i moduli scelti e i
   moduli in uso.
 - Una manifestazione creata tramite l’API senza un elenco di moduli riceve
-  ogni modulo della manifestazione tranne *Distribuzione munizioni*.
+  ogni modulo della manifestazione tranne *Distribuzione munizioni* e
+  *Moltiplicatore*.
 
 ## Moduli della società {#club-modules}
 

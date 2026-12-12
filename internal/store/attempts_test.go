@@ -60,7 +60,7 @@ func TestAttempts(t *testing.T) {
 
 	reg, _ := st.GetRegistration(ctx, tid, first)
 	if _, err := st.SaveResults(ctx, tid, store.EntryRef{ID: reg.Entries[0].ID, RegistrationID: first, EventID: ev, ProgrammeID: pid},
-		[]domain.SeriesResult{{Points: 50}, {Points: 50}}); err != nil {
+		[]domain.SeriesResult{{Points: 50}, {Points: 50}}, nil); err != nil {
 		t.Fatal(err)
 	}
 	if err := st.UpdateRegistration(ctx, tid, reg, nil, nil, []domain.ProgrammeChoice{{ProgrammeID: pid, Count: 1}}); err != nil {

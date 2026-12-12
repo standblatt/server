@@ -18,6 +18,7 @@ var eventUsage = map[string]string{
 	modules.ControlStrip:    "",
 	modules.Ammo:            "",
 	modules.Attempts:        `EXISTS (SELECT 1 FROM programmes x WHERE x.event_id = e.id AND x.attempts <> 1)`,
+	modules.Multiplier:      `EXISTS (SELECT 1 FROM programmes x WHERE x.event_id = e.id AND x.multiplier_max IS NOT NULL)`,
 	modules.Awards:          `EXISTS (SELECT 1 FROM award_tiers t JOIN programmes x ON x.id = t.programme_id WHERE x.event_id = e.id)`,
 	modules.SpecialPrizes:   `EXISTS (SELECT 1 FROM programmes x WHERE x.event_id = e.id AND x.prize_ranks > 0)`,
 	modules.ClubCompetition: "",

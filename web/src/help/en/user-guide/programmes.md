@@ -48,6 +48,16 @@ The number of attempts can be changed while shooters are registered, but not bel
 
 Step by step for a season: [Run an annual programme over the season](../how-to/annual-programme.md).
 
+## Multiplier {#multiplier}
+
+With the module *Multiplier*, **Multiply the total** gives every shooter a whole-number factor between **Lowest factor** and **Highest factor**, e.g. a card drawn before a lucky target. The total is the points times the factor, everywhere: ranking, awards, classifications, reports and print forms.
+
+- The factor is entered with the results, in the field **×** of the result card, and is required there. It is the shooter's for the programme: it applies to all their attempts, and changing it on one attempt changes the others and their awards.
+- The ranking shows it in the column **×** and the total already multiplied; ties are decided on the points of the series as usual.
+- In the [result import](../reference/csv-import.md#results) the column `multiplier` carries it.
+- The range cannot change once shooters are registered, and programmes with a multiplier cannot be combined.
+- *My training* takes the points of the series without the factor; only the rank counts it.
+
 ## Special prizes {#special-prizes}
 
 The section **Special prizes** on the programme page awards the best ranks of every age category, for example ranks 1–3 in every category with at least 10 participants, counting only shooters whose club has at least 4 participants in this programme. Skipped shooters make room for the next one. The exact rule is in [Competition rules](../reference/rules.md#special-prizes); the winners are in the report *Special prizes* under [Statistics](statistics-reports.md).

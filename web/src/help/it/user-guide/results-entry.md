@@ -21,7 +21,9 @@ una manifestazione:
    barre. **Nuovo tiratore** aggiunge qualcuno che non è ancora nei dati di
    base.
 3. Digita le serie, o i colpi singoli per le serie che li registrano (vedi
-   [Programmi](programmes.md)), e premi ++enter++.
+   [Programmi](programmes.md)), e premi ++enter++. Per un programma con
+   [moltiplicatore](programmes.md#multiplier), digita prima il fattore del
+   tiratore in **×**.
 
 Il risultato viene salvato subito e il tiratore appare sotto *Appena
 registrati* con un link ai risultati; per un programma con un [modello di

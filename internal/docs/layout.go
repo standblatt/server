@@ -136,7 +136,7 @@ func SampleValues(source string) map[string]string {
 		}
 		return v
 	}
-	for k, s := range map[string]string{"programme": "Obligatory", "lane": "7", "registration": "1042", "total": "85", "mouches": "3", "award": "Card",
+	for k, s := range map[string]string{"programme": "Obligatory", "lane": "7", "registration": "1042", "total": "85", "mouches": "3", "multiplier": "1", "award": "Card",
 		"award.value": "CHF 12.00", "award.value.words": "twelve francs"} {
 		v[k] = s
 	}

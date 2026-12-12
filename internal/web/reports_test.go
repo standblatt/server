@@ -51,7 +51,7 @@ func TestReports(t *testing.T) {
 		for _, p := range points {
 			results = append(results, domain.SeriesResult{Points: p})
 		}
-		if _, err := e.st.SaveResults(ctx, tid, entry, results); err != nil {
+		if _, err := e.st.SaveResults(ctx, tid, entry, results, nil); err != nil {
 			t.Fatal(err)
 		}
 		total, _ := domain.Totals(results)

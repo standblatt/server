@@ -38,6 +38,7 @@ Vorlagen von Programmen und Kranzkarten.
 | `{{registration}}` | Anmeldenummer | 1042 |
 | `{{total}}` | Total | 85 |
 | `{{mouches}}` | Mouches | 3 |
+| `{{multiplier}}` | Multiplikator, bei Programmen mit einem | 1 |
 | `{{s1}}`, `{{s2}}`, … | Passe 1, 2, … | 47 |
 | `{{s1.mouches}}`, … | Mouches Passe 1, … | 1 |
 | `{{s1.shot1}}`, `{{s1.shot#}}`, … | Einzelschüsse der Passe 1 (Passen mit **Einzelschüsse**) | 5 |

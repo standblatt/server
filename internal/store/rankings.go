@@ -27,6 +27,7 @@ type RankingRow struct {
 	Mouches     int
 	Shots       []float64
 	Attempts    int
+	Multiplier  *int
 }
 
 // ListRankingRows returns the completed results of all programmes of an event.
@@ -35,7 +36,7 @@ func (s *Store) ListRankingRows(ctx context.Context, tenantID, eventID int64) ([
 			sh.firstname, sh.lastname, coalesce(sh.birthday::text, ''), coalesce(c.name, ''), r.age_category, coalesce(t.name, ''),
 			array_agg(re.points::float8 ORDER BY re.series_number), coalesce(sum(re.mouches), 0),
 			coalesce((SELECT array_agg(x::float8 ORDER BY r2.series_number, o) FROM results r2, unnest(r2.shots) WITH ORDINALITY u(x, o)
-				WHERE r2.entry_id = en.id), '{}'), 0
+				WHERE r2.entry_id = en.id), '{}'), 0, en.multiplier
 		FROM entries en
 		JOIN programmes p ON p.id = en.programme_id
 		JOIN registrations r ON r.id = en.registration_id
@@ -99,13 +100,13 @@ type Placing struct {
 	Participants int
 }
 
-// Entry turns a ranking row into the input of domain.Rank.
+// Entry turns a ranking row into the input of domain.Rank, the total times the multiplier.
 func (r RankingRow) Entry() domain.RankingEntry {
 	total := 0.0
 	for _, v := range r.Series {
 		total += v
 	}
-	return domain.RankingEntry{Total: math.Round(total*100) / 100, Mouches: r.Mouches, Series: r.Series, Shots: r.Shots, Birthday: r.Birthday, Category: r.Category}
+	return domain.RankingEntry{Total: domain.Multiply(math.Round(total*100)/100, r.Multiplier), Mouches: r.Mouches, Series: r.Series, Shots: r.Shots, Birthday: r.Birthday, Category: r.Category}
 }
 
 // CountingRows keeps the counting attempt of every shooter in every programme, by the programme's attempt rule, and

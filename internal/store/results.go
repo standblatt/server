@@ -126,8 +126,9 @@ func replaceResults(ctx context.Context, tx pgx.Tx, entryID int64, results []dom
 // SaveResults replaces the results of an entry, clears its award and marks it completed. Entries of the same
 // registration that take series from this programme get the picked series copied and their award cleared.
 // When every entry of the registration is completed, the registration completes too. It returns whether
-// that happened.
-func (s *Store) SaveResults(ctx context.Context, tenantID int64, e EntryRef, results []domain.SeriesResult) (bool, error) {
+// that happened. The multiplier goes onto all the shooter's attempts at the programme; the others lose their
+// award when it changes.
+func (s *Store) SaveResults(ctx context.Context, tenantID int64, e EntryRef, results []domain.SeriesResult, multiplier *int) (bool, error) {
 	var completed bool
 	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		// Saves of the same registration run one after the other: two at once would both delete and then both insert.
@@ -135,6 +136,12 @@ func (s *Store) SaveResults(ctx context.Context, tenantID int64, e EntryRef, res
 			return err
 		}
 		if err := replaceResults(ctx, tx, e.ID, results); err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx, `UPDATE entries o SET multiplier = $3, award_tier_id = CASE WHEN o.id = e.id THEN o.award_tier_id END
+			FROM entries e
+			WHERE e.tenant_id = $1 AND e.id = $2 AND o.event_id = e.event_id AND o.shooter_id = e.shooter_id
+				AND o.programme_id = e.programme_id AND o.multiplier IS DISTINCT FROM $3`, tenantID, e.ID, multiplier); err != nil {
 			return err
 		}
 		rows, err := tx.Query(ctx, `SELECT en.id, en.combined_series FROM entries en
