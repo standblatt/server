@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.28.7] - 2026-12-12
+
+### Fixed
+- Built with Go 1.27.5 to fix security issues (by @HB9HIL)
+
 ## [0.28.6] - 2026-12-06
 
 ### Chore
