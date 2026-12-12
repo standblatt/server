@@ -334,6 +334,15 @@ func (s *Server) registerTenants(api huma.API) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
+		if in.Body.Archived {
+			ev, err := s.Store.GetEvent(ctx, in.TenantID, in.EventID)
+			if err != nil {
+				return nil, notFound(err, "Event not found")
+			}
+			if ev.Template {
+				return nil, conflict("Templates cannot be closed")
+			}
+		}
 		return nil, notFound(s.Store.SetEventArchived(ctx, in.TenantID, in.EventID, in.Body.Archived), "Event not found")
 	})
 

@@ -261,7 +261,7 @@ func TestCopyEvent(t *testing.T) {
 }
 
 // TestEventTemplates checks saving an event as a template, creating an event from it and that a template takes no
-// registrations.
+// registrations and cannot be closed.
 func TestEventTemplates(t *testing.T) {
 	e := newEnv(t)
 	f := e.registrationFixture("Templates")
@@ -277,6 +277,8 @@ func TestEventTemplates(t *testing.T) {
 	}
 	code, b = e.do(boss, "POST", fmt.Sprintf("%s/events/%d/registrations", base, tpl.ID), web.RegistrationInput{ShooterID: f.shooter, Programmes: []domain.ProgrammeChoice{}})
 	expect(t, "register on a template", code, 409, b)
+	code, b = e.do(boss, "PUT", fmt.Sprintf("%s/events/%d/archived", base, tpl.ID), map[string]any{"archived": true})
+	expect(t, "close a template", code, 409, b)
 
 	code, b = e.do(boss, "POST", fmt.Sprintf("%s/events/%d/copy", base, tpl.ID), map[string]any{"name": "Indoor 2027", "startsOn": "2027-11-19"})
 	expect(t, "event from the template", code, 201, b)

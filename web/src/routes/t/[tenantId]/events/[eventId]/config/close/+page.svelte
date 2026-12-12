@@ -120,7 +120,9 @@
 		{#if event.data.archivedAt}
 			{@render card($t`Reopen this event`, $t`Registrations, results and settings can be changed again.`, unarchive)}
 		{:else}
-			{@render card($t`Close this event`, $t`When the event is over: the rankings are final and reach the shooters' personal training logs, everything stays visible, but results and registrations can no longer be changed.`, archiveButton)}
+			{#if !event.data.template}
+				{@render card($t`Close this event`, $t`When the event is over: the rankings are final and reach the shooters' personal training logs, everything stays visible, but results and registrations can no longer be changed.`, archiveButton)}
+			{/if}
 			{@render card($t`Delete this event`, $t`Only possible as long as nobody is registered.`, deleteButton, true)}
 		{/if}
 	</div>

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Templates can no longer be closed; a closed template could not be edited (by @HB9HIL)
+
 ## [0.28.7] - 2026-12-12
 
 ### Fixed

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 13:44+0100\n"
+"POT-Creation-Date: 2026-12-12 20:45+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -2086,6 +2086,10 @@ msgstr "Solo gli admin danno o modificano diritti che il tuo ruolo non ha"
 #: internal/web/tenants.go
 msgid "Shooters or programmes use a range that was removed from the event"
 msgstr "Tiratori o programmi usano uno stand rimosso dalla manifestazione"
+
+#: internal/web/tenants.go
+msgid "Templates cannot be closed"
+msgstr "I modelli non possono essere chiusi"
 
 #: internal/web/tenants.go
 msgid "The admin role cannot be deleted"
