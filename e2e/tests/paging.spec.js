@@ -41,7 +41,7 @@ test.describe("long lists are paged", () => {
     await expect(page.getByText(`51–${N} of ${N}`)).toBeVisible();
     await expect(c(page, "a", "Page54 Pat")).toBeVisible();
     await page.getByPlaceholder("License number or name").fill("page5");
-    await expect(page.getByText("5 shooters")).toBeVisible();
+    await expect(page.getByText("5 shooters", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Next page" })).toHaveCount(0);
   });
 

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Report PDFs name standblatt.ch in the footer instead of Standblatt (by @HB9HIL)
 
 ### Fixed
+- Paging e2e test no longer fails when the random club name ends in 5 (by @HB9HIL)
 - Templates can no longer be closed; a closed template could not be edited (by @HB9HIL)
 
 ## [0.28.7] - 2026-12-12
