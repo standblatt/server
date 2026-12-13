@@ -107,7 +107,7 @@
 							<Badge variant="outline" class="border-emerald-500/50 text-emerald-700 dark:text-emerald-400">{$t`awards handed out`} · {new Date(r.awardsIssuedAt).toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit' })}</Badge>
 							{#if canRevoke && !event.data?.archivedAt}<Button size="sm" variant="ghost" onclick={revokeAwards}>{$t`Take back`}</Button>{/if}
 						{:else if canIssue && !event.data?.archivedAt}
-							<Button size="sm" variant="outline" onclick={issueAwards}><Award />{$t`Awards handed out`}</Button>
+							<Button size="sm" class="bg-amber-500 text-brand-950 hover:bg-amber-400" onclick={issueAwards}><Award />{$t`Awards handed out`}</Button>
 						{/if}
 					{/if}
 					{#if r.status === 'completed' && sheet.data.entries.every((e) => e.status === 'completed')}
