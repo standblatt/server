@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- German: *Scheibe*, *Anmeldungen* and *Auszeichnungen* are capitalized in the results and the statistics (by @HB9HIL)
+
 ## [0.29.2] - 2026-12-13
 
 ### Changed

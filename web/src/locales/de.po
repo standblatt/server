@@ -970,7 +970,7 @@ msgstr "Auszeichnung: {0}"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "awards"
-msgstr "auszeichnungen"
+msgstr "Auszeichnungen"
 
 #: src/lib/EventDesk.svelte
 #: src/lib/modules/awards/index.ts
@@ -2739,7 +2739,7 @@ msgstr "Scheibe"
 #. placeholder {0}: r.lane
 #: src/lib/ResultsDialog.svelte
 msgid "lane {0}"
-msgstr "scheibe {0}"
+msgstr "Scheibe {0}"
 
 #. placeholder {0}: r.lane
 #. placeholder {0}: reg.lane
@@ -4417,7 +4417,7 @@ msgstr "Anmeldung gespeichert"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "registrations"
-msgstr "anmeldungen"
+msgstr "Anmeldungen"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Registrations"
