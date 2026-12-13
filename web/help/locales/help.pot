@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-12 20:12+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-13 21:43+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -2201,7 +2201,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/how-to/kiosk.md:12
-#: ../src/help/en/user-guide/rankings-kiosk.md:23
+#: ../src/help/en/user-guide/rankings-kiosk.md:24
 #, markdown-text
 msgid "![Kiosk screen](../images/screenshots/kiosk.png){ .screenshot }"
 msgstr ""
@@ -4795,7 +4795,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/dashboard.md:26
 #, markdown-text
-msgid "Each hit offers **Register for &lt;club&gt;** for every club of the shooter, or **Open registration** if the shooter is currently registered."
+msgid "Each hit offers **Register for &lt;club&gt;** for every club of the shooter, or **Open registration** if the shooter is currently registered, or **Results** if the shooter has finished."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -6151,73 +6151,79 @@ msgid "![Rankings](../images/screenshots/rankings.png){ .screenshot }"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:15
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
+#, markdown-text
+msgid "The search field above the rankings filters them by name or club: type a name and every programme and classification shows only that shooter's line, with the rank. Esc clears it."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
 #, markdown-text
 msgid "**PDF** opens the ranking (A4) for printing or sharing, **CSV** downloads it for Excel. Rankings do not go to the range's printer."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:15
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
 #, markdown-text
 msgid "Programmes switched off for kiosk displays are still ranked here and marked *not on kiosk*."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:15
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
 #, markdown-text
 msgid "[Classifications](classifications.md) follow the programmes, one table per class; their **PDF** and **CSV** are the report *Classifications*."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:15
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
 #, markdown-text
 msgid "**Certificates** prints certificates for the best ranks onto a [print form](print-forms.md#certificates) of the club (see [Print certificates for the best ranks](../how-to/certificates.md)); the button appears once the club has a form that prints a rank."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/rankings-kiosk.md:16
+#: ../src/help/en/user-guide/rankings-kiosk.md:17
 #, markdown-text, no-wrap
 msgid "Kiosk screens"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/rankings-kiosk.md:19
+#: ../src/help/en/user-guide/rankings-kiosk.md:20
 #, markdown-text
 msgid "A kiosk link shows the rankings of one event on a screen in the hall, without login; set one up with [Show the rankings on a screen in the hall](../how-to/kiosk.md)."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/rankings-kiosk.md:21
+#: ../src/help/en/user-guide/rankings-kiosk.md:22
 #, markdown-text, no-wrap
 msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link only once.\n"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 #, markdown-text
 msgid "The kiosk shows only programmes and classifications with *Show on kiosk displays* switched on, and, with the module *Lane assignment*, the lane status if *Show lane status on the rankings* is on **Kiosk displays**."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 #, markdown-text
 msgid "The link sets theme, language and range (see [URL parameters](../reference/links.md#parameters))."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 #, markdown-text
 msgid "The **Fullscreen** button at the top right switches the screen to full screen."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 #, markdown-text
 msgid "The screen updates live and reconnects by itself after a network interruption. When a new version of Standblatt is released, it reloads by itself."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 #, markdown-text
 msgid "**revoke** in the list stops a link immediately. *last seen* tells when a screen last fetched data."
 msgstr ""

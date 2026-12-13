@@ -8,6 +8,7 @@ How the programme rankings, classifications, club competition and special prizes
 
 ![Rankings](../images/screenshots/rankings.png){ .screenshot }
 
+- The search field above the rankings filters them by name or club: type a name and every programme and classification shows only that shooter's line, with the rank. Esc clears it.
 - **PDF** opens the ranking (A4) for printing or sharing, **CSV** downloads it for Excel. Rankings do not go to the range's printer.
 - Programmes switched off for kiosk displays are still ranked here and marked *not on kiosk*.
 - [Classifications](classifications.md) follow the programmes, one table per class; their **PDF** and **CSV** are the report *Classifications*.

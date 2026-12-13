@@ -5,7 +5,10 @@
 	import { api, call } from '#lib/api';
 	import FileSpreadsheet from '@lucide/svelte/icons/file-spreadsheet';
 	import FileText from '@lucide/svelte/icons/file-text';
+	import Search from '@lucide/svelte/icons/search';
 	import { Button } from '#lib/components/ui/button';
+	import { Input } from '#lib/components/ui/input';
+	import { matchesLine } from '#lib/format';
 	import PageHeader from '#lib/PageHeader.svelte';
 	import { pdfClick } from '#lib/print';
 	import ModuleSlot from '#lib/modules/ModuleSlot.svelte';
@@ -27,14 +30,21 @@
 	);
 	const me = meQuery();
 	const reports = $derived(can(membershipOf(me.data, tenantId), 'reports.view'));
+	let filter = $state('');
+	const q = $derived(filter.trim());
+	const shown = $derived((rankings.data ?? []).filter((r) => !q || r.lines.some((l) => matchesLine(l, q))));
 </script>
 
 <PageHeader help="user-guide/rankings-kiosk" title={$t`Rankings`} description={$t`Live rankings per programme, ranked by the SSV rules.`} />
 
 {#if rankings.data}
+	<div class="relative mb-4 w-full sm:max-w-sm">
+		<Search class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+		<Input class="pl-8" type="search" placeholder={$t`Name or club`} aria-label={$t`Filter rankings`} bind:value={filter} onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && (filter = '')} />
+	</div>
 	<div class="grid gap-4 *:min-w-0 2xl:grid-cols-2">
-		{#each rankings.data as r (r.programmeId)}
-			<RankingTable ranking={r}>
+		{#each shown as r (r.programmeId)}
+			<RankingTable ranking={r} filter={q}>
 				{#snippet actions()}
 					<div class="flex items-center gap-2">
 						{#if has(event.data, 'kiosk') && !r.public}<span class="rounded-full border px-2 py-0.5 text-xs text-muted-foreground" title={$t`Not shown on kiosk displays`}>{$t`not on kiosk`}</span>{/if}
@@ -45,11 +55,11 @@
 				{/snippet}
 			</RankingTable>
 		{:else}
-			<p class="text-sm text-muted-foreground">{$t`This event has no programmes yet.`}</p>
+			<p class="text-sm text-muted-foreground">{q ? $t`No shooter found.` : $t`This event has no programmes yet.`}</p>
 		{/each}
 		{#if event.data}
 			{#each enabled(event.data) as m (m.key)}
-				{#if m.rankingsSections}<ModuleSlot load={m.rankingsSections} props={{ tenantId, event: event.data }} />{/if}
+				{#if m.rankingsSections}<ModuleSlot load={m.rankingsSections} props={{ tenantId, event: event.data, filter: q }} />{/if}
 			{/each}
 		{/if}
 	</div>

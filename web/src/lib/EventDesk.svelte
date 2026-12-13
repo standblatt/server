@@ -90,6 +90,7 @@
 			.map((rl) => (only ? { ...rl, lanes: rl.lanes.filter((l) => only.lanes.includes(l.lane)) } : rl))
 	);
 	const activeByShooter = $derived(new Map((registrations.data ?? []).filter((r) => r.status !== 'completed').map((r) => [r.shooter.id, r.id])));
+	const doneByShooter = $derived(new Map([...completed].reverse().map((r) => [r.shooter.id, r.id])));
 	/** Whether any entry of the registration still lacks results. */
 	const missingResults = (r: Registration) => r.entries.some((e) => e.status !== 'completed');
 	/** Whether any entry of the registration has an award. */
@@ -328,6 +329,8 @@
 													{:else if can.results}
 														<Button size="sm" variant="outline" onclick={() => openResults(activeByShooter.get(sh.id)!)}>{$t`Results`}</Button>
 													{/if}
+												{:else if doneByShooter.has(sh.id) && can.results}
+													<Button size="sm" variant="outline" onclick={() => openResults(doneByShooter.get(sh.id)!)}>{$t`Results`}</Button>
 												{/if}
 												{#if can.register && !archived}
 													{#each sh.clubs as c (c.id)}

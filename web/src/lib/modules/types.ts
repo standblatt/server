@@ -10,6 +10,9 @@ export type ModuleKey = Event['modules'][number];
 /** Props every component a module plugs in receives. */
 export type EventProps = { tenantId: number; event: Event };
 
+/** Props of a rankings section: the event and the filter typed on the rankings page. */
+export type RankingsProps = EventProps & { filter: string };
+
 /** A lazily loaded component of a module. */
 export type Lazy<P extends Record<string, any> = EventProps> = () => Promise<{ default: Component<P> }>;
 
@@ -35,7 +38,7 @@ export type ModuleUI = {
 	/** Small settings shown on the modules page under the module's switch. */
 	settings?: Lazy;
 	/** Sections on the rankings page, after the programme rankings. */
-	rankingsSections?: Lazy;
+	rankingsSections?: Lazy<RankingsProps>;
 	/** Sections on the statistics page. */
 	statisticsSections?: Lazy;
 	/** Sections on the programme page; `usage` ones save at once and only show for saved programmes. */

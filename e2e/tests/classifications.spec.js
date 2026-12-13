@@ -68,4 +68,20 @@ test.describe("classifications", () => {
     await page.goto(`/kiosk/${secret}`);
     await expect(c(page, "section[aria-label='Classification Section championship – Adults'] tr", "Adult Anna")).toContainText("175");
   });
+
+  test("filters the rankings by name", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/rankings`);
+    const field = page.locator("section[aria-label='Ranking Field match']");
+    await expect(field.locator("tbody tr")).toHaveCount(2);
+    await page.getByLabel("Filter rankings").fill("anna adult");
+    await expect(field.locator("tbody tr")).toHaveCount(1);
+    await expect(c(field, "tr", "Adult Anna")).toContainText("2");
+    await expect(page.locator("section[aria-label='Classification Section championship – Adults']")).toBeVisible();
+    await expect(page.locator("section[aria-label='Classification Section championship – Juniors']")).toHaveCount(0);
+    await page.getByLabel("Filter rankings").fill("nobody");
+    await expect(c(page, "p", "No shooter found.")).toBeVisible();
+    await page.getByLabel("Filter rankings").press("Escape");
+    await expect(field.locator("tbody tr")).toHaveCount(2);
+  });
 });

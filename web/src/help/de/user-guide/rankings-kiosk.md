@@ -10,6 +10,9 @@ zusammenhängen](../explanation/rankings.md).
 
 ![Ranglisten](../images/screenshots/rankings.png){ .screenshot }
 
+- Das Suchfeld über den Ranglisten filtert sie nach Name oder Verein: Tippe
+  einen Namen ein, und jedes Programm und jede Klassierung zeigt nur noch
+  die Zeile dieses Schützen mit dem Rang. Esc leert das Feld.
 - **PDF** öffnet die Rangliste (A4) zum Drucken oder Teilen, **CSV** lädt
   sie für Excel herunter. Ranglisten gehen nicht an den Drucker des
   Schiessstands.

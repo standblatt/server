@@ -90,3 +90,9 @@ export const points = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixe
 
 /** Badge colours of ranks 1 to 3 (gold, silver, bronze). */
 export const podium = ['bg-amber-400 text-amber-950', 'bg-slate-300 text-slate-900', 'bg-orange-300 text-orange-950'];
+
+/** Whether every word of the filter occurs in the line's first name, last name or club (case ignored). */
+export function matchesLine(l: { firstname: string; lastname: string; club: string }, filter: string): boolean {
+	const text = `${l.firstname} ${l.lastname} ${l.club}`.toLowerCase();
+	return filter.toLowerCase().split(/\s+/).filter(Boolean).every((w) => text.includes(w));
+}

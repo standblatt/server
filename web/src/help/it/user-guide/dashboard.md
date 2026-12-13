@@ -47,7 +47,8 @@ ricerca.
   un **nome** (parte del nome o del cognome) o **nome e cognome** in
   qualsiasi ordine.
 - Ogni risultato offre **Iscrivi &lt;società&gt;** per ogni società del
-  tiratore, o **Apri iscrizione** se il tiratore è attualmente iscritto.
+  tiratore, **Apri iscrizione** se il tiratore è attualmente iscritto, o
+  **Risultati** se ha finito di sparare.
 - **Nuovo tiratore** crea un tiratore e apre subito l’iscrizione.
 - Uno scanner manuale che legge il [codice
   d’iscrizione](../reference/codes.md) su un foglio di stand o una striscia

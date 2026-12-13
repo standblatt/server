@@ -132,4 +132,12 @@ test.describe("registration and dashboard", () => {
     await page.locator("input[aria-label='Search shooter']").fill("guest");
     await expect(c(page, "button", "Register for Visitors")).toBeVisible();
   });
+
+  test("opens the results of a finished shooter from the search", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}`);
+    await page.locator("input[aria-label='Search shooter']").fill("adult");
+    await c(c(page, "li", "Adult Anna"), "button", /^Results$/).click();
+    await expect(page).toHaveURL((u) => /^\?results=\d+$/.test(u.search));
+  });
 });

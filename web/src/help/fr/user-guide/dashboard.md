@@ -47,8 +47,8 @@ de recherche.
   facultatifs), un **nom** (partie du prénom ou du nom) ou **prénom et nom**
   dans n’importe quel ordre.
 - Chaque résultat propose **Inscrire &lt;société&gt;** pour chaque société
-  du tireur, ou **Ouvrir l’inscription** si le tireur est actuellement
-  inscrit.
+  du tireur, **Ouvrir l’inscription** si le tireur est actuellement inscrit,
+  ou **Résultats** s’il a fini de tirer.
 - **Nouveau tireur** crée un tireur et ouvre directement l’inscription.
 - Un scanner manuel qui lit le [code d’inscription](../reference/codes.md)
   sur une feuille de stand ou une bande de contrôle tape le code et Entrée :

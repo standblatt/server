@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-12 20:12+0000\n"
+"POT-Creation-Date: 2026-12-13 21:43+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3536,7 +3536,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/how-to/kiosk.md:12
-#: ../src/help/en/user-guide/rankings-kiosk.md:23
+#: ../src/help/en/user-guide/rankings-kiosk.md:24
 msgid "![Kiosk screen](../images/screenshots/kiosk.png){ .screenshot }"
 msgstr "![Schermo chiosco](../images/screenshots/kiosk.png){ .screenshot }"
 
@@ -7793,10 +7793,12 @@ msgstr ""
 #: ../src/help/en/user-guide/dashboard.md:26
 msgid ""
 "Each hit offers **Register for &lt;club&gt;** for every club of the shooter, "
-"or **Open registration** if the shooter is currently registered."
+"or **Open registration** if the shooter is currently registered, or "
+"**Results** if the shooter has finished."
 msgstr ""
 "Ogni risultato offre **Iscrivi &lt;società&gt;** per ogni società del "
-"tiratore, o **Apri iscrizione** se il tiratore è attualmente iscritto."
+"tiratore, **Apri iscrizione** se il tiratore è attualmente iscritto, o "
+"**Risultati** se ha finito di sparare."
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/dashboard.md:26
@@ -10038,7 +10040,18 @@ msgid "![Rankings](../images/screenshots/rankings.png){ .screenshot }"
 msgstr "![Classifiche](../images/screenshots/rankings.png){ .screenshot }"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:15
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
+msgid ""
+"The search field above the rankings filters them by name or club: type a "
+"name and every programme and classification shows only that shooter's line, "
+"with the rank. Esc clears it."
+msgstr ""
+"Il campo di ricerca sopra le classifiche le filtra per nome o società: "
+"digita un nome e ogni programma e ogni classificazione mostra solo la riga "
+"di quel tiratore, con il rango. Esc svuota il campo."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
 msgid ""
 "**PDF** opens the ranking (A4) for printing or sharing, **CSV** downloads it "
 "for Excel. Rankings do not go to the range's printer."
@@ -10047,7 +10060,7 @@ msgstr ""
 "scarica per Excel. Le classifiche non vanno alla stampante dello stand."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:15
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
 msgid ""
 "Programmes switched off for kiosk displays are still ranked here and marked "
 "*not on kiosk*."
@@ -10056,7 +10069,7 @@ msgstr ""
 "qui e segnati *non sul chiosco*."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:15
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
 msgid ""
 "[Classifications](classifications.md) follow the programmes, one table per "
 "class; their **PDF** and **CSV** are the report *Classifications*."
@@ -10066,7 +10079,7 @@ msgstr ""
 "generali*."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:15
+#: ../src/help/en/user-guide/rankings-kiosk.md:16
 msgid ""
 "**Certificates** prints certificates for the best ranks onto a [print form]"
 "(print-forms.md#certificates) of the club (see [Print certificates for the "
@@ -10079,13 +10092,13 @@ msgstr ""
 "la società ha un modello che stampa un rango."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/rankings-kiosk.md:16
+#: ../src/help/en/user-guide/rankings-kiosk.md:17
 #, no-wrap
 msgid "Kiosk screens"
 msgstr "Schermi chiosco"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/rankings-kiosk.md:19
+#: ../src/help/en/user-guide/rankings-kiosk.md:20
 msgid ""
 "A kiosk link shows the rankings of one event on a screen in the hall, "
 "without login; set one up with [Show the rankings on a screen in the hall]"
@@ -10096,13 +10109,13 @@ msgstr ""
 "schermo nella sala](../how-to/kiosk.md)."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/rankings-kiosk.md:21
+#: ../src/help/en/user-guide/rankings-kiosk.md:22
 #, no-wrap
 msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link only once.\n"
 msgstr "**Display chiosco** nella configurazione (modulo *Display chiosco*) elenca i link. Uno nuovo riceve un nome, **Scuro** o **Chiaro**, una lingua e, in una manifestazione con più stand, uno stand; **Crea link chiosco** mostra il link una sola volta.\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 msgid ""
 "The kiosk shows only programmes and classifications with *Show on kiosk "
 "displays* switched on, and, with the module *Lane assignment*, the lane "
@@ -10114,7 +10127,7 @@ msgstr ""
 "attivo in **Display chiosco**."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 msgid ""
 "The link sets theme, language and range (see [URL parameters](../reference/"
 "links.md#parameters))."
@@ -10123,7 +10136,7 @@ msgstr ""
 "links.md#parameters))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 msgid ""
 "The **Fullscreen** button at the top right switches the screen to full "
 "screen."
@@ -10132,7 +10145,7 @@ msgstr ""
 "intero."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 msgid ""
 "The screen updates live and reconnects by itself after a network "
 "interruption. When a new version of Standblatt is released, it reloads by "
@@ -10143,7 +10156,7 @@ msgstr ""
 "solo."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/rankings-kiosk.md:28
+#: ../src/help/en/user-guide/rankings-kiosk.md:29
 msgid ""
 "**revoke** in the list stops a link immediately. *last seen* tells when a "
 "screen last fetched data."

@@ -10,6 +10,9 @@ classifiche](../explanation/rankings.md).
 
 ![Classifiche](../images/screenshots/rankings.png){ .screenshot }
 
+- Il campo di ricerca sopra le classifiche le filtra per nome o società:
+  digita un nome e ogni programma e ogni classificazione mostra solo la riga
+  di quel tiratore, con il rango. Esc svuota il campo.
 - **PDF** apre la classifica (A4) per stamparla o condividerla, **CSV** la
   scarica per Excel. Le classifiche non vanno alla stampante dello stand.
 - I programmi disattivati per gli schermi chiosco sono comunque classificati

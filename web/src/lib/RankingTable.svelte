@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { podium, points } from '#lib/format';
+	import { matchesLine, podium, points } from '#lib/format';
 	import { plural, t } from 'lingui-for-svelte/macro';
 	import type { Snippet } from 'svelte';
 	import type { ProgrammeRanking } from './api';
 	import { ageCategoryShort } from './categories';
 	import * as Table from './components/ui/table';
 
-	let { ranking, large = false, actions }: { ranking: ProgrammeRanking; large?: boolean; actions?: Snippet } = $props();
+	let { ranking, large = false, filter = '', actions }: { ranking: ProgrammeRanking; large?: boolean; filter?: string; actions?: Snippet } = $props();
+	const lines = $derived(filter ? ranking.lines.filter((l) => matchesLine(l, filter)) : ranking.lines);
 
 </script>
 
@@ -32,7 +33,7 @@
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
-			{#each ranking.lines as l (l.entryId)}
+			{#each lines as l (l.entryId)}
 				<Table.Row>
 					<Table.Cell>
 						<span class="inline-flex size-7 items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>

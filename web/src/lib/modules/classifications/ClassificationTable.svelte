@@ -1,16 +1,21 @@
 <script lang="ts">
-	import { podium, points } from '#lib/format';
+	import { matchesLine, podium, points } from '#lib/format';
 	import { t } from 'lingui-for-svelte/macro';
 	import type { Snippet } from 'svelte';
 	import type { ClassificationRanking } from '#lib/api';
 	import { ageCategoryShort } from '#lib/categories';
 	import * as Table from '#lib/components/ui/table';
 
-	let { ranking, large = false, actions }: { ranking: ClassificationRanking; large?: boolean; actions?: Snippet } = $props();
+	let { ranking, large = false, filter = '', actions }: { ranking: ClassificationRanking; large?: boolean; filter?: string; actions?: Snippet } = $props();
+	const classes = $derived(
+		ranking.classes
+			.map((cl) => ({ ...cl, all: [...cl.lines, ...cl.unranked].filter((l) => !filter || matchesLine(l, filter)) }))
+			.filter((cl) => !filter || cl.all.length > 0)
+	);
 
 </script>
 
-{#each ranking.classes as cl (cl.name)}
+{#each classes as cl (cl.name)}
 	{@const title = cl.name ? `${ranking.name} – ${cl.name}` : ranking.name}
 	<section class="overflow-hidden rounded-lg border bg-card" aria-label={$t`Classification ${title}`}>
 		<div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2.5">
@@ -31,7 +36,7 @@
 				</Table.Row>
 			</Table.Header>
 			<Table.Body>
-				{#each [...cl.lines, ...cl.unranked] as l (l.shooterId)}
+				{#each cl.all as l (l.shooterId)}
 					<Table.Row class={l.rank ? '' : 'text-muted-foreground'}>
 						<Table.Cell>
 							{#if l.rank}<span class="inline-flex size-7 items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>

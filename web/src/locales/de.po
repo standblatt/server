@@ -2306,6 +2306,10 @@ msgstr "Felder"
 msgid "Filter"
 msgstr "Filter"
 
+#: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
+msgid "Filter rankings"
+msgstr "Ranglisten filtern"
+
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Financial report"
 msgstr "Finanzbericht"
@@ -3259,6 +3263,10 @@ msgstr "Mein Training"
 msgid "Name"
 msgstr "Name"
 
+#: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
+msgid "Name or club"
+msgstr "Name oder Verein"
+
 #: src/lib/EventDesk.svelte
 msgid "Name or license number, or scan the code"
 msgstr "Name oder Lizenznummer oder Code scannen"
@@ -3519,6 +3527,7 @@ msgstr "Noch keine Einheiten."
 
 #: src/lib/EventDesk.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
 msgid "No shooter found."
 msgstr "Kein Schütze gefunden."
 

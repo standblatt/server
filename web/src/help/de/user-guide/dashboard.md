@@ -46,8 +46,8 @@ Drücke irgendwo im Dashboard ++f4++, um ins Suchfeld zu springen.
   **Namen** (Teil von Vor- oder Nachname) oder **Vor- und Nachname** in
   beliebiger Reihenfolge.
 - Jeder Treffer bietet **&lt;Verein&gt; anmelden** für jeden Verein des
-  Schützen an oder **Anmeldung öffnen**, wenn der Schütze gerade angemeldet
-  ist.
+  Schützen an, **Anmeldung öffnen**, wenn der Schütze gerade angemeldet ist,
+  oder **Resultate**, wenn er fertig geschossen hat.
 - **Neuer Schütze** legt einen Schützen an und öffnet gleich die Anmeldung.
 - Ein Handscanner, der den [Anmeldecode](../reference/codes.md) auf einem
   Standblatt oder Kontrollstreifen liest, tippt den Code und Enter: Die

@@ -10,6 +10,9 @@ s’articulent](../explanation/rankings.md).
 
 ![Classements](../images/screenshots/rankings.png){ .screenshot }
 
+- Le champ de recherche au-dessus des classements les filtre par nom ou
+  société : tape un nom et chaque programme et chaque classement ne montre
+  plus que la ligne de ce tireur, avec son rang. Esc vide le champ.
 - **PDF** ouvre le classement (A4) pour l’imprimer ou le partager, **CSV**
   le télécharge pour Excel. Les classements ne sont pas envoyés à
   l’imprimante du stand.

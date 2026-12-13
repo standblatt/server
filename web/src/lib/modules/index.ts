@@ -17,7 +17,7 @@ import helpers from './helpers';
 import forms from './forms';
 import type { ClubModuleKey, ClubModuleUI, ModuleKey, ModuleUI } from './types';
 
-export type { ClubModuleKey, ClubModuleUI, EventProps, Lazy, ModuleKey, ModuleUI, ProgrammeProps, ProgrammeSection } from './types';
+export type { ClubModuleKey, ClubModuleUI, EventProps, Lazy, ModuleKey, ModuleUI, ProgrammeProps, ProgrammeSection, RankingsProps } from './types';
 
 /** The UI of every event module; a module the API knows but this list lacks fails the type check. */
 export const moduleUI: Record<ModuleKey, ModuleUI> = {

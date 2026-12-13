@@ -20,7 +20,7 @@ Press ++f4++ anywhere on the dashboard to jump into the search field.
 ![Search](../images/screenshots/search.png){ .screenshot }
 
 - Type a **license number** (digits only, leading zeros optional), a **name** (part of first or last name) or **first and last name** in either order.
-- Each hit offers **Register for &lt;club&gt;** for every club of the shooter, or **Open registration** if the shooter is currently registered.
+- Each hit offers **Register for &lt;club&gt;** for every club of the shooter, or **Open registration** if the shooter is currently registered, or **Results** if the shooter has finished.
 - **New shooter** creates a shooter and opens the registration right away.
 - A hand scanner reading the [registration code](../reference/codes.md) on a lane sheet or control strip types the code and Enter: the results of that registration open directly.
 
