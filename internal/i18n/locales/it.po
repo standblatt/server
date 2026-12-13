@@ -109,8 +109,8 @@ msgstr "Anno"
 
 #: internal/docs/report.go
 #, go-format
-msgid "Generated %s · Standblatt · page %d"
-msgstr "Generato il %s · Standblatt · pagina %d"
+msgid "Generated %s · standblatt.ch · page %d"
+msgstr "Generato il %s · standblatt.ch · pagina %d"
 
 #: internal/docs/report.go
 msgid "No data."

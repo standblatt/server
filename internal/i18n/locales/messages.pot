@@ -109,7 +109,7 @@ msgstr ""
 
 #: internal/docs/report.go
 #, go-format
-msgid "Generated %s · Standblatt · page %d"
+msgid "Generated %s · standblatt.ch · page %d"
 msgstr ""
 
 #: internal/docs/report.go

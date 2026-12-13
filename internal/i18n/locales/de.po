@@ -109,8 +109,8 @@ msgstr "Jg."
 
 #: internal/docs/report.go
 #, go-format
-msgid "Generated %s · Standblatt · page %d"
-msgstr "Erstellt %s · Standblatt · Seite %d"
+msgid "Generated %s · standblatt.ch · page %d"
+msgstr "Erstellt %s · standblatt.ch · Seite %d"
 
 #: internal/docs/report.go
 msgid "No data."

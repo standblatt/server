@@ -46,7 +46,7 @@ func RenderReport(r Report) ([]byte, error) {
 	d.SetFooterFunc(func() {
 		d.SetTextColor(100, 100, 100)
 		d.text(left, bottom+6, width, 4, "", 7, "C",
-			i18n.Tf(r.Lang, "Generated %s · Standblatt · page %d", r.Generated.Format("02.01.2006 15:04"), d.PageNo()))
+			i18n.Tf(r.Lang, "Generated %s · standblatt.ch · page %d", r.Generated.Format("02.01.2006 15:04"), d.PageNo()))
 		d.SetTextColor(0, 0, 0)
 	})
 	d.AddPage()

@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Module *Multiplier*: a programme can give every shooter a whole-number factor in a range, e.g. a card drawn for a lucky target; the total is the points times the factor in rankings, awards, classifications, reports and print forms, entered on the result card and in the result import (by @HB9HIL)
 - Rankings can be filtered by name or club, so a shooter's rank is found at once; the dashboard search opens the results of a shooter who has finished (by @HB9HIL)
 
+### Changed
+- Report PDFs name standblatt.ch in the footer instead of Standblatt (by @HB9HIL)
+
 ### Fixed
 - Templates can no longer be closed; a closed template could not be edited (by @HB9HIL)
 
