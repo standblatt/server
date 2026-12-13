@@ -45,8 +45,8 @@ direttamente in Excel). I testi seguono la lingua della manifestazione.
 | Partecipanti per società | partecipanti per società, programma e categoria d’età | – |
 | Distinzioni | ogni distinzione assegnata, con tiratore, società, programma, valore e risultato | Distinzioni |
 | Distinzioni da consegnare | distinzioni non ancora ritirate, con tiratore, società, programma, tipo e valore, più il denaro ancora da versare (vedi [Risultati](../user-guide/results.md#handout)) | Distinzioni |
-| Concorso di sezione | classifica, società fuori concorso e non classificate | Concorso di sezione |
-| Premi speciali | vincitori per programma e categoria d’età, tiratori saltati con il motivo (vedi [Programmi](../user-guide/programmes.md#special-prizes)) | Premi speciali |
+| Concorso di sezione | classifica con premi in denaro, società fuori concorso e non classificate | Concorso di sezione |
+| Premi speciali | vincitori per programma e categoria d’età con premi in denaro, tiratori saltati con il motivo (vedi [Programmi](../user-guide/programmes.md#special-prizes)) | Premi speciali |
 | Classifiche generali | ogni [classifica generale](../user-guide/classifications.md) per classe, con i punti per programma; le parti che non contano sono tra parentesi | Classifiche generali |
 | Prenotazioni di bersagli | le società che hanno richiesto bersagli tramite la [prenotazione online](../user-guide/online-booking.md), confermate o in attesa, con contatto, fasce orarie, numeri dei bersagli e tiratori annunciati | Prenotazioni |
 

@@ -44,8 +44,8 @@ als **PDF** und **CSV** zur Verfügung (UTF-8 mit BOM, durch `;` getrennt,
 | Vereinsteilnehmer | Teilnehmer pro Verein, Programm und Alterskategorie | – |
 | Auszeichnungen | jede vergebene Auszeichnung mit Schütze, Verein, Programm, Wert und Resultat | Auszeichnungen |
 | Abzugebende Auszeichnungen | noch nicht abgeholte Auszeichnungen mit Schütze, Verein, Programm, Art und Wert, dazu das noch auszuzahlende Bargeld (siehe [Resultate](../user-guide/results.md#handout)) | Auszeichnungen |
-| Vereinskonkurrenz | Rangliste, Vereine ausser Konkurrenz und nicht rangierte Vereine | Vereinskonkurrenz |
-| Sonderpreise | Gewinner pro Programm und Alterskategorie, übersprungene Schützen mit Grund (siehe [Programme](../user-guide/programmes.md#special-prizes)) | Sonderpreise |
+| Vereinskonkurrenz | Rangliste mit Preisgeld, Vereine ausser Konkurrenz und nicht rangierte Vereine | Vereinskonkurrenz |
+| Sonderpreise | Gewinner pro Programm und Alterskategorie mit Preisgeld, übersprungene Schützen mit Grund (siehe [Programme](../user-guide/programmes.md#special-prizes)) | Sonderpreise |
 | Wertungen | jede [Wertung](../user-guide/classifications.md) pro Klasse, mit den Punkten pro Programm; nicht zählende Teile stehen in Klammern | Wertungen |
 | Scheibenreservationen | die Vereine, die über die [Online-Reservation](../user-guide/online-booking.md) Scheiben angefragt haben, bestätigt oder noch offen, mit Kontakt, Zeitblöcken, Scheibennummern und angemeldeten Schützen | Reservationen |
 

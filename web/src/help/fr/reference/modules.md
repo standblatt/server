@@ -57,7 +57,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Multiplicateur | – | – | – | un programme a un multiplicateur |
 | Distinctions | – | – | *Imprimer la valeur de la distinction sur les cartes-couronnes* (activé pour une nouvelle manifestation), *Modèle des cartes-couronnes* | un programme a des paliers de distinctions |
 | Prix spéciaux | Distinctions | – | – | un programme décerne des prix spéciaux |
-| Concours de sections | – | – | *Société exclue du concours de sections* | – |
+| Concours de sections | – | – | *Société exclue du concours de sections*, *Prix en espèces par rang* | – |
 | Classements généraux | – | – | – | la manifestation a un classement général |
 | Affichages kiosque | – | – | *Afficher l’état des cibles sur les classements* (avec Attribution des cibles) | la manifestation a un lien kiosque |
 | Liens d'aide | – | – | – | la manifestation a un lien d’aide |

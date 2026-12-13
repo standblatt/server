@@ -8,7 +8,7 @@
 	import { Input } from '#lib/components/ui/input';
 	import FormError from '#lib/FormError.svelte';
 	import FormField from '#lib/FormField.svelte';
-	import { programmeTitle } from '#lib/format';
+	import { formatAmounts, parseAmounts, programmeTitle } from '#lib/format';
 	import Section from '#lib/programme/Section.svelte';
 	import { keys } from '#lib/tenant';
 	import type { ProgrammeProps } from '..';
@@ -19,6 +19,7 @@
 	let ranks = $state(start?.ranks ? start.ranks : 3);
 	let minCategory = $state(start?.ranks ? start.minCategory : 10);
 	let minClub = $state(start?.ranks ? start.minClub : 4);
+	let amounts = $state(formatAmounts(start?.amounts));
 	let error = $state('');
 
 	/** Saves the special prize rules of the programme. */
@@ -26,11 +27,16 @@
 		e.preventDefault();
 		if (!programme) return;
 		error = '';
+		const money = parseAmounts(amounts);
+		if (!money) {
+			error = $t`Enter the amounts as numbers, e.g. 20 / 10 / 5.`;
+			return;
+		}
 		try {
 			await call(
 				api.PUT('/api/tenants/{tenantId}/programmes/{programmeId}/special-prizes', {
 					params: { path: { tenantId, programmeId: programme.id } },
-					body: { ranks: Number(ranks), minCategory: Number(minCategory), minClub: Number(minClub) }
+					body: { ranks: Number(ranks), minCategory: Number(minCategory), minClub: Number(minClub), amounts: money }
 				})
 			);
 			await queryClient.invalidateQueries({ queryKey: keys.programmes(tenantId, event.id) });
@@ -47,6 +53,7 @@
 			<FormField label={$t`Ranks per category`} hint={$t`0 turns special prizes off.`}><Input type="number" min="0" max="10" bind:value={ranks} required /></FormField>
 			<FormField label={$t`Minimum participants per category`}><Input type="number" min="0" bind:value={minCategory} required /></FormField>
 			<FormField label={$t`Minimum participants of the club in all programmes with special prizes`}><Input type="number" min="0" bind:value={minClub} required /></FormField>
+			<FormField label={$t`Prize money per rank`} hint={$t`From rank 1 on, e.g. 20 / 10 / 5; empty for none.`}><Input bind:value={amounts} placeholder="20 / 10 / 5" /></FormField>
 			<FormError message={error} class="sm:col-span-2" />
 			<Button type="submit" variant="outline" class="sm:col-start-3">{$t`Save special prizes`}</Button>
 		</form>

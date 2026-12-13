@@ -71,8 +71,9 @@ type AwardStat struct {
 // ClubCompetitionLine is a club in the club competition view.
 type ClubCompetitionLine struct {
 	domain.ClubResult
-	Name      string `json:"name"`
-	SSVNumber string `json:"ssvNumber"`
+	Name      string  `json:"name"`
+	SSVNumber string  `json:"ssvNumber"`
+	Prize     float64 `json:"prize" doc:"Prize money of the rank, from the event's club competition prizes"`
 }
 
 // ClubCompetitionView is the club competition of an event.
@@ -249,7 +250,8 @@ func (d eventData) clubCompetition() ClubCompetitionView {
 	}
 	ranked, unranked := domain.ClubCompetition(scores, excluded)
 	for _, r := range ranked {
-		v.Ranked = append(v.Ranked, ClubCompetitionLine{ClubResult: r, Name: names[r.ClubID][0], SSVNumber: names[r.ClubID][1]})
+		v.Ranked = append(v.Ranked, ClubCompetitionLine{ClubResult: r, Name: names[r.ClubID][0], SSVNumber: names[r.ClubID][1],
+			Prize: domain.PrizeMoney(d.event.Settings.ClubCompetitionPrizes, r.Rank)})
 	}
 	for _, r := range unranked {
 		v.Unranked = append(v.Unranked, ClubCompetitionLine{ClubResult: r, Name: names[r.ClubID][0], SSVNumber: names[r.ClubID][1]})
@@ -375,16 +377,31 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 		if len(v.Programmes) > 0 {
 			r.Summary = [][2]string{{i18n.T(l, "Programmes counted"), strings.Join(v.Programmes, ", ")}}
 		}
+		prizes := len(d.event.Settings.ClubCompetitionPrizes) > 0
 		ranked := docs.Section{Heading: i18n.T(l, "Ranking"), Columns: []docs.Column{col(i18n.T(l, "Rank"), 1, "C"), col(i18n.T(l, "SSV no."), 1.5, "C"), col(i18n.T(l, "Club"), 5, "L"), col(i18n.T(l, "Result"), 1.5, "R"), col(i18n.T(l, "Participants"), 1.5, "C")}}
+		if prizes {
+			ranked.Columns = append(ranked.Columns, col(i18n.T(l, "Prize money"), 1.5, "R"))
+		}
 		outside := docs.Section{Heading: i18n.T(l, "Out of competition"), Columns: ranked.Columns}
+		paid := 0.0
 		for _, c := range v.Ranked {
 			row := []string{strconv.Itoa(c.Rank), c.SSVNumber, c.Name, strconv.FormatFloat(c.Result, 'f', 3, 64), strconv.Itoa(c.Participants)}
+			if prizes {
+				row = append(row, "")
+				if c.Prize > 0 {
+					row[5] = chf(c.Prize)
+				}
+				paid += c.Prize
+			}
 			if c.Excluded {
 				row[0] = "–"
 				outside.Rows = append(outside.Rows, row)
 			} else {
 				ranked.Rows = append(ranked.Rows, row)
 			}
+		}
+		if prizes {
+			ranked.Total = []string{"", "", i18n.T(l, "Total"), "", "", chf(paid)}
 		}
 		unranked := docs.Section{
 			Heading: i18n.T(l, "Not ranked"), Note: i18n.Tf(l, "At least %d participants are required for a ranking.", domain.ClubMinParticipants),
@@ -481,6 +498,11 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 				Columns: []docs.Column{col(i18n.T(l, "Category"), 2, "L"), col(i18n.T(l, "Prize"), 1, "C"), col(i18n.T(l, "Rank"), 1, "C"),
 					col(i18n.T(l, "Name"), 3, "L"), col(i18n.T(l, "Year"), 1, "C"), col(i18n.T(l, "Club"), 4, "L"), col(i18n.T(l, "Total"), 1.2, "R")},
 			}
+			money := len(rules.Amounts) > 0
+			if money {
+				won.Columns = append(won.Columns, col(i18n.T(l, "Prize money"), 1.5, "R"))
+			}
+			paid := 0.0
 			none := docs.Section{
 				Heading: i18n.Tf(l, "%s: no special prize", pr.Title),
 				Columns: []docs.Column{col(i18n.T(l, "Category"), 2, "L"), col(i18n.T(l, "Rank"), 1, "C"), col(i18n.T(l, "Name"), 3, "L"),
@@ -494,8 +516,17 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 				}
 				for n, i := range cp.Winners {
 					line := pr.Lines[i]
-					won.Rows = append(won.Rows, []string{cat, strconv.Itoa(n + 1), strconv.Itoa(line.Rank), line.Lastname + " " + line.Firstname,
-						line.BirthYear, line.Club, docs.Points(line.Total)})
+					row := []string{cat, strconv.Itoa(n + 1), strconv.Itoa(line.Rank), line.Lastname + " " + line.Firstname,
+						line.BirthYear, line.Club, docs.Points(line.Total)}
+					if money {
+						amount := domain.PrizeMoney(rules.Amounts, n+1)
+						paid += amount
+						row = append(row, "")
+						if amount > 0 {
+							row[7] = chf(amount)
+						}
+					}
+					won.Rows = append(won.Rows, row)
 				}
 				for _, i := range cp.Skipped {
 					line := pr.Lines[i]
@@ -505,6 +536,9 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 					}
 					none.Rows = append(none.Rows, []string{cat, strconv.Itoa(line.Rank), line.Lastname + " " + line.Firstname, line.Club, reason})
 				}
+			}
+			if money {
+				won.Total = []string{i18n.T(l, "Total"), "", "", "", "", "", "", chf(paid)}
 			}
 			r.Sections = append(r.Sections, won)
 			if len(none.Rows) > 0 {

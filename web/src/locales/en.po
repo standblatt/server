@@ -2149,6 +2149,11 @@ msgstr "Enter at least one series."
 msgid "Enter results"
 msgstr "Enter results"
 
+#: src/lib/modules/club_competition/Settings.svelte
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "Enter the amounts as numbers, e.g. 20 / 10 / 5."
+msgstr "Enter the amounts as numbers, e.g. 20 / 10 / 5."
+
 #: src/routes/connect/+page.svelte
 msgid "Enter the code the Standblatt app shows on the computer next to the printers."
 msgstr "Enter the code the Standblatt app shows on the computer next to the printers."
@@ -2414,6 +2419,14 @@ msgstr "From"
 #: src/lib/forms/CertificatesButton.svelte
 msgid "From rank"
 msgstr "From rank"
+
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "From rank 1 on, e.g. 20 / 10 / 5; empty for none."
+msgstr "From rank 1 on, e.g. 20 / 10 / 5; empty for none."
+
+#: src/lib/modules/club_competition/Settings.svelte
+msgid "From rank 1 on, e.g. 40 / 30 / 20; empty for none."
+msgstr "From rank 1 on, e.g. 40 / 30 / 20; empty for none."
 
 #: src/routes/kiosk/[token]/+page.svelte
 msgid "Fullscreen"
@@ -4105,6 +4118,15 @@ msgstr "Prints the element several times, moved by dx/dy; # in a placeholder cou
 #: src/lib/modules/awards/StatisticsSection.svelte
 msgid "Prize in kind"
 msgstr "Prize in kind"
+
+#: src/lib/modules/club_competition/StatisticsSection.svelte
+msgid "Prize money"
+msgstr "Prize money"
+
+#: src/lib/modules/club_competition/Settings.svelte
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "Prize money per rank"
+msgstr "Prize money per rank"
 
 #: src/routes/my/settings/+page.svelte
 msgid "Profile"

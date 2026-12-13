@@ -102,18 +102,26 @@ société.
 - La société exclue dans les réglages du module *Concours de sections* (en
   général l’organisatrice) garde sa place dans la liste mais ne reçoit pas
   de rang (« hors concours »).
+- **Prix en espèces par rang** dans les mêmes réglages (p. ex. 40 / 30 / 20)
+  paie les sociétés classées à partir du rang 1 ; les rangs au-delà de la
+  liste et la société exclue ne reçoivent rien. Le concours de sections sous
+  **Statistiques** et le rapport montrent les montants et leur total.
 
 ## Prix spéciaux {#special-prizes}
 
 Un programme peut décerner des prix spéciaux aux meilleurs rangs de chaque
-catégorie d’âge. Trois nombres les définissent :
+catégorie d’âge. Trois nombres les définissent, un quatrième réglage les
+paie :
 
 - **Rangs par catégorie**, p. ex. 3 ;
 - **participants minimum par catégorie** dans ce programme, p. ex. 10 ;
 - **Participants minimum de la société du tireur** dans tous les programmes
   de la manifestation avec prix spéciaux, chaque tireur compté une fois,
   p. ex. 4 : une société avec deux tireurs dans l’un de ces programmes et
-  deux autres dans un autre en a quatre.
+  deux autres dans un autre en a quatre ;
+- **prix en espèces par rang**, facultatif, p. ex. 20 / 10 / 5 pour les
+  trois premiers gagnants de chaque catégorie ; le rapport montre les
+  montants et leur total.
 
 Par catégorie d’âge comptant assez de participants, les premiers tireurs
 dans l’ordre du classement dont la société a assez de participants gagnent ;

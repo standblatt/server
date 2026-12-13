@@ -2708,6 +2708,11 @@ export interface components {
             /** Format: int64 */
             participants: number;
             /**
+             * Format: double
+             * @description Prize money of the rank, from the event's club competition prizes
+             */
+            prize: number;
+            /**
              * Format: int64
              * @description 0 for clubs out of competition
              */
@@ -3104,6 +3109,8 @@ export interface components {
             name: string;
         };
         EventSettings: {
+            /** @description Prize money per rank of the club competition, first rank first */
+            clubCompetitionPrizes?: number[];
             /**
              * Format: int64
              * @description The print form of the control strips; the built-in one when left out
@@ -4113,6 +4120,8 @@ export interface components {
             requested: number[];
         };
         SpecialPrizeRules: {
+            /** @description Prize money per rank, first rank first; ranks beyond the list get none */
+            amounts?: number[];
             /**
              * Format: int64
              * @description Participants an age category needs in the programme

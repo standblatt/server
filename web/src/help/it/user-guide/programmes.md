@@ -137,7 +137,8 @@ La sezione **Premi speciali** della pagina del programma premia i migliori
 ranghi di ogni categoria d’età, per esempio i ranghi 1–3 in ogni categoria
 con almeno 10 partecipanti, contando solo i tiratori la cui società ha
 almeno 4 partecipanti nei programmi con premi speciali. I tiratori saltati
-lasciano posto al successivo. La regola esatta è nelle [regole di
+lasciano posto al successivo. **Premio in denaro per rango** (p. es. 20 / 10
+/ 5) aggiunge gli importi al rapporto. La regola esatta è nelle [regole di
 gara](../reference/rules.md#special-prizes); i vincitori sono nel rapporto
 *Premi speciali* in [Statistiche](statistics-reports.md).
 

@@ -107,7 +107,7 @@ func TestProgrammes(t *testing.T) {
 	expect(t, "import", code, 201, b)
 	src, _ := e.st.ListProgrammes(context.Background(), tid, ev)
 	for _, p := range src {
-		e.st.SetSpecialPrizes(context.Background(), tid, p.ID, domain.SpecialPrizeRules{Ranks: 3, MinCategory: 10, MinClub: 4})
+		e.st.SetSpecialPrizes(context.Background(), tid, p.ID, domain.SpecialPrizeRules{Ranks: 3, MinCategory: 10, MinClub: 4, Amounts: []float64{20, 10, 5}})
 	}
 	code, b = e.do(admin, "POST", nextPath+"/copy", map[string]any{"fromEventId": ev})
 	expect(t, "copy", code, 200, b)
@@ -130,7 +130,7 @@ func TestProgrammes(t *testing.T) {
 	}
 	withPrizes := 0
 	for _, p := range list {
-		if p.SpecialPrizes == (domain.SpecialPrizeRules{Ranks: 3, MinCategory: 10, MinClub: 4}) {
+		if r := p.SpecialPrizes; r.Ranks == 3 && r.MinCategory == 10 && r.MinClub == 4 && fmt.Sprint(r.Amounts) == "[20 10 5]" {
 			withPrizes++
 		}
 	}

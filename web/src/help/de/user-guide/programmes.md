@@ -134,9 +134,10 @@ Der Abschnitt **Sonderpreise** auf der Programmseite zeichnet die besten
 Ränge jeder Alterskategorie aus, zum Beispiel die Ränge 1–3 in jeder
 Kategorie mit mindestens 10 Teilnehmern, wobei nur Schützen zählen, deren
 Verein mindestens 4 Teilnehmer in den Programmen mit Sonderpreisen
-hat. Übersprungene Schützen machen dem nächsten Platz. Die genaue Regel
-steht in den [Wettkampfregeln](../reference/rules.md#special-prizes); die
-Gewinner stehen im Bericht *Sonderpreise* unter
+hat. Übersprungene Schützen machen dem nächsten Platz. **Preisgeld pro
+Rang** (z. B. 20 / 10 / 5) fügt die Beträge dem Bericht hinzu. Die genaue
+Regel steht in den [Wettkampfregeln](../reference/rules.md#special-prizes);
+die Gewinner stehen im Bericht *Sonderpreise* unter
 [Statistik](statistics-reports.md).
 
 ![Sonderpreise eines Programms](../images/screenshots/special-prizes.png){

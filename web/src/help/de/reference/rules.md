@@ -104,18 +104,24 @@ abgeschlossene Resultate von Schützen mit Verein.
 - Der in den Einstellungen des Moduls *Vereinskonkurrenz* ausgeschlossene
   Verein (meist der Gastgeber) behält seinen Platz in der Liste, erhält aber
   keinen Rang („ausser Konkurrenz“).
+- **Preisgeld pro Rang** in denselben Einstellungen (z. B. 40 / 30 / 20)
+  zahlt die rangierten Vereine ab Rang 1 aus; Ränge über die Liste hinaus
+  und der ausgeschlossene Verein erhalten nichts. Die Vereinskonkurrenz
+  unter **Statistik** und der Bericht zeigen die Beträge und ihr Total.
 
 ## Sonderpreise {#special-prizes}
 
 Ein Programm kann Sonderpreise an die besten Ränge jeder Alterskategorie
-vergeben. Drei Zahlen legen sie fest:
+vergeben. Drei Zahlen legen sie fest, eine vierte Einstellung zahlt sie aus:
 
 - **Ränge pro Kategorie**, z. B. 3;
 - **Mindestteilnehmer pro Kategorie** in diesem Programm, z. B. 10;
 - **Mindestteilnehmer des Vereins des Schützen** in allen Programmen des
   Anlasses mit Sonderpreisen, jeder Schütze einmal gezählt, z. B. 4: Ein
   Verein mit zwei Schützen in einem dieser Programme und zwei anderen in
-  einem weiteren hat vier.
+  einem weiteren hat vier;
+- **Preisgeld pro Rang**, optional, z. B. 20 / 10 / 5 für die ersten drei
+  Gewinner jeder Kategorie; der Bericht zeigt die Beträge und ihr Total.
 
 Pro Alterskategorie mit genügend Teilnehmern gewinnen die ersten Schützen in
 Ranglistenreihenfolge, deren Verein genügend Teilnehmer hat; Schützen, deren

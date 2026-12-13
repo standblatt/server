@@ -101,18 +101,25 @@ solo i risultati conclusi di tiratori con una società.
 - La società esclusa nelle impostazioni del modulo *Concorso di sezione* (di
   solito l’organizzatrice) mantiene il suo posto nell’elenco ma non riceve
   un rango («fuori concorso»).
+- **Premio in denaro per rango** nelle stesse impostazioni (p. es. 40 / 30 /
+  20) paga le società classificate dal rango 1; i ranghi oltre la lista e la
+  società esclusa non ricevono nulla. Il concorso di sezione in
+  **Statistiche** e il rapporto mostrano gli importi e il loro totale.
 
 ## Premi speciali {#special-prizes}
 
 Un programma può assegnare premi speciali ai migliori ranghi di ogni
-categoria d’età. Tre numeri li definiscono:
+categoria d’età. Tre numeri li definiscono, una quarta impostazione li paga:
 
 - **Ranghi per categoria**, p. es. 3;
 - **partecipanti minimi per categoria** in questo programma, p. es. 10;
 - **Partecipanti minimi della società del tiratore** in tutti i programmi
   della manifestazione con premi speciali, ogni tiratore contato una volta,
   p. es. 4: una società con due tiratori in uno di questi programmi e altri
-  due in un altro ne ha quattro.
+  due in un altro ne ha quattro;
+- **premio in denaro per rango**, facoltativo, p. es. 20 / 10 / 5 per i
+  primi tre vincitori di ogni categoria; il rapporto mostra gli importi e il
+  loro totale.
 
 Per ogni categoria d’età con abbastanza partecipanti vincono i primi
 tiratori in ordine di classifica la cui società ha abbastanza partecipanti;

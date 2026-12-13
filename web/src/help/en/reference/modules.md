@@ -53,7 +53,7 @@ Under **Configuration** → **Modules** of an event.
 | Multiplier | – | – | – | a programme has a multiplier |
 | Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |
 | Special prizes | Awards | – | – | a programme awards special prizes |
-| Club competition | – | – | *Club excluded from the club competition* | – |
+| Club competition | – | – | *Club excluded from the club competition*, *Prize money per rank* | – |
 | Classifications | – | – | – | the event has a classification |
 | Kiosk displays | – | – | *Show lane status on the rankings* (with Lane assignment) | the event has a kiosk link |
 | Helper links | – | – | – | the event has a helper link |

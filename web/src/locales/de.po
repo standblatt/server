@@ -2149,6 +2149,11 @@ msgstr "Erfasse mindestens eine Passe."
 msgid "Enter results"
 msgstr "Resultate erfassen"
 
+#: src/lib/modules/club_competition/Settings.svelte
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "Enter the amounts as numbers, e.g. 20 / 10 / 5."
+msgstr "Gib die Beträge als Zahlen ein, z. B. 20 / 10 / 5."
+
 #: src/routes/connect/+page.svelte
 msgid "Enter the code the Standblatt app shows on the computer next to the printers."
 msgstr "Gib den Code ein, den die Standblatt-App auf dem Computer bei den Druckern anzeigt."
@@ -2414,6 +2419,14 @@ msgstr "Von"
 #: src/lib/forms/CertificatesButton.svelte
 msgid "From rank"
 msgstr "Ab Rang"
+
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "From rank 1 on, e.g. 20 / 10 / 5; empty for none."
+msgstr "Ab Rang 1, z. B. 20 / 10 / 5; leer für keine."
+
+#: src/lib/modules/club_competition/Settings.svelte
+msgid "From rank 1 on, e.g. 40 / 30 / 20; empty for none."
+msgstr "Ab Rang 1, z. B. 40 / 30 / 20; leer für keine."
 
 #: src/routes/kiosk/[token]/+page.svelte
 msgid "Fullscreen"
@@ -4105,6 +4118,15 @@ msgstr "Druckt das Element mehrmals, jeweils um dx/dy verschoben; # in einem Pla
 #: src/lib/modules/awards/StatisticsSection.svelte
 msgid "Prize in kind"
 msgstr "Naturalgabe"
+
+#: src/lib/modules/club_competition/StatisticsSection.svelte
+msgid "Prize money"
+msgstr "Preisgeld"
+
+#: src/lib/modules/club_competition/Settings.svelte
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "Prize money per rank"
+msgstr "Preisgeld pro Rang"
 
 #: src/routes/my/settings/+page.svelte
 msgid "Profile"

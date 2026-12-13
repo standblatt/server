@@ -96,8 +96,21 @@ func TestReports(t *testing.T) {
 	expect(t, "get", code, 200, b)
 	cc = web.ClubCompetitionView{}
 	json.Unmarshal(b, &cc)
-	if !cc.Ranked[0].Excluded || cc.Ranked[0].Rank != 0 {
+	if !cc.Ranked[0].Excluded || cc.Ranked[0].Rank != 0 || cc.Ranked[0].Prize != 0 {
 		t.Fatalf("excluded club: %+v", cc.Ranked)
+	}
+	code, b = e.do(e.login("boss"), "PUT", base, map[string]any{"name": evData.Name, "startsOn": evData.StartsOn, "rangeIds": []int64{evData.Ranges[0].ID},
+		"timezone": evData.Timezone, "settings": map[string]any{"clubCompetitionPrizes": []float64{-40}}})
+	expect(t, "negative club competition prize", code, 422, b)
+	code, b = e.do(e.login("boss"), "PUT", base, map[string]any{"name": evData.Name, "startsOn": evData.StartsOn, "rangeIds": []int64{evData.Ranges[0].ID},
+		"timezone": evData.Timezone, "settings": map[string]any{"clubCompetitionPrizes": []float64{40, 30, 20}}})
+	expect(t, "club competition prizes", code, 204, b)
+	code, b = e.do(staff, "GET", base+"/club-competition", nil)
+	expect(t, "club competition with prizes", code, 200, b)
+	cc = web.ClubCompetitionView{}
+	json.Unmarshal(b, &cc)
+	if cc.Ranked[0].Rank != 1 || cc.Ranked[0].Prize != 40 {
+		t.Fatalf("prize of rank 1: %+v", cc.Ranked)
 	}
 
 	get := func(path string) (int, string, string) {
@@ -113,7 +126,7 @@ func TestReports(t *testing.T) {
 		"financial":         "Revenue;CHF 150.00",
 		"revenue":           "Main;U21;1;CHF 10.00;CHF 10.00",
 		"awards":            "Test;Home0;Elite;Home;Main;Wreath card;Wreath;CHF 15.00;285;0",
-		"club_competition":  "Out of competition",
+		"club_competition":  "1;1001;Home;186.720;6;CHF 40.00",
 		"club_participants": "Home;1001;Elite;6",
 	} {
 		code, ct, body := get(base + "/reports/" + report)
@@ -126,13 +139,15 @@ func TestReports(t *testing.T) {
 		}
 	}
 	prizes := fmt.Sprintf("/api/tenants/%d/programmes/%d/special-prizes", tid, main)
-	rules := domain.SpecialPrizeRules{Ranks: 2, MinCategory: 2, MinClub: 4}
+	rules := domain.SpecialPrizeRules{Ranks: 2, MinCategory: 2, MinClub: 4, Amounts: []float64{20, 10}}
+	code, b = e.do(e.login("boss"), "PUT", prizes, domain.SpecialPrizeRules{Ranks: 1, MinCategory: 2, MinClub: 4, Amounts: []float64{20, 10}})
+	expect(t, "more amounts than ranks", code, 422, b)
 	code, b = e.do(staff, "PUT", prizes, rules)
 	expect(t, "staff sets special prizes", code, 403, b)
 	code, b = e.do(e.login("boss"), "PUT", prizes, rules)
 	expect(t, "set special prizes on a programme in use", code, 204, b)
 	code, _, body := get(base + "/reports/special_prizes?format=csv")
-	for _, want := range []string{"Special prizes", "\nElite;1;1;Test Home0;1990;Home;285\n", "\nElite;2;2;Test Home1;1990;Home;282\n", "\nU21;;;;Participants in the category: 1\n"} {
+	for _, want := range []string{"Special prizes", "\nElite;1;1;Test Home0;1990;Home;285;CHF 20.00\n", "\nElite;2;2;Test Home1;1990;Home;282;CHF 10.00\n", "\nU21;;;;Participants in the category: 1\n", "CHF 30.00"} {
 		if code != 200 || !strings.Contains(body, want) {
 			t.Fatalf("special prizes: missing %q in\n%s", want, body)
 		}

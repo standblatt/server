@@ -300,6 +300,9 @@ func (s *Server) registerProgrammes(api huma.API) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
+		if errs := domain.CheckAmounts(in.Body.Amounts, in.Body.Ranks); len(errs) > 0 {
+			return nil, invalidList(errs)
+		}
 		return nil, s.programmeChanged(ctx, in.TenantID, in.ProgrammeID, notFound(s.Store.SetSpecialPrizes(ctx, in.TenantID, in.ProgrammeID, in.Body), "Programme not found"))
 	})
 

@@ -33,8 +33,8 @@ Under **Statistics** (permission *Statistics and reports*). Every report is avai
 | Club participants | participants per club, programme and age category | – |
 | Awards | every award given, with shooter, club, programme, value and result | Awards |
 | Awards to hand out | awards not yet collected, with shooter, club, programme, kind and value, plus the cash still to pay out (see [Results](../user-guide/results.md#handout)) | Awards |
-| Club competition | ranking, out of competition and not ranked clubs | Club competition |
-| Special prizes | winners per programme and age category, skipped shooters with the reason (see [Programmes](../user-guide/programmes.md#special-prizes)) | Special prizes |
+| Club competition | ranking with prize money, out of competition and not ranked clubs | Club competition |
+| Special prizes | winners per programme and age category with prize money, skipped shooters with the reason (see [Programmes](../user-guide/programmes.md#special-prizes)) | Special prizes |
 | Classifications | every [classification](../user-guide/classifications.md) per class, with the points per programme; parts that do not count are in parentheses | Classifications |
 | Lane bookings | the clubs that asked for lanes through [online booking](../user-guide/online-booking.md), confirmed or still waiting, with contact, slots, lane numbers and announced shooters | Reservations |
 

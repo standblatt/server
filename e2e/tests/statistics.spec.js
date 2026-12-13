@@ -61,4 +61,19 @@ test.describe("statistics and exports", () => {
     await expect(figures).toContainText("83.3%");
     await expect(figures).toContainText("CHF 120.00");
   });
+
+  test("pays prize money per rank of the club competition", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/modules`);
+    const prizes = page.getByLabel("Prize money per rank");
+    await prizes.fill("40 / 30 / 20");
+    await prizes.press("Enter");
+    await expect(c(page, "[data-sonner-toast]", "Event saved")).toBeVisible();
+    const ev = await api(page, "GET", `/api/tenants/${ids.tenant}/events/${ids.event}`);
+    expect(ev.settings.clubCompetitionPrizes).toEqual([40, 30, 20]);
+
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/statistics`);
+    await expect(page.locator("[aria-label='Club competition'] thead")).toContainText("Prize money");
+    await expect(page.locator("[aria-label='Club competition'] tbody tr").first()).toContainText("CHF 40.00");
+  });
 });

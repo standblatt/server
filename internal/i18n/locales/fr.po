@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 00:08+0100\n"
+"POT-Creation-Date: 2026-12-14 00:16+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -252,6 +252,15 @@ msgstr "Les meilleures parties doivent être entre 0 et %d"
 #, go-format
 msgid "Unknown or repeated tie-break %q"
 msgstr "Départage inconnu ou répété %q"
+
+#: internal/domain/prizes.go
+msgid "Amounts cannot be negative."
+msgstr "Les montants ne peuvent pas être négatifs."
+
+#: internal/domain/prizes.go
+#, go-format
+msgid "Enter at most %d amounts."
+msgstr "Saisis au plus %d montants."
 
 #: internal/domain/programme.go
 #, go-format
@@ -1492,6 +1501,10 @@ msgstr "Prix"
 #: internal/web/reports.go
 msgid "Prize in kind"
 msgstr "Prix en nature"
+
+#: internal/web/reports.go
+msgid "Prize money"
+msgstr "Prix en espèces"
 
 #: internal/web/reports.go
 msgid "Programme"

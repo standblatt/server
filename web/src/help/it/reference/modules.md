@@ -57,7 +57,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Moltiplicatore | – | – | – | un programma ha un moltiplicatore |
 | Distinzioni | – | – | *Stampa il valore della distinzione sulle carte corona* (attivo per una nuova manifestazione), *Modello delle carte corona* | un programma ha livelli di distinzione |
 | Premi speciali | Distinzioni | – | – | un programma assegna premi speciali |
-| Concorso di sezione | – | – | *Società esclusa dal concorso di sezione* | – |
+| Concorso di sezione | – | – | *Società esclusa dal concorso di sezione*, *Premio in denaro per rango* | – |
 | Classifiche generali | – | – | – | la manifestazione ha una classifica generale |
 | Display chiosco | – | – | *Mostra lo stato dei bersagli sulle classifiche* (con Assegnazione dei bersagli) | la manifestazione ha un link chiosco |
 | Link aiutante | – | – | – | la manifestazione ha un link aiutante |

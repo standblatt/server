@@ -33,7 +33,7 @@ type ProgrammeTemplate struct {
 // loadProgrammes loads the programmes matching the WHERE fragment with their series, prices and award tiers.
 func loadProgrammes(ctx context.Context, q querier, where string, args ...any) ([]Programme, error) {
 	rows, err := q.Query(ctx, `SELECT id, event_id, active, combinable_with_id, range_id, layout_id, name, variant, description, barcode,
-			counts_for_club_competition, show_on_rankings, prize_ranks, prize_min_category, prize_min_club,
+			counts_for_club_competition, show_on_rankings, prize_ranks, prize_min_category, prize_min_club, prize_amounts::float8[],
 			EXISTS (SELECT 1 FROM entries e WHERE e.programme_id = p.id), attempts, attempt_rule, award_counting_only,
 			multiplier_min, multiplier_max
 		FROM programmes p WHERE `+where+` ORDER BY lower(name), lower(variant), id`, args...)
@@ -44,7 +44,7 @@ func loadProgrammes(ctx context.Context, q querier, where string, args ...any) (
 		var p Programme
 		var lo, hi *int
 		err := row.Scan(&p.ID, &p.EventID, &p.Active, &p.CombinableWithID, &p.RangeID, &p.LayoutID, &p.Name, &p.Variant, &p.Description, &p.Barcode,
-			&p.CountsForClubCompetition, &p.ShowOnRankings, &p.SpecialPrizes.Ranks, &p.SpecialPrizes.MinCategory, &p.SpecialPrizes.MinClub, &p.InUse,
+			&p.CountsForClubCompetition, &p.ShowOnRankings, &p.SpecialPrizes.Ranks, &p.SpecialPrizes.MinCategory, &p.SpecialPrizes.MinClub, &p.SpecialPrizes.Amounts, &p.InUse,
 			&p.Attempts, &p.AttemptRule, &p.AwardCountingOnly, &lo, &hi)
 		p.UnlimitedAttempts = p.Attempts == 0
 		if lo != nil && hi != nil {
@@ -369,8 +369,9 @@ func (s *Store) SetProgrammeRange(ctx context.Context, tenantID, programmeID int
 
 // SetSpecialPrizes changes the special prize rules of a programme; allowed while shooters are registered.
 func (s *Store) SetSpecialPrizes(ctx context.Context, tenantID, programmeID int64, r domain.SpecialPrizeRules) error {
-	return affected(s.pool.Exec(ctx, `UPDATE programmes SET prize_ranks = $3, prize_min_category = $4, prize_min_club = $5
-		WHERE tenant_id = $1 AND id = $2`, tenantID, programmeID, r.Ranks, r.MinCategory, r.MinClub))
+	return affected(s.pool.Exec(ctx, `UPDATE programmes SET prize_ranks = $3, prize_min_category = $4, prize_min_club = $5,
+			prize_amounts = coalesce($6::numeric[], '{}')
+		WHERE tenant_id = $1 AND id = $2`, tenantID, programmeID, r.Ranks, r.MinCategory, r.MinClub, r.Amounts))
 }
 
 // DeleteProgramme removes a programme and its parts of classifications; ErrInUse once shooters are registered for it.
@@ -465,10 +466,11 @@ func copyProgrammes(ctx context.Context, tx pgx.Tx, tenantID, fromEventID, toEve
 			return 0, err
 		}
 		if _, err := tx.Exec(ctx, `UPDATE programmes SET active = $2, prize_ranks = $3, prize_min_category = $4, prize_min_club = $5,
+				prize_amounts = coalesce($9::numeric[], '{}'),
 				range_id = (SELECT $7::bigint WHERE EXISTS (SELECT 1 FROM event_ranges er WHERE er.event_id = $6 AND er.range_id = $7)),
 				layout_id = $8
 			WHERE id = $1`,
-			id, p.Active, p.SpecialPrizes.Ranks, p.SpecialPrizes.MinCategory, p.SpecialPrizes.MinClub, toEventID, p.RangeID, p.LayoutID); err != nil {
+			id, p.Active, p.SpecialPrizes.Ranks, p.SpecialPrizes.MinCategory, p.SpecialPrizes.MinClub, toEventID, p.RangeID, p.LayoutID, p.SpecialPrizes.Amounts); err != nil {
 			return 0, err
 		}
 		newID[p.ID] = id

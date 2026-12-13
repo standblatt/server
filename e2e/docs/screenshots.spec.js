@@ -106,7 +106,7 @@ test.describe("documentation screenshots", () => {
       ],
     });
     ids.main = main.id;
-    await api(page, "PUT", `${base}/programmes/${main.id}/special-prizes`, { ranks: 3, minCategory: 2, minClub: 2 });
+    await api(page, "PUT", `${base}/programmes/${main.id}/special-prizes`, { ranks: 3, minCategory: 2, minClub: 2, amounts: [20, 10, 5] });
     const bonus = await api(page, "POST", `${evBase}/programmes`, {
       name: "Bonus", variant: "Sport", showOnRankings: true, series: [1, 2].map(() => ({ shots: 10, maxPoints: 100 })), prices,
       awards: [{ name: "Prize in kind", kind: "natural", value: 0, limits: limits(175) }],

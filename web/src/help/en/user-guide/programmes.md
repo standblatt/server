@@ -60,7 +60,7 @@ With the module *Multiplier*, **Multiply the total** gives every shooter a whole
 
 ## Special prizes {#special-prizes}
 
-The section **Special prizes** on the programme page awards the best ranks of every age category, for example ranks 1–3 in every category with at least 10 participants, counting only shooters whose club has at least 4 participants in the programmes with special prizes. Skipped shooters make room for the next one. The exact rule is in [Competition rules](../reference/rules.md#special-prizes); the winners are in the report *Special prizes* under [Statistics](statistics-reports.md).
+The section **Special prizes** on the programme page awards the best ranks of every age category, for example ranks 1–3 in every category with at least 10 participants, counting only shooters whose club has at least 4 participants in the programmes with special prizes. Skipped shooters make room for the next one. **Prize money per rank** (e.g. 20 / 10 / 5) adds the amounts to the report. The exact rule is in [Competition rules](../reference/rules.md#special-prizes); the winners are in the report *Special prizes* under [Statistics](statistics-reports.md).
 
 ![Special prizes of a programme](../images/screenshots/special-prizes.png){ .screenshot }
 

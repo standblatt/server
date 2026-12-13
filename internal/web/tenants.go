@@ -119,6 +119,9 @@ func normalizeEvent(in *store.EventInput) error {
 	if errs := domain.ValidateSchedule(in.Schedule); len(errs) > 0 {
 		return invalidList(errs)
 	}
+	if errs := domain.CheckAmounts(in.Settings.ClubCompetitionPrizes, 20); len(errs) > 0 {
+		return invalidList(errs)
+	}
 	in.RangeIDs = append([]int64{}, slices.Compact(slices.Sorted(slices.Values(in.RangeIDs)))...)
 	if in.Timezone == "" {
 		in.Timezone = defaultTimezone

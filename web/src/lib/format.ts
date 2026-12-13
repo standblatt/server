@@ -96,3 +96,13 @@ export function matchesLine(l: { firstname: string; lastname: string; club: stri
 	const text = `${l.firstname} ${l.lastname} ${l.club}`.toLowerCase();
 	return filter.toLowerCase().split(/\s+/).filter(Boolean).every((w) => text.includes(w));
 }
+
+/** Parses amounts typed as "20 / 10 / 5" (also commas or spaces); undefined when one is not a number of at least 0. */
+export function parseAmounts(text: string): number[] | undefined {
+	const parts = text.split(/[\s/;,]+/).filter(Boolean);
+	const amounts = parts.map(Number);
+	return amounts.every((a) => Number.isFinite(a) && a >= 0) ? amounts : undefined;
+}
+
+/** Writes amounts as "20 / 10 / 5". */
+export const formatAmounts = (amounts?: number[]) => (amounts ?? []).join(' / ');

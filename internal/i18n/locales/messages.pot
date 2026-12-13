@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 00:08+0100\n"
+"POT-Creation-Date: 2026-12-14 00:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -251,6 +251,15 @@ msgstr ""
 #: internal/domain/classification.go
 #, go-format
 msgid "Unknown or repeated tie-break %q"
+msgstr ""
+
+#: internal/domain/prizes.go
+msgid "Amounts cannot be negative."
+msgstr ""
+
+#: internal/domain/prizes.go
+#, go-format
+msgid "Enter at most %d amounts."
 msgstr ""
 
 #: internal/domain/programme.go
@@ -1491,6 +1500,10 @@ msgstr ""
 
 #: internal/web/reports.go
 msgid "Prize in kind"
+msgstr ""
+
+#: internal/web/reports.go
+msgid "Prize money"
 msgstr ""
 
 #: internal/web/reports.go

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-13 23:11+0000\n"
+"POT-Creation-Date: 2026-12-13 23:19+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -1234,7 +1234,7 @@ msgstr ""
 
 #. type: Title ##
 #: ../src/help/en/explanation/rankings.md:33
-#: ../src/help/en/reference/rules.md:71
+#: ../src/help/en/reference/rules.md:72
 #: ../src/help/en/user-guide/programmes.md:61
 #, no-wrap
 msgid "Special prizes {#special-prizes}"
@@ -5914,8 +5914,8 @@ msgid ""
 "| Club participants | participants per club, programme and age category | – |\n"
 "| Awards | every award given, with shooter, club, programme, value and result | Awards |\n"
 "| Awards to hand out | awards not yet collected, with shooter, club, programme, kind and value, plus the cash still to pay out (see [Results](../user-guide/results.md#handout)) | Awards |\n"
-"| Club competition | ranking, out of competition and not ranked clubs | Club competition |\n"
-"| Special prizes | winners per programme and age category, skipped shooters with the reason (see [Programmes](../user-guide/programmes.md#special-prizes)) | Special prizes |\n"
+"| Club competition | ranking with prize money, out of competition and not ranked clubs | Club competition |\n"
+"| Special prizes | winners per programme and age category with prize money, skipped shooters with the reason (see [Programmes](../user-guide/programmes.md#special-prizes)) | Special prizes |\n"
 "| Classifications | every [classification](../user-guide/classifications.md) per class, with the points per programme; parts that do not count are in parentheses | Classifications |\n"
 "| Lane bookings | the clubs that asked for lanes through [online booking](../user-guide/online-booking.md), confirmed or still waiting, with contact, slots, lane numbers and announced shooters | Reservations |\n"
 msgstr ""
@@ -5926,8 +5926,8 @@ msgstr ""
 "| Participants par société | participants par société, programme et catégorie d’âge | – |\n"
 "| Distinctions | chaque distinction remise, avec tireur, société, programme, valeur et résultat | Distinctions |\n"
 "| Distinctions à remettre | distinctions pas encore retirées, avec tireur, société, programme, type et valeur, plus les espèces encore à verser (voir [Résultats](../user-guide/results.md#handout)) | Distinctions |\n"
-"| Concours de sections | classement, sociétés hors concours et non classées | Concours de sections |\n"
-"| Prix spéciaux | gagnants par programme et catégorie d’âge, tireurs sautés avec la raison (voir [Programmes](../user-guide/programmes.md#special-prizes)) | Prix spéciaux |\n"
+"| Concours de sections | classement avec prix en espèces, sociétés hors concours et non classées | Concours de sections |\n"
+"| Prix spéciaux | gagnants par programme et catégorie d’âge avec prix en espèces, tireurs sautés avec la raison (voir [Programmes](../user-guide/programmes.md#special-prizes)) | Prix spéciaux |\n"
 "| Classements généraux | chaque [classement général](../user-guide/classifications.md) par classe, avec les points par programme ; les parties qui ne comptent pas sont entre parenthèses | Classements généraux |\n"
 "| Réservations de cibles | les sociétés qui ont demandé des cibles par la [réservation en ligne](../user-guide/online-booking.md), confirmées ou en attente, avec contact, créneaux, numéros de cible et tireurs annoncés | Réservations |\n"
 
@@ -6470,7 +6470,7 @@ msgid ""
 "| Multiplier | – | – | – | a programme has a multiplier |\n"
 "| Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |\n"
 "| Special prizes | Awards | – | – | a programme awards special prizes |\n"
-"| Club competition | – | – | *Club excluded from the club competition* | – |\n"
+"| Club competition | – | – | *Club excluded from the club competition*, *Prize money per rank* | – |\n"
 "| Classifications | – | – | – | the event has a classification |\n"
 "| Kiosk displays | – | – | *Show lane status on the rankings* (with Lane assignment) | the event has a kiosk link |\n"
 "| Helper links | – | – | – | the event has a helper link |\n"
@@ -6486,7 +6486,7 @@ msgstr ""
 "| Multiplicateur | – | – | – | un programme a un multiplicateur |\n"
 "| Distinctions | – | – | *Imprimer la valeur de la distinction sur les cartes-couronnes* (activé pour une nouvelle manifestation), *Modèle des cartes-couronnes* | un programme a des paliers de distinctions |\n"
 "| Prix spéciaux | Distinctions | – | – | un programme décerne des prix spéciaux |\n"
-"| Concours de sections | – | – | *Société exclue du concours de sections* | – |\n"
+"| Concours de sections | – | – | *Société exclue du concours de sections*, *Prix en espèces par rang* | – |\n"
 "| Classements généraux | – | – | – | la manifestation a un classement général |\n"
 "| Affichages kiosque | – | – | *Afficher l’état des cibles sur les classements* (avec Attribution des cibles) | la manifestation a un lien kiosque |\n"
 "| Liens d'aide | – | – | – | la manifestation a un lien d’aide |\n"
@@ -7277,18 +7277,18 @@ msgstr ""
 "société."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:70
+#: ../src/help/en/reference/rules.md:71
 msgid "The score of a result is the sum of its first two series."
 msgstr "La valeur d’un résultat est la somme de ses deux premières passes."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:70
+#: ../src/help/en/reference/rules.md:71
 msgid "A club with fewer than 5 participants is listed as *not ranked*."
 msgstr ""
 "Une société avec moins de 5 participants est listée comme *non classée*."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:70
+#: ../src/help/en/reference/rules.md:71
 msgid ""
 "Of *n* participants the best *max(5, ⌊n/2⌋)* are mandatory, the rest are "
 "optional."
@@ -7297,7 +7297,7 @@ msgstr ""
 "autres facultatifs."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:70
+#: ../src/help/en/reference/rules.md:71
 msgid ""
 "Result = ⌊(Σ mandatory + 0.02 × Σ optional) / number of mandatory × 1000⌋ / "
 "1000, i.e. truncated to three decimals."
@@ -7306,7 +7306,7 @@ msgstr ""
 "× 1000⌋ / 1000, c.-à-d. tronqué à trois décimales."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:70
+#: ../src/help/en/reference/rules.md:71
 msgid ""
 "Ties: more participants first, then the sorted scores compared one by one."
 msgstr ""
@@ -7314,7 +7314,7 @@ msgstr ""
 "une à une."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:70
+#: ../src/help/en/reference/rules.md:71
 msgid ""
 "The club excluded in the settings of the module *Club competition* (usually "
 "the host) keeps its place in the list but gets no rank (\"out of "
@@ -7324,39 +7324,63 @@ msgstr ""
 "général l’organisatrice) garde sa place dans la liste mais ne reçoit pas de "
 "rang (« hors concours »)."
 
+#. type: Bullet: '- '
+#: ../src/help/en/reference/rules.md:71
+msgid ""
+"**Prize money per rank** in the same settings (e.g. 40 / 30 / 20) pays the "
+"ranked clubs from rank 1 on; ranks beyond the list and the excluded club get "
+"none. The club competition on **Statistics** and the report show the amounts "
+"and their total."
+msgstr ""
+"**Prix en espèces par rang** dans les mêmes réglages (p. ex. 40 / 30 / 20) "
+"paie les sociétés classées à partir du rang 1 ; les rangs au-delà de la "
+"liste et la société exclue ne reçoivent rien. Le concours de sections sous "
+"**Statistiques** et le rapport montrent les montants et leur total."
+
 #. type: Plain text
-#: ../src/help/en/reference/rules.md:74
+#: ../src/help/en/reference/rules.md:75
 msgid ""
 "A programme can award special prizes to the best ranks of every age "
-"category. Three numbers define them:"
+"category. Three numbers define them, a fourth setting pays them:"
 msgstr ""
 "Un programme peut décerner des prix spéciaux aux meilleurs rangs de chaque "
-"catégorie d’âge. Trois nombres les définissent :"
+"catégorie d’âge. Trois nombres les définissent, un quatrième réglage les "
+"paie :"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:78
+#: ../src/help/en/reference/rules.md:80
 msgid "**Ranks per category**, e.g. 3;"
 msgstr "**Rangs par catégorie**, p. ex. 3 ;"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:78
+#: ../src/help/en/reference/rules.md:80
 msgid "**minimum participants per category** in this programme, e.g. 10;"
 msgstr "**participants minimum par catégorie** dans ce programme, p. ex. 10 ;"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/rules.md:78
+#: ../src/help/en/reference/rules.md:80
 msgid ""
 "**minimum participants of the shooter's club** in all programmes of the "
 "event with special prizes, each shooter counted once, e.g. 4: a club with "
-"two shooters in one of these programmes and two others in another has four."
+"two shooters in one of these programmes and two others in another has four;"
 msgstr ""
 "**Participants minimum de la société du tireur** dans tous les programmes de "
 "la manifestation avec prix spéciaux, chaque tireur compté une fois, p. ex. "
 "4 : une société avec deux tireurs dans l’un de ces programmes et deux autres "
-"dans un autre en a quatre."
+"dans un autre en a quatre ;"
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/rules.md:80
+msgid ""
+"**prize money per rank**, optional, e.g. 20 / 10 / 5 for the first three "
+"winners of every category; the report shows the amounts and their total."
+msgstr ""
+"**prix en espèces par rang**, facultatif, p. ex. 20 / 10 / 5 pour les trois "
+"premiers gagnants de chaque catégorie ; le rapport montre les montants et "
+"leur total."
 
 #. type: Plain text
-#: ../src/help/en/reference/rules.md:80
+#: ../src/help/en/reference/rules.md:82
 msgid ""
 "Per age category with enough participants, the first shooters in ranking "
 "order whose club has enough participants win; shooters whose club has too "
@@ -7372,7 +7396,7 @@ msgstr ""
 "raison."
 
 #. type: Plain text
-#: ../src/help/en/reference/rules.md:83
+#: ../src/help/en/reference/rules.md:85
 #, no-wrap
 msgid ""
 "!!! example \"From the brochure to the settings\"\n"
@@ -7382,13 +7406,13 @@ msgstr ""
 "    Un programme dit : *« Dans chaque catégorie, les rangs 1 à 3 reçoivent un prix spécial, pour autant que la catégorie compte au moins 10 participants et la société du tireur au moins 4. »* Cela donne rangs 3, minimum de catégorie 10, minimum de société 4.\n"
 
 #. type: Title ##
-#: ../src/help/en/reference/rules.md:84
+#: ../src/help/en/reference/rules.md:86
 #, no-wrap
 msgid "Lane lists"
 msgstr "Listes de cibles"
 
 #. type: Plain text
-#: ../src/help/en/reference/rules.md:87
+#: ../src/help/en/reference/rules.md:89
 msgid ""
 "Lanes are written as a list of numbers and ranges: `1, 5, 7-10`. Standblatt "
 "prints them compactly, turning runs of three or more into ranges (`1-3, 5, "
@@ -7399,13 +7423,13 @@ msgstr ""
 "trois ou plus en plages (`1-3, 5, 7, 8`)."
 
 #. type: Title ##
-#: ../src/help/en/reference/rules.md:88
+#: ../src/help/en/reference/rules.md:90
 #, no-wrap
 msgid "Money and numbers"
 msgstr "Montants et nombres"
 
 #. type: Plain text
-#: ../src/help/en/reference/rules.md:90
+#: ../src/help/en/reference/rules.md:92
 msgid ""
 "Amounts are shown as `CHF 1'234.50`, dates as `dd.mm.yyyy`. On wreath cards "
 "the value can be printed in words in the event's language, e.g. "
@@ -10030,7 +10054,8 @@ msgid ""
 "of every age category, for example ranks 1–3 in every category with at least "
 "10 participants, counting only shooters whose club has at least 4 "
 "participants in the programmes with special prizes. Skipped shooters make "
-"room for the next one. The exact rule is in [Competition rules](../reference/"
+"room for the next one. **Prize money per rank** (e.g. 20 / 10 / 5) adds the "
+"amounts to the report. The exact rule is in [Competition rules](../reference/"
 "rules.md#special-prizes); the winners are in the report *Special prizes* "
 "under [Statistics](statistics-reports.md)."
 msgstr ""
@@ -10038,10 +10063,11 @@ msgstr ""
 "meilleurs rangs de chaque catégorie d’âge, par exemple les rangs 1 à 3 dans "
 "chaque catégorie d’au moins 10 participants, en ne comptant que les tireurs "
 "dont la société a au moins 4 participants dans les programmes avec prix "
-"spéciaux. Les tireurs sautés laissent la place au suivant. La règle exacte "
-"figure dans les [règles de concours](../reference/rules.md#special-prizes) ; "
-"les gagnants sont dans le rapport *Prix spéciaux* sous [Statistiques]"
-"(statistics-reports.md)."
+"spéciaux. Les tireurs sautés laissent la place au suivant. **Prix en espèces "
+"par rang** (p. ex. 20 / 10 / 5) ajoute les montants au rapport. La règle "
+"exacte figure dans les [règles de concours](../reference/rules.md#special-"
+"prizes) ; les gagnants sont dans le rapport *Prix spéciaux* sous "
+"[Statistiques](statistics-reports.md)."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/programmes.md:66

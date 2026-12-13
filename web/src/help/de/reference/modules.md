@@ -57,7 +57,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Multiplikator | – | – | – | ein Programm einen Multiplikator hat |
 | Auszeichnungen | – | – | *Wert der Auszeichnung auf Kranzkarten drucken* (bei einem neuen Anlass an), *Vorlage der Kranzkarten* | ein Programm Auszeichnungsstufen hat |
 | Sonderpreise | Auszeichnungen | – | – | ein Programm Sonderpreise vergibt |
-| Vereinskonkurrenz | – | – | *Von der Vereinskonkurrenz ausgeschlossener Verein* | – |
+| Vereinskonkurrenz | – | – | *Von der Vereinskonkurrenz ausgeschlossener Verein*, *Preisgeld pro Rang* | – |
 | Wertungen | – | – | – | der Anlass eine Wertung hat |
 | Kiosk-Anzeigen | – | – | *Scheibenstatus auf den Ranglisten zeigen* (mit Scheibenzuteilung) | der Anlass einen Kiosk-Link hat |
 | Helferlinks | – | – | – | der Anlass einen Helferlink hat |

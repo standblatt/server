@@ -2149,6 +2149,11 @@ msgstr "Inserisci almeno una serie."
 msgid "Enter results"
 msgstr "Registra risultati"
 
+#: src/lib/modules/club_competition/Settings.svelte
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "Enter the amounts as numbers, e.g. 20 / 10 / 5."
+msgstr "Inserisci gli importi come numeri, p. es. 20 / 10 / 5."
+
 #: src/routes/connect/+page.svelte
 msgid "Enter the code the Standblatt app shows on the computer next to the printers."
 msgstr "Inserisci il codice che l’app Standblatt mostra sul computer vicino alle stampanti."
@@ -2414,6 +2419,14 @@ msgstr "Da"
 #: src/lib/forms/CertificatesButton.svelte
 msgid "From rank"
 msgstr "Dal rango"
+
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "From rank 1 on, e.g. 20 / 10 / 5; empty for none."
+msgstr "Dal rango 1, p. es. 20 / 10 / 5; vuoto per nessuno."
+
+#: src/lib/modules/club_competition/Settings.svelte
+msgid "From rank 1 on, e.g. 40 / 30 / 20; empty for none."
+msgstr "Dal rango 1, p. es. 40 / 30 / 20; vuoto per nessuno."
 
 #: src/routes/kiosk/[token]/+page.svelte
 msgid "Fullscreen"
@@ -4105,6 +4118,15 @@ msgstr "Stampa l’elemento più volte, spostato di dx/dy; # in un segnaposto co
 #: src/lib/modules/awards/StatisticsSection.svelte
 msgid "Prize in kind"
 msgstr "Premio in natura"
+
+#: src/lib/modules/club_competition/StatisticsSection.svelte
+msgid "Prize money"
+msgstr "Premio in denaro"
+
+#: src/lib/modules/club_competition/Settings.svelte
+#: src/lib/modules/special_prizes/ProgrammeSection.svelte
+msgid "Prize money per rank"
+msgstr "Premio in denaro per rango"
 
 #: src/routes/my/settings/+page.svelte
 msgid "Profile"
