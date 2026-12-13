@@ -3144,8 +3144,8 @@ msgid "Merge into…"
 msgstr "Fusionner avec…"
 
 #: src/lib/modules/special_prizes/ProgrammeSection.svelte
-msgid "Minimum participants of the club in this programme"
-msgstr "Participants minimum de la société dans ce programme"
+msgid "Minimum participants of the club in all programmes with special prizes"
+msgstr "Participants minimum de la société dans tous les programmes avec prix spéciaux"
 
 #: src/lib/modules/special_prizes/ProgrammeSection.svelte
 msgid "Minimum participants per category"
@@ -5426,8 +5426,8 @@ msgid "The best ranks of every age category get a special prize."
 msgstr "Les meilleurs rangs de chaque catégorie d'âge reçoivent un prix spécial."
 
 #: src/lib/modules/special_prizes/ProgrammeSection.svelte
-msgid "The best ranks of every age category get a special prize. Shooters whose club has too few participants in this programme are skipped. Can be changed while shooters are registered."
-msgstr "Les meilleurs rangs de chaque catégorie d’âge reçoivent un prix spécial. Les tireurs dont la société compte trop peu de participants dans ce programme sont sautés. Modifiable même après des inscriptions."
+msgid "The best ranks of every age category get a special prize. Shooters whose club has too few participants in the programmes with special prizes are skipped. Can be changed while shooters are registered."
+msgstr "Les meilleurs rangs de chaque catégorie d’âge reçoivent un prix spécial. Les tireurs dont la société compte trop peu de participants dans les programmes avec prix spéciaux sont sautés. Modifiable même après des inscriptions."
 
 #. placeholder {0}: group.shots
 #. placeholder {1}: [horizontal, vertical].filter(Boolean).join(', ')

@@ -110,8 +110,10 @@ catégorie d’âge. Trois nombres les définissent :
 
 - **Rangs par catégorie**, p. ex. 3 ;
 - **participants minimum par catégorie** dans ce programme, p. ex. 10 ;
-- **participants minimum de la société du tireur** dans le même programme,
-  p. ex. 4.
+- **Participants minimum de la société du tireur** dans tous les programmes
+  de la manifestation avec prix spéciaux, chaque tireur compté une fois,
+  p. ex. 4 : une société avec deux tireurs dans l’un de ces programmes et
+  deux autres dans un autre en a quatre.
 
 Par catégorie d’âge comptant assez de participants, les premiers tireurs
 dans l’ordre du classement dont la société a assez de participants gagnent ;

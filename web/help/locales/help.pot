@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-13 22:12+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-13 23:11+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -4477,7 +4477,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/reference/rules.md:78
 #, markdown-text
-msgid "**minimum participants of the shooter's club** in the same programme, e.g. 4."
+msgid "**minimum participants of the shooter's club** in all programmes of the event with special prizes, each shooter counted once, e.g. 4: a club with two shooters in one of these programmes and two others in another has four."
 msgstr ""
 
 #. type: Plain text
@@ -6057,7 +6057,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/programmes.md:64
 #, markdown-text
-msgid "The section **Special prizes** on the programme page awards the best ranks of every age category, for example ranks 1–3 in every category with at least 10 participants, counting only shooters whose club has at least 4 participants in this programme. Skipped shooters make room for the next one. The exact rule is in [Competition rules](../reference/rules.md#special-prizes); the winners are in the report *Special prizes* under [Statistics](statistics-reports.md)."
+msgid "The section **Special prizes** on the programme page awards the best ranks of every age category, for example ranks 1–3 in every category with at least 10 participants, counting only shooters whose club has at least 4 participants in the programmes with special prizes. Skipped shooters make room for the next one. The exact rule is in [Competition rules](../reference/rules.md#special-prizes); the winners are in the report *Special prizes* under [Statistics](statistics-reports.md)."
 msgstr ""
 
 #. type: Plain text

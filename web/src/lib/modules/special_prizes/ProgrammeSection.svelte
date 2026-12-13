@@ -42,11 +42,11 @@
 </script>
 
 {#if programme}
-	<Section title={$t`Special prizes`} hint={$t`The best ranks of every age category get a special prize. Shooters whose club has too few participants in this programme are skipped. Can be changed while shooters are registered.`}>
+	<Section title={$t`Special prizes`} hint={$t`The best ranks of every age category get a special prize. Shooters whose club has too few participants in the programmes with special prizes are skipped. Can be changed while shooters are registered.`}>
 		<form class="grid items-end gap-4 sm:grid-cols-3" onsubmit={save} aria-label={$t`Special prizes`}>
 			<FormField label={$t`Ranks per category`} hint={$t`0 turns special prizes off.`}><Input type="number" min="0" max="10" bind:value={ranks} required /></FormField>
 			<FormField label={$t`Minimum participants per category`}><Input type="number" min="0" bind:value={minCategory} required /></FormField>
-			<FormField label={$t`Minimum participants of the club in this programme`}><Input type="number" min="0" bind:value={minClub} required /></FormField>
+			<FormField label={$t`Minimum participants of the club in all programmes with special prizes`}><Input type="number" min="0" bind:value={minClub} required /></FormField>
 			<FormError message={error} class="sm:col-span-2" />
 			<Button type="submit" variant="outline" class="sm:col-start-3">{$t`Save special prizes`}</Button>
 		</form>

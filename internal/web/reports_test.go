@@ -161,4 +161,30 @@ func TestReports(t *testing.T) {
 	expect(t, "outsider statistics", code, 404, b)
 	code, b = e.do(outsider, "GET", fmt.Sprintf("/api/tenants/%d/events/%d/reports/financial", other, ev), nil)
 	expect(t, "outsider report via own tenant", code, 404, b)
+
+	// The club minimum counts the club's shooters with results in all programmes with special prizes.
+	side, _ := e.st.CreateProgramme(ctx, tid, ev, domain.ProgrammeDefinition{Name: "Side", Series: []domain.Series{{Shots: 10, MaxPoints: 100}},
+		Prices: []domain.Price{{AgeCategory: domain.Elite, Price: 0}}, Awards: []domain.AwardTier{}})
+	for _, p := range []int64{main, side} {
+		e.st.SetSpecialPrizes(ctx, tid, p, domain.SpecialPrizeRules{Ranks: 1, MinCategory: 1, MinClub: 3})
+	}
+	shoot("Guest", "1990-01-01", small.ID, 99, 99, 99)
+	winner := "\nElite;1;1;Test Guest;1990;Small;297\n"
+	if _, _, body := get(base + "/reports/special_prizes?format=csv"); strings.Contains(body, winner) || !strings.Contains(body, "Test Home0") {
+		t.Fatalf("Small has 2 shooters with results, the guest is skipped:\n%s", body)
+	}
+	sh, _ := e.st.CreateShooter(ctx, tid, store.ShooterInput{Firstname: "Side", Lastname: "Test", Birthday: "1990-01-01"}, []int64{small.ID})
+	id, err := e.st.CreateRegistration(ctx, tid, store.NewRegistration{EventID: ev, ShooterID: sh, ClubID: &small.ID, AgeCategory: domain.Elite,
+		Programmes: []domain.ProgrammeChoice{{ProgrammeID: side}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	reg, _ := e.st.GetRegistration(ctx, tid, id)
+	entry, _ := e.st.GetEntry(ctx, tid, reg.Entries[0].ID)
+	if _, err := e.st.SaveResults(ctx, tid, entry, []domain.SeriesResult{{Points: 80}}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, body := get(base + "/reports/special_prizes?format=csv"); !strings.Contains(body, winner) {
+		t.Fatalf("Small has 3 shooters over both programmes, the guest wins:\n%s", body)
+	}
 }

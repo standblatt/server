@@ -109,8 +109,10 @@ categoria d’età. Tre numeri li definiscono:
 
 - **Ranghi per categoria**, p. es. 3;
 - **partecipanti minimi per categoria** in questo programma, p. es. 10;
-- **partecipanti minimi della società del tiratore** nello stesso programma,
-  p. es. 4.
+- **Partecipanti minimi della società del tiratore** in tutti i programmi
+  della manifestazione con premi speciali, ogni tiratore contato una volta,
+  p. es. 4: una società con due tiratori in uno di questi programmi e altri
+  due in un altro ne ha quattro.
 
 Per ogni categoria d’età con abbastanza partecipanti vincono i primi
 tiratori in ordine di classifica la cui società ha abbastanza partecipanti;

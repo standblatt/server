@@ -1,12 +1,12 @@
 package domain
 
 // SpecialPrizeRules award the best ranks of every age category of a programme with a special prize. A category
-// needs MinCategory participants in the programme and a shooter's club MinClub participants in the same
-// programme; ineligible shooters are skipped and the next one moves up.
+// needs MinCategory participants in the programme and a shooter's club MinClub participants in the event's
+// programmes with special prizes; ineligible shooters are skipped and the next one moves up.
 type SpecialPrizeRules struct {
 	Ranks       int `json:"ranks" minimum:"0" maximum:"10" doc:"Ranks per age category with a special prize; 0 turns special prizes off"`
 	MinCategory int `json:"minCategory" minimum:"0" doc:"Participants an age category needs in the programme"`
-	MinClub     int `json:"minClub" minimum:"0" doc:"Participants a shooter's club needs in the same programme"`
+	MinClub     int `json:"minClub" minimum:"0" doc:"Participants a shooter's club needs in the event's programmes with special prizes, each shooter counted once"`
 }
 
 // PrizeCandidate is a ranked result of a programme; Club is empty for a shooter without club.
@@ -23,15 +23,12 @@ type CategoryPrizes struct {
 	Skipped      []int
 }
 
-// SpecialPrizes picks the prize winners from candidates given in ranking order (see Rank). Categories appear in
-// AgeCategories order; a category below MinCategory has neither winners nor skipped shooters.
-func SpecialPrizes(candidates []PrizeCandidate, r SpecialPrizeRules) []CategoryPrizes {
-	clubs := map[string]int{}
+// SpecialPrizes picks the prize winners from candidates given in ranking order (see Rank); clubs holds the
+// participants per club name that MinClub is checked against. Categories appear in AgeCategories order; a category
+// below MinCategory has neither winners nor skipped shooters.
+func SpecialPrizes(candidates []PrizeCandidate, clubs map[string]int, r SpecialPrizeRules) []CategoryPrizes {
 	categories := map[AgeCategory][]int{}
 	for i, c := range candidates {
-		if c.Club != "" {
-			clubs[c.Club]++
-		}
 		categories[c.Category] = append(categories[c.Category], i)
 	}
 	var out []CategoryPrizes

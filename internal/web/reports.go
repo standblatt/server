@@ -93,6 +93,26 @@ type eventData struct {
 	bookings   []store.BookingRequest
 }
 
+// prizeClubs counts the shooters per club name with results in the programmes with special prizes, each shooter
+// once, as the club minimum of special prizes requires.
+func (d eventData) prizeClubs() map[string]int {
+	seen := map[string]map[int64]bool{}
+	for _, f := range d.facts {
+		if f.ClubName == "" || f.EntryStatus != "completed" || d.programmes[f.ProgrammeID].SpecialPrizes.Ranks == 0 {
+			continue
+		}
+		if seen[f.ClubName] == nil {
+			seen[f.ClubName] = map[int64]bool{}
+		}
+		seen[f.ClubName][f.ShooterID] = true
+	}
+	clubs := map[string]int{}
+	for name, shooters := range seen {
+		clubs[name] = len(shooters)
+	}
+	return clubs
+}
+
 // loadEventData loads the event, its programmes and its entry facts for statistics and reports.
 func (s *Server) loadEventData(ctx context.Context, tenantID, eventID int64) (eventData, error) {
 	var d eventData
@@ -445,22 +465,19 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 		r.Sections = []docs.Section{sec}
 	case ReportSpecialPrizes:
 		r.Title = i18n.T(l, "Special prizes")
+		clubs := d.prizeClubs()
 		for _, pr := range d.rankings {
 			rules := d.programmes[pr.ProgrammeID].SpecialPrizes
 			if rules.Ranks == 0 {
 				continue
 			}
 			candidates := make([]domain.PrizeCandidate, len(pr.Lines))
-			clubs := map[string]int{}
 			for i, line := range pr.Lines {
 				candidates[i] = domain.PrizeCandidate{Category: line.Category, Club: line.Club}
-				if line.Club != "" {
-					clubs[line.Club]++
-				}
 			}
 			won := docs.Section{
 				Heading: pr.Title,
-				Note:    i18n.Tf(l, "Ranks 1–%d per category with at least %d participants, club with at least %d in this programme", rules.Ranks, rules.MinCategory, rules.MinClub),
+				Note:    i18n.Tf(l, "Ranks 1–%d per category with at least %d participants, club with at least %d in the programmes with special prizes", rules.Ranks, rules.MinCategory, rules.MinClub),
 				Columns: []docs.Column{col(i18n.T(l, "Category"), 2, "L"), col(i18n.T(l, "Prize"), 1, "C"), col(i18n.T(l, "Rank"), 1, "C"),
 					col(i18n.T(l, "Name"), 3, "L"), col(i18n.T(l, "Year"), 1, "C"), col(i18n.T(l, "Club"), 4, "L"), col(i18n.T(l, "Total"), 1.2, "R")},
 			}
@@ -469,7 +486,7 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 				Columns: []docs.Column{col(i18n.T(l, "Category"), 2, "L"), col(i18n.T(l, "Rank"), 1, "C"), col(i18n.T(l, "Name"), 3, "L"),
 					col(i18n.T(l, "Club"), 4, "L"), col(i18n.T(l, "Reason"), 4, "L")},
 			}
-			for _, cp := range domain.SpecialPrizes(candidates, rules) {
+			for _, cp := range domain.SpecialPrizes(candidates, clubs, rules) {
 				cat := categoryLabel(l, cp.Category)
 				if cp.Participants < rules.MinCategory {
 					none.Rows = append(none.Rows, []string{cat, "", "", "", i18n.Tf(l, "Participants in the category: %d", cp.Participants)})

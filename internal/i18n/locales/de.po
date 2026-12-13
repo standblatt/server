@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 21:07+0100\n"
+"POT-Creation-Date: 2026-12-14 00:08+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1516,8 +1516,8 @@ msgstr "Rangliste %s"
 
 #: internal/web/reports.go
 #, go-format
-msgid "Ranks 1–%d per category with at least %d participants, club with at least %d in this programme"
-msgstr "Ränge 1–%d pro Kategorie mit mindestens %d Teilnehmern, Verein mit mindestens %d in diesem Programm"
+msgid "Ranks 1–%d per category with at least %d participants, club with at least %d in the programmes with special prizes"
+msgstr "Ränge 1–%d pro Kategorie mit mindestens %d Teilnehmern, Verein mit mindestens %d in den Programmen mit Sonderpreisen"
 
 #: internal/web/reports.go
 msgid "Reason"
@@ -2152,6 +2152,10 @@ msgstr "Dieser Code wurde schon benutzt; warte auf den nächsten."
 #: internal/web/totp.go
 msgid "Wrong code."
 msgstr "Falscher Code."
+
+#, go-format
+#~ msgid "Ranks 1–%d per category with at least %d participants, club with at least %d in this programme"
+#~ msgstr "Ränge 1–%d pro Kategorie mit mindestens %d Teilnehmern, Verein mit mindestens %d in diesem Programm"
 
 #~ msgid "Programmes with several attempts cannot be combined"
 #~ msgstr "Programme mit mehreren Durchgängen können nicht kombiniert werden"

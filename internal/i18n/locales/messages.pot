@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 21:07+0100\n"
+"POT-Creation-Date: 2026-12-14 00:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1516,7 +1516,7 @@ msgstr ""
 
 #: internal/web/reports.go
 #, go-format
-msgid "Ranks 1–%d per category with at least %d participants, club with at least %d in this programme"
+msgid "Ranks 1–%d per category with at least %d participants, club with at least %d in the programmes with special prizes"
 msgstr ""
 
 #: internal/web/reports.go

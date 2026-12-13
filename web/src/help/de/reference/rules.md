@@ -112,8 +112,10 @@ vergeben. Drei Zahlen legen sie fest:
 
 - **Ränge pro Kategorie**, z. B. 3;
 - **Mindestteilnehmer pro Kategorie** in diesem Programm, z. B. 10;
-- **Mindestteilnehmer des Vereins des Schützen** im selben Programm,
-  z. B. 4.
+- **Mindestteilnehmer des Vereins des Schützen** in allen Programmen des
+  Anlasses mit Sonderpreisen, jeder Schütze einmal gezählt, z. B. 4: Ein
+  Verein mit zwei Schützen in einem dieser Programme und zwei anderen in
+  einem weiteren hat vier.
 
 Pro Alterskategorie mit genügend Teilnehmern gewinnen die ersten Schützen in
 Ranglistenreihenfolge, deren Verein genügend Teilnehmer hat; Schützen, deren

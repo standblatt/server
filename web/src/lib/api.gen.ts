@@ -4120,7 +4120,7 @@ export interface components {
             minCategory: number;
             /**
              * Format: int64
-             * @description Participants a shooter's club needs in the same programme
+             * @description Participants a shooter's club needs in the event's programmes with special prizes, each shooter counted once
              */
             minClub: number;
             /**

@@ -74,7 +74,7 @@ A programme can award special prizes to the best ranks of every age category. Th
 
 - **Ranks per category**, e.g. 3;
 - **minimum participants per category** in this programme, e.g. 10;
-- **minimum participants of the shooter's club** in the same programme, e.g. 4.
+- **minimum participants of the shooter's club** in all programmes of the event with special prizes, each shooter counted once, e.g. 4: a club with two shooters in one of these programmes and two others in another has four.
 
 Per age category with enough participants, the first shooters in ranking order whose club has enough participants win; shooters whose club has too few are skipped and the next one moves up. Shooters without a club are not eligible unless the club minimum is 0. The report lists both the winners and the skipped shooters with the reason.
 

@@ -137,10 +137,11 @@ classements généraux, rapports et modèles d’impression.
 La section **Prix spéciaux** de la page du programme récompense les
 meilleurs rangs de chaque catégorie d’âge, par exemple les rangs 1 à 3 dans
 chaque catégorie d’au moins 10 participants, en ne comptant que les tireurs
-dont la société a au moins 4 participants dans ce programme. Les tireurs
-sautés laissent la place au suivant. La règle exacte figure dans les [règles
-de concours](../reference/rules.md#special-prizes) ; les gagnants sont dans
-le rapport *Prix spéciaux* sous [Statistiques](statistics-reports.md).
+dont la société a au moins 4 participants dans les programmes avec prix
+spéciaux. Les tireurs sautés laissent la place au suivant. La règle exacte
+figure dans les [règles de concours](../reference/rules.md#special-prizes) ;
+les gagnants sont dans le rapport *Prix spéciaux* sous
+[Statistiques](statistics-reports.md).
 
 ![Prix spéciaux d’un programme](../images/screenshots/special-prizes.png){
 .screenshot }
