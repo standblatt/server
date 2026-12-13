@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Copying an event or saving it as a template no longer lists modules twice; migration 0046 cleans up open events and templates (by @HB9HIL)
+
 ## [0.29.3] - 2026-12-13
 
 ### Fixed

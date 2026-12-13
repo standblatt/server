@@ -3,6 +3,7 @@ package store_test
 import (
 	"context"
 	"errors"
+	"slices"
 	"testing"
 
 	"github.com/standblatt/server/internal/domain"
@@ -140,6 +141,13 @@ func TestClassificationsCopyAndCleanup(t *testing.T) {
 	copied, err := st.CopyEvent(ctx, tid, ev, "Next year", "2027-06-01", false)
 	if err != nil {
 		t.Fatal(err)
+	}
+	var modules []string
+	if err := st.Pool().QueryRow(ctx, `SELECT modules FROM events WHERE id = $1`, copied).Scan(&modules); err != nil {
+		t.Fatal(err)
+	}
+	if len(slices.Compact(slices.Sorted(slices.Values(modules)))) != len(modules) {
+		t.Fatalf("copied modules have duplicates: %v", modules)
 	}
 	list, err := st.ListClassifications(ctx, tid, copied)
 	if err != nil || len(list) != 1 || len(list[0].Parts) != 2 || list[0].Parts[0].ProgrammeID == keep || list[0].Parts[1].Count != 2 {

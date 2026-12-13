@@ -416,7 +416,8 @@ func (s *Store) CopyEvent(ctx context.Context, tenantID, fromEventID int64, name
 		}
 		sched = domain.NormalizeSchedule(sched.Shift(shift), startsOn)
 		if err := tx.QueryRow(ctx, `INSERT INTO events (tenant_id, name, starts_on, days, schedule, organizer, timezone, locale, settings, modules, template, booking)
-			SELECT tenant_id, $3, $4, $5::date[], $6, organizer, timezone, locale, settings, modules || `+eventUsed+`, $7,
+			SELECT tenant_id, $3, $4, $5::date[], $6, organizer, timezone, locale, settings,
+				ARRAY(SELECT m FROM unnest(modules || `+eventUsed+`) WITH ORDINALITY AS u(m, i) GROUP BY m ORDER BY min(i)), $7,
 				booking - 'deadline' - 'opens' - 'days' || coalesce((SELECT jsonb_build_object('days', jsonb_object_agg((k::date + ($4::date - starts_on))::text, v))
 					FROM jsonb_each(CASE WHEN jsonb_typeof(booking->'days') = 'object' THEN booking->'days' ELSE '{}' END) AS x(k, v)
 					HAVING count(*) > 0), '{}')
