@@ -23,7 +23,7 @@ pas. Dans un élément répété, `#` compte 1, 2, 3, … : `{{s1.shot#}}` impri
 | `{{club}}` | Société | SG Hilltown |
 | `{{club.ssv}}` | Numéro FST | 1.23.4.56 |
 | `{{event.name}}` | Manifestation | Programme annuel 2027 |
-| `{{event.date}}` | Date (jour principal) | 12.05.2027 |
+| `{{event.date}}` | Date : le jour où le tireur s’est inscrit ; sur les diplômes d’un classement, le jour de l’impression | 12.05.2027 |
 | `{{event.organizer}}` | Organisateur | SG Hilltown |
 | `{{today}}` | Aujourd’hui, dans le fuseau horaire de la manifestation | 12.05.2027 |
 

@@ -23,7 +23,7 @@ elemento ripetuto, `#` conta 1, 2, 3, …: `{{s1.shot#}}` stampa
 | `{{club}}` | Società | SG Hilltown |
 | `{{club.ssv}}` | Numero FST | 1.23.4.56 |
 | `{{event.name}}` | Manifestazione | Programma annuale 2027 |
-| `{{event.date}}` | Data (giorno principale) | 12.05.2027 |
+| `{{event.date}}` | Data: il giorno in cui il tiratore si è iscritto; sugli attestati di una classificazione il giorno della stampa | 12.05.2027 |
 | `{{event.organizer}}` | Organizzatore | SG Hilltown |
 | `{{today}}` | Oggi, nel fuso orario della manifestazione | 12.05.2027 |
 

@@ -18,7 +18,7 @@ A [print form](../user-guide/print-forms.md) prints the value of a placeholder s
 | `{{club}}` | Club | SG Hilltown |
 | `{{club.ssv}}` | SSV number | 1.23.4.56 |
 | `{{event.name}}` | Event | Annual programme 2027 |
-| `{{event.date}}` | Date (main day) | 12.05.2027 |
+| `{{event.date}}` | Date: the day the shooter registered; on certificates of a classification the day they are printed | 12.05.2027 |
 | `{{event.organizer}}` | Organizer | SG Hilltown |
 | `{{today}}` | Today, in the event's time zone | 12.05.2027 |
 

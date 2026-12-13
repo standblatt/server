@@ -85,6 +85,18 @@ func docEvent(ev store.Event) docs.Event {
 	return docs.Event{Name: ev.Name, Date: swissDateSpan(ev.Days), Organizer: ev.Organizer, Lang: i18n.Get(ev.Locale)}
 }
 
+// regEvent returns the event header of a registration's documents, dated with the day the shooter registered.
+func regEvent(ev store.Event, reg store.Registration) docs.Event {
+	d := docEvent(ev)
+	d.Date = shootingDay(ev, reg)
+	return d
+}
+
+// shootingDay is the day a registration was made in the event's time zone, as DD.MM.YYYY.
+func shootingDay(ev store.Event, reg store.Registration) string {
+	return reg.RegisteredAt.In(eventLoc(ev.Timezone)).Format("02.01.2006")
+}
+
 // docPerson returns the shooter block of documents for a registration.
 func docPerson(l i18n.Lang, r store.Registration) docs.Person {
 	return docs.Person{
@@ -163,7 +175,7 @@ func (s *Server) renderRegistrationDoc(ctx context.Context, tenantID, registrati
 	name := reg.Shooter.Lastname + " " + reg.Shooter.Firstname
 	switch document {
 	case store.DocLaneSheet:
-		sheet := docs.LaneSheet{Event: docEvent(ev), Person: person, RegistrationID: reg.ID, Lane: reg.Lane}
+		sheet := docs.LaneSheet{Event: regEvent(ev, reg), Person: person, RegistrationID: reg.ID, Lane: reg.Lane}
 		if reg.RangeID != nil && len(ev.Ranges) > 1 {
 			for _, r := range ev.Ranges {
 				if r.ID == *reg.RangeID {
@@ -199,7 +211,7 @@ func (s *Server) renderRegistrationDoc(ctx context.Context, tenantID, registrati
 		if err != nil {
 			return out, err
 		}
-		rs := docs.ResultSheet{Event: docEvent(ev), Person: person}
+		rs := docs.ResultSheet{Event: regEvent(ev, reg), Person: person}
 		for _, er := range sheet.Entries {
 			if er.Status != "completed" {
 				return out, conflict("Not all programmes have results yet")

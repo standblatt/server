@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/store"
@@ -64,6 +65,15 @@ func TestEventForms(t *testing.T) {
 	expect(t, "built-in control strip", code, 200, b)
 	if txt := pdfWords(t, b); txt != "" && !strings.Contains(txt, fmt.Sprintf("ID %d", reg.ID)) {
 		t.Fatalf("built-in control strip: %s", txt)
+	}
+	zurich, _ := time.LoadLocation("Europe/Zurich")
+	today := time.Now().In(zurich).Format("02.01.2006")
+	for _, doc := range []string{wreath, fmt.Sprintf("%s/registrations/%d/documents/lane_sheet", base, reg.ID)} {
+		code, b = e.do(c, "GET", doc, nil)
+		expect(t, doc, code, 200, b)
+		if txt := pdfWords(t, b); txt != "" && (!strings.Contains(txt, today) || strings.Contains(txt, "20.11.2026")) {
+			t.Fatalf("%s is not dated with the day of the registration %s: %s", doc, today, txt)
+		}
 	}
 
 	form := func(name, source, text string) int64 {

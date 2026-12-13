@@ -8,6 +8,11 @@ stand è online; altrimenti si apre il PDF (vedi
 
 ## Documenti {#documents}
 
+I documenti di un tiratore riportano il giorno in cui si è iscritto, non i
+giorni della manifestazione: un foglio di stand stampato in un giorno di
+tiro anticipato mostra quel giorno, come pure la carta corona stampata
+settimane dopo.
+
 | Documento | Formato | Contenuto | Stampato da | Impostazione della stampante | Modulo |
 |---|---|---|---|---|---|
 | Foglio di stand | A5 | manifestazione, tiratore, [codice d’iscrizione](codes.md) QR, stand (manifestazioni su più stand), bersaglio, programmi con colpi e [codici a barre](codes.md) | *Stampa foglio di stand* all’iscrizione; l’iscrizione | *Foglio di stand (A5)* | Foglio di stand |

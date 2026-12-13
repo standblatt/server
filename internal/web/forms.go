@@ -35,15 +35,16 @@ type LayoutField struct {
 
 const maxBackgroundBytes = 4 << 20
 
-// baseValues are the placeholder values every data source shares: the shooter, the club, the event and today.
-func baseValues(ev store.Event, sh store.Shooter, club store.Club, p docs.Person) map[string]string {
+// baseValues are the placeholder values every data source shares: the shooter, the club, the event, the day the
+// shooter shot (event.date) and today.
+func baseValues(ev store.Event, sh store.Shooter, club store.Club, p docs.Person, day string) map[string]string {
 	loc := eventLoc(ev.Timezone)
 	return map[string]string{
 		"shooter.firstname": p.Firstname, "shooter.lastname": p.Lastname, "shooter.name": p.Lastname + " " + p.Firstname,
 		"shooter.license": p.License, "shooter.birthday": p.Birthday, "shooter.birthyear": p.BirthYear,
 		"shooter.postalcode": sh.Postalcode, "shooter.city": sh.City,
 		"club": p.Club, "club.ssv": club.SSVNumber,
-		"event.name": ev.Name, "event.date": swissDate(ev.StartsOn), "event.organizer": ev.Organizer,
+		"event.name": ev.Name, "event.date": day, "event.organizer": ev.Organizer,
 		"category": p.Category, "today": time.Now().In(loc).Format("02.01.2006"),
 	}
 }
@@ -52,7 +53,7 @@ func baseValues(ev store.Event, sh store.Shooter, club store.Club, p docs.Person
 // form with the registration as data source.
 func registrationValues(l i18n.Lang, ev store.Event, sh store.Shooter, club store.Club, reg store.Registration, programmes []store.Programme) map[string]string {
 	p := docPerson(l, reg)
-	v := baseValues(ev, sh, club, p)
+	v := baseValues(ev, sh, club, p, shootingDay(ev, reg))
 	v["category.short"] = p.CategoryShort
 	v["registration"] = strconv.FormatInt(reg.ID, 10)
 	v["registration.code"] = docs.Code(reg.ID, reg.Shooter.LicenseNumber)
@@ -77,7 +78,7 @@ func registrationValues(l i18n.Lang, ev store.Event, sh store.Shooter, club stor
 
 // formValues are the placeholder values of an entry of a registration, as printed onto its form or wreath card.
 func formValues(l i18n.Lang, ev store.Event, sh store.Shooter, club store.Club, reg store.Registration, er EntryResult) map[string]string {
-	v := baseValues(ev, sh, club, docPerson(l, reg))
+	v := baseValues(ev, sh, club, docPerson(l, reg), shootingDay(ev, reg))
 	v["programme"] = er.Title
 	v["registration"] = strconv.FormatInt(reg.ID, 10)
 	if reg.Lane != nil {

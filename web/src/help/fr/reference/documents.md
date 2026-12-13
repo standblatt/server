@@ -8,6 +8,11 @@ d’impression du stand est en ligne ; sinon, le PDF s’ouvre (voir
 
 ## Documents {#documents}
 
+Les documents d’un tireur portent le jour où il s’est inscrit, pas les jours
+de la manifestation : une feuille de stand imprimée un jour de tir anticipé
+montre ce jour, tout comme la carte-couronne imprimée des semaines plus
+tard.
+
 | Document | Format | Contenu | Imprimé depuis | Réglage d’impression | Module |
 |---|---|---|---|---|---|
 | Feuille de stand | A5 | manifestation, tireur, QR du [code d’inscription](codes.md), stand (manifestations sur plusieurs stands), cible, programmes avec coups et [codes-barres](codes.md) | *Imprimer la feuille de stand* à l’inscription ; l’inscription | *Feuille de stand (A5)* | Feuille de stand |

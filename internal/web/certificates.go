@@ -135,7 +135,7 @@ func (s *Server) renderCertificates(ctx context.Context, tenantID, eventID int64
 					}
 					p := docs.Person{Lastname: line.Lastname, Firstname: line.Firstname, Birthday: swissDate(sh.Birthday), BirthYear: line.BirthYear,
 						License: sh.LicenseNumber, Club: line.Club, Category: categoryLabel(lang, line.Category), CategoryShort: categoryShort[line.Category]}
-					add(baseValues(ev, sh, clubByName[line.Club], p), line.Rank, line.Total, cr.Name, cl.Name)
+					add(baseValues(ev, sh, clubByName[line.Club], p, eventNow(ev).Format("02.01.2006")), line.Rank, line.Total, cr.Name, cl.Name)
 				}
 			}
 		}

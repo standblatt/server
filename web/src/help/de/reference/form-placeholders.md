@@ -23,7 +23,7 @@ druckt `{{s1.shot1}}`, `{{s1.shot2}}`, ….
 | `{{club}}` | Verein | SG Hilltown |
 | `{{club.ssv}}` | SSV-Nummer | 1.23.4.56 |
 | `{{event.name}}` | Anlass | Jahresprogramm 2027 |
-| `{{event.date}}` | Datum (Haupttag) | 12.05.2027 |
+| `{{event.date}}` | Datum: der Tag, an dem sich der Schütze angemeldet hat; auf Urkunden einer Klassierung der Tag des Drucks | 12.05.2027 |
 | `{{event.organizer}}` | Organisator | SG Hilltown |
 | `{{today}}` | Heute, in der Zeitzone des Anlasses | 12.05.2027 |
 

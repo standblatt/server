@@ -8,6 +8,11 @@ Druck-Agent des Schiessstands online ist; sonst öffnet sich das PDF (siehe
 
 ## Dokumente {#documents}
 
+Die Dokumente eines Schützen tragen den Tag, an dem er sich angemeldet hat,
+nicht die Tage des Anlasses: Ein Standblatt, das an einem Vorschiesstag
+gedruckt wird, zeigt diesen Tag, ebenso die Kranzkarte, die Wochen später
+gedruckt wird.
+
 | Dokument | Format | Inhalt | Gedruckt aus | Druckereinstellung | Modul |
 |---|---|---|---|---|---|
 | Standblatt | A5 | Anlass, Schütze, QR-[Anmeldecode](codes.md), Schiessstand (bei Anlässen auf mehreren Schiessständen), Scheibe, Programme mit Schüssen und [Barcodes](codes.md) | *Standblatt drucken* bei der Anmeldung; die Anmeldung | *Standblatt (A5)* | Standblatt |

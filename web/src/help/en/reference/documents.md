@@ -4,6 +4,8 @@ Every document is a PDF in the language of the event. A print goes to the printe
 
 ## Documents {#documents}
 
+A shooter's documents carry the day the shooter registered, not the event's days: a lane sheet printed on a pre-shooting day shows that day, and so does the wreath card printed weeks later.
+
 | Document | Format | Content | Printed from | Printer setting | Module |
 |---|---|---|---|---|---|
 | Lane sheet | A5 | event, shooter, QR [registration code](codes.md), range (events on several ranges), lane, programmes with shots and [barcodes](codes.md) | *Print lane sheet* at registration; the registration | *Lane sheet (A5)* | Lane sheet |

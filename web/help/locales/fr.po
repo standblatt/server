@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-13 21:43+0000\n"
+"POT-Creation-Date: 2026-12-13 22:12+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -5824,7 +5824,18 @@ msgid "Documents {#documents}"
 msgstr "Documents {#documents}"
 
 #. type: Plain text
-#: ../src/help/en/reference/documents.md:18
+#: ../src/help/en/reference/documents.md:8
+msgid ""
+"A shooter's documents carry the day the shooter registered, not the event's "
+"days: a lane sheet printed on a pre-shooting day shows that day, and so does "
+"the wreath card printed weeks later."
+msgstr ""
+"Les documents d’un tireur portent le jour où il s’est inscrit, pas les jours "
+"de la manifestation : une feuille de stand imprimée un jour de tir anticipé "
+"montre ce jour, tout comme la carte-couronne imprimée des semaines plus tard."
+
+#. type: Plain text
+#: ../src/help/en/reference/documents.md:20
 #, no-wrap
 msgid ""
 "| Document | Format | Content | Printed from | Printer setting | Module |\n"
@@ -5852,12 +5863,12 @@ msgstr ""
 "| Page de test | étiquette 90 × 29 mm | société, stand, imprimante, options, heure | **Page de test** sous **Stands de tir → Configurer les imprimantes** | l’imprimante de cette ligne | – |\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/documents.md:22
+#: ../src/help/en/reference/documents.md:24
 msgid "Without a range, documents open as PDF only."
 msgstr "Sans stand, les documents s’ouvrent seulement en PDF."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/documents.md:22
+#: ../src/help/en/reference/documents.md:24
 msgid ""
 "Helper links print only the lane sheet (ammunition desk) or print forms "
 "(scorer, results clerk), and only of their lanes."
@@ -5867,7 +5878,7 @@ msgstr ""
 "seulement pour leurs cibles."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/documents.md:22
+#: ../src/help/en/reference/documents.md:24
 msgid ""
 "A print job that the agent does not confirm within two minutes is retried, "
 "at most three times."
@@ -5876,13 +5887,13 @@ msgstr ""
 "relancée, au plus trois fois."
 
 #. type: Title ##
-#: ../src/help/en/reference/documents.md:23
+#: ../src/help/en/reference/documents.md:25
 #, no-wrap
 msgid "Reports {#reports}"
 msgstr "Rapports {#reports}"
 
 #. type: Plain text
-#: ../src/help/en/reference/documents.md:26
+#: ../src/help/en/reference/documents.md:28
 msgid ""
 "Under **Statistics** (permission *Statistics and reports*). Every report is "
 "available as **PDF** and **CSV** (UTF-8 with BOM, `;` separated, opens "
@@ -5893,7 +5904,7 @@ msgstr ""
 "directement dans Excel). Les textes suivent la langue de la manifestation."
 
 #. type: Plain text
-#: ../src/help/en/reference/documents.md:38
+#: ../src/help/en/reference/documents.md:40
 #, no-wrap
 msgid ""
 "| Report | Content | Module |\n"
@@ -5921,7 +5932,7 @@ msgstr ""
 "| Réservations de cibles | les sociétés qui ont demandé des cibles par la [réservation en ligne](../user-guide/online-booking.md), confirmées ou en attente, avec contact, créneaux, numéros de cible et tireurs annoncés | Réservations |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/documents.md:39
+#: ../src/help/en/reference/documents.md:41
 msgid ""
 "The PDF of a report is A4, *Awards* in landscape. The ranking of every "
 "programme is also a CSV file: rank, last name, first name, year, category, "
@@ -5980,7 +5991,7 @@ msgid ""
 "| `{{club}}` | Club | SG Hilltown |\n"
 "| `{{club.ssv}}` | SSV number | 1.23.4.56 |\n"
 "| `{{event.name}}` | Event | Annual programme 2027 |\n"
-"| `{{event.date}}` | Date (main day) | 12.05.2027 |\n"
+"| `{{event.date}}` | Date: the day the shooter registered; on certificates of a classification the day they are printed | 12.05.2027 |\n"
 "| `{{event.organizer}}` | Organizer | SG Hilltown |\n"
 "| `{{today}}` | Today, in the event's time zone | 12.05.2027 |\n"
 msgstr ""
@@ -5998,7 +6009,7 @@ msgstr ""
 "| `{{club}}` | Société | SG Hilltown |\n"
 "| `{{club.ssv}}` | Numéro FST | 1.23.4.56 |\n"
 "| `{{event.name}}` | Manifestation | Programme annuel 2027 |\n"
-"| `{{event.date}}` | Date (jour principal) | 12.05.2027 |\n"
+"| `{{event.date}}` | Date : le jour où le tireur s’est inscrit ; sur les diplômes d’un classement, le jour de l’impression | 12.05.2027 |\n"
 "| `{{event.organizer}}` | Organisateur | SG Hilltown |\n"
 "| `{{today}}` | Aujourd’hui, dans le fuseau horaire de la manifestation | 12.05.2027 |\n"
 
