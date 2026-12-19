@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Special prizes count a club's participants over all programmes with special prizes, each shooter once, instead of per programme, as the Lupi championship rule means it (by @HB9HIL)
 - Copying an event or saving it as a template no longer lists modules twice; migration 0046 cleans up open events and templates (by @HB9HIL)
 
+### Chore
+- Dependency updated (by @dependabot)
+
 ## [0.29.3] - 2026-12-13
 
 ### Fixed
