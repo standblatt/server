@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-20
+
 ### Added
 - Prize money per rank for special prizes (per programme) and the club competition (per event), shown with a total in the reports and on the club competition (by @HB9HIL)
 
