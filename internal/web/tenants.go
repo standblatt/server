@@ -12,6 +12,7 @@ import (
 
 	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/permissions"
+	"github.com/standblatt/server/internal/realtime"
 	"github.com/standblatt/server/internal/store"
 )
 
@@ -305,6 +306,8 @@ func (s *Server) registerTenants(api huma.API) {
 			return nil, invalid("Range not found")
 		case errors.Is(err, store.ErrRangeUsed):
 			return nil, conflict("Shooters or programmes use a range that was removed from the event")
+		case err == nil:
+			s.notify(ctx, in.TenantID, in.EventID, realtime.TopicEvent)
 		}
 		return nil, notFound(err, "Event not found")
 	})

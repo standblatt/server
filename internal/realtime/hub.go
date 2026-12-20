@@ -27,7 +27,9 @@ const (
 	TopicHelpers = "helpers"
 	// TopicBooking tells the reservations pages that booking requests or settings changed.
 	TopicBooking = "booking"
-	TopicResync  = "resync"
+	// TopicEvent tells clients that the event's settings changed; kiosk displays reload everything.
+	TopicEvent  = "event"
+	TopicResync = "resync"
 )
 
 // Message tells clients of one event that data of a topic changed.

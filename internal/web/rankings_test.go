@@ -136,6 +136,27 @@ func TestRankingsAndKiosk(t *testing.T) {
 	if err != nil {
 		t.Fatalf("kiosk live: %v", err)
 	}
+	time.Sleep(200 * time.Millisecond)
+	code, b = e.do(admin, "GET", fmt.Sprintf("/api/tenants/%d/events/%d", tid, ev), nil)
+	expect(t, "event", code, 200, b)
+	var evData store.Event
+	json.Unmarshal(b, &evData)
+	rangeIDs := []int64{}
+	for _, r := range evData.Ranges {
+		rangeIDs = append(rangeIDs, r.ID)
+	}
+	code, b = e.do(admin, "PUT", fmt.Sprintf("/api/tenants/%d/events/%d", tid, ev), map[string]any{"name": evData.Name, "startsOn": evData.StartsOn,
+		"rangeIds": rangeIDs, "timezone": evData.Timezone, "settings": map[string]any{"showLaneStatus": !evData.Settings.ShowLaneStatus}})
+	expect(t, "toggle lane status", code, 204, b)
+	for {
+		_, msg, err := conn.Read(ctxWS)
+		if err != nil {
+			t.Fatalf("kiosk gets no event topic: %v", err)
+		}
+		if strings.Contains(string(msg), `"event"`) {
+			break
+		}
+	}
 	conn.CloseNow()
 	if _, resp, err := websocket.Dial(ctxWS, strings.Replace(wsURL, created.Secret, "wrong", 1), nil); err == nil || resp.StatusCode != 401 {
 		t.Fatalf("kiosk live with wrong token: %v", err)
