@@ -157,6 +157,18 @@ func TestRankingsAndKiosk(t *testing.T) {
 			break
 		}
 	}
+	r := evData.Ranges[0]
+	code, b = e.do(admin, "PUT", fmt.Sprintf("/api/tenants/%d/ranges/%d", tid, r.ID), store.RangeInput{Name: r.Name, LaneCount: r.LaneCount, DisabledLanes: []int32{2}})
+	expect(t, "disable a lane", code, 204, b)
+	for {
+		_, msg, err := conn.Read(ctxWS)
+		if err != nil {
+			t.Fatalf("kiosk gets no lanes topic after a range change: %v", err)
+		}
+		if strings.Contains(string(msg), `"lanes"`) {
+			break
+		}
+	}
 	conn.CloseNow()
 	if _, resp, err := websocket.Dial(ctxWS, strings.Replace(wsURL, created.Secret, "wrong", 1), nil); err == nil || resp.StatusCode != 401 {
 		t.Fatalf("kiosk live with wrong token: %v", err)

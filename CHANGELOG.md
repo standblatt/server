@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Kiosk displays and open event pages reload when the event's settings are saved, e.g. *Show lane status on the rankings* (by @HB9HIL)
 
 ### Fixed
+- Kiosk displays and open event pages show a lane taken out of or back into service at once, also for events more than a week away (by @HB9HIL)
 - Special prizes count a club's participants over all programmes with special prizes, each shooter once, instead of per programme, as the Lupi championship rule means it (by @HB9HIL)
 - Copying an event or saving it as a template no longer lists modules twice; migration 0046 cleans up open events and templates (by @HB9HIL)
 

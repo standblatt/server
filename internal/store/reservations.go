@@ -118,10 +118,10 @@ type EventRef struct {
 	EventID  int64
 }
 
-// EventsOfRange lists the events of a range that take place around now; reservation changes are announced to them.
+// EventsOfRange lists the open events (not closed, no templates) of a range; lane changes are announced to them.
 func (s *Store) EventsOfRange(ctx context.Context, rangeID int64) ([]EventRef, error) {
 	rows, err := s.pool.Query(ctx, `SELECT e.tenant_id, e.id FROM events e JOIN event_ranges er ON er.event_id = e.id
-		WHERE er.range_id = $1 AND EXISTS (SELECT 1 FROM unnest(e.days) d WHERE d BETWEEN current_date - 7 AND current_date + 7)`, rangeID)
+		WHERE er.range_id = $1 AND e.archived_at IS NULL AND NOT e.template`, rangeID)
 	if err != nil {
 		return nil, err
 	}

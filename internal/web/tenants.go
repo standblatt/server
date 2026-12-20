@@ -189,6 +189,9 @@ func (s *Server) registerTenants(api huma.API) {
 		if errors.Is(err, store.ErrExists) {
 			return nil, conflict("A range with this name already exists")
 		}
+		if err == nil {
+			s.notifyRange(ctx, in.RangeID)
+		}
 		return nil, notFound(err, "Range not found")
 	})
 
