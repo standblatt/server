@@ -82,6 +82,9 @@
 
 	const laneClass: Record<string, string> = { free: 'lane-free', occupied: 'lane-occupied', reserved: 'lane-reserved', disabled: 'lane-disabled' };
 
+	/** Columns of the lane tiles: one row up to 16 lanes, else rows of equal length, so the tiles fill the width. */
+	const laneColumns = (n: number) => Math.ceil(n / Math.ceil(n / 16));
+
 	/** Rankings grouped by range when the event has several; programmes without a range come last. */
 	const rankingGroups = $derived.by(() => {
 		const list = (rankings.data ?? []).filter((r) => !rangeFilter || !r.rangeId || r.rangeId === rangeFilter);
@@ -120,7 +123,7 @@
 				{#each lanes.data.filter((rl) => !rangeFilter || rl.rangeId === rangeFilter) as rl (rl.rangeId)}
 					<section aria-label={$t`Lane status`}>
 						{#if shownRanges.length > 1}<h2 class="mb-2 text-xl font-semibold">{rl.rangeName}</h2>{/if}
-						<div class="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-2">
+						<div class="grid gap-2" style:grid-template-columns="repeat({laneColumns(rl.lanes.length)}, minmax(0, 1fr))">
 							{#each rl.lanes as l (l.lane)}
 								<div class="lane {laneClass[l.state]} p-2.5" aria-label={$t`Lane ${l.lane}: ${laneText(l)}`}>
 									<span class="text-2xl font-bold">{l.lane}</span>

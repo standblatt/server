@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Prize money per rank for special prizes (per programme) and the club competition (per event), shown with a total in the reports and on the club competition (by @HB9HIL)
 
+### Changed
+- The lane tiles on kiosk displays stretch over the full width of the screen (by @HB9HIL)
+- Kiosk displays and open event pages reload when the event's settings are saved, e.g. *Show lane status on the rankings* (by @HB9HIL)
+
 ### Fixed
 - Special prizes count a club's participants over all programmes with special prizes, each shooter once, instead of per programme, as the Lupi championship rule means it (by @HB9HIL)
 - Copying an event or saving it as a template no longer lists modules twice; migration 0046 cleans up open events and templates (by @HB9HIL)
