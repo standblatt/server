@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - The lane tiles on kiosk displays stretch over the full width of the screen (by @HB9HIL)
+- Kiosk displays fit one screen: the rankings use the text size of the lane tiles and fill the height down to the bottom edge, showing as many lines as fit (by @HB9HIL)
 - Kiosk displays and open event pages reload when the event's settings are saved, e.g. *Show lane status on the rankings* (by @HB9HIL)
 
 ### Fixed

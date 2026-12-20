@@ -98,11 +98,11 @@
 
 <svelte:head><title>{event.data ? $t`${event.data.name} – Rankings` : $t`Rankings`}</title></svelte:head>
 
-<main class="min-h-svh">
+<main class="flex h-svh flex-col overflow-hidden">
 	{#if event.error}
 		<p class="p-10 text-xl text-destructive" role="alert">{$t`This kiosk link is not valid (anymore).`}</p>
 	{:else if event.data}
-		<header class="sticky top-0 z-10 flex flex-wrap items-center gap-x-6 gap-y-2 bg-sidebar px-6 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 text-sidebar-foreground">
+		<header class="z-10 flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 bg-sidebar px-6 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 text-sidebar-foreground">
 			<Logo class="size-11 text-sidebar-primary" />
 			<div class="min-w-0">
 				<h1 class="truncate text-3xl font-semibold text-white">{event.data.name}</h1>
@@ -118,10 +118,10 @@
 			</div>
 		</header>
 
-		<div class="space-y-6 p-6">
+		<div class="flex min-h-0 flex-1 flex-col gap-6 p-6">
 			{#if event.data.showLaneStatus && lanes.data}
 				{#each lanes.data.filter((rl) => !rangeFilter || rl.rangeId === rangeFilter) as rl (rl.rangeId)}
-					<section aria-label={$t`Lane status`}>
+					<section class="shrink-0" aria-label={$t`Lane status`}>
 						{#if shownRanges.length > 1}<h2 class="mb-2 text-xl font-semibold">{rl.rangeName}</h2>{/if}
 						<div class="grid gap-2" style:grid-template-columns="repeat({laneColumns(rl.lanes.length)}, minmax(0, 1fr))">
 							{#each rl.lanes as l (l.lane)}
@@ -138,15 +138,15 @@
 			{/if}
 
 			{#each rankingGroups as g (g.name)}
-				{#if g.name}<h2 class="text-xl font-semibold">{g.name}</h2>{/if}
-				<div class="grid gap-6 *:min-w-0 2xl:grid-cols-2">
+				{#if g.name}<h2 class="shrink-0 text-xl font-semibold">{g.name}</h2>{/if}
+				<div class="grid min-h-0 flex-1 auto-rows-[minmax(0,1fr)] gap-6 *:min-h-0 *:min-w-0 2xl:grid-cols-2">
 					{#each g.items as r (r.programmeId)}
 						<RankingTable ranking={r} large />
 					{/each}
 				</div>
 			{/each}
 			{#if classifications.data?.length}
-				<div class="grid gap-6 *:min-w-0 2xl:grid-cols-2">
+				<div class="grid min-h-0 flex-1 auto-rows-[minmax(0,1fr)] gap-6 *:min-h-0 *:min-w-0 2xl:grid-cols-2">
 					{#each classifications.data as c (c.id)}
 						<ClassificationTable ranking={c} large />
 					{/each}

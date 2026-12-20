@@ -19,11 +19,11 @@
 	{@const title = cl.name ? `${ranking.name} – ${cl.name}` : ranking.name}
 	<section class="overflow-hidden rounded-lg border bg-card" aria-label={$t`Classification ${title}`}>
 		<div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2.5">
-			<h2 class="font-semibold {large ? 'text-2xl' : 'text-sm'}">{title}</h2>
-			<span class="text-muted-foreground {large ? 'text-base' : 'text-xs'}">{ranking.parts.map((p) => (p.count > 1 ? `${p.title} ×${p.count}` : p.title)).join(' + ')}</span>
+			<h2 class="font-semibold {large ? 'text-lg' : 'text-sm'}">{title}</h2>
+			<span class="text-muted-foreground {large ? 'text-sm' : 'text-xs'}">{ranking.parts.map((p) => (p.count > 1 ? `${p.title} ×${p.count}` : p.title)).join(' + ')}</span>
 			{#if actions}<div class="ml-auto">{@render actions()}</div>{/if}
 		</div>
-		<Table.Root class="tabular-nums {large ? 'text-lg [&_td]:py-3' : ''}">
+		<Table.Root class="tabular-nums {large ? 'text-sm [&_td]:py-1.5' : ''}">
 			<Table.Header>
 				<Table.Row>
 					<Table.Head class="w-14">{$t`Rank`}</Table.Head>
@@ -39,7 +39,7 @@
 				{#each cl.all as l (l.shooterId)}
 					<Table.Row class={l.rank ? '' : 'text-muted-foreground'}>
 						<Table.Cell>
-							{#if l.rank}<span class="inline-flex size-7 items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>
+							{#if l.rank}<span class="inline-flex {large ? 'size-6' : 'size-7'} items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>
 							{:else}<span title={$t`Not all counting results yet`}>–</span>{/if}
 						</Table.Cell>
 						<Table.Cell class="max-sm:whitespace-normal sm:whitespace-nowrap">
