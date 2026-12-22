@@ -94,6 +94,7 @@ jobs:
         with:
           name: webui
           path: internal/webui/dist/
+          include-hidden-files: true
           retention-days: 1
 
   # This binary is what e2e tests and what docker-image ships.
