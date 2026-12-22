@@ -51,6 +51,12 @@ func (s *Store) DeleteAPIToken(ctx context.Context, userID, id int64) error {
 	return affected(s.pool.Exec(ctx, `DELETE FROM api_tokens WHERE user_id = $1 AND id = $2`, userID, id))
 }
 
+// DeleteUserAPITokens revokes every token of the user (after a password reset).
+func (s *Store) DeleteUserAPITokens(ctx context.Context, userID int64) error {
+	_, err := s.pool.Exec(ctx, `DELETE FROM api_tokens WHERE user_id = $1`, userID)
+	return err
+}
+
 // APITokenByHash finds a token and its owner; ErrNotFound for unknown or revoked tokens.
 func (s *Store) APITokenByHash(ctx context.Context, hash string) (TokenAuth, error) {
 	var a TokenAuth

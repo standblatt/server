@@ -182,7 +182,7 @@ func (s *Server) registerAccount(api huma.API) {
 
 	huma.Register(api, huma.Operation{
 		OperationID: "reset-password", Method: http.MethodPost, Path: "/api/auth/reset", Tags: []string{"auth"},
-		Summary: "Set a new password with the token from the mail; ends all sessions", DefaultStatus: http.StatusNoContent,
+		Summary: "Set a new password with the token from the mail; ends all sessions and revokes the API tokens", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *ResetInput) (*struct{}, error) {
 		if errs := ValidatePassword(in.Body.Password); len(errs) > 0 {
 			return nil, invalidList(errs)
@@ -202,6 +202,9 @@ func (s *Server) registerAccount(api huma.API) {
 			return nil, err
 		}
 		if _, err := s.Store.DeleteUserSessions(ctx, id); err != nil {
+			return nil, err
+		}
+		if err := s.Store.DeleteUserAPITokens(ctx, id); err != nil {
 			return nil, err
 		}
 		return nil, s.Store.VerifyEmail(ctx, id)

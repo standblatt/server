@@ -182,7 +182,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Set a new password with the token from the mail; ends all sessions */
+        /** Set a new password with the token from the mail; ends all sessions and revokes the API tokens */
         post: operations["reset-password"];
         delete?: never;
         options?: never;

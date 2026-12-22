@@ -106,6 +106,11 @@ func TestSignupVerifyReset(t *testing.T) {
 		t.Fatal("email not verified")
 	}
 
+	code, b = e.do(c, "POST", "/api/me/tokens", map[string]any{"name": "phone", "scopes": []string{"training:read"}})
+	expect(t, "token before the reset", code, 201, b)
+	var tok web.CreatedAPIToken
+	json.Unmarshal(b, &tok)
+
 	code, b = e.do(e.client(), "POST", "/api/auth/forgot", map[string]string{"email": "nobody@example.org"})
 	expect(t, "forgot unknown", code, 204, b)
 	code, b = e.do(e.client(), "POST", "/api/auth/forgot", map[string]string{"email": "felix@example.org"})
@@ -117,6 +122,8 @@ func TestSignupVerifyReset(t *testing.T) {
 	expect(t, "reset", code, 204, b)
 	code, b = e.do(c, "GET", "/api/me", nil)
 	expect(t, "old session after reset", code, 401, b)
+	code, b = e.do(withToken(tok.Token), "GET", "/api/my", nil)
+	expect(t, "API token after reset", code, 401, b)
 	n := e.client()
 	code, b = e.do(n, "POST", "/api/auth/login", map[string]string{"name": "FELIX@example.org", "password": "a-new-password-1"})
 	expect(t, "login with email", code, 200, b)
