@@ -51,6 +51,8 @@ func TestTOTPLogin(t *testing.T) {
 	code, b = login(map[string]string{"name": "anna", "password": "password-anna", "code": next})
 	expect(t, "login with the next code", code, 200, b) // one step of clock drift is accepted and newer than the burned step
 
+	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": next})
+	expect(t, "a session cannot replace the secret", code, 409, b)
 	code, b = e.do(c, "POST", "/api/me/totp/disable", map[string]string{"password": "nope"})
 	expect(t, "disable wrong password", code, 401, b)
 	code, b = e.do(c, "POST", "/api/me/totp/disable", map[string]string{"password": "password-anna"})

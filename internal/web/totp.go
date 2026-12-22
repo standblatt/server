@@ -152,6 +152,11 @@ func (s *Server) registerTOTP(api huma.API) {
 		if !s.TOTP {
 			return nil, conflict("The second factor is switched off on this server")
 		}
+		if current, _, err := s.Store.TOTP(ctx, u.ID); err != nil {
+			return nil, err
+		} else if current != "" {
+			return nil, conflict("The second factor is already on; switch it off first")
+		}
 		if _, err := totpCode(in.Body.Secret, 0); err != nil {
 			return nil, invalid("Secret: not a valid base32 string")
 		}

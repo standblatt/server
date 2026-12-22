@@ -2164,6 +2164,10 @@ msgid "Secret: not a valid base32 string"
 msgstr "Schlüssel: kein gültiger Base32-Text"
 
 #: internal/web/totp.go
+msgid "The second factor is already on; switch it off first"
+msgstr "Der zweite Faktor ist bereits eingeschaltet; zuerst ausschalten"
+
+#: internal/web/totp.go
 msgid "The second factor is switched off on this server"
 msgstr "Der zweite Faktor ist auf diesem Server ausgeschaltet"
 
