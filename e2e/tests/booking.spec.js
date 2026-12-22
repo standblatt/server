@@ -115,10 +115,10 @@ test.describe("online booking", () => {
     await dialog.getByLabel("Club").selectOption({ label: `${guest} 1920` });
     await c(dialog, "button", "Confirm").click();
     await expect(request).toBeHidden();
-    const reservation = page.locator(`[aria-label='Reservation ${guest}']`);
+    const reservation = page.locator(`[aria-label='Reservation ${guest} 1920']`);
     await expect(reservation).toContainText("lanes 3, 4");
     await expect(reservation).toContainText("online booking");
-    await c(reservation, "button", guest).click();
+    await c(reservation, "button", `${guest} 1920`).click();
     await expect(sheet).toContainText("confirmed");
     await expect(sheet).toContainText(`Club in the master data: ${guest} 1920`);
     await expect(sheet).toContainText("lanes 3, 4");
