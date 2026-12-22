@@ -20,7 +20,6 @@ import (
 	"github.com/boombuler/barcode"
 	"github.com/boombuler/barcode/qr"
 	"github.com/danielgtaylor/huma/v2"
-	"golang.org/x/crypto/bcrypt"
 
 	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/store"
@@ -180,16 +179,9 @@ func (s *Server) registerTOTP(api huma.API) {
 		OperationID: "totp-disable", Method: http.MethodPost, Path: "/api/me/totp/disable", Tags: []string{"auth"},
 		Summary: "Switch the second factor off; needs the password", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *disableIn) (*struct{}, error) {
-		u, err := currentUser(ctx)
+		u, err := s.checkPassword(ctx, in.Body.Password)
 		if err != nil {
 			return nil, err
-		}
-		_, hash, err := s.Store.Credentials(ctx, u.Name)
-		if err != nil {
-			return nil, err
-		}
-		if bcrypt.CompareHashAndPassword([]byte(hash), []byte(in.Body.Password)) != nil {
-			return nil, unauthorized("Wrong password.")
 		}
 		s.Log.Info("totp disabled", "user", u.Name)
 		return nil, s.Store.SetTOTP(ctx, u.ID, "")

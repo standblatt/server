@@ -602,17 +602,27 @@ func (s *Server) firstname(ctx context.Context, userID int64) string {
 	return p.Firstname
 }
 
-// checkPassword returns the logged-in user if password is theirs, 403 otherwise.
+// checkPassword returns the logged-in user if password is theirs, 403 otherwise and 429 after loginUserMax wrong
+// ones within loginWindow, so a stolen session cannot guess the password.
 func (s *Server) checkPassword(ctx context.Context, password string) (store.User, error) {
 	u, err := currentUser(ctx)
 	if err != nil {
 		return u, err
+	}
+	key := fmt.Sprintf("password:user:%d", u.ID)
+	if n, err := s.Store.RateCount(ctx, key, loginWindow); err != nil {
+		return u, err
+	} else if n >= loginUserMax {
+		return u, tooMany("Too many attempts. Try again in %d minutes.", int(loginWindow.Minutes()))
 	}
 	_, hash, err := s.Store.Credentials(ctx, u.Name)
 	if err != nil {
 		return u, err
 	}
 	if bcrypt.CompareHashAndPassword([]byte(hash), []byte(password)) != nil {
+		if _, err := s.Store.RateHit(ctx, key, loginWindow); err != nil {
+			s.Log.Warn("rate limit", "err", err)
+		}
 		return u, forbidden("Wrong password.")
 	}
 	return u, nil

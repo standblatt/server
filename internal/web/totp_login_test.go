@@ -54,7 +54,7 @@ func TestTOTPLogin(t *testing.T) {
 	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": next})
 	expect(t, "a session cannot replace the secret", code, 409, b)
 	code, b = e.do(c, "POST", "/api/me/totp/disable", map[string]string{"password": "nope"})
-	expect(t, "disable wrong password", code, 401, b)
+	expect(t, "disable wrong password", code, 403, b)
 	code, b = e.do(c, "POST", "/api/me/totp/disable", map[string]string{"password": "password-anna"})
 	expect(t, "disable", code, 204, b)
 	code, b = login(map[string]string{"name": "anna", "password": "password-anna"})

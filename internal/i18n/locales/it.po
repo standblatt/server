@@ -561,6 +561,7 @@ msgid "This link is no longer valid. Request a new one."
 msgstr "Questo link non è più valido. Richiedine uno nuovo."
 
 #: internal/web/account.go internal/web/admin.go internal/web/auth.go
+#: internal/web/my.go
 #, go-format
 msgid "Too many attempts. Try again in %d minutes."
 msgstr "Troppi tentativi. Riprova tra %d minuti."
@@ -1210,7 +1211,7 @@ msgstr "Non c'è alcun indirizzo e-mail da confermare."
 msgid "Weapon not found"
 msgstr "Arma non trovata"
 
-#: internal/web/my.go internal/web/totp.go
+#: internal/web/my.go
 msgid "Wrong password."
 msgstr "Password errata."
 

@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 - Adding a user who is already a member no longer changes their role, which let a club manager demote an admin (by @HB9HIL)
 - The second factor cannot be replaced while it is on (by @HB9HIL)
+- Password checks of a logged-in session (email, password, second factor, account deletion) stop after five wrong passwords in 15 minutes (by @HB9HIL)
 
 ### Chore
 - End-to-end test for cross-tenant isolation: a club member cannot read or write another club's data by object ID (by @HB9HIL)
