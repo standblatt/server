@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `/.well-known/security.txt` pointing to the private vulnerability reporting channel (by @HB9HIL)
+
+### Chore
+- End-to-end test for cross-tenant isolation: a club member cannot read or write another club's data by object ID (by @HB9HIL)
+
 ## [0.30.1] - 2026-12-22
 
 ### Changed
