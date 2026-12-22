@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-22 11:17+0000\n"
+"POT-Creation-Date: 2026-12-22 11:37+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3529,15 +3529,20 @@ msgid ""
 "event with several ranges, choose the range the screen shows, or *All "
 "ranges*. For a link that people open on their phones, see [Phones](#phones)."
 msgstr ""
-"Gib einen Namen für den Bildschirm ein (z. B. *Halle 1*), wähle **Dunkel** oder **Hell** und, wenn der Bildschirm nicht die Sprache des Anlasses verwenden soll, eine Sprache. Bei einem Anlass mit mehreren Schiessständen wähle den Schiessstand, den der Bildschirm zeigt, oder *Alle Stände*. Für einen Link, den die Leute am Handy öffnen, siehe [Handy](#phones)."
+"Gib einen Namen für den Bildschirm ein (z. B. *Halle 1*), wähle **Dunkel** "
+"oder **Hell** und, wenn der Bildschirm nicht die Sprache des Anlasses "
+"verwenden soll, eine Sprache. Bei einem Anlass mit mehreren Schiessständen "
+"wähle den Schiessstand, den der Bildschirm zeigt, oder *Alle Stände*. Für "
+"einen Link, den die Leute am Handy öffnen, siehe [Handy](#phones)."
 
 #. type: Bullet: '4. '
 #: ../src/help/en/how-to/kiosk.md:10
 msgid ""
-"Click **Create kiosk link** and **copy** the link. It is shown only once."
+"Click **Create kiosk link**. The link opens with its QR code: **Copy link**, "
+"or download the **QR code** for a notice at the range. The list keeps both: "
+"the copy and QR buttons next to a screen show them again."
 msgstr ""
-"Klicke auf **Kiosk-Link erstellen** und kopiere den Link mit **Kopieren**. "
-"Er wird nur einmal angezeigt."
+"Klicke auf **Kiosk-Link erstellen**. Der Link öffnet sich mit seinem QR-Code: **Link kopieren** oder den **QR-Code** für einen Aushang im Stand herunterladen. Die Liste behält beides: Die Knöpfe zum Kopieren und für den QR-Code neben einem Bildschirm zeigen sie wieder."
 
 #. type: Bullet: '5. '
 #: ../src/help/en/how-to/kiosk.md:10
@@ -3614,7 +3619,12 @@ msgid ""
 "search field. Two choices on **Create kiosk link** change this for every "
 "screen size:"
 msgstr ""
-"Der Kiosk-Link funktioniert auch am Handy, z. B. über einen QR-Code im Stand. Auf Handy und Tablet scrollt die Seite, ein Suchfeld filtert die Ranglisten nach Name oder Verein, und bei mehr als zwei Ranglisten sind sie zuerst eingeklappt: Tippe auf einen Titel, um sie zu öffnen. Auf einem grossen Bildschirm bleibt alles offen und es gibt kein Suchfeld. Zwei Auswahlen bei **Kiosk-Link erstellen** ändern das für jede Bildschirmgrösse:"
+"Der Kiosk-Link funktioniert auch am Handy, z. B. über einen QR-Code im "
+"Stand. Auf Handy und Tablet scrollt die Seite, ein Suchfeld filtert die "
+"Ranglisten nach Name oder Verein, und bei mehr als zwei Ranglisten sind sie "
+"zuerst eingeklappt: Tippe auf einen Titel, um sie zu öffnen. Auf einem "
+"grossen Bildschirm bleibt alles offen und es gibt kein Suchfeld. Zwei "
+"Auswahlen bei **Kiosk-Link erstellen** ändern das für jede Bildschirmgrösse:"
 
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/kiosk.md:27
@@ -6264,13 +6274,13 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/links.md:17
 msgid ""
-"The secret part of kiosk, helper, manage and invitation links is shown or "
-"mailed once and stored only as a hash: a lost link cannot be shown again, "
-"only replaced."
+"The secret part of helper, manage and invitation links is shown or mailed "
+"once and stored only as a hash: a lost link cannot be shown again, only "
+"replaced. Kiosk links only show what hangs in the hall anyway, so they are "
+"kept and can be copied again on **Kiosk displays** (links created before "
+"version 0.31 cannot)."
 msgstr ""
-"Der geheime Teil von Kiosk-, Helfer-, Verwaltungs- und Einladungslinks wird "
-"einmal angezeigt oder gemailt und nur als Hash gespeichert: Ein verlorener "
-"Link lässt sich nicht mehr anzeigen, nur ersetzen."
+"Der geheime Teil von Helfer-, Verwaltungs- und Einladungslinks wird einmal angezeigt oder gemailt und nur als Hash gespeichert: Ein verlorener Link lässt sich nicht mehr anzeigen, nur ersetzen. Kiosk-Links zeigen nur, was ohnehin in der Halle hängt; sie bleiben deshalb gespeichert und lassen sich unter **Kiosk-Anzeigen** wieder kopieren (Links von vor Version 0.31 nicht)."
 
 #. type: Title ##
 #: ../src/help/en/reference/links.md:18
@@ -10195,8 +10205,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/rankings-kiosk.md:22
 #, no-wrap
-msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link only once.\n"
-msgstr "**Kiosk-Anzeigen** in der Konfiguration (Modul *Kiosk-Anzeigen*) listet die Links. Ein neuer braucht einen Namen, **Dunkel** oder **Hell**, eine Sprache und, bei einem Anlass mit mehreren Schiessständen, einen Schiessstand; **Kiosk-Link erstellen** zeigt den Link nur einmal.\n"
+msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link with its QR code, and the list keeps both.\n"
+msgstr "**Kiosk-Anzeigen** in der Konfiguration (Modul *Kiosk-Anzeigen*) listet die Links. Ein neuer braucht einen Namen, **Dunkel** oder **Hell**, eine Sprache und, bei einem Anlass mit mehreren Schiessständen, einen Schiessstand; **Kiosk-Link erstellen** zeigt den Link mit seinem QR-Code, und die Liste behält beides.\n"
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/rankings-kiosk.md:29
@@ -11091,6 +11101,12 @@ msgstr ""
 "data.md#accounts)): Ein Konto löscht der Plattformbetreiber im Admin-Panel. "
 "Für ein vergessenes Passwort siehe [Passwort vergessen](login-"
 "language.md#password)."
+
+#~ msgid ""
+#~ "Click **Create kiosk link** and **copy** the link. It is shown only once."
+#~ msgstr ""
+#~ "Klicke auf **Kiosk-Link erstellen** und kopiere den Link mit "
+#~ "**Kopieren**. Er wird nur einmal angezeigt."
 
 #~ msgid ""
 #~ "**minimum participants of the shooter's club** in the same programme, "

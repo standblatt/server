@@ -31,7 +31,7 @@ Un link chiosco mostra le classifiche di una manifestazione su uno schermo
 della sala, senza accesso; configuralo con [Mostrare le classifiche su uno
 schermo nella sala](../how-to/kiosk.md).
 
-**Display chiosco** nella configurazione (modulo *Display chiosco*) elenca i link. Uno nuovo riceve un nome, **Scuro** o **Chiaro**, una lingua e, in una manifestazione con più stand, uno stand; **Crea link chiosco** mostra il link una sola volta.
+**Display chiosco** nella configurazione (modulo *Display chiosco*) elenca i link. Uno nuovo riceve un nome, **Scuro** o **Chiaro**, una lingua e, in una manifestazione con più stand, uno stand; **Crea link chiosco** mostra il link con il suo codice QR e la lista li conserva entrambi.
 
 ![Schermo chiosco](../images/screenshots/kiosk.png){ .screenshot }
 

@@ -14,9 +14,12 @@ quindi invialo solo alle persone a cui è destinato.
 | Conferma dell’e-mail `/verify?token=…` | aggiunta o modifica dell’indirizzo e-mail, registrazione | conferma l’indirizzo | sette giorni |
 | Link per la password `/reset-password?token=…` | **Password dimenticata?**; il gestore nel pannello di amministrazione | imposta una nuova password | un’ora; dal gestore sette giorni |
 
-La parte segreta dei link chiosco, aiutante, di gestione e d’invito viene
-mostrata o inviata una volta sola e salvata solo come hash: un link perso
-non può essere mostrato di nuovo, solo sostituito.
+La parte segreta dei link aiutante, di gestione e d’invito viene mostrata o
+inviata una volta sola e salvata solo come hash: un link perso non può
+essere mostrato di nuovo, solo sostituito. I link chiosco mostrano solo ciò
+che è comunque esposto nella sala; per questo vengono conservati e si
+possono copiare di nuovo in **Display chiosco** (non i link creati prima
+della versione 0.31).
 
 ## Parametri dell’URL {#parameters}
 

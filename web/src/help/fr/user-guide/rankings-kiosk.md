@@ -32,7 +32,7 @@ Un lien kiosque affiche les classements d’une manifestation sur un écran de
 la halle, sans connexion ; mets-en un en place avec [Afficher les
 classements sur un écran dans la halle](../how-to/kiosk.md).
 
-**Affichages kiosque** dans la configuration (module *Affichages kiosque*) liste les liens. Un nouveau lien demande un nom, **Sombre** ou **Clair**, une langue et, pour une manifestation sur plusieurs stands, un stand ; **Créer un lien kiosque** n’affiche le lien qu’une fois.
+**Affichages kiosque** dans la configuration (module *Affichages kiosque*) liste les liens. Un nouveau lien demande un nom, **Sombre** ou **Clair**, une langue et, pour une manifestation sur plusieurs stands, un stand ; **Créer un lien kiosque** affiche le lien avec son code QR, et la liste garde les deux.
 
 ![Écran kiosque](../images/screenshots/kiosk.png){ .screenshot }
 

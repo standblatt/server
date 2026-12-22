@@ -4,7 +4,9 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"net/url"
 	"strings"
+	"time"
 
 	"github.com/danielgtaylor/huma/v2"
 
@@ -155,7 +157,7 @@ func (s *Server) registerRankings(api huma.API) {
 		return &rankingsOut{Body: list}, err
 	})
 
-	type tokensOut struct{ Body []store.KioskToken }
+	type tokensOut struct{ Body []KioskTokenInfo }
 	huma.Register(api, huma.Operation{
 		OperationID: "list-kiosk-tokens", Metadata: needs(modules.Kiosk, permissions.EventsConfigure), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/kiosk-tokens", Tags: []string{"kiosk"},
 	}, func(ctx context.Context, in *EventPath) (*tokensOut, error) {
@@ -163,19 +165,29 @@ func (s *Server) registerRankings(api huma.API) {
 			return nil, err
 		}
 		list, err := s.Store.ListKioskTokens(ctx, in.TenantID, in.EventID)
-		return &tokensOut{Body: list}, err
+		if err != nil {
+			return nil, err
+		}
+		out := &tokensOut{Body: make([]KioskTokenInfo, len(list))}
+		for i, k := range list {
+			if out.Body[i], err = s.kioskTokenInfo(ctx, k); err != nil {
+				return nil, err
+			}
+		}
+		return out, nil
 	})
 
 	type createIn struct {
 		EventPath
 		Body struct {
-			Name string `json:"name" minLength:"1" maxLength:"100" doc:"Where the display hangs, e.g. Hall 1"`
+			Name   string `json:"name" minLength:"1" maxLength:"100" doc:"Where the display hangs, e.g. Hall 1"`
+			Params string `json:"params,omitempty" maxLength:"200" doc:"Display options as a query string (theme, language, range, collapse, search); other keys are dropped"`
 		}
 	}
 	type createOut struct {
 		Body struct {
-			Token  store.KioskToken `json:"token"`
-			Secret string           `json:"secret" doc:"Shown once; put it in the kiosk URL /kiosk/<secret>"`
+			Token  KioskTokenInfo `json:"token"`
+			Secret string         `json:"secret" doc:"The token; the kiosk URL is /kiosk/<secret>, also in token.link"`
 		}
 	}
 	huma.Register(api, huma.Operation{
@@ -187,12 +199,15 @@ func (s *Server) registerRankings(api huma.API) {
 		}
 		secret := randomToken()
 		name := strings.TrimSpace(in.Body.Name)
-		id, err := s.Store.CreateKioskToken(ctx, in.TenantID, in.EventID, name, sessionID(secret))
+		params := kioskParams(in.Body.Params)
+		id, err := s.Store.CreateKioskToken(ctx, in.TenantID, in.EventID, name, secret, sessionID(secret), params)
 		if err != nil {
 			return nil, notFound(err, "Event not found")
 		}
 		out := &createOut{}
-		out.Body.Token = store.KioskToken{ID: id, Name: name}
+		if out.Body.Token, err = s.kioskTokenInfo(ctx, store.KioskToken{ID: id, Name: name, CreatedAt: time.Now(), Secret: secret, Params: params}); err != nil {
+			return nil, err
+		}
 		out.Body.Secret = secret
 		return out, nil
 	})
@@ -272,4 +287,39 @@ func (s *Server) kioskLive(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.serveLive(w, r, tenantID, eventID)
+}
+
+// KioskTokenInfo is a kiosk token with its full link and a QR code of it; both are empty for tokens created
+// before the secrets were kept.
+type KioskTokenInfo struct {
+	store.KioskToken
+	Link string `json:"link,omitempty" doc:"The kiosk URL with the display options chosen at creation"`
+	QR   string `json:"qr,omitempty" doc:"PNG data URL of a QR code of the link"`
+}
+
+// kioskTokenInfo adds the link and its QR code to a kiosk token whose secret is known.
+func (s *Server) kioskTokenInfo(ctx context.Context, k store.KioskToken) (KioskTokenInfo, error) {
+	info := KioskTokenInfo{KioskToken: k}
+	if k.Secret == "" {
+		return info, nil
+	}
+	info.Link = s.link(ctx, "/kiosk/"+k.Secret)
+	if k.Params != "" {
+		info.Link += "?" + k.Params
+	}
+	var err error
+	info.QR, err = qrDataURL(info.Link)
+	return info, err
+}
+
+// kioskParams keeps only the known display options of a kiosk link's query string, re-encoded.
+func kioskParams(raw string) string {
+	q, _ := url.ParseQuery(raw)
+	out := url.Values{}
+	for _, k := range []string{"theme", "language", "range", "collapse", "search"} {
+		if v := strings.TrimSpace(q.Get(k)); v != "" {
+			out.Set(k, v)
+		}
+	}
+	return out.Encode()
 }

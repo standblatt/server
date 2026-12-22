@@ -3,10 +3,14 @@
 	import { intlLocale, localeNames } from '#lib/locale.svelte';
 	import { createQuery, useQueryClient } from '@tanstack/svelte-query';
 	import Copy from '@lucide/svelte/icons/copy';
+	import Download from '@lucide/svelte/icons/download';
+	import ExternalLink from '@lucide/svelte/icons/external-link';
 	import MonitorPlay from '@lucide/svelte/icons/monitor-play';
+	import QrCode from '@lucide/svelte/icons/qr-code';
 	import { toast } from 'svelte-sonner';
 	import { api, call, type KioskToken } from '#lib/api';
 	import { Button } from '#lib/components/ui/button';
+	import * as Dialog from '#lib/components/ui/dialog';
 	import { Input } from '#lib/components/ui/input';
 	import * as NativeSelect from '#lib/components/ui/native-select';
 	import { ask } from '#lib/confirm.svelte';
@@ -29,21 +33,32 @@
 	let rangeId = $state(0);
 	let collapse = $state('auto');
 	let search = $state('auto');
-	let url = $state('');
+	let shown = $state<KioskToken>();
 	let error = $state('');
 
-	/** Creates a kiosk token and builds its display link with theme, language, range, collapsing and search. */
+	/** Creates a kiosk token with theme, language, range, collapsing and search in its link, then shows the link. */
 	async function create(e: SubmitEvent) {
 		e.preventDefault();
 		error = '';
+		const params = new URLSearchParams({ theme });
+		if (language) params.set('language', language);
+		if (rangeId) params.set('range', String(rangeId));
+		if (collapse !== 'auto') params.set('collapse', collapse);
+		if (search !== 'auto') params.set('search', search);
 		try {
-			const r = await call(api.POST('/api/tenants/{tenantId}/events/{eventId}/kiosk-tokens', { params: { path: { tenantId, eventId } }, body: { name } }));
-			url = `${location.origin}/kiosk/${r.secret}?theme=${theme}${language ? `&language=${language}` : ''}${rangeId ? `&range=${rangeId}` : ''}${collapse !== 'auto' ? `&collapse=${collapse}` : ''}${search !== 'auto' ? `&search=${search}` : ''}`;
+			const r = await call(api.POST('/api/tenants/{tenantId}/events/{eventId}/kiosk-tokens', { params: { path: { tenantId, eventId } }, body: { name, params: params.toString() } }));
+			shown = r.token;
 			name = '';
 			await queryClient.invalidateQueries({ queryKey: keys.kioskTokens(tenantId, eventId) });
 		} catch (err) {
 			error = (err as Error).message;
 		}
+	}
+
+	/** Copies a kiosk link to the clipboard. */
+	function copy(link: string) {
+		navigator.clipboard.writeText(link);
+		toast.success($t`Link copied`);
 	}
 
 	/** Asks for confirmation, then revokes a kiosk token. */
@@ -64,7 +79,15 @@
 			<MonitorPlay class="size-4 text-muted-foreground" />
 			<span class="font-medium">{k.name}</span>
 			<span class="text-muted-foreground">{k.lastUsedAt ? $t`last seen ${new Date(k.lastUsedAt).toLocaleString(intlLocale())}` : $t`never used`}</span>
-			<Button variant="ghost" size="sm" class="ml-auto text-destructive" onclick={() => revoke(k)}>{$t`revoke`}</Button>
+			<div class="ml-auto flex items-center gap-1">
+				{#if k.link}
+					<Button variant="ghost" size="icon-sm" title={$t`Copy link`} aria-label={$t`Copy link`} onclick={() => copy(k.link ?? '')}><Copy /></Button>
+					<Button variant="ghost" size="icon-sm" title={$t`QR code`} aria-label={$t`QR code`} onclick={() => (shown = k)}><QrCode /></Button>
+				{:else}
+					<span class="text-xs text-muted-foreground" title={$t`Links created before this version were shown only once. Create a new one to copy it again.`}>{$t`link not stored`}</span>
+				{/if}
+				<Button variant="ghost" size="sm" class="text-destructive" onclick={() => revoke(k)}>{$t`revoke`}</Button>
+			</div>
 		</li>
 	{:else}
 		<li class="px-4 py-3 text-sm text-muted-foreground">{$t`No kiosk displays.`}</li>
@@ -74,8 +97,8 @@
 	<form class="flex max-w-3xl flex-wrap gap-2" onsubmit={create}>
 		<Input placeholder={$t`Display name, e.g. Hall 1`} bind:value={name} required aria-label={$t`Display name`} />
 		<NativeSelect.Root class="w-28 shrink-0" bind:value={theme} aria-label={$t`Theme`}>
-			<NativeSelect.Option value="dark">{$t`Dark`}</NativeSelect.Option>
 			<NativeSelect.Option value="light">{$t`Light`}</NativeSelect.Option>
+			<NativeSelect.Option value="dark">{$t`Dark`}</NativeSelect.Option>
 		</NativeSelect.Root>
 		<NativeSelect.Root class="w-40 shrink-0" bind:value={language} aria-label={$t`Language`}>
 			<NativeSelect.Option value="">{$t`Event language`}</NativeSelect.Option>
@@ -99,19 +122,23 @@
 		</NativeSelect.Root>
 		<Button type="submit" variant="outline">{$t`Create kiosk link`}</Button>
 	</form>
-	{#if url}
-		<div class="flex flex-wrap items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm" role="status">
-			<span>{$t`Kiosk link (shown only now):`}</span>
-			<a class="font-medium break-all underline" href={url} target="_blank" data-testid="kiosk-url">{url}</a>
-			<Button
-				variant="ghost"
-				size="sm"
-				onclick={() => {
-					navigator.clipboard.writeText(url);
-					toast.success($t`Link copied`);
-				}}><Copy />{$t`copy`}</Button
-			>
-		</div>
-	{/if}
 	<FormError message={error} />
 </div>
+
+<Dialog.Root open={!!shown} onOpenChange={(o) => !o && (shown = undefined)}>
+	<Dialog.Content class="sm:max-w-md">
+		{#if shown?.link}
+			<Dialog.Header>
+				<Dialog.Title>{shown.name}</Dialog.Title>
+				<Dialog.Description>{$t`Open the link on the screen, or print the QR code for phones.`}</Dialog.Description>
+			</Dialog.Header>
+			<img src={shown.qr} alt={$t`QR code of the kiosk link`} class="mx-auto size-64 rounded-md bg-white p-2" />
+			<a class="text-sm break-all underline" href={shown.link} target="_blank" data-testid="kiosk-url">{shown.link}</a>
+			<Dialog.Footer class="gap-2">
+				<Button variant="outline" href={shown.qr} download="kiosk-{shown.name}.png"><Download />{$t`QR code`}</Button>
+				<Button variant="outline" href={shown.link} target="_blank"><ExternalLink />{$t`Open link`}</Button>
+				<Button onclick={() => copy(shown?.link ?? '')}><Copy />{$t`Copy link`}</Button>
+			</Dialog.Footer>
+		{/if}
+	</Dialog.Content>
+</Dialog.Root>

@@ -64,13 +64,13 @@ func totpStep(secret, code string, now time.Time) int64 {
 	return 0
 }
 
-// qrDataURL renders a URL as a QR code PNG data URL (second factor setup, booking link).
+// qrDataURL renders a URL as a QR code PNG data URL (second factor setup, booking and kiosk links), large enough to print.
 func qrDataURL(otpauth string) (string, error) {
 	code, err := qr.Encode(otpauth, qr.M, qr.Auto)
 	if err != nil {
 		return "", err
 	}
-	code, err = barcode.Scale(code, 240, 240)
+	code, err = barcode.Scale(code, 480, 480)
 	if err != nil {
 		return "", err
 	}

@@ -59,22 +59,25 @@ type KioskToken struct {
 	Name       string     `json:"name"`
 	CreatedAt  time.Time  `json:"createdAt"`
 	LastUsedAt *time.Time `json:"lastUsedAt,omitempty"`
+	Secret     string     `json:"-"`
+	Params     string     `json:"-"`
 }
 
-// CreateKioskToken stores the hash of a new kiosk token for an event; ErrNotFound if the event is not the tenant's.
-func (s *Store) CreateKioskToken(ctx context.Context, tenantID, eventID int64, name, tokenHash string) (int64, error) {
+// CreateKioskToken stores a new kiosk token for an event with its secret, hash and display options (a query
+// string); ErrNotFound if the event is not the tenant's.
+func (s *Store) CreateKioskToken(ctx context.Context, tenantID, eventID int64, name, secret, tokenHash, params string) (int64, error) {
 	if err := eventInTenant(ctx, s.pool, tenantID, eventID); err != nil {
 		return 0, err
 	}
 	var id int64
-	err := s.pool.QueryRow(ctx, `INSERT INTO kiosk_tokens (tenant_id, event_id, name, token_hash) VALUES ($1, $2, $3, $4) RETURNING id`,
-		tenantID, eventID, name, tokenHash).Scan(&id)
+	err := s.pool.QueryRow(ctx, `INSERT INTO kiosk_tokens (tenant_id, event_id, name, secret, token_hash, params)
+		VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`, tenantID, eventID, name, secret, tokenHash, params).Scan(&id)
 	return id, mapErr(err)
 }
 
-// ListKioskTokens lists the kiosk tokens of an event.
+// ListKioskTokens lists the kiosk tokens of an event; Secret is empty for tokens created before secrets were kept.
 func (s *Store) ListKioskTokens(ctx context.Context, tenantID, eventID int64) ([]KioskToken, error) {
-	rows, err := s.pool.Query(ctx, `SELECT id, name, created_at, last_used_at FROM kiosk_tokens
+	rows, err := s.pool.Query(ctx, `SELECT id, name, created_at, last_used_at, coalesce(secret, ''), params FROM kiosk_tokens
 		WHERE tenant_id = $1 AND event_id = $2 ORDER BY created_at`, tenantID, eventID)
 	if err != nil {
 		return nil, err

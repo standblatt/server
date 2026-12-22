@@ -14,9 +14,11 @@ nutzen, schicke ihn deshalb nur den Personen, für die er gedacht ist.
 | E-Mail-Bestätigung `/verify?token=…` | Hinzufügen oder Ändern der E-Mail-Adresse, Registrierung | bestätigt die Adresse | sieben Tage |
 | Passwort-Link `/reset-password?token=…` | **Passwort vergessen?**; der Betreiber im Admin-Panel | setzt ein neues Passwort | eine Stunde; vom Betreiber sieben Tage |
 
-Der geheime Teil von Kiosk-, Helfer-, Verwaltungs- und Einladungslinks wird
-einmal angezeigt oder gemailt und nur als Hash gespeichert: Ein verlorener
-Link lässt sich nicht mehr anzeigen, nur ersetzen.
+Der geheime Teil von Helfer-, Verwaltungs- und Einladungslinks wird einmal
+angezeigt oder gemailt und nur als Hash gespeichert: Ein verlorener Link
+lässt sich nicht mehr anzeigen, nur ersetzen. Kiosk-Links zeigen nur, was
+ohnehin in der Halle hängt; sie bleiben deshalb gespeichert und lassen sich
+unter **Kiosk-Anzeigen** wieder kopieren (Links von vor Version 0.31 nicht).
 
 ## URL-Parameter {#parameters}
 

@@ -13,8 +13,10 @@ manifestazioni* (vedi [Ruoli](../user-guide/users.md#roles)).
    manifestazione, una lingua. In una manifestazione con più stand, scegli
    lo stand che lo schermo mostra, o *Tutti gli stand*. Per un link che le
    persone aprono sul cellulare, vedi [Cellulari](#phones).
-4. Clicca **Crea link chiosco** e **copia** il link. Viene mostrato una sola
-   volta.
+4. Clicca su **Crea link chiosco**. Il link si apre con il suo codice QR:
+   **Copia link**, oppure scarica il **codice QR** per un avviso allo
+   stand. La lista conserva entrambi: i pulsanti per copiare e per il codice
+   QR accanto a uno schermo li mostrano di nuovo.
 5. Apri il link in un browser sullo schermo e clicca il pulsante **Schermo
    intero** in alto a destra.
 

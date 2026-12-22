@@ -14,9 +14,12 @@ l’utiliser ; ne l’envoie donc qu’aux personnes à qui il est destiné.
 | Confirmation de l’e-mail `/verify?token=…` | ajout ou modification de l’adresse e-mail, inscription | confirme l’adresse | sept jours |
 | Lien de mot de passe `/reset-password?token=…` | **Mot de passe oublié ?** ; l’exploitant dans le panneau d’administration | définit un nouveau mot de passe | une heure ; de l’exploitant sept jours |
 
-La partie secrète des liens kiosque, d’aide, de gestion et d’invitation est
-affichée ou envoyée une seule fois et enregistrée uniquement sous forme de
-hachage : un lien perdu ne peut pas être réaffiché, seulement remplacé.
+La partie secrète des liens d’aide, de gestion et d’invitation est affichée
+ou envoyée une seule fois et enregistrée uniquement sous forme de hachage :
+un lien perdu ne peut pas être réaffiché, seulement remplacé. Les liens
+kiosque ne montrent que ce qui est de toute façon affiché dans la halle ;
+ils sont donc conservés et peuvent être copiés à nouveau sous **Affichages
+kiosque** (sauf les liens créés avant la version 0.31).
 
 ## Paramètres d’URL {#parameters}
 

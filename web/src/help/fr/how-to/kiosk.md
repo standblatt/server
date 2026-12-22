@@ -14,8 +14,10 @@ demande le droit *Configurer les manifestations* (voir
    manifestation, une langue. Pour une manifestation sur plusieurs stands,
    choisis le stand que montre l’écran, ou *Tous les stands*. Pour un lien
    que les gens ouvrent sur leur téléphone, voir [Téléphones](#phones).
-4. Clique sur **Créer un lien kiosque** et **copier** le lien. Il n’est
-   affiché qu’une fois.
+4. Clique sur **Créer un lien kiosque**. Le lien s’ouvre avec son code QR :
+   **Copier le lien**, ou télécharge le **code QR** pour une affiche au
+   stand. La liste garde les deux : les boutons de copie et de code QR à
+   côté d’un écran les affichent à nouveau.
 5. Ouvre le lien dans un navigateur sur l’écran et clique sur le bouton
    **Plein écran** en haut à droite.
 

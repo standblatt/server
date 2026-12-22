@@ -15,8 +15,10 @@ Recht *Anlässe konfigurieren* (siehe
    Schiessständen wähle den Schiessstand, den der Bildschirm zeigt, oder
    *Alle Stände*. Für einen Link, den die Leute am Handy öffnen, siehe
    [Handy](#phones).
-4. Klicke auf **Kiosk-Link erstellen** und kopiere den Link mit
-   **Kopieren**. Er wird nur einmal angezeigt.
+4. Klicke auf **Kiosk-Link erstellen**. Der Link öffnet sich mit seinem
+   QR-Code: **Link kopieren** oder den **QR-Code** für einen Aushang im
+   Stand herunterladen. Die Liste behält beides: Die Knöpfe zum Kopieren und
+   für den QR-Code neben einem Bildschirm zeigen sie wieder.
 5. Öffne den Link in einem Browser auf dem Bildschirm und klicke oben rechts
    auf den Knopf **Vollbild**.
 

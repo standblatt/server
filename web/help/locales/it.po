@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-22 11:17+0000\n"
+"POT-Creation-Date: 2026-12-22 11:37+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3512,15 +3512,20 @@ msgid ""
 "event with several ranges, choose the range the screen shows, or *All "
 "ranges*. For a link that people open on their phones, see [Phones](#phones)."
 msgstr ""
-"Inserisci un nome per lo schermo (p. es. *Hall 1*), scegli **Scuro** o **Chiaro** e, se lo schermo non deve usare la lingua della manifestazione, una lingua. In una manifestazione con più stand, scegli lo stand che lo schermo mostra, o *Tutti gli stand*. Per un link che le persone aprono sul cellulare, vedi [Cellulari](#phones)."
+"Inserisci un nome per lo schermo (p. es. *Hall 1*), scegli **Scuro** o "
+"**Chiaro** e, se lo schermo non deve usare la lingua della manifestazione, "
+"una lingua. In una manifestazione con più stand, scegli lo stand che lo "
+"schermo mostra, o *Tutti gli stand*. Per un link che le persone aprono sul "
+"cellulare, vedi [Cellulari](#phones)."
 
 #. type: Bullet: '4. '
 #: ../src/help/en/how-to/kiosk.md:10
 msgid ""
-"Click **Create kiosk link** and **copy** the link. It is shown only once."
+"Click **Create kiosk link**. The link opens with its QR code: **Copy link**, "
+"or download the **QR code** for a notice at the range. The list keeps both: "
+"the copy and QR buttons next to a screen show them again."
 msgstr ""
-"Clicca **Crea link chiosco** e **copia** il link. Viene mostrato una sola "
-"volta."
+"Clicca su **Crea link chiosco**. Il link si apre con il suo codice QR: **Copia link**, oppure scarica il **codice QR** per un avviso allo stand. La lista conserva entrambi: i pulsanti per copiare e per il codice QR accanto a uno schermo li mostrano di nuovo."
 
 #. type: Bullet: '5. '
 #: ../src/help/en/how-to/kiosk.md:10
@@ -3598,7 +3603,12 @@ msgid ""
 "search field. Two choices on **Create kiosk link** change this for every "
 "screen size:"
 msgstr ""
-"Il link chiosco funziona anche su un cellulare, p. es. tramite un codice QR allo stand. Su cellulare e tablet la pagina scorre, un campo di ricerca filtra le classifiche per nome o società e, con più di due classifiche, all’inizio sono compresse: tocca un titolo per aprirla. Su uno schermo grande tutto resta aperto e non c’è il campo di ricerca. Due scelte in **Crea link chiosco** cambiano questo per ogni dimensione dello schermo:"
+"Il link chiosco funziona anche su un cellulare, p. es. tramite un codice QR "
+"allo stand. Su cellulare e tablet la pagina scorre, un campo di ricerca "
+"filtra le classifiche per nome o società e, con più di due classifiche, "
+"all’inizio sono compresse: tocca un titolo per aprirla. Su uno schermo "
+"grande tutto resta aperto e non c’è il campo di ricerca. Due scelte in "
+"**Crea link chiosco** cambiano questo per ogni dimensione dello schermo:"
 
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/kiosk.md:27
@@ -6243,13 +6253,13 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/links.md:17
 msgid ""
-"The secret part of kiosk, helper, manage and invitation links is shown or "
-"mailed once and stored only as a hash: a lost link cannot be shown again, "
-"only replaced."
+"The secret part of helper, manage and invitation links is shown or mailed "
+"once and stored only as a hash: a lost link cannot be shown again, only "
+"replaced. Kiosk links only show what hangs in the hall anyway, so they are "
+"kept and can be copied again on **Kiosk displays** (links created before "
+"version 0.31 cannot)."
 msgstr ""
-"La parte segreta dei link chiosco, aiutante, di gestione e d’invito viene "
-"mostrata o inviata una volta sola e salvata solo come hash: un link perso "
-"non può essere mostrato di nuovo, solo sostituito."
+"La parte segreta dei link aiutante, di gestione e d’invito viene mostrata o inviata una volta sola e salvata solo come hash: un link perso non può essere mostrato di nuovo, solo sostituito. I link chiosco mostrano solo ciò che è comunque esposto nella sala; per questo vengono conservati e si possono copiare di nuovo in **Display chiosco** (non i link creati prima della versione 0.31)."
 
 #. type: Title ##
 #: ../src/help/en/reference/links.md:18
@@ -10181,8 +10191,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/rankings-kiosk.md:22
 #, no-wrap
-msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link only once.\n"
-msgstr "**Display chiosco** nella configurazione (modulo *Display chiosco*) elenca i link. Uno nuovo riceve un nome, **Scuro** o **Chiaro**, una lingua e, in una manifestazione con più stand, uno stand; **Crea link chiosco** mostra il link una sola volta.\n"
+msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link with its QR code, and the list keeps both.\n"
+msgstr "**Display chiosco** nella configurazione (modulo *Display chiosco*) elenca i link. Uno nuovo riceve un nome, **Scuro** o **Chiaro**, una lingua e, in una manifestazione con più stand, uno stand; **Crea link chiosco** mostra il link con il suo codice QR e la lista li conserva entrambi.\n"
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/rankings-kiosk.md:29
@@ -11071,6 +11081,12 @@ msgstr ""
 "explanation/data.md#accounts)): un account viene eliminato dal gestore della "
 "piattaforma nel pannello di amministrazione. Per una password dimenticata "
 "vedi [Password dimenticata](login-language.md#password)."
+
+#~ msgid ""
+#~ "Click **Create kiosk link** and **copy** the link. It is shown only once."
+#~ msgstr ""
+#~ "Clicca **Crea link chiosco** e **copia** il link. Viene mostrato una sola "
+#~ "volta."
 
 #~ msgid ""
 #~ "**minimum participants of the shooter's club** in the same programme, "

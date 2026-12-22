@@ -18,7 +18,7 @@ How the programme rankings, classifications, club competition and special prizes
 
 A kiosk link shows the rankings of one event on a screen in the hall, without login; set one up with [Show the rankings on a screen in the hall](../how-to/kiosk.md).
 
-**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link only once.
+**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link with its QR code, and the list keeps both.
 
 ![Kiosk screen](../images/screenshots/kiosk.png){ .screenshot }
 

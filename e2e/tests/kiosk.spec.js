@@ -67,6 +67,11 @@ test.describe("rankings and kiosk", () => {
     expect(url.searchParams.get("theme")).toBe("dark");
     expect(url.searchParams.get("collapse")).toBe("on");
     expect(url.searchParams.get("search")).toBeNull();
+    await expect(page.locator("[role=dialog] img[alt='QR code of the kiosk link']")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await c(page, "li", "Hall 1").locator("button[aria-label='QR code']").click();
+    await expect(page.locator("[data-testid=kiosk-url]")).toHaveText(url.href);
+    await page.keyboard.press("Escape");
     ids.kiosk = url.pathname;
 
     const staff = await newPage(browser);

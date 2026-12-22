@@ -2809,6 +2809,8 @@ export interface components {
         CreateInBody: {
             /** @description Where the display hangs, e.g. Hall 1 */
             name: string;
+            /** @description Display options as a query string (theme, language, range, collapse, search); other keys are dropped */
+            params?: string;
         };
         CreateInBody1: {
             /** @description Scorers: their lanes, e.g. 1-5, 8 */
@@ -2824,9 +2826,9 @@ export interface components {
             role: "scorer" | "ammunition" | "results";
         };
         CreateOutBody: {
-            /** @description Shown once; put it in the kiosk URL /kiosk/<secret> */
+            /** @description The token; the kiosk URL is /kiosk/<secret>, also in token.link */
             secret: string;
-            token: components["schemas"]["KioskToken"];
+            token: components["schemas"]["KioskTokenInfo"];
         };
         CreateOutBody1: {
             code: components["schemas"]["HelperCode"];
@@ -3308,14 +3310,18 @@ export interface components {
             id: number;
             name: string;
         };
-        KioskToken: {
+        KioskTokenInfo: {
             /** Format: date-time */
             createdAt: string;
             /** Format: int64 */
             id: number;
             /** Format: date-time */
             lastUsedAt?: string;
+            /** @description The kiosk URL with the display options chosen at creation */
+            link?: string;
             name: string;
+            /** @description PNG data URL of a QR code of the link */
+            qr?: string;
         };
         LaneState: {
             /** Format: int64 */
@@ -7461,7 +7467,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["KioskToken"][];
+                    "application/json": components["schemas"]["KioskTokenInfo"][];
                 };
             };
             /** @description Error */

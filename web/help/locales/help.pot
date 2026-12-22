@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-22 11:17+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-22 11:37+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -2190,7 +2190,7 @@ msgstr ""
 #. type: Bullet: '4. '
 #: ../src/help/en/how-to/kiosk.md:10
 #, markdown-text
-msgid "Click **Create kiosk link** and **copy** the link. It is shown only once."
+msgid "Click **Create kiosk link**. The link opens with its QR code: **Copy link**, or download the **QR code** for a notice at the range. The list keeps both: the copy and QR buttons next to a screen show them again."
 msgstr ""
 
 #. type: Bullet: '5. '
@@ -3900,7 +3900,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/links.md:17
 #, markdown-text
-msgid "The secret part of kiosk, helper, manage and invitation links is shown or mailed once and stored only as a hash: a lost link cannot be shown again, only replaced."
+msgid "The secret part of helper, manage and invitation links is shown or mailed once and stored only as a hash: a lost link cannot be shown again, only replaced. Kiosk links only show what hangs in the hall anyway, so they are kept and can be copied again on **Kiosk displays** (links created before version 0.31 cannot)."
 msgstr ""
 
 #. type: Title ##
@@ -6237,7 +6237,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/rankings-kiosk.md:22
 #, markdown-text, no-wrap
-msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link only once.\n"
+msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link with its QR code, and the list keeps both.\n"
 msgstr ""
 
 #. type: Bullet: '- '

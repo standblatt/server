@@ -1583,7 +1583,6 @@ msgid "Copies all programmes of the chosen event."
 msgstr "Kopiert alle Programme des gewählten Anlasses."
 
 #: src/lib/modules/helpers/HelperCodes.svelte
-#: src/lib/modules/kiosk/KioskTokens.svelte
 msgid "copy"
 msgstr "kopieren"
 
@@ -1626,6 +1625,7 @@ msgstr "Aus früherem Anlass kopieren"
 msgid "Copy from event"
 msgstr "Aus Anlass kopieren"
 
+#: src/lib/modules/kiosk/KioskTokens.svelte
 #: src/lib/modules/reservations/booking/BookingSettings.svelte
 msgid "Copy link"
 msgstr "Link kopieren"
@@ -2751,10 +2751,6 @@ msgstr "Art"
 msgid "Kiosk displays"
 msgstr "Kiosk-Anzeigen"
 
-#: src/lib/modules/kiosk/KioskTokens.svelte
-msgid "Kiosk link (shown only now):"
-msgstr "Kiosk-Link (wird nur jetzt angezeigt):"
-
 #: src/lib/modules/reservations/booking/RequestSheet.svelte
 msgid "known"
 msgstr "bekannt"
@@ -3012,6 +3008,14 @@ msgstr "Link kopiert"
 #: src/lib/modules/reservations/booking/BookingSettings.svelte
 msgid "Link for the invitation"
 msgstr "Link für die Einladung"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "link not stored"
+msgstr "Link nicht gespeichert"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Links created before this version were shown only once. Create a new one to copy it again."
+msgstr "Links von vor dieser Version wurden nur einmal angezeigt. Erstelle einen neuen, um ihn wieder kopieren zu können."
 
 #: src/lib/modules/reservations/booking/parts/ShooterList.svelte
 msgid "List of shooters"
@@ -3758,6 +3762,7 @@ msgstr "Öffnen"
 msgid "Open as PDF"
 msgstr "Als PDF öffnen"
 
+#: src/lib/modules/kiosk/KioskTokens.svelte
 #: src/lib/modules/reservations/booking/BookingSettings.svelte
 msgid "Open link"
 msgstr "Link öffnen"
@@ -3774,6 +3779,10 @@ msgstr "Anmeldung öffnen"
 #: src/lib/help/HelpButton.svelte
 msgid "Open the full help"
 msgstr "Ganze Hilfe öffnen"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Open the link on the screen, or print the QR code for phones."
+msgstr "Öffne den Link auf dem Bildschirm oder drucke den QR-Code fürs Handy aus."
 
 #: src/lib/EventDesk.svelte
 msgid "Open the results to see and hand out the awards"
@@ -4240,6 +4249,7 @@ msgstr "Schütze deine Anmeldung mit einem Code aus einer Authenticator-App (TOT
 
 #: src/lib/forms/Palette.svelte
 #: src/lib/forms/Properties.svelte
+#: src/lib/modules/kiosk/KioskTokens.svelte
 msgid "QR code"
 msgstr "QR-Code"
 
@@ -4250,6 +4260,10 @@ msgstr "QR-Code für die Authenticator-App"
 #: src/lib/modules/reservations/booking/BookingSettings.svelte
 msgid "QR code of the booking link"
 msgstr "QR-Code des Reservationslinks"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "QR code of the kiosk link"
+msgstr "QR-Code des Kiosk-Links"
 
 #: src/lib/forms/Palette.svelte
 msgid "QR code of the registration"

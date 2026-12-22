@@ -96,13 +96,16 @@ func TestRankingsAndKiosk(t *testing.T) {
 	tokensPath := fmt.Sprintf("/api/tenants/%d/events/%d/kiosk-tokens", tid, ev)
 	code, b = e.do(staff, "POST", tokensPath, map[string]any{"name": "Hall"})
 	expect(t, "staff creates kiosk token", code, 403, b)
-	code, b = e.do(admin, "POST", tokensPath, map[string]any{"name": "Hall"})
+	code, b = e.do(admin, "POST", tokensPath, map[string]any{"name": "Hall", "params": "theme=light&evil=x&collapse=on"})
 	expect(t, "create kiosk token", code, 201, b)
 	var created struct {
-		Token  store.KioskToken `json:"token"`
-		Secret string           `json:"secret"`
+		Token  web.KioskTokenInfo `json:"token"`
+		Secret string             `json:"secret"`
 	}
 	json.Unmarshal(b, &created)
+	if !strings.HasSuffix(created.Token.Link, "/kiosk/"+created.Secret+"?collapse=on&theme=light") || !strings.HasPrefix(created.Token.QR, "data:image/png;base64,") {
+		t.Fatalf("kiosk link with known options only and QR code: %+v", created.Token)
+	}
 
 	code, _ = e.kiosk("GET", "/api/kiosk/rankings", "")
 	if code != 401 {
@@ -176,9 +179,9 @@ func TestRankingsAndKiosk(t *testing.T) {
 
 	code, b = e.do(admin, "GET", tokensPath, nil)
 	expect(t, "get", code, 200, b)
-	var tokens []store.KioskToken
+	var tokens []web.KioskTokenInfo
 	json.Unmarshal(b, &tokens)
-	if len(tokens) != 1 || tokens[0].LastUsedAt == nil {
+	if len(tokens) != 1 || tokens[0].LastUsedAt == nil || tokens[0].Link != created.Token.Link || tokens[0].QR == "" {
 		t.Fatalf("tokens: %+v", tokens)
 	}
 	code, b = e.do(admin, "DELETE", fmt.Sprintf("/api/tenants/%d/kiosk-tokens/%d", tid, created.Token.ID), nil)

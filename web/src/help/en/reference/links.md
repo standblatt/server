@@ -13,7 +13,7 @@ These links open a page without logging in. Whoever has the link can use it, so 
 | Email confirmation `/verify?token=…` | adding or changing the email address, sign-up | confirms the address | seven days |
 | Password link `/reset-password?token=…` | **Forgot your password?**; the operator in the admin panel | sets a new password | one hour; from the operator seven days |
 
-The secret part of kiosk, helper, manage and invitation links is shown or mailed once and stored only as a hash: a lost link cannot be shown again, only replaced.
+The secret part of helper, manage and invitation links is shown or mailed once and stored only as a hash: a lost link cannot be shown again, only replaced. Kiosk links only show what hangs in the hall anyway, so they are kept and can be copied again on **Kiosk displays** (links created before version 0.31 cannot).
 
 ## URL parameters {#parameters}
 

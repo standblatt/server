@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-22 11:17+0000\n"
+"POT-Creation-Date: 2026-12-22 11:37+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3571,15 +3571,20 @@ msgid ""
 "event with several ranges, choose the range the screen shows, or *All "
 "ranges*. For a link that people open on their phones, see [Phones](#phones)."
 msgstr ""
-"Saisis un nom pour l’écran (p. ex. *Halle 1*), choisis **Sombre** ou **Clair** et, si l’écran ne doit pas utiliser la langue de la manifestation, une langue. Pour une manifestation sur plusieurs stands, choisis le stand que montre l’écran, ou *Tous les stands*. Pour un lien que les gens ouvrent sur leur téléphone, voir [Téléphones](#phones)."
+"Saisis un nom pour l’écran (p. ex. *Halle 1*), choisis **Sombre** ou "
+"**Clair** et, si l’écran ne doit pas utiliser la langue de la manifestation, "
+"une langue. Pour une manifestation sur plusieurs stands, choisis le stand "
+"que montre l’écran, ou *Tous les stands*. Pour un lien que les gens ouvrent "
+"sur leur téléphone, voir [Téléphones](#phones)."
 
 #. type: Bullet: '4. '
 #: ../src/help/en/how-to/kiosk.md:10
 msgid ""
-"Click **Create kiosk link** and **copy** the link. It is shown only once."
+"Click **Create kiosk link**. The link opens with its QR code: **Copy link**, "
+"or download the **QR code** for a notice at the range. The list keeps both: "
+"the copy and QR buttons next to a screen show them again."
 msgstr ""
-"Clique sur **Créer un lien kiosque** et **copier** le lien. Il n’est affiché "
-"qu’une fois."
+"Clique sur **Créer un lien kiosque**. Le lien s’ouvre avec son code QR : **Copier le lien**, ou télécharge le **code QR** pour une affiche au stand. La liste garde les deux : les boutons de copie et de code QR à côté d’un écran les affichent à nouveau."
 
 #. type: Bullet: '5. '
 #: ../src/help/en/how-to/kiosk.md:10
@@ -3657,7 +3662,13 @@ msgid ""
 "search field. Two choices on **Create kiosk link** change this for every "
 "screen size:"
 msgstr ""
-"Le lien kiosque fonctionne aussi sur un téléphone, p. ex. via un code QR au stand. Sur téléphone et tablette, la page défile, un champ de recherche filtre les classements par nom ou société, et s’il y a plus de deux classements, ils sont d’abord repliés : touche un titre pour l’ouvrir. Sur un grand écran, tout reste ouvert et il n’y a pas de champ de recherche. Deux choix sous **Créer un lien kiosque** changent cela pour toutes les tailles d’écran :"
+"Le lien kiosque fonctionne aussi sur un téléphone, p. ex. via un code QR au "
+"stand. Sur téléphone et tablette, la page défile, un champ de recherche "
+"filtre les classements par nom ou société, et s’il y a plus de deux "
+"classements, ils sont d’abord repliés : touche un titre pour l’ouvrir. Sur "
+"un grand écran, tout reste ouvert et il n’y a pas de champ de recherche. "
+"Deux choix sous **Créer un lien kiosque** changent cela pour toutes les "
+"tailles d’écran :"
 
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/kiosk.md:27
@@ -6327,13 +6338,13 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/links.md:17
 msgid ""
-"The secret part of kiosk, helper, manage and invitation links is shown or "
-"mailed once and stored only as a hash: a lost link cannot be shown again, "
-"only replaced."
+"The secret part of helper, manage and invitation links is shown or mailed "
+"once and stored only as a hash: a lost link cannot be shown again, only "
+"replaced. Kiosk links only show what hangs in the hall anyway, so they are "
+"kept and can be copied again on **Kiosk displays** (links created before "
+"version 0.31 cannot)."
 msgstr ""
-"La partie secrète des liens kiosque, d’aide, de gestion et d’invitation est "
-"affichée ou envoyée une seule fois et enregistrée uniquement sous forme de "
-"hachage : un lien perdu ne peut pas être réaffiché, seulement remplacé."
+"La partie secrète des liens d’aide, de gestion et d’invitation est affichée ou envoyée une seule fois et enregistrée uniquement sous forme de hachage : un lien perdu ne peut pas être réaffiché, seulement remplacé. Les liens kiosque ne montrent que ce qui est de toute façon affiché dans la halle ; ils sont donc conservés et peuvent être copiés à nouveau sous **Affichages kiosque** (sauf les liens créés avant la version 0.31)."
 
 #. type: Title ##
 #: ../src/help/en/reference/links.md:18
@@ -10295,8 +10306,8 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/rankings-kiosk.md:22
 #, no-wrap
-msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link only once.\n"
-msgstr "**Affichages kiosque** dans la configuration (module *Affichages kiosque*) liste les liens. Un nouveau lien demande un nom, **Sombre** ou **Clair**, une langue et, pour une manifestation sur plusieurs stands, un stand ; **Créer un lien kiosque** n’affiche le lien qu’une fois.\n"
+msgid "**Kiosk displays** in the configuration (module *Kiosk displays*) lists the links. A new one takes a name, **Dark** or **Light**, a language and, on an event with several ranges, a range; **Create kiosk link** shows the link with its QR code, and the list keeps both.\n"
+msgstr "**Affichages kiosque** dans la configuration (module *Affichages kiosque*) liste les liens. Un nouveau lien demande un nom, **Sombre** ou **Clair**, une langue et, pour une manifestation sur plusieurs stands, un stand ; **Créer un lien kiosque** affiche le lien avec son code QR, et la liste garde les deux.\n"
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/rankings-kiosk.md:29
@@ -11192,6 +11203,12 @@ msgstr ""
 "explanation/data.md#accounts)) : un compte est supprimé par l’exploitant de "
 "la plateforme dans le panneau d’administration. Pour un mot de passe oublié, "
 "voir [Mot de passe oublié](login-language.md#password)."
+
+#~ msgid ""
+#~ "Click **Create kiosk link** and **copy** the link. It is shown only once."
+#~ msgstr ""
+#~ "Clique sur **Créer un lien kiosque** et **copier** le lien. Il n’est "
+#~ "affiché qu’une fois."
 
 #~ msgid ""
 #~ "**minimum participants of the shooter's club** in the same programme, "

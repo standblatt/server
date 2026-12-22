@@ -31,7 +31,7 @@ Ein Kiosk-Link zeigt die Ranglisten eines Anlasses auf einem Bildschirm in
 der Halle, ohne Anmeldung; einrichten mit [Die Ranglisten auf einem
 Bildschirm in der Halle zeigen](../how-to/kiosk.md).
 
-**Kiosk-Anzeigen** in der Konfiguration (Modul *Kiosk-Anzeigen*) listet die Links. Ein neuer braucht einen Namen, **Dunkel** oder **Hell**, eine Sprache und, bei einem Anlass mit mehreren Schiessständen, einen Schiessstand; **Kiosk-Link erstellen** zeigt den Link nur einmal.
+**Kiosk-Anzeigen** in der Konfiguration (Modul *Kiosk-Anzeigen*) listet die Links. Ein neuer braucht einen Namen, **Dunkel** oder **Hell**, eine Sprache und, bei einem Anlass mit mehreren Schiessständen, einen Schiessstand; **Kiosk-Link erstellen** zeigt den Link mit seinem QR-Code, und die Liste behält beides.
 
 ![Kiosk-Bildschirm](../images/screenshots/kiosk.png){ .screenshot }
 

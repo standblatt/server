@@ -5,7 +5,7 @@ You need this when shooters and spectators should follow the live rankings on a 
 1. Under **Configuration** → **Modules** of the event, switch on *Kiosk displays*.
 2. Open **Kiosk displays** in the configuration.
 3. Enter a name for the screen (e.g. *Hall 1*), choose **Dark** or **Light** and, if the screen should not use the event's language, a language. On an event with several ranges, choose the range the screen shows, or *All ranges*. For a link that people open on their phones, see [Phones](#phones).
-4. Click **Create kiosk link** and **copy** the link. It is shown only once.
+4. Click **Create kiosk link**. The link opens with its QR code: **Copy link**, or download the **QR code** for a notice at the range. The list keeps both: the copy and QR buttons next to a screen show them again.
 5. Open the link in a browser on the screen and click the **Fullscreen** button at the top right.
 
 ![Kiosk screen](../images/screenshots/kiosk.png){ .screenshot }

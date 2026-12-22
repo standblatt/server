@@ -33,7 +33,7 @@ A tenant is a club. Every tenant-scoped store method takes the tenant ID and eve
 
 ## Authentication
 
-Global users with bcrypt passwords; sessions in PostgreSQL keyed by the SHA-256 of the cookie token (`standblatt_session`, sliding 7 days, at most 30). Kiosk links and print agents use their own hashed tokens and never create a session. The admin panel uses a stateless HMAC-signed cookie scoped to `/admin`.
+Global users with bcrypt passwords; sessions in PostgreSQL keyed by the SHA-256 of the cookie token (`standblatt_session`, sliding 7 days, at most 30). Kiosk links and print agents use their own hashed tokens and never create a session; kiosk tokens also keep the secret and the display options, so the club can copy the link and its QR code again. The admin panel uses a stateless HMAC-signed cookie scoped to `/admin`.
 
 ## Realtime
 
