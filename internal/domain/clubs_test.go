@@ -34,6 +34,14 @@ func TestSimilarClubs(t *testing.T) {
 	}
 }
 
+func TestDigitsLicense(t *testing.T) {
+	for in, want := range map[string]string{"": "", " 123 456 ": "123456", "12-3": "000123", "abc": "", "A-1234567": "1234567"} {
+		if got := DigitsLicense(in); got != want {
+			t.Errorf("DigitsLicense(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
 func TestNormalizeLicense(t *testing.T) {
 	for in, want := range map[string]string{"": "", " 123 ": "000123", "123456": "123456", "1234567": "1234567", "12a": "12a", "000001": "000001"} {
 		if got := NormalizeLicense(in); got != want {

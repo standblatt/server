@@ -178,7 +178,7 @@ func insertBookingItems(ctx context.Context, tx pgx.Tx, tenantID, requestID int6
 // shooterKey identifies an announced shooter for diffing two lists.
 func shooterKey(b domain.BookingShooter) string {
 	return strings.ToLower(strings.TrimSpace(b.Firstname)) + "\x00" + strings.ToLower(strings.TrimSpace(b.Lastname)) + "\x00" +
-		b.Birthday + "\x00" + domain.NormalizeLicense(b.LicenseNumber)
+		b.Birthday + "\x00" + domain.DigitsLicense(b.LicenseNumber)
 }
 
 // syncBookingShooters makes the shooter list of a request equal to list: unchanged rows keep their master data
@@ -214,7 +214,7 @@ func syncBookingShooters(ctx context.Context, tx pgx.Tx, tenantID, requestID int
 		}
 		if _, err := tx.Exec(ctx, `INSERT INTO booking_shooters (tenant_id, request_id, firstname, lastname, birthday, license_number)
 			VALUES ($1, $2, $3, $4, nullif($5, '')::date, $6)`, tenantID, requestID, strings.TrimSpace(b.Firstname), strings.TrimSpace(b.Lastname),
-			b.Birthday, domain.NormalizeLicense(b.LicenseNumber)); err != nil {
+			b.Birthday, domain.DigitsLicense(b.LicenseNumber)); err != nil {
 			return false, err
 		}
 		changed = true

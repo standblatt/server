@@ -38,7 +38,7 @@ func TestBookingConfirm(t *testing.T) {
 		Items: []domain.BookingItem{slot(8, 3)},
 		Shooters: []domain.BookingShooter{
 			{Firstname: "Hacked", Lastname: "Name", Birthday: "1990-01-01", LicenseNumber: "12345"},
-			{Firstname: "bert", Lastname: "MUSTER", Birthday: "1980-02-02", LicenseNumber: "777"},
+			{Firstname: "bert", Lastname: "MUSTER", Birthday: "1980-02-02", LicenseNumber: " 7 77"},
 			{Firstname: "Cleo", Lastname: "Neu", Birthday: "2005-05-05"},
 		},
 	}

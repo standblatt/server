@@ -301,7 +301,7 @@ func ValidateBookingShooters(shooters []BookingShooter) []Problem {
 		if strings.TrimSpace(s.Firstname) == "" || strings.TrimSpace(s.Lastname) == "" {
 			errs = append(errs, Problemf("Shooter %d: first and last name are required", i+1))
 		}
-		if s.Birthday == "" && strings.TrimSpace(s.LicenseNumber) == "" {
+		if s.Birthday == "" && DigitsLicense(s.LicenseNumber) == "" {
 			errs = append(errs, Problemf("Shooter %d: birthday or licence required", i+1))
 		} else if _, err := time.Parse(time.DateOnly, s.Birthday); s.Birthday != "" && err != nil {
 			errs = append(errs, Problemf("Shooter %d: birthday is not a date", i+1))

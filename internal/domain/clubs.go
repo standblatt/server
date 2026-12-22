@@ -88,3 +88,13 @@ func NormalizeLicense(l string) string {
 	}
 	return strings.Repeat("0", 6-len(l)) + l
 }
+
+// DigitsLicense is NormalizeLicense over only the digits of l, for licences typed by the public ("123 456").
+func DigitsLicense(l string) string {
+	return NormalizeLicense(strings.Map(func(r rune) rune {
+		if r < '0' || r > '9' {
+			return -1
+		}
+		return r
+	}, l))
+}

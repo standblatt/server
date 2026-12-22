@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `/.well-known/security.txt` pointing to the private vulnerability reporting channel (by @HB9HIL)
 
+### Fixed
+- Online booking: a licence typed with spaces or other characters (`123 456`) is stored as its digits (by @HB9HIL)
+
 ### Security
 - Adding a user who is already a member no longer changes their role, which let a club manager demote an admin (by @HB9HIL)
 - The second factor cannot be replaced while it is on (by @HB9HIL)
