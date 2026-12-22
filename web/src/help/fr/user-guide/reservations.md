@@ -14,10 +14,11 @@
   cibles apparaissent réservées dans le tableau de bord et le kiosque.
 
 La liste affiche un bloc par jour dans l’ordre chronologique. Elle marque
-chaque réservation comme *prévue*, *actif* ou *terminée*, et une bande de
-petites cases montre quelles cibles du stand elle occupe (à partir de la
-largeur d’une tablette) ; **afficher les passées** ajoute celles qui sont
-terminées. Son menu propose **Modifier**, **copier** et **Supprimer**.
+une réservation comme *actif* dès son délai d’affichage et comme *terminée*
+ensuite, et une bande de petites cases montre quelles cibles du stand elle
+occupe (à partir de la largeur d’une tablette) ; **afficher les passées**
+ajoute celles qui sont terminées. Son menu propose **Modifier**, **copier**
+et **Supprimer**.
 
 Les réservations appartiennent au stand et apparaissent donc dans chaque
 manifestation sur ce stand. Les cibles réservées peuvent quand même être
@@ -28,5 +29,5 @@ Les demandes ouvertes que les sociétés externes envoient par la [réservation
 en ligne](online-booking.md) figurent dans la même liste, une ligne par
 créneau marquée *demandée*, avec les cibles souhaitées en ambre. Une fois
 confirmées, elles deviennent des réservations ordinaires au nom de la
-société, marquées *réservation en ligne* ; les demandes refusées et annulées
-sont repliées sous la liste.
+société à laquelle elles ont été attribuées, marquées d’un globe ; les
+demandes refusées et annulées sont repliées sous la liste.

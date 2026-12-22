@@ -13,11 +13,11 @@
 - **Mostra come prenotato (minuti prima)**: anticipo a partire dal quale i
   bersagli compaiono prenotati nella dashboard e nel chiosco.
 
-L’elenco mostra un blocco per giorno in ordine di tempo. Segna ogni
-prenotazione come *pianificata*, *attivo* o *conclusa*, e una striscia di
-piccole caselle mostra quali bersagli del poligono occupa (dalla larghezza
-di un tablet); **mostra passate** aggiunge quelle concluse. Il suo menu
-offre **Modifica**, **copia** ed **Elimina**.
+L’elenco mostra un blocco per giorno in ordine di tempo. Segna una
+prenotazione come *attivo* dal suo tempo di preavviso e come *conclusa* in
+seguito, e una striscia di piccole caselle mostra quali bersagli del
+poligono occupa (dalla larghezza di un tablet); **mostra passate** aggiunge
+quelle concluse. Il suo menu offre **Modifica**, **copia** ed **Elimina**.
 
 Le prenotazioni appartengono allo stand e compaiono quindi in ogni
 manifestazione su quello stand. I bersagli prenotati si possono comunque
@@ -27,6 +27,6 @@ fine delle prenotazioni, così gli schermi cambiano senza ricaricare.
 Le richieste aperte che le società esterne inviano tramite la [prenotazione
 online](online-booking.md) compaiono nello stesso elenco, una riga per
 fascia oraria segnata *richiesta*, con i bersagli desiderati in ambra. Una
-volta confermate diventano prenotazioni ordinarie a nome della società,
-segnate *prenotazione online*; le richieste rifiutate e annullate sono
-raccolte sotto l’elenco.
+volta confermate diventano prenotazioni ordinarie a nome della società a cui
+sono state assegnate, segnate con un globo; le richieste rifiutate e
+annullate sono raccolte sotto l’elenco.

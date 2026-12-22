@@ -14,10 +14,10 @@
   Scheiben im Dashboard und im Kiosk als reserviert erscheinen.
 
 Die Liste zeigt pro Tag einen Block in zeitlicher Reihenfolge. Sie markiert
-jede Reservation als *geplant*, *aktiv* oder *vorbei*, und ein Streifen
-kleiner Kästchen zeigt, welche Scheiben des Stands sie belegt (ab
-Tablet-Breite); **vergangene zeigen** fügt die vergangenen hinzu. Ihr Menü
-bietet **Bearbeiten**, **Kopieren** und **Löschen**.
+eine Reservation ab ihrer Vorlaufzeit als *aktiv* und danach als *vorbei*,
+und ein Streifen kleiner Kästchen zeigt, welche Scheiben des Stands sie
+belegt (ab Tablet-Breite); **vergangene zeigen** fügt die vergangenen
+hinzu. Ihr Menü bietet **Bearbeiten**, **Kopieren** und **Löschen**.
 
 Reservationen gehören zum Schiessstand und erscheinen darum in jedem Anlass
 auf diesem Stand. Reservierte Scheiben lassen sich nach einer Bestätigung
@@ -28,6 +28,6 @@ Offene Anfragen, die externe Vereine über die
 [Online-Reservation](online-booking.md) schicken, stehen in derselben Liste,
 eine Zeile pro Zeitblock mit der Markierung *angefragt* und den gewünschten
 Scheiben in Amber. Nach der Bestätigung werden sie zu gewöhnlichen
-Reservationen mit dem Namen des Vereins und der Markierung
-*Online-Reservation*; abgelehnte und stornierte Anfragen sind unter der
-Liste eingeklappt.
+Reservationen mit dem Namen des zugeordneten Vereins und einem Globus als
+Markierung; abgelehnte und stornierte Anfragen sind unter der Liste
+eingeklappt.

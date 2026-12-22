@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-22 08:16+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-22 09:42+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -6405,7 +6405,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/reservations.md:15
 #, markdown-text
-msgid "The list shows one block per day in the order of time. It marks every reservation *planned*, *active* or *finished*, and a strip of small boxes shows which lanes of the range it takes (from tablet width on); **show past** adds the finished ones. Its menu offers **Edit**, **Copy** and **Delete**."
+msgid "The list shows one block per day in the order of time. It marks a reservation *active* from its lead time on and *finished* afterwards, and a strip of small boxes shows which lanes of the range it takes (from tablet width on); **show past** adds the finished ones. Its menu offers **Edit**, **Copy** and **Delete**."
 msgstr ""
 
 #. type: Plain text
@@ -6417,7 +6417,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/reservations.md:18
 #, markdown-text
-msgid "Open requests that external clubs send through [online booking](online-booking.md) appear in the same list, one line per slot marked *requested*, with the wanted lanes in amber. Once confirmed, they become ordinary reservations named after the club and marked *online booking*; declined and cancelled requests are folded away below the list."
+msgid "Open requests that external clubs send through [online booking](online-booking.md) appear in the same list, one line per slot marked *requested*, with the wanted lanes in amber. Once confirmed, they become ordinary reservations named after the club they were assigned to and marked with a globe; declined and cancelled requests are folded away below the list."
 msgstr ""
 
 #. type: Title #
