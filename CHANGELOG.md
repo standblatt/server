@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Kiosk display on phones: compact header, lanes in rows of up to six and rankings that scroll instead of being cut off (by @HB9HIL)
+
 ## [0.30.2] - 2026-12-22
 
 ### Changed

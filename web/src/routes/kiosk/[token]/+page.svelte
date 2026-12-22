@@ -82,8 +82,8 @@
 
 	const laneClass: Record<string, string> = { free: 'lane-free', occupied: 'lane-occupied', reserved: 'lane-reserved', disabled: 'lane-disabled' };
 
-	/** Columns of the lane tiles: one row up to 16 lanes, else rows of equal length, so the tiles fill the width. */
-	const laneColumns = (n: number) => Math.ceil(n / Math.ceil(n / 16));
+	/** Columns of the lane tiles: one row up to max lanes, else rows of equal length, so the tiles fill the width. */
+	const laneColumns = (n: number, max: number) => `repeat(${Math.ceil(n / Math.ceil(n / max))}, minmax(0, 1fr))`;
 
 	/** Rankings grouped by range when the event has several; programmes without a range come last. */
 	const rankingGroups = $derived.by(() => {
@@ -98,18 +98,18 @@
 
 <svelte:head><title>{event.data ? $t`${event.data.name} – Rankings` : $t`Rankings`}</title></svelte:head>
 
-<main class="flex h-svh flex-col overflow-hidden">
+<main class="flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
 	{#if event.error}
 		<p class="p-10 text-xl text-destructive" role="alert">{$t`This kiosk link is not valid (anymore).`}</p>
 	{:else if event.data}
-		<header class="z-10 flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 bg-sidebar px-6 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 text-sidebar-foreground">
-			<Logo class="size-11 text-sidebar-primary" />
-			<div class="min-w-0">
-				<h1 class="truncate text-3xl font-semibold text-white">{event.data.name}</h1>
-				<p class="text-lg">{formatDays(event.data.days, event.data.startsOn)} · {shownRanges.map((r) => r.name).join(', ')}{event.data.organizer ? ` · ${event.data.organizer}` : ''}</p>
+		<header class="z-10 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 bg-sidebar px-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 sm:gap-x-6 sm:px-6 sm:pt-[calc(1rem+env(safe-area-inset-top))] sm:pb-4 text-sidebar-foreground">
+			<Logo class="size-8 shrink-0 text-sidebar-primary sm:size-11" />
+			<div class="min-w-0 flex-1">
+				<h1 class="truncate text-xl sm:text-3xl font-semibold text-white">{event.data.name}</h1>
+				<p class="text-sm sm:text-lg">{formatDays(event.data.days, event.data.startsOn)} · {shownRanges.map((r) => r.name).join(', ')}{event.data.organizer ? ` · ${event.data.organizer}` : ''}</p>
 			</div>
-			<div class="ml-auto flex items-center gap-4">
-				<span class="text-4xl font-semibold text-white tabular-nums">{now.toLocaleTimeString(intlLocale())}</span>
+			<div class="flex items-center gap-4">
+				<span class="hidden text-4xl font-semibold sm:inline text-white tabular-nums">{now.toLocaleTimeString(intlLocale())}</span>
 				<span class="size-3 rounded-full {live?.connected ? 'bg-emerald-400' : 'bg-red-400'}" title={$t(liveLabel(live?.connected))}></span>
 				<div class="flex gap-1 opacity-40 transition-opacity hover:opacity-100">
 					<ThemeToggle />
@@ -118,12 +118,12 @@
 			</div>
 		</header>
 
-		<div class="flex min-h-0 flex-1 flex-col gap-6 p-6">
+		<div class="flex flex-1 flex-col gap-4 p-3 sm:gap-6 sm:p-6 lg:min-h-0">
 			{#if event.data.showLaneStatus && lanes.data}
 				{#each lanes.data.filter((rl) => !rangeFilter || rl.rangeId === rangeFilter) as rl (rl.rangeId)}
 					<section class="shrink-0" aria-label={$t`Lane status`}>
 						{#if shownRanges.length > 1}<h2 class="mb-2 text-xl font-semibold">{rl.rangeName}</h2>{/if}
-						<div class="grid gap-2" style:grid-template-columns="repeat({laneColumns(rl.lanes.length)}, minmax(0, 1fr))">
+						<div class="grid grid-cols-(--cols-sm) gap-2 sm:grid-cols-(--cols)" style:--cols-sm={laneColumns(rl.lanes.length, 6)} style:--cols={laneColumns(rl.lanes.length, 16)}>
 							{#each rl.lanes as l (l.lane)}
 								<div class="lane {laneClass[l.state]} p-2.5" aria-label={$t`Lane ${l.lane}: ${laneText(l)}`}>
 									<span class="text-2xl font-bold">{l.lane}</span>
@@ -139,14 +139,14 @@
 
 			{#each rankingGroups as g (g.name)}
 				{#if g.name}<h2 class="shrink-0 text-xl font-semibold">{g.name}</h2>{/if}
-				<div class="grid min-h-0 flex-1 auto-rows-[minmax(0,1fr)] gap-6 *:min-h-0 *:min-w-0 2xl:grid-cols-2">
+				<div class="grid gap-4 *:min-w-0 sm:gap-6 lg:min-h-0 lg:flex-1 lg:auto-rows-[minmax(0,1fr)] lg:*:min-h-0 2xl:grid-cols-2">
 					{#each g.items as r (r.programmeId)}
 						<RankingTable ranking={r} large />
 					{/each}
 				</div>
 			{/each}
 			{#if classifications.data?.length}
-				<div class="grid min-h-0 flex-1 auto-rows-[minmax(0,1fr)] gap-6 *:min-h-0 *:min-w-0 2xl:grid-cols-2">
+				<div class="grid gap-4 *:min-w-0 sm:gap-6 lg:min-h-0 lg:flex-1 lg:auto-rows-[minmax(0,1fr)] lg:*:min-h-0 2xl:grid-cols-2">
 					{#each classifications.data as c (c.id)}
 						<ClassificationTable ranking={c} large />
 					{/each}
