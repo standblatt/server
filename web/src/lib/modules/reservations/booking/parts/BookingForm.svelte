@@ -189,6 +189,12 @@
 		{/each}
 	</fieldset>
 
+	<fieldset class="grid gap-2">
+		<legend class="mb-1 text-base font-semibold">{$t`Shooters`}</legend>
+		<p class="text-sm text-muted-foreground">{$t`Announce your shooters so they are found quickly at the registration desk. Programmes are chosen at the range.`}</p>
+		<ShooterList bind:shooters={form.shooters} {readonly} />
+	</fieldset>
+
 	<fieldset class="grid gap-4 sm:grid-cols-2" disabled={readonly}>
 		<legend class="mb-1 text-base font-semibold">{$t`Club and contact`}</legend>
 		<FormField label={$t`Club`} class="sm:col-span-2"><Input bind:value={form.club} required maxlength={200} autocomplete="organization" /></FormField>
@@ -196,12 +202,6 @@
 		<FormField label={$t`Email`}><Input type="email" bind:value={form.email} required maxlength={200} autocomplete="email" /></FormField>
 		<FormField label={$t`Phone`}><Input type="tel" bind:value={form.phone} maxlength={50} autocomplete="tel" /></FormField>
 		<FormField label={$t`Note to the organizer`} class="sm:col-span-2"><Textarea bind:value={form.note} maxlength={2000} rows={3} /></FormField>
-	</fieldset>
-
-	<fieldset class="grid gap-2">
-		<legend class="mb-1 text-base font-semibold">{$t`Shooters`}</legend>
-		<p class="text-sm text-muted-foreground">{$t`Announce your shooters so they are found quickly at the registration desk. Programmes are chosen at the range.`}</p>
-		<ShooterList bind:shooters={form.shooters} {readonly} />
 	</fieldset>
 
 	<FormError message={error} />
