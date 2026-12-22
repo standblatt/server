@@ -144,6 +144,12 @@ func TestManagersStayWithinTheirPermissions(t *testing.T) {
 		}
 	}
 
+	code, b = e.do(max, "POST", base+"/users", map[string]any{"name": "boss", "roleId": member})
+	expect(t, "adding a member again does not change the role", code, 409, b)
+	if r, err := e.st.MemberRole(ctx, tid, bossID); err != nil || r.Key != store.RoleAdmin {
+		t.Fatalf("boss is %q after being added again: %v", r.Key, err)
+	}
+
 	code, b = e.do(boss, "POST", base+"/invitations", map[string]any{"emails": []string{"b@example.org"}, "roleId": admin})
 	expect(t, "admin invites an admin", code, 200, b)
 	box.next(t)

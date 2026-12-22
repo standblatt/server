@@ -408,6 +408,12 @@ func (s *Server) registerMembers(api huma.API) {
 			}
 		case err != nil:
 			return nil, err
+		default:
+			if _, err := s.Store.MemberRole(ctx, in.TenantID, target.ID); err == nil {
+				return nil, conflict("This user is already a member of the club")
+			} else if !errors.Is(err, store.ErrNotFound) {
+				return nil, err
+			}
 		}
 		if err := s.Store.SetMembership(ctx, in.TenantID, target.ID, in.Body.RoleID); err != nil {
 			return nil, err

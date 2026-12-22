@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `/.well-known/security.txt` pointing to the private vulnerability reporting channel (by @HB9HIL)
 
+### Security
+- Adding a user who is already a member no longer changes their role, which let a club manager demote an admin (by @HB9HIL)
+
 ### Chore
 - End-to-end test for cross-tenant isolation: a club member cannot read or write another club's data by object ID (by @HB9HIL)
 
