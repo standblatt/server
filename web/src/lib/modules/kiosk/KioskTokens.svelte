@@ -27,16 +27,18 @@
 	let theme = $state('dark');
 	let language = $state('');
 	let rangeId = $state(0);
+	let collapse = $state('auto');
+	let search = $state('auto');
 	let url = $state('');
 	let error = $state('');
 
-	/** Creates a kiosk token and builds its display link with theme, language and range. */
+	/** Creates a kiosk token and builds its display link with theme, language, range, collapsing and search. */
 	async function create(e: SubmitEvent) {
 		e.preventDefault();
 		error = '';
 		try {
 			const r = await call(api.POST('/api/tenants/{tenantId}/events/{eventId}/kiosk-tokens', { params: { path: { tenantId, eventId } }, body: { name } }));
-			url = `${location.origin}/kiosk/${r.secret}?theme=${theme}${language ? `&language=${language}` : ''}${rangeId ? `&range=${rangeId}` : ''}`;
+			url = `${location.origin}/kiosk/${r.secret}?theme=${theme}${language ? `&language=${language}` : ''}${rangeId ? `&range=${rangeId}` : ''}${collapse !== 'auto' ? `&collapse=${collapse}` : ''}${search !== 'auto' ? `&search=${search}` : ''}`;
 			name = '';
 			await queryClient.invalidateQueries({ queryKey: keys.kioskTokens(tenantId, eventId) });
 		} catch (err) {
@@ -69,7 +71,7 @@
 	{/each}
 </ul>
 <div class="space-y-3 border-t p-4">
-	<form class="flex max-w-2xl flex-wrap gap-2 sm:flex-nowrap" onsubmit={create}>
+	<form class="flex max-w-3xl flex-wrap gap-2" onsubmit={create}>
 		<Input placeholder={$t`Display name, e.g. Hall 1`} bind:value={name} required aria-label={$t`Display name`} />
 		<NativeSelect.Root class="w-28 shrink-0" bind:value={theme} aria-label={$t`Theme`}>
 			<NativeSelect.Option value="dark">{$t`Dark`}</NativeSelect.Option>
@@ -85,6 +87,16 @@
 				{#each ranges as r (r.id)}<NativeSelect.Option value={r.id}>{r.name}</NativeSelect.Option>{/each}
 			</NativeSelect.Root>
 		{/if}
+		<NativeSelect.Root class="w-48 shrink-0" bind:value={collapse} aria-label={$t`Collapse rankings`}>
+			<NativeSelect.Option value="auto">{$t`Collapsed on phones`}</NativeSelect.Option>
+			<NativeSelect.Option value="on">{$t`Always collapsed`}</NativeSelect.Option>
+			<NativeSelect.Option value="off">{$t`Never collapsed`}</NativeSelect.Option>
+		</NativeSelect.Root>
+		<NativeSelect.Root class="w-48 shrink-0" bind:value={search} aria-label={$t`Search`}>
+			<NativeSelect.Option value="auto">{$t`Search on phones`}</NativeSelect.Option>
+			<NativeSelect.Option value="on">{$t`Search always`}</NativeSelect.Option>
+			<NativeSelect.Option value="off">{$t`No search`}</NativeSelect.Option>
+		</NativeSelect.Root>
 		<Button type="submit" variant="outline">{$t`Create kiosk link`}</Button>
 	</form>
 	{#if url}

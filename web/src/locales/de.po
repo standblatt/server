@@ -843,6 +843,10 @@ msgstr "Bereits an diesem Anlass angemeldet. Schon gebuchte Programme können ni
 msgid "Alt: no snapping · Shift: add to the selection"
 msgstr "Alt: nicht einrasten · Shift: zur Auswahl hinzufügen"
 
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Always collapsed"
+msgstr "Immer eingeklappt"
+
 #: src/lib/EventDesk.svelte
 msgid "ammo"
 msgstr "Munition"
@@ -1439,6 +1443,14 @@ msgstr "Code aus der Standblatt-App"
 #: src/routes/login/+page.svelte
 msgid "Code from your authenticator app"
 msgstr "Code aus deiner Authenticator-App"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Collapse rankings"
+msgstr "Ranglisten einklappen"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Collapsed on phones"
+msgstr "Am Handy eingeklappt"
 
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Colour"
@@ -2314,6 +2326,7 @@ msgstr "Felder"
 msgid "Filter"
 msgstr "Filter"
 
+#: src/routes/kiosk/[token]/+page.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
 msgid "Filter rankings"
 msgstr "Ranglisten filtern"
@@ -3276,6 +3289,7 @@ msgstr "Mein Training"
 msgid "Name"
 msgstr "Name"
 
+#: src/routes/kiosk/[token]/+page.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
 msgid "Name or club"
 msgstr "Name oder Verein"
@@ -3308,6 +3322,10 @@ msgstr "braucht beides"
 #: src/lib/ApiTokens.svelte
 msgid "never"
 msgstr "nie"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Never collapsed"
+msgstr "Nie eingeklappt"
 
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "never connected"
@@ -3530,6 +3548,10 @@ msgstr "Keine Reservationen."
 msgid "No results yet."
 msgstr "Noch keine Resultate."
 
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "No search"
+msgstr "Keine Suche"
+
 #: src/routes/my/progress/+page.svelte
 msgid "No sessions in this discipline yet. Log a few and your progress shows up here."
 msgstr "Noch keine Einheiten in dieser Disziplin. Erfasse ein paar, dann erscheint hier dein Fortschritt."
@@ -3539,6 +3561,7 @@ msgid "No sessions yet."
 msgstr "Noch keine Einheiten."
 
 #: src/lib/EventDesk.svelte
+#: src/routes/kiosk/[token]/+page.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
 msgid "No shooter found."
@@ -4845,9 +4868,21 @@ msgstr "Warner, Munitionsausgabe und Resultaterfassung arbeiten über einen Link
 msgid "Scripts using this token stop working at once."
 msgstr "Skripte mit diesem Token funktionieren ab sofort nicht mehr."
 
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Search"
+msgstr "Suche"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Search always"
+msgstr "Immer Suche"
+
 #: src/lib/forms/Palette.svelte
 msgid "Search fields"
 msgstr "Felder suchen"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Search on phones"
+msgstr "Suche am Handy"
 
 #: src/lib/help/HelpNav.svelte
 msgid "Search results"

@@ -61,9 +61,12 @@ test.describe("rankings and kiosk", () => {
     await login(page, admin);
     await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/kiosk`);
     await page.locator("input[aria-label='Display name']").fill("Hall 1");
+    await page.locator("select[aria-label='Collapse rankings']").selectOption("on");
     await c(page, "button", "Create kiosk link").click();
     const url = new URL(await page.locator("[data-testid=kiosk-url]").innerText());
     expect(url.searchParams.get("theme")).toBe("dark");
+    expect(url.searchParams.get("collapse")).toBe("on");
+    expect(url.searchParams.get("search")).toBeNull();
     ids.kiosk = url.pathname;
 
     const staff = await newPage(browser);
@@ -87,6 +90,27 @@ test.describe("rankings and kiosk", () => {
     await expect(rows.first()).toContainText("Carlson");
     await expect(rows.first()).toContainText("200");
     await expect(page.locator("[aria-label='Lane 2: free']")).toBeVisible();
+  });
+
+  test("collapses and searches the rankings when the link asks for it", async ({ page }) => {
+    await page.goto(`${ids.kiosk}?collapse=on&search=on`);
+    const section = page.locator("section[aria-label='Ranking Main']");
+    const rows = section.locator("tbody tr");
+    await expect(c(page, "h1", "Indoor 2026")).toBeVisible();
+    await expect(rows).toHaveCount(0);
+    await section.locator("button[aria-expanded=false]").click();
+    await expect(rows).toHaveCount(3);
+    const search = page.locator("input[aria-label='Filter rankings']");
+    await search.fill("bert");
+    await expect(rows).toHaveCount(1);
+    await search.fill("nobody");
+    await expect(section).toHaveCount(0);
+    await expect(c(page, "p", "No shooter found.")).toBeVisible();
+
+    await page.goto(ids.kiosk);
+    await expect(c(page, "h1", "Indoor 2026")).toBeVisible();
+    await expect(page.locator("section[aria-label='Ranking Main'] tbody tr")).toHaveCount(3);
+    await expect(page.locator("input[aria-label='Filter rankings']")).toHaveCount(0);
   });
 
   test("stops working when the kiosk link is revoked", async ({ page }) => {

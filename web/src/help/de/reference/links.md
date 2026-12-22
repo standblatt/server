@@ -25,6 +25,8 @@ Link lässt sich nicht mehr anzeigen, nur ersetzen.
 | `?theme=dark`, `?theme=light` | Kiosk | dunkle oder helle Anzeige |
 | `?language=de` (`fr`, `it`, `en`) | Kiosk, Helfer | Sprache der Seite statt der Sprache des Anlasses |
 | `?range=<id>` | Kiosk | bei einem Anlass mit mehreren Schiessständen: nur die Scheiben dieses Schiessstands, seine Programme und die Programme ohne Schiessstand |
+| `?collapse=on`, `?collapse=off` | Kiosk | Ranglisten auf jedem Bildschirm zuerst eingeklappt, oder nie; ohne den Parameter auf Handy und Tablet eingeklappt, wenn es mehr als zwei sind |
+| `?search=on`, `?search=off` | Kiosk | Suchfeld auf jedem Bildschirm, oder keines; ohne den Parameter nur auf Handy und Tablet |
 | `?code=` | Verbinden | der zu bestätigende Code, von der App ausgefüllt |
 
-**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache und den Schiessstand in den Link.
+**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache, den Schiessstand, das Einklappen und die Suche in den Link.

@@ -12,7 +12,8 @@ demande le droit *Configurer les manifestations* (voir
 3. Saisis un nom pour l’écran (p. ex. *Halle 1*), choisis **Sombre** ou
    **Clair** et, si l’écran ne doit pas utiliser la langue de la
    manifestation, une langue. Pour une manifestation sur plusieurs stands,
-   choisis le stand que montre l’écran, ou *Tous les stands*.
+   choisis le stand que montre l’écran, ou *Tous les stands*. Pour un lien
+   que les gens ouvrent sur leur téléphone, voir [Téléphones](#phones).
 4. Clique sur **Créer un lien kiosque** et **copier** le lien. Il n’est
    affiché qu’une fois.
 5. Ouvre le lien dans un navigateur sur l’écran et clique sur le bouton
@@ -35,6 +36,19 @@ du réseau.
 - Avec l’attribution des cibles, **Afficher l’état des cibles sur les
   classements** sous **Affichages kiosque** ajoute l’état des cibles
   au-dessus des classements.
+
+## Téléphones {#phones}
+
+Le lien kiosque fonctionne aussi sur un téléphone, p. ex. via un code QR au
+stand. Sur téléphone et tablette, la page défile, un champ de recherche
+filtre les classements par nom ou société, et s’il y a plus de deux
+classements, ils sont d’abord repliés : touche un titre pour l’ouvrir. Sur
+un grand écran, tout reste ouvert et il n’y a pas de champ de
+recherche. Deux choix sous **Créer un lien kiosque** changent cela pour
+toutes les tailles d’écran :
+
+- *Repliés sur mobile*, *Toujours repliés* ou *Jamais repliés*
+- *Recherche sur mobile*, *Toujours la recherche* ou *Sans recherche*
 
 ## Arrêter un écran {#revoke}
 

@@ -11,7 +11,8 @@ manifestazioni* (vedi [Ruoli](../user-guide/users.md#roles)).
 3. Inserisci un nome per lo schermo (p. es. *Hall 1*), scegli **Scuro** o
    **Chiaro** e, se lo schermo non deve usare la lingua della
    manifestazione, una lingua. In una manifestazione con più stand, scegli
-   lo stand che lo schermo mostra, o *Tutti gli stand*.
+   lo stand che lo schermo mostra, o *Tutti gli stand*. Per un link che le
+   persone aprono sul cellulare, vedi [Cellulari](#phones).
 4. Clicca **Crea link chiosco** e **copia** il link. Viene mostrato una sola
    volta.
 5. Apri il link in un browser sullo schermo e clicca il pulsante **Schermo
@@ -33,6 +34,18 @@ un’interruzione di rete.
 - Con l’assegnazione dei bersagli, **Mostra lo stato dei bersagli sulle
   classifiche** in **Display chiosco** aggiunge lo stato dei bersagli sopra
   le classifiche.
+
+## Cellulari {#phones}
+
+Il link chiosco funziona anche su un cellulare, p. es. tramite un codice QR
+allo stand. Su cellulare e tablet la pagina scorre, un campo di ricerca
+filtra le classifiche per nome o società e, con più di due classifiche,
+all’inizio sono compresse: tocca un titolo per aprirla. Su uno schermo
+grande tutto resta aperto e non c’è il campo di ricerca. Due scelte in
+**Crea link chiosco** cambiano questo per ogni dimensione dello schermo:
+
+- *Compresse su cellulare*, *Sempre compresse* o *Mai compresse*
+- *Ricerca su cellulare*, *Ricerca sempre* o *Senza ricerca*
 
 ## Fermare uno schermo {#revoke}
 

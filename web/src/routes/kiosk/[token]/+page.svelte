@@ -6,7 +6,10 @@
 	import { call } from '#lib/api';
 	import type { LaneState } from '#lib/api';
 	import type { paths } from '#lib/api.gen';
-	import { formatDays } from '#lib/format';
+	import { formatDays, matchesLine } from '#lib/format';
+	import { IsMobile } from '#lib/hooks/is-mobile.svelte';
+	import { Input } from '#lib/components/ui/input';
+	import Search from '@lucide/svelte/icons/search';
 	import { intlLocale, localeNames, setLocale, type Locale } from '#lib/locale.svelte';
 	import { liveLabel } from '#lib/labels';
 	import { Live, refresh } from '#lib/live.svelte';
@@ -26,6 +29,17 @@
 	if (theme === 'dark' || theme === 'light') setMode(theme);
 	const language = page.url.searchParams.get('language');
 	const rangeFilter = Number(page.url.searchParams.get('range')) || 0;
+	/** Reads an on/off URL parameter; anything else is auto, which means below the lg breakpoint (phones, tablets). */
+	const option = (name: string) => {
+		const v = page.url.searchParams.get(name);
+		return v === 'on' || v === 'off' ? v : 'auto';
+	};
+	const collapseOption = option('collapse');
+	const searchOption = option('search');
+	const small = new IsMobile(1024);
+	let search = $state('');
+	const searchOn = $derived(searchOption === 'on' || (searchOption === 'auto' && small.current));
+	const q = $derived(searchOn ? search.trim() : '');
 
 	const event = createQuery(() => ({
 		queryKey: ['kiosk', token, 'event'],
@@ -47,6 +61,11 @@
 		queryFn: () => call(kiosk.GET('/api/kiosk/classifications')),
 		enabled: !!event.data
 	}));
+	const listCount = $derived((rankings.data?.length ?? 0) + (classifications.data ?? []).reduce((n, c) => n + c.classes.length, 0));
+	const collapsible = $derived(collapseOption === 'on' || (collapseOption === 'auto' && small.current && listCount > 2));
+	const shownClassifications = $derived(
+		(classifications.data ?? []).filter((c) => !q || c.classes.some((cl) => [...cl.lines, ...cl.unranked].some((l) => matchesLine(l, q))))
+	);
 	const lanes = createQuery(() => ({
 		queryKey: ['kiosk', token, 'lanes'],
 		queryFn: () => call(kiosk.GET('/api/kiosk/lanes')),
@@ -87,7 +106,7 @@
 
 	/** Rankings grouped by range when the event has several; programmes without a range come last. */
 	const rankingGroups = $derived.by(() => {
-		const list = (rankings.data ?? []).filter((r) => !rangeFilter || !r.rangeId || r.rangeId === rangeFilter);
+		const list = (rankings.data ?? []).filter((r) => (!rangeFilter || !r.rangeId || r.rangeId === rangeFilter) && (!q || r.lines.some((l) => matchesLine(l, q))));
 		if (shownRanges.length < 2) return [{ name: '', items: list }];
 		const ids = [...shownRanges.map((r) => r.id), 0];
 		return ids
@@ -119,6 +138,12 @@
 		</header>
 
 		<div class="flex flex-1 flex-col gap-4 p-3 sm:gap-6 sm:p-6 lg:min-h-0">
+			{#if searchOn}
+				<div class="relative w-full shrink-0 sm:max-w-sm">
+					<Search class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+					<Input class="bg-card pl-8" type="search" placeholder={$t`Name or club`} aria-label={$t`Filter rankings`} bind:value={search} onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && (search = '')} />
+				</div>
+			{/if}
 			{#if event.data.showLaneStatus && lanes.data}
 				{#each lanes.data.filter((rl) => !rangeFilter || rl.rangeId === rangeFilter) as rl (rl.rangeId)}
 					<section class="shrink-0" aria-label={$t`Lane status`}>
@@ -141,17 +166,18 @@
 				{#if g.name}<h2 class="shrink-0 text-xl font-semibold">{g.name}</h2>{/if}
 				<div class="grid gap-4 *:min-w-0 sm:gap-6 lg:min-h-0 lg:flex-1 lg:auto-rows-[minmax(0,1fr)] lg:*:min-h-0 2xl:grid-cols-2">
 					{#each g.items as r (r.programmeId)}
-						<RankingTable ranking={r} large />
+						<RankingTable ranking={r} large filter={q} {collapsible} />
 					{/each}
 				</div>
 			{/each}
-			{#if classifications.data?.length}
+			{#if shownClassifications.length}
 				<div class="grid gap-4 *:min-w-0 sm:gap-6 lg:min-h-0 lg:flex-1 lg:auto-rows-[minmax(0,1fr)] lg:*:min-h-0 2xl:grid-cols-2">
-					{#each classifications.data as c (c.id)}
-						<ClassificationTable ranking={c} large />
+					{#each shownClassifications as c (c.id)}
+						<ClassificationTable ranking={c} large filter={q} {collapsible} />
 					{/each}
 				</div>
 			{/if}
+			{#if q && rankingGroups.every((g) => !g.items.length) && !shownClassifications.length}<p class="text-muted-foreground">{$t`No shooter found.`}</p>{/if}
 		</div>
 	{:else}
 		<p class="p-10 text-muted-foreground">{$t`Loading …`}</p>

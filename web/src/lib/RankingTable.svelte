@@ -2,21 +2,35 @@
 	import { matchesLine, podium, points } from '#lib/format';
 	import { plural, t } from 'lingui-for-svelte/macro';
 	import type { Snippet } from 'svelte';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import type { ProgrammeRanking } from './api';
 	import { ageCategoryShort } from './categories';
 	import * as Table from './components/ui/table';
 
-	let { ranking, large = false, filter = '', actions }: { ranking: ProgrammeRanking; large?: boolean; filter?: string; actions?: Snippet } = $props();
+	let {
+		ranking,
+		large = false,
+		filter = '',
+		collapsible = false,
+		actions
+	}: { ranking: ProgrammeRanking; large?: boolean; filter?: string; collapsible?: boolean; actions?: Snippet } = $props();
 	const lines = $derived(filter ? ranking.lines.filter((l) => matchesLine(l, filter)) : ranking.lines);
+	let open = $state(false);
+	const toggle = $derived(collapsible && !filter);
+	const shown = $derived(!toggle || open);
 
 </script>
 
 <section class="overflow-hidden rounded-lg border bg-card" aria-label={$t`Ranking ${ranking.title}`}>
-	<div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2.5">
-		<h2 class="font-semibold {large ? 'text-lg' : 'text-sm'}">{ranking.title}</h2>
+	<div class="relative flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 {shown ? 'border-b' : ''}">
+		<h2 class="font-semibold {large ? 'text-lg' : 'text-sm'}">
+			{#if toggle}<button type="button" class="text-left after:absolute after:inset-0" aria-expanded={shown} onclick={() => (open = !open)}>{ranking.title}</button>{:else}{ranking.title}{/if}
+		</h2>
 		<span class="text-muted-foreground {large ? 'text-sm' : 'text-xs'}">{$t`${ranking.shots} shots`} · {$plural(ranking.lines.length, { one: '# shooter', other: '# shooters' })}</span>
+		{#if toggle}<ChevronDown class="ml-auto size-5 text-muted-foreground transition-transform {shown ? 'rotate-180' : ''}" />{/if}
 		{#if actions}<div class="ml-auto">{@render actions()}</div>{/if}
 	</div>
+	{#if shown}
 	<Table.Root class="tabular-nums {large ? 'text-sm [&_td]:py-1.5' : ''}">
 		<Table.Header>
 			<Table.Row>
@@ -56,4 +70,5 @@
 			{/each}
 		</Table.Body>
 	</Table.Root>
+	{/if}
 </section>

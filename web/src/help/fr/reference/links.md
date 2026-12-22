@@ -25,6 +25,8 @@ hachage : un lien perdu ne peut pas être réaffiché, seulement remplacé.
 | `?theme=dark`, `?theme=light` | kiosque | affichage sombre ou clair |
 | `?language=de` (`fr`, `it`, `en`) | kiosque, aide | langue de la page au lieu de la langue de la manifestation |
 | `?range=<id>` | kiosque | pour une manifestation sur plusieurs stands : seulement les cibles de ce stand, ses programmes et les programmes sans stand |
+| `?collapse=on`, `?collapse=off` | kiosque | classements d’abord repliés sur tous les écrans, ou jamais ; sans ce paramètre, repliés sur téléphone et tablette s’il y en a plus de deux |
+| `?search=on`, `?search=off` | kiosque | champ de recherche sur tous les écrans, ou aucun ; sans ce paramètre, seulement sur téléphone et tablette |
 | `?code=` | connect | le code à confirmer, rempli par l’application |
 
-**Créer un lien kiosque** inscrit dans le lien le thème, la langue et le stand qui y ont été choisis.
+**Créer un lien kiosque** inscrit dans le lien le thème, la langue, le stand, le repliage et la recherche qui y ont été choisis.

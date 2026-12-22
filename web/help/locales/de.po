@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-22 09:42+0000\n"
+"POT-Creation-Date: 2026-12-22 11:17+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3527,12 +3527,9 @@ msgid ""
 "Enter a name for the screen (e.g. *Hall 1*), choose **Dark** or **Light** "
 "and, if the screen should not use the event's language, a language. On an "
 "event with several ranges, choose the range the screen shows, or *All "
-"ranges*."
+"ranges*. For a link that people open on their phones, see [Phones](#phones)."
 msgstr ""
-"Gib einen Namen für den Bildschirm ein (z. B. *Halle 1*), wähle **Dunkel** "
-"oder **Hell** und, wenn der Bildschirm nicht die Sprache des Anlasses "
-"verwenden soll, eine Sprache. Bei einem Anlass mit mehreren Schiessständen "
-"wähle den Schiessstand, den der Bildschirm zeigt, oder *Alle Stände*."
+"Gib einen Namen für den Bildschirm ein (z. B. *Halle 1*), wähle **Dunkel** oder **Hell** und, wenn der Bildschirm nicht die Sprache des Anlasses verwenden soll, eine Sprache. Bei einem Anlass mit mehreren Schiessständen wähle den Schiessstand, den der Bildschirm zeigt, oder *Alle Stände*. Für einen Link, den die Leute am Handy öffnen, siehe [Handy](#phones)."
 
 #. type: Bullet: '4. '
 #: ../src/help/en/how-to/kiosk.md:10
@@ -3604,11 +3601,39 @@ msgstr ""
 #. type: Title ##
 #: ../src/help/en/how-to/kiosk.md:21
 #, no-wrap
+msgid "Phones {#phones}"
+msgstr "Handy {#phones}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/kiosk.md:24
+msgid ""
+"The kiosk link also works on a phone, e.g. on a QR code at the range. On "
+"phones and tablets the page scrolls, a search field filters the rankings by "
+"name or club, and with more than two rankings they start collapsed: tap a "
+"title to open it. On a large screen everything stays open and there is no "
+"search field. Two choices on **Create kiosk link** change this for every "
+"screen size:"
+msgstr ""
+"Der Kiosk-Link funktioniert auch am Handy, z. B. über einen QR-Code im Stand. Auf Handy und Tablet scrollt die Seite, ein Suchfeld filtert die Ranglisten nach Name oder Verein, und bei mehr als zwei Ranglisten sind sie zuerst eingeklappt: Tippe auf einen Titel, um sie zu öffnen. Auf einem grossen Bildschirm bleibt alles offen und es gibt kein Suchfeld. Zwei Auswahlen bei **Kiosk-Link erstellen** ändern das für jede Bildschirmgrösse:"
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/kiosk.md:27
+msgid "*Collapsed on phones*, *Always collapsed* or *Never collapsed*"
+msgstr "*Am Handy eingeklappt*, *Immer eingeklappt* oder *Nie eingeklappt*"
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/kiosk.md:27
+msgid "*Search on phones*, *Search always* or *No search*"
+msgstr "*Suche am Handy*, *Immer Suche* oder *Keine Suche*"
+
+#. type: Title ##
+#: ../src/help/en/how-to/kiosk.md:28
+#, no-wrap
 msgid "Stop a screen {#revoke}"
 msgstr "Einen Bildschirm stoppen {#revoke}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/kiosk.md:23
+#: ../src/help/en/how-to/kiosk.md:30
 msgid ""
 "Click **revoke** next to the screen in the list on **Kiosk displays**: the "
 "link stops working immediately. *last seen* tells when a screen last fetched "
@@ -6254,7 +6279,7 @@ msgid "URL parameters {#parameters}"
 msgstr "URL-Parameter {#parameters}"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:26
+#: ../src/help/en/reference/links.md:28
 #, no-wrap
 msgid ""
 "| Parameter | Link | Effect |\n"
@@ -6262,6 +6287,8 @@ msgid ""
 "| `?theme=dark`, `?theme=light` | kiosk | dark or light display |\n"
 "| `?language=de` (`fr`, `it`, `en`) | kiosk, helper | language of the page instead of the event's language |\n"
 "| `?range=<id>` | kiosk | on an event with several ranges: only that range's lanes, its programmes and the programmes without a range |\n"
+"| `?collapse=on`, `?collapse=off` | kiosk | rankings start collapsed on every screen, or never; without it they are collapsed on phones and tablets when there are more than two |\n"
+"| `?search=on`, `?search=off` | kiosk | search field on every screen, or none; without it only on phones and tablets |\n"
 "| `?code=` | connect | the code to confirm, filled in by the app |\n"
 msgstr ""
 "| Parameter | Link | Wirkung |\n"
@@ -6269,13 +6296,15 @@ msgstr ""
 "| `?theme=dark`, `?theme=light` | Kiosk | dunkle oder helle Anzeige |\n"
 "| `?language=de` (`fr`, `it`, `en`) | Kiosk, Helfer | Sprache der Seite statt der Sprache des Anlasses |\n"
 "| `?range=<id>` | Kiosk | bei einem Anlass mit mehreren Schiessständen: nur die Scheiben dieses Schiessstands, seine Programme und die Programme ohne Schiessstand |\n"
+"| `?collapse=on`, `?collapse=off` | Kiosk | Ranglisten auf jedem Bildschirm zuerst eingeklappt, oder nie; ohne den Parameter auf Handy und Tablet eingeklappt, wenn es mehr als zwei sind |\n"
+"| `?search=on`, `?search=off` | Kiosk | Suchfeld auf jedem Bildschirm, oder keines; ohne den Parameter nur auf Handy und Tablet |\n"
 "| `?code=` | Verbinden | der zu bestätigende Code, von der App ausgefüllt |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:27
+#: ../src/help/en/reference/links.md:29
 #, no-wrap
-msgid "**Create kiosk link** writes the theme, the language and the range chosen there into the link.\n"
-msgstr "**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache und den Schiessstand in den Link.\n"
+msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing and the search chosen there into the link.\n"
+msgstr "**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache, den Schiessstand, das Einklappen und die Suche in den Link.\n"
 
 #. type: Title #
 #: ../src/help/en/reference/modules.md:1
@@ -10425,8 +10454,18 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/user-guide/reservations.md:15
-msgid "The list shows one block per day in the order of time. It marks a reservation *active* from its lead time on and *finished* afterwards, and a strip of small boxes shows which lanes of the range it takes (from tablet width on); **show past** adds the finished ones. Its menu offers **Edit**, **Copy** and **Delete**."
-msgstr "Die Liste zeigt pro Tag einen Block in zeitlicher Reihenfolge. Sie markiert eine Reservation ab ihrer Vorlaufzeit als *aktiv* und danach als *vorbei*, und ein Streifen kleiner Kästchen zeigt, welche Scheiben des Stands sie belegt (ab Tablet-Breite); **vergangene zeigen** fügt die vergangenen hinzu. Ihr Menü bietet **Bearbeiten**, **Kopieren** und **Löschen**."
+msgid ""
+"The list shows one block per day in the order of time. It marks a "
+"reservation *active* from its lead time on and *finished* afterwards, and a "
+"strip of small boxes shows which lanes of the range it takes (from tablet "
+"width on); **show past** adds the finished ones. Its menu offers **Edit**, "
+"**Copy** and **Delete**."
+msgstr ""
+"Die Liste zeigt pro Tag einen Block in zeitlicher Reihenfolge. Sie markiert "
+"eine Reservation ab ihrer Vorlaufzeit als *aktiv* und danach als *vorbei*, "
+"und ein Streifen kleiner Kästchen zeigt, welche Scheiben des Stands sie "
+"belegt (ab Tablet-Breite); **vergangene zeigen** fügt die vergangenen hinzu. "
+"Ihr Menü bietet **Bearbeiten**, **Kopieren** und **Löschen**."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/reservations.md:17
@@ -10443,8 +10482,19 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/user-guide/reservations.md:18
-msgid "Open requests that external clubs send through [online booking](online-booking.md) appear in the same list, one line per slot marked *requested*, with the wanted lanes in amber. Once confirmed, they become ordinary reservations named after the club they were assigned to and marked with a globe; declined and cancelled requests are folded away below the list."
-msgstr "Offene Anfragen, die externe Vereine über die [Online-Reservation](online-booking.md) schicken, stehen in derselben Liste, eine Zeile pro Zeitblock mit der Markierung *angefragt* und den gewünschten Scheiben in Amber. Nach der Bestätigung werden sie zu gewöhnlichen Reservationen mit dem Namen des zugeordneten Vereins und einem Globus als Markierung; abgelehnte und stornierte Anfragen sind unter der Liste eingeklappt."
+msgid ""
+"Open requests that external clubs send through [online booking](online-"
+"booking.md) appear in the same list, one line per slot marked *requested*, "
+"with the wanted lanes in amber. Once confirmed, they become ordinary "
+"reservations named after the club they were assigned to and marked with a "
+"globe; declined and cancelled requests are folded away below the list."
+msgstr ""
+"Offene Anfragen, die externe Vereine über die [Online-Reservation](online-"
+"booking.md) schicken, stehen in derselben Liste, eine Zeile pro Zeitblock "
+"mit der Markierung *angefragt* und den gewünschten Scheiben in Amber. Nach "
+"der Bestätigung werden sie zu gewöhnlichen Reservationen mit dem Namen des "
+"zugeordneten Vereins und einem Globus als Markierung; abgelehnte und "
+"stornierte Anfragen sind unter der Liste eingeklappt."
 
 #. type: Title #
 #: ../src/help/en/user-guide/results-entry.md:1

@@ -2,11 +2,20 @@
 	import { matchesLine, podium, points } from '#lib/format';
 	import { t } from 'lingui-for-svelte/macro';
 	import type { Snippet } from 'svelte';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import type { ClassificationRanking } from '#lib/api';
 	import { ageCategoryShort } from '#lib/categories';
 	import * as Table from '#lib/components/ui/table';
 
-	let { ranking, large = false, filter = '', actions }: { ranking: ClassificationRanking; large?: boolean; filter?: string; actions?: Snippet } = $props();
+	let {
+		ranking,
+		large = false,
+		filter = '',
+		collapsible = false,
+		actions
+	}: { ranking: ClassificationRanking; large?: boolean; filter?: string; collapsible?: boolean; actions?: Snippet } = $props();
+	let open = $state<Record<string, boolean>>({});
+	const toggle = $derived(collapsible && !filter);
 	const classes = $derived(
 		ranking.classes
 			.map((cl) => ({ ...cl, all: [...cl.lines, ...cl.unranked].filter((l) => !filter || matchesLine(l, filter)) }))
@@ -17,12 +26,17 @@
 
 {#each classes as cl (cl.name)}
 	{@const title = cl.name ? `${ranking.name} – ${cl.name}` : ranking.name}
+	{@const shown = !toggle || !!open[cl.name]}
 	<section class="overflow-hidden rounded-lg border bg-card" aria-label={$t`Classification ${title}`}>
-		<div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-4 py-2.5">
-			<h2 class="font-semibold {large ? 'text-lg' : 'text-sm'}">{title}</h2>
+		<div class="relative flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 {shown ? 'border-b' : ''}">
+			<h2 class="font-semibold {large ? 'text-lg' : 'text-sm'}">
+				{#if toggle}<button type="button" class="text-left after:absolute after:inset-0" aria-expanded={shown} onclick={() => (open[cl.name] = !open[cl.name])}>{title}</button>{:else}{title}{/if}
+			</h2>
 			<span class="text-muted-foreground {large ? 'text-sm' : 'text-xs'}">{ranking.parts.map((p) => (p.count > 1 ? `${p.title} ×${p.count}` : p.title)).join(' + ')}</span>
+			{#if toggle}<ChevronDown class="ml-auto size-5 text-muted-foreground transition-transform {shown ? 'rotate-180' : ''}" />{/if}
 			{#if actions}<div class="ml-auto">{@render actions()}</div>{/if}
 		</div>
+		{#if shown}
 		<Table.Root class="tabular-nums {large ? 'text-sm [&_td]:py-1.5' : ''}">
 			<Table.Header>
 				<Table.Row>
@@ -59,5 +73,6 @@
 				{/each}
 			</Table.Body>
 		</Table.Root>
+		{/if}
 	</section>
 {/each}

@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-22 09:42+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-22 11:17+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -2184,7 +2184,7 @@ msgstr ""
 #. type: Bullet: '3. '
 #: ../src/help/en/how-to/kiosk.md:10
 #, markdown-text
-msgid "Enter a name for the screen (e.g. *Hall 1*), choose **Dark** or **Light** and, if the screen should not use the event's language, a language. On an event with several ranges, choose the range the screen shows, or *All ranges*."
+msgid "Enter a name for the screen (e.g. *Hall 1*), choose **Dark** or **Light** and, if the screen should not use the event's language, a language. On an event with several ranges, choose the range the screen shows, or *All ranges*. For a link that people open on their phones, see [Phones](#phones)."
 msgstr ""
 
 #. type: Bullet: '4. '
@@ -2239,11 +2239,35 @@ msgstr ""
 #. type: Title ##
 #: ../src/help/en/how-to/kiosk.md:21
 #, markdown-text, no-wrap
+msgid "Phones {#phones}"
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/how-to/kiosk.md:24
+#, markdown-text
+msgid "The kiosk link also works on a phone, e.g. on a QR code at the range. On phones and tablets the page scrolls, a search field filters the rankings by name or club, and with more than two rankings they start collapsed: tap a title to open it. On a large screen everything stays open and there is no search field. Two choices on **Create kiosk link** change this for every screen size:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/kiosk.md:27
+#, markdown-text
+msgid "*Collapsed on phones*, *Always collapsed* or *Never collapsed*"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/kiosk.md:27
+#, markdown-text
+msgid "*Search on phones*, *Search always* or *No search*"
+msgstr ""
+
+#. type: Title ##
+#: ../src/help/en/how-to/kiosk.md:28
+#, markdown-text, no-wrap
 msgid "Stop a screen {#revoke}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/kiosk.md:23
+#: ../src/help/en/how-to/kiosk.md:30
 #, markdown-text
 msgid "Click **revoke** next to the screen in the list on **Kiosk displays**: the link stops working immediately. *last seen* tells when a screen last fetched data. The parts of the link are listed in [Links](../reference/links.md)."
 msgstr ""
@@ -3886,15 +3910,15 @@ msgid "URL parameters {#parameters}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:26
+#: ../src/help/en/reference/links.md:28
 #, markdown-text, no-wrap
-msgid "| Parameter | Link | Effect |\n|---|---|---|\n| `?theme=dark`, `?theme=light` | kiosk | dark or light display |\n| `?language=de` (`fr`, `it`, `en`) | kiosk, helper | language of the page instead of the event's language |\n| `?range=<id>` | kiosk | on an event with several ranges: only that range's lanes, its programmes and the programmes without a range |\n| `?code=` | connect | the code to confirm, filled in by the app |\n"
+msgid "| Parameter | Link | Effect |\n|---|---|---|\n| `?theme=dark`, `?theme=light` | kiosk | dark or light display |\n| `?language=de` (`fr`, `it`, `en`) | kiosk, helper | language of the page instead of the event's language |\n| `?range=<id>` | kiosk | on an event with several ranges: only that range's lanes, its programmes and the programmes without a range |\n| `?collapse=on`, `?collapse=off` | kiosk | rankings start collapsed on every screen, or never; without it they are collapsed on phones and tablets when there are more than two |\n| `?search=on`, `?search=off` | kiosk | search field on every screen, or none; without it only on phones and tablets |\n| `?code=` | connect | the code to confirm, filled in by the app |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:27
+#: ../src/help/en/reference/links.md:29
 #, markdown-text, no-wrap
-msgid "**Create kiosk link** writes the theme, the language and the range chosen there into the link.\n"
+msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing and the search chosen there into the link.\n"
 msgstr ""
 
 #. type: Title #

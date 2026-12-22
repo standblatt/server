@@ -25,6 +25,8 @@ non può essere mostrato di nuovo, solo sostituito.
 | `?theme=dark`, `?theme=light` | chiosco | visualizzazione scura o chiara |
 | `?language=de` (`fr`, `it`, `en`) | chiosco, aiutante | lingua della pagina invece della lingua della manifestazione |
 | `?range=<id>` | chiosco | in una manifestazione con più stand: solo i bersagli di quello stand, i suoi programmi e i programmi senza stand |
+| `?collapse=on`, `?collapse=off` | chiosco | classifiche compresse all’inizio su ogni schermo, o mai; senza il parametro compresse su cellulare e tablet se sono più di due |
+| `?search=on`, `?search=off` | chiosco | campo di ricerca su ogni schermo, o nessuno; senza il parametro solo su cellulare e tablet |
 | `?code=` | collegamento | il codice da confermare, compilato dall’app |
 
-**Crea link chiosco** scrive nel link il tema, la lingua e lo stand scelti lì.
+**Crea link chiosco** scrive nel link il tema, la lingua, lo stand, la compressione e la ricerca scelti lì.

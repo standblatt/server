@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Kiosk display: on phones a search by name or club, and rankings that start collapsed when there are more than two; `?collapse=` and `?search=` (also chosen on *Create kiosk link*) turn either on or off for every screen size (by @HB9HIL)
+
 ### Fixed
 - Kiosk display on phones: compact header, lanes in rows of up to six and rankings that scroll instead of being cut off (by @HB9HIL)
 

@@ -22,6 +22,8 @@ The secret part of kiosk, helper, manage and invitation links is shown or mailed
 | `?theme=dark`, `?theme=light` | kiosk | dark or light display |
 | `?language=de` (`fr`, `it`, `en`) | kiosk, helper | language of the page instead of the event's language |
 | `?range=<id>` | kiosk | on an event with several ranges: only that range's lanes, its programmes and the programmes without a range |
+| `?collapse=on`, `?collapse=off` | kiosk | rankings start collapsed on every screen, or never; without it they are collapsed on phones and tablets when there are more than two |
+| `?search=on`, `?search=off` | kiosk | search field on every screen, or none; without it only on phones and tablets |
 | `?code=` | connect | the code to confirm, filled in by the app |
 
-**Create kiosk link** writes the theme, the language and the range chosen there into the link.
+**Create kiosk link** writes the theme, the language, the range, the collapsing and the search chosen there into the link.
