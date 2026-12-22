@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Reservations list: online bookings show the club they are assigned to in the master data instead of the name the club typed; calmer rows with a status badge only for active and finished reservations (by @HB9HIL)
+
 ## [0.30.2] - 2026-12-22
 
 ### Added

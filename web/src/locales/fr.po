@@ -600,8 +600,8 @@ msgid "Accounts with access to this club. What each role may do is set under Rol
 msgstr "Comptes ayant accès à cette société. Ce que chaque rôle peut faire se règle sous Rôles."
 
 #. placeholder {0}: c.name
+#. placeholder {0}: nameOf(r)
 #. placeholder {0}: programmeTitle(p)
-#. placeholder {0}: r.description
 #: src/lib/modules/reservations/Page.svelte
 #: src/lib/ProgrammeList.svelte
 #: src/routes/t/[tenantId]/clubs/+page.svelte
@@ -3930,10 +3930,6 @@ msgstr "Place {0} de tes {1} séances de {2} coups"
 msgid "Placeholders in double curly braces are filled in when printing; add them from the fields."
 msgstr "Les espaces réservés entre doubles accolades sont remplis à l’impression ; ajoutez-les depuis les champs."
 
-#: src/lib/modules/reservations/Page.svelte
-msgid "planned"
-msgstr "prévue"
-
 #. placeholder {0}: my.email
 #: src/lib/my/Notices.svelte
 msgid "Please confirm your email address {0} with the link we sent you."
@@ -4575,7 +4571,7 @@ msgstr "Demande refusée"
 msgid "Request details"
 msgstr "Détails de la demande"
 
-#. placeholder {0}: q.club
+#. placeholder {0}: clubOf(q)
 #: src/lib/modules/reservations/Page.svelte
 msgid "Request of {0}"
 msgstr "Demande de {0}"
@@ -4592,7 +4588,7 @@ msgstr "Demande enregistrée"
 msgid "requested"
 msgstr "demandée"
 
-#. placeholder {0}: r.description
+#. placeholder {0}: nameOf(r)
 #: src/lib/modules/reservations/Page.svelte
 msgid "Reservation {0}"
 msgstr "Réservation {0}"

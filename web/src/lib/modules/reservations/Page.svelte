@@ -21,7 +21,8 @@
 	import FormError from '#lib/FormError.svelte';
 	import FormField from '#lib/FormField.svelte';
 	import PageHeader from '#lib/PageHeader.svelte';
-	import { bookingRequestsQuery, keys } from '#lib/tenant';
+	import { bookingRequestsQuery, clubsQuery, keys } from '#lib/tenant';
+	import Globe from '@lucide/svelte/icons/globe';
 	import Info from '@lucide/svelte/icons/info';
 	import Check from '@lucide/svelte/icons/check';
 	import X from '@lucide/svelte/icons/x';
@@ -120,14 +121,22 @@
 		if (new Date(r.startsAt).getTime() - r.leadMinutes * 60000 <= now) return 'active';
 		return 'planned';
 	}
-	/** Translated label of a reservation status. */
-	const statusLabel = (st: string) => (st === 'finished' ? $t`finished` : st === 'active' ? $t`active` : $t`planned`);
+	/** Translated label of an active or finished reservation; planned ones carry none. */
+	const statusLabel = (st: string) => (st === 'finished' ? $t`finished` : $t`active`);
 	/** Formats a timestamp as hours and minutes in the event's time zone. */
 	const time = (iso: string) => new Date(iso).toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit', timeZone: tz });
 	const requests = bookingRequestsQuery(
 		() => tenantId,
 		() => eventId
 	);
+	const clubs = clubsQuery(() => tenantId);
+	/** The name of the club a request is assigned to in the master data, else what the club typed. */
+	const clubOf = (q: BookingRequest) => clubs.data?.find((c) => c.id === q.clubId)?.name ?? q.club;
+	/** The name shown for a reservation: the assigned club of its online booking, else its description. */
+	function nameOf(r: ReservationView) {
+		const q = r.bookingRequestId ? requests.data?.find((x) => x.id === r.bookingRequestId) : undefined;
+		return q ? clubOf(q) : r.description;
+	}
 	type BookingItem = BookingRequest['items'][number];
 	type Line = { key: string; start: string; end: string; rangeId: number; reservation?: Row; request?: BookingRequest; item?: BookingItem };
 	/** Reservations and the slots of open requests, grouped by day; confirmed requests show through their reservations. */
@@ -166,27 +175,27 @@
 					{#if l.reservation}
 						{@const r = l.reservation}
 						{@const st = status(r)}
-						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-sm" class:opacity-50={st === 'finished'} aria-label={$t`Reservation ${r.description}`}>
-							<Badge
-								variant="outline"
-								class="min-w-20 justify-center {st === 'active' ? 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400' : st === 'planned' ? 'border-sky-500/50 text-sky-700 dark:text-sky-400' : ''}">{statusLabel(st)}</Badge
-							>
+						{@const name = nameOf(r)}
+						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-sm" class:opacity-50={st === 'finished'} aria-label={$t`Reservation ${nameOf(r)}`}>
 							<span class="w-28 font-medium tabular-nums">{time(r.startsAt)}–{time(r.endsAt)}</span>
-							<span class="flex min-w-0 items-baseline gap-2 sm:w-64">
+							<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
 								{#if r.bookingRequestId}
 									{@const qid = r.bookingRequestId}
-									<button type="button" class="truncate font-semibold hover:underline" onclick={() => (requestId = qid)}>{r.description}</button>
-									<span class="shrink-0 text-xs text-muted-foreground">{$t`online booking`}</span>
+									<button type="button" class="truncate font-semibold hover:underline" onclick={() => (requestId = qid)}>{name}</button>
+									<span class="shrink-0 text-muted-foreground" title={$t`online booking`}><Globe class="size-3.5" /><span class="sr-only">{$t`online booking`}</span></span>
 								{:else}
-									<span class="truncate font-semibold">{r.description}</span>
+									<span class="truncate font-semibold">{name}</span>
+									{#if r.leadMinutes}<span class="hidden shrink-0 text-xs text-muted-foreground sm:inline">{$t`shown ${r.leadMinutes} min before`}</span>{/if}
+								{/if}
+								{#if st !== 'planned'}
+									<Badge variant="outline" class="shrink-0 {st === 'active' ? 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400' : ''}">{statusLabel(st)}</Badge>
 								{/if}
 							</span>
 							{#if range}<LaneStrip count={range.laneCount} lanes={r.lanes} disabled={range.disabledLanes} />{/if}
-							<span class="text-muted-foreground">{ranges.length > 1 ? `${r.rangeName} · ` : ''}{$t`lanes ${r.lanesText}`}</span>
-							{#if r.leadMinutes}<span class="text-xs text-muted-foreground">{$t`shown ${r.leadMinutes} min before`}</span>{/if}
+							<span class="text-muted-foreground sm:w-48">{ranges.length > 1 ? `${r.rangeName} · ` : ''}{$t`lanes ${r.lanesText}`}</span>
 							<DropdownMenu.Root>
 								<DropdownMenu.Trigger>
-									{#snippet child({ props })}<Button variant="ghost" size="icon-sm" class="ml-auto" aria-label={$t`Actions for ${r.description}`} {...props}><MoreHorizontal /></Button>{/snippet}
+									{#snippet child({ props })}<Button variant="ghost" size="icon-sm" class="ml-auto" aria-label={$t`Actions for ${nameOf(r)}`} {...props}><MoreHorizontal /></Button>{/snippet}
 								</DropdownMenu.Trigger>
 								<DropdownMenu.Content align="end">
 									{#if r.bookingRequestId}
@@ -204,12 +213,15 @@
 					{:else if l.request && l.item}
 						{@const q = l.request}
 						{@const it = l.item}
-						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 bg-amber-500/5 px-4 py-2.5 text-sm" aria-label={$t`Request of ${q.club}`}>
-							<Badge variant="outline" class="min-w-20 justify-center border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400">{$t`requested`}</Badge>
+						{@const name = clubOf(q)}
+						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 bg-amber-500/5 px-4 py-2.5 text-sm" aria-label={$t`Request of ${clubOf(q)}`}>
 							<span class="w-28 font-medium tabular-nums">{time(it.start)}–{time(it.end)}</span>
-							<span class="flex min-w-0 items-baseline gap-2 sm:w-64"><button type="button" class="truncate font-semibold hover:underline" onclick={() => (requestId = q.id)}>{q.club}</button></span>
+							<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
+								<button type="button" class="truncate font-semibold hover:underline" onclick={() => (requestId = q.id)}>{name}</button>
+								<Badge variant="outline" class="shrink-0 border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400">{$t`requested`}</Badge>
+							</span>
 							{#if range}<LaneStrip count={range.laneCount} lanes={it.wanted ?? []} disabled={range.disabledLanes} pending />{/if}
-							<span class="text-muted-foreground">
+							<span class="text-muted-foreground sm:w-48">
 								{ranges.length > 1 ? `${range?.name ?? ''} · ` : ''}{$plural(it.lanes, { one: '# lane', other: '# lanes' })}{#if it.wanted?.length}{' · '}{$t`wanted ${formatLanes(it.wanted)}`}{/if}
 							</span>
 							{#if isAdmin}
@@ -233,7 +245,7 @@
 				{#each closed as q (q.id)}
 					<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
 						<BookingStatus status={q.status} />
-						<button type="button" class="font-semibold hover:underline" onclick={() => (requestId = q.id)}>{q.club}</button>
+						<button type="button" class="font-semibold hover:underline" onclick={() => (requestId = q.id)}>{clubOf(q)}</button>
 						{#if q.declineReason}<span class="text-muted-foreground">{q.declineReason}</span>{/if}
 					</li>
 				{/each}
