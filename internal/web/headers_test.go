@@ -40,6 +40,13 @@ func TestSecureHeaders(t *testing.T) {
 	if rec.Header().Get("Strict-Transport-Security") != "" {
 		t.Error("HSTS must only be sent over https")
 	}
+	for path, want := range map[string]string{"/login": "", "/kiosk/secret": "noindex, nofollow", "/help": "noindex, nofollow"} {
+		rec = httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest("GET", path, nil))
+		if got := rec.Header().Get("X-Robots-Tag"); got != want {
+			t.Errorf("%s: X-Robots-Tag = %q, want %q", path, got, want)
+		}
+	}
 	if !strings.Contains(csp, "frame-ancestors 'none'") {
 		t.Errorf("pages must not be framed: %s", csp)
 	}

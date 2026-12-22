@@ -25,7 +25,8 @@ func scriptHashes(docs ...[]byte) []string {
 }
 
 // secureHeaders adds the browser security headers to every response. Inline scripts are
-// allowed by hash only: the SvelteKit start script and the admin panel's scripts.
+// allowed by hash only: the SvelteKit start script and the admin panel's scripts. Search engines may
+// only index the login page; kiosk pages, for one, show names and carry their token in the URL.
 func (s *Server) secureHeaders(next http.Handler) http.Handler {
 	index, _ := fs.ReadFile(s.UI, "index.html")
 	head, _ := templateFS.ReadFile("templates/head.html")
@@ -55,6 +56,9 @@ func (s *Server) secureHeaders(next http.Handler) http.Handler {
 		h.Set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
 		if r.TLS != nil || r.Header.Get("X-Forwarded-Proto") == "https" {
 			h.Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+		}
+		if r.URL.Path != "/login" {
+			h.Set("X-Robots-Tag", "noindex, nofollow")
 		}
 		next.ServeHTTP(w, r)
 	})

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Search engines are asked not to index any page except the login (`X-Robots-Tag: noindex`) (by @HB9HIL)
+
 ## [0.31.0] - 2026-12-22
 
 ### Added
