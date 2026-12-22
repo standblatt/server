@@ -139,6 +139,12 @@ func TestValidateBooking(t *testing.T) {
 	if len(errs) != 7 {
 		t.Fatalf("want 7 problems, got %v", errs)
 	}
+	if errs := ValidateBookingShooters([]BookingShooter{{Firstname: "Ida", Lastname: "Muster", LicenseNumber: "123456"}, shooter}); len(errs) != 0 {
+		t.Fatalf("birthday or licence: %v", errs)
+	}
+	if errs := ValidateBookingShooters([]BookingShooter{{Firstname: "Ida", Lastname: "Muster"}}); len(errs) != 1 {
+		t.Fatalf("neither birthday nor licence: %v", errs)
+	}
 	if errs := ValidateBooking(ok, nil, slots, counts, 3); len(errs) != 2 {
 		t.Fatalf("max lanes: %v", errs)
 	}

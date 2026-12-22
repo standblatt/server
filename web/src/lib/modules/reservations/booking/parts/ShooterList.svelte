@@ -31,6 +31,7 @@
 
 <div class="grid gap-2">
 	{#if shooters.length > 0}
+		<p class="text-sm text-muted-foreground">{$t`A licence or a birthday is needed for each shooter.`}</p>
 		<div class="overflow-x-auto">
 			<table class="w-full text-sm">
 				<thead class="text-left text-xs text-muted-foreground">
@@ -38,8 +39,8 @@
 						<th class="w-8 py-1 font-medium">#</th>
 						<th class="py-1 font-medium">{$t`Last name`}</th>
 						<th class="py-1 font-medium">{$t`First name`}</th>
-						<th class="py-1 font-medium">{$t`Birthday`}</th>
-						<th class="py-1 font-medium">{$t`Licence (optional)`}</th>
+						<th class="py-1 font-medium">{$t`License`}</th>
+						<th class="py-1 font-medium">{$t`or birthday`}</th>
 						<th class="w-10"></th>
 					</tr>
 				</thead>
@@ -49,8 +50,8 @@
 							<td class="py-1 text-muted-foreground tabular-nums">{i + 1}</td>
 							<td class="py-1 pr-2"><Input bind:value={s.lastname} required disabled={readonly} aria-label={$t`Last name of shooter ${i + 1}`} /></td>
 							<td class="py-1 pr-2"><Input bind:value={s.firstname} required disabled={readonly} aria-label={$t`First name of shooter ${i + 1}`} /></td>
-							<td class="py-1 pr-2"><Input type="date" bind:value={s.birthday} required disabled={readonly} aria-label={$t`Birthday of shooter ${i + 1}`} /></td>
-							<td class="py-1 pr-2"><Input bind:value={s.licenseNumber} maxlength={20} disabled={readonly} aria-label={$t`Licence of shooter ${i + 1}`} /></td>
+							<td class="py-1 pr-2"><Input bind:value={s.licenseNumber} required={!s.birthday} maxlength={20} disabled={readonly} aria-label={$t`Licence of shooter ${i + 1}`} /></td>
+							<td class="py-1 pr-2"><Input type="date" bind:value={s.birthday} required={!s.licenseNumber} disabled={readonly} aria-label={$t`Birthday of shooter ${i + 1}`} /></td>
 							<td class="py-1">
 								{#if !readonly}<Button variant="ghost" size="icon-sm" aria-label={$t`Remove shooter ${i + 1}`} onclick={() => shooters.splice(i, 1)}><X /></Button>{/if}
 							</td>
@@ -74,7 +75,7 @@
 	<Dialog.Content class="sm:max-w-lg">
 		<Dialog.Header>
 			<Dialog.Title>{$t`Paste list`}</Dialog.Title>
-			<Dialog.Description>{$t`Copy the rows from Excel or a text file: last name, first name, birthday (e.g. 01.05.1990), licence. One shooter per line.`}</Dialog.Description>
+			<Dialog.Description>{$t`Copy the rows from Excel or a text file: last name, first name, birthday (e.g. 01.05.1990), licence. One shooter per line, each with a birthday or a licence.`}</Dialog.Description>
 		</Dialog.Header>
 		<Textarea bind:value={pasted} rows={8} aria-label={$t`List of shooters`} />
 		<p class="text-sm text-muted-foreground">{$plural(preview.length, { one: '# shooter recognised', other: '# shooters recognised' })}</p>

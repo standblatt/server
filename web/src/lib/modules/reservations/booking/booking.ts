@@ -36,15 +36,16 @@ function isoDate(text: string): string {
 
 /**
  * Reads a pasted list (from Excel: tab separated, or ; or ,) with one shooter per line in the order
- * last name, first name, birthday, licence. A header line or lines without a date are skipped.
+ * last name, first name, birthday, licence. A header line or lines with neither a date nor a numeric licence are skipped.
  */
 export function parseShooters(text: string): BookingShooter[] {
 	const out: BookingShooter[] = [];
 	for (const line of text.split(/\r?\n/)) {
 		const cells = line.split(/\t|;|,/).map((c) => c.trim());
 		const birthday = isoDate(cells[2] ?? '');
-		if (!cells[0] || !cells[1] || !birthday) continue;
-		out.push({ lastname: cells[0], firstname: cells[1], birthday, licenseNumber: cells[3] ?? '' });
+		const licenseNumber = cells[3] ?? '';
+		if (!cells[0] || !cells[1] || (!birthday && !/^\d+$/.test(licenseNumber))) continue;
+		out.push({ lastname: cells[0], firstname: cells[1], birthday, licenseNumber });
 	}
 	return out;
 }

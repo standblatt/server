@@ -2558,15 +2558,15 @@ export interface components {
             to?: string;
         };
         BookingShooter: {
-            /** @description YYYY-MM-DD */
-            birthday: string;
+            /** @description YYYY-MM-DD; a birthday or a licence is required */
+            birthday?: string;
             firstname: string;
             lastname: string;
             licenseNumber?: string;
         };
         BookingShooterView: {
-            /** @description YYYY-MM-DD */
-            birthday: string;
+            /** @description YYYY-MM-DD; a birthday or a licence is required */
+            birthday?: string;
             firstname: string;
             /** @description A shooter with this licence, or this name and birthday, is in the master data */
             known: boolean;

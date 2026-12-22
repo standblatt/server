@@ -253,13 +253,14 @@ func (it BookingItem) key(withLanes bool) bookingKey {
 type BookingShooter struct {
 	Firstname     string `json:"firstname" maxLength:"100"`
 	Lastname      string `json:"lastname" maxLength:"100"`
-	Birthday      string `json:"birthday" doc:"YYYY-MM-DD"`
+	Birthday      string `json:"birthday,omitempty" required:"false" doc:"YYYY-MM-DD; a birthday or a licence is required"`
 	LicenseNumber string `json:"licenseNumber,omitempty" required:"false" maxLength:"20"`
 }
 
 // ValidateBooking checks a request against the slots and the lanes in service (range ID → lane numbers) of the
 // event: every item a slot of a range of the event, each at most once, between 1 and the limit of lanes, wanted lanes
-// (if any) as many as lanes, distinct and in service; shooters with names and a birthday, at most MaxBookingShooters.
+// (if any) as many as lanes, distinct and in service; shooters with names and a birthday or a licence, at most
+// MaxBookingShooters.
 // Lanes per item are capped by maxLanes when it is above 0.
 func ValidateBooking(items []BookingItem, shooters []BookingShooter, slots []Slot, rangeLanes map[int64][]int, maxLanes int) []Problem {
 	var errs []Problem
@@ -289,7 +290,8 @@ func ValidateBooking(items []BookingItem, shooters []BookingShooter, slots []Slo
 	return append(errs, ValidateBookingShooters(shooters)...)
 }
 
-// ValidateBookingShooters checks the announced shooters: names and a birthday each, at most MaxBookingShooters.
+// ValidateBookingShooters checks the announced shooters: names and a birthday or a licence each, at most
+// MaxBookingShooters.
 func ValidateBookingShooters(shooters []BookingShooter) []Problem {
 	var errs []Problem
 	if len(shooters) > MaxBookingShooters {
@@ -299,8 +301,10 @@ func ValidateBookingShooters(shooters []BookingShooter) []Problem {
 		if strings.TrimSpace(s.Firstname) == "" || strings.TrimSpace(s.Lastname) == "" {
 			errs = append(errs, Problemf("Shooter %d: first and last name are required", i+1))
 		}
-		if _, err := time.Parse(time.DateOnly, s.Birthday); err != nil {
-			errs = append(errs, Problemf("Shooter %d: birthday missing or not a date", i+1))
+		if s.Birthday == "" && strings.TrimSpace(s.LicenseNumber) == "" {
+			errs = append(errs, Problemf("Shooter %d: birthday or licence required", i+1))
+		} else if _, err := time.Parse(time.DateOnly, s.Birthday); s.Birthday != "" && err != nil {
+			errs = append(errs, Problemf("Shooter %d: birthday is not a date", i+1))
 		}
 	}
 	return errs

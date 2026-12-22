@@ -186,7 +186,7 @@
 							{#each r.shooters as s, i (i)}
 								<li class="flex gap-2">
 									<span>{s.lastname} {s.firstname}</span>
-									<span class="text-muted-foreground">{s.birthday.slice(0, 4)}{s.licenseNumber ? ` · ${s.licenseNumber}` : ''}</span>
+									<span class="text-muted-foreground">{[s.birthday?.slice(0, 4), s.licenseNumber].filter(Boolean).join(' · ')}</span>
 									{#if s.shooterId}<span class="text-emerald-700 dark:text-emerald-400">{$t`in master data`}</span>
 									{:else if s.known}<span class="text-muted-foreground">{$t`known`}</span>
 									{:else}<span class="text-sky-700 dark:text-sky-400">{$t`new`}</span>{/if}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 00:16+0100\n"
+"POT-Creation-Date: 2026-12-22 09:06+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -188,8 +188,13 @@ msgstr "Scheiben: zwischen 1 und %d"
 
 #: internal/domain/booking.go
 #, go-format
-msgid "Shooter %d: birthday missing or not a date"
-msgstr "Schütze %d: Geburtsdatum fehlt oder ist kein Datum"
+msgid "Shooter %d: birthday is not a date"
+msgstr "Schütze %d: Geburtsdatum ist kein Datum"
+
+#: internal/domain/booking.go
+#, go-format
+msgid "Shooter %d: birthday or licence required"
+msgstr "Schütze %d: Geburtsdatum oder Lizenz nötig"
 
 #: internal/domain/booking.go
 #, go-format
@@ -2165,6 +2170,10 @@ msgstr "Dieser Code wurde schon benutzt; warte auf den nächsten."
 #: internal/web/totp.go
 msgid "Wrong code."
 msgstr "Falscher Code."
+
+#, go-format
+#~ msgid "Shooter %d: birthday missing or not a date"
+#~ msgstr "Schütze %d: Geburtsdatum fehlt oder ist kein Datum"
 
 #, go-format
 #~ msgid "Ranks 1–%d per category with at least %d participants, club with at least %d in this programme"

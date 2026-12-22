@@ -184,7 +184,7 @@ func shooterKey(b domain.BookingShooter) string {
 // syncBookingShooters makes the shooter list of a request equal to list: unchanged rows keep their master data
 // link, removed ones are deleted, new ones are added without a link.
 func syncBookingShooters(ctx context.Context, tx pgx.Tx, tenantID, requestID int64, list []domain.BookingShooter) (bool, error) {
-	rows, err := tx.Query(ctx, `SELECT id, firstname, lastname, birthday::text, license_number FROM booking_shooters
+	rows, err := tx.Query(ctx, `SELECT id, firstname, lastname, coalesce(birthday::text, ''), license_number FROM booking_shooters
 		WHERE tenant_id = $1 AND request_id = $2`, tenantID, requestID)
 	if err != nil {
 		return false, err
@@ -213,7 +213,7 @@ func syncBookingShooters(ctx context.Context, tx pgx.Tx, tenantID, requestID int
 			continue
 		}
 		if _, err := tx.Exec(ctx, `INSERT INTO booking_shooters (tenant_id, request_id, firstname, lastname, birthday, license_number)
-			VALUES ($1, $2, $3, $4, $5, $6)`, tenantID, requestID, strings.TrimSpace(b.Firstname), strings.TrimSpace(b.Lastname),
+			VALUES ($1, $2, $3, $4, nullif($5, '')::date, $6)`, tenantID, requestID, strings.TrimSpace(b.Firstname), strings.TrimSpace(b.Lastname),
 			b.Birthday, domain.NormalizeLicense(b.LicenseNumber)); err != nil {
 			return false, err
 		}
@@ -232,7 +232,7 @@ const bookingRequestCols = `r.id, r.event_id, r.club, r.club_id, r.contact, r.em
 	coalesce((SELECT json_agg(json_build_object('rangeId', i.range_id, 'start', i.starts_at, 'end', i.ends_at, 'lanes', i.lanes, 'wanted', i.wanted,
 		'assigned', coalesce((SELECT array_agg(l ORDER BY l) FROM reservations rv, unnest(rv.lanes) l WHERE rv.booking_item_id = i.id), '{}'))
 		ORDER BY i.starts_at, i.range_id) FROM booking_items i WHERE i.request_id = r.id), '[]'),
-	coalesce((SELECT json_agg(json_build_object('firstname', b.firstname, 'lastname', b.lastname, 'birthday', b.birthday,
+	coalesce((SELECT json_agg(json_build_object('firstname', b.firstname, 'lastname', b.lastname, 'birthday', coalesce(b.birthday::text, ''),
 		'licenseNumber', b.license_number, 'shooterId', b.shooter_id,
 		'known', b.shooter_id IS NOT NULL OR EXISTS (SELECT 1 FROM shooters s WHERE s.tenant_id = b.tenant_id AND (
 			(b.license_number <> '' AND ltrim(s.license_number, '0') = ltrim(b.license_number, '0'))
@@ -513,7 +513,7 @@ func requestClub(ctx context.Context, tx pgx.Tx, tenantID int64, name string, cl
 // found by licence (leading zeros ignored), else by name and birthday, and created otherwise. Found shooters are
 // never overwritten: the list comes from a public form, so only a missing birthday or licence is filled in.
 func adoptBookingShooters(ctx context.Context, tx pgx.Tx, tenantID, requestID, clubID int64) error {
-	rows, err := tx.Query(ctx, `SELECT id, firstname, lastname, birthday::text, license_number FROM booking_shooters
+	rows, err := tx.Query(ctx, `SELECT id, firstname, lastname, coalesce(birthday::text, ''), license_number FROM booking_shooters
 		WHERE tenant_id = $1 AND request_id = $2 AND shooter_id IS NULL ORDER BY id`, tenantID, requestID)
 	if err != nil {
 		return err
@@ -539,14 +539,14 @@ func adoptBookingShooters(ctx context.Context, tx pgx.Tx, tenantID, requestID, c
 		}
 		if errors.Is(err, pgx.ErrNoRows) {
 			err = tx.QueryRow(ctx, `SELECT id FROM shooters WHERE tenant_id = $1 AND lower(firstname) = lower($2) AND lower(lastname) = lower($3)
-				AND birthday = $4::date ORDER BY id LIMIT 1`, tenantID, b.Firstname, b.Lastname, b.Birthday).Scan(&shooterID)
+				AND birthday = nullif($4, '')::date ORDER BY id LIMIT 1`, tenantID, b.Firstname, b.Lastname, b.Birthday).Scan(&shooterID)
 		}
 		switch {
 		case errors.Is(err, pgx.ErrNoRows):
 			err = tx.QueryRow(ctx, `INSERT INTO shooters (tenant_id, license_number, firstname, lastname, birthday)
-				VALUES ($1, nullif($2, ''), $3, $4, $5::date) RETURNING id`, tenantID, b.LicenseNumber, b.Firstname, b.Lastname, b.Birthday).Scan(&shooterID)
+				VALUES ($1, nullif($2, ''), $3, $4, nullif($5, '')::date) RETURNING id`, tenantID, b.LicenseNumber, b.Firstname, b.Lastname, b.Birthday).Scan(&shooterID)
 		case err == nil:
-			_, err = tx.Exec(ctx, `UPDATE shooters SET birthday = coalesce(birthday, $3::date),
+			_, err = tx.Exec(ctx, `UPDATE shooters SET birthday = coalesce(birthday, nullif($3, '')::date),
 				license_number = CASE WHEN license_number IS NULL AND $4 <> '' AND NOT EXISTS
 					(SELECT 1 FROM shooters o WHERE o.tenant_id = $1 AND o.license_number = $4) THEN $4 ELSE license_number END,
 				updated_at = now() WHERE tenant_id = $1 AND id = $2`, tenantID, shooterID, b.Birthday, b.LicenseNumber)

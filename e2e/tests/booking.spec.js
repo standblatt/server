@@ -141,7 +141,7 @@ test.describe("online booking", () => {
     await c(page, "button", "Add shooter").click();
     await page.getByLabel("Last name of shooter 2").fill("Gast");
     await page.getByLabel("First name of shooter 2").fill("Gina");
-    await page.getByLabel("Birthday of shooter 2").fill("1987-06-12");
+    await page.getByLabel("Licence of shooter 2").fill("654321");
     await c(page, "button", "Save changes").click();
     await expect(c(page, "[data-sonner-toast]", "Request saved")).toBeVisible();
     await expect(c(page, "section", "Your request")).toContainText("confirmed");

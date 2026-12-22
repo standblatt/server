@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 00:16+0100\n"
+"POT-Creation-Date: 2026-12-22 09:06+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -188,8 +188,13 @@ msgstr "Bersagli: tra 1 e %d"
 
 #: internal/domain/booking.go
 #, go-format
-msgid "Shooter %d: birthday missing or not a date"
-msgstr "Tiratore %d: data di nascita mancante o non valida"
+msgid "Shooter %d: birthday is not a date"
+msgstr "Tiratore %d: data di nascita non valida"
+
+#: internal/domain/booking.go
+#, go-format
+msgid "Shooter %d: birthday or licence required"
+msgstr "Tiratore %d: data di nascita o licenza necessaria"
 
 #: internal/domain/booking.go
 #, go-format
@@ -2165,6 +2170,10 @@ msgstr "Questo codice è già stato usato; attendi il prossimo."
 #: internal/web/totp.go
 msgid "Wrong code."
 msgstr "Codice errato."
+
+#, go-format
+#~ msgid "Shooter %d: birthday missing or not a date"
+#~ msgstr "Tiratore %d: data di nascita mancante o non valida"
 
 #, go-format
 #~ msgid "Ranks 1–%d per category with at least %d participants, club with at least %d in this programme"

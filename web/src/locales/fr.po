@@ -535,6 +535,10 @@ msgstr "Un fichier JSON exporté depuis Standblatt (format standblatt.programme 
 msgid "A kiosk link shows the live rankings of this event without login. Anyone with the link can see them."
 msgstr "Un lien kiosque affiche les classements en direct de cette manifestation sans connexion. Toute personne disposant du lien peut les voir."
 
+#: src/lib/modules/reservations/booking/parts/ShooterList.svelte
+msgid "A licence or a birthday is needed for each shooter."
+msgstr "Chaque tireur a besoin d’une licence ou d’une date de naissance."
+
 #: src/routes/t/[tenantId]/events/[eventId]/config/close/+page.svelte
 msgid "A new event with the same settings, modules and programmes, without registrations."
 msgstr "Une nouvelle manifestation avec les mêmes réglages, modules et programmes, sans inscriptions."
@@ -1033,7 +1037,6 @@ msgid "Best"
 msgstr "Meilleur"
 
 #: src/lib/forms/Palette.svelte
-#: src/lib/modules/reservations/booking/parts/ShooterList.svelte
 #: src/lib/ShooterForm.svelte
 #: src/routes/my/settings/+page.svelte
 #: src/routes/t/[tenantId]/shooters/+page.svelte
@@ -1620,8 +1623,8 @@ msgid "Copy the event for next year, close it when it is over or delete it."
 msgstr "Copiez la manifestation pour l'année prochaine, clôturez-la une fois terminée ou supprimez-la."
 
 #: src/lib/modules/reservations/booking/parts/ShooterList.svelte
-msgid "Copy the rows from Excel or a text file: last name, first name, birthday (e.g. 01.05.1990), licence. One shooter per line."
-msgstr "Copie les lignes depuis Excel ou un fichier texte : nom, prénom, date de naissance (p. ex. 01.05.1990), licence. Un tireur par ligne."
+msgid "Copy the rows from Excel or a text file: last name, first name, birthday (e.g. 01.05.1990), licence. One shooter per line, each with a birthday or a licence."
+msgstr "Copie les lignes depuis Excel ou un fichier texte : nom, prénom, date de naissance (p. ex. 01.05.1990), licence. Un tireur par ligne, chacun avec une date de naissance ou une licence."
 
 #: src/lib/ApiTokens.svelte
 msgid "Copy your token now"
@@ -2935,15 +2938,12 @@ msgstr "Longueur y (mm)"
 msgid "Library template"
 msgstr "Modèle"
 
-#: src/lib/modules/reservations/booking/parts/ShooterList.svelte
-msgid "Licence (optional)"
-msgstr "Licence (facultatif)"
-
 #. placeholder {0}: i + 1
 #: src/lib/modules/reservations/booking/parts/ShooterList.svelte
 msgid "Licence of shooter {0}"
 msgstr "Licence du tireur {0}"
 
+#: src/lib/modules/reservations/booking/parts/ShooterList.svelte
 #: src/routes/t/[tenantId]/shooters/+page.svelte
 msgid "License"
 msgstr "Licence"
@@ -3769,6 +3769,10 @@ msgstr "Ouvre le {0}"
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Options"
 msgstr "Options"
+
+#: src/lib/modules/reservations/booking/parts/ShooterList.svelte
+msgid "or birthday"
+msgstr "ou date de naissance"
 
 #: src/lib/EventForm.svelte
 #: src/lib/forms/Palette.svelte

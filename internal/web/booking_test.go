@@ -156,7 +156,7 @@ func TestOnlineBooking(t *testing.T) {
 	if !strings.Contains(string(b), `"status":"confirmed"`) {
 		t.Fatalf("manage: %s", b)
 	}
-	request.Shooters = append(request.Shooters, domain.BookingShooter{Firstname: "Max", Lastname: "Neu", Birthday: "2001-01-01"})
+	request.Shooters = append(request.Shooters, domain.BookingShooter{Firstname: "Max", Lastname: "Neu", LicenseNumber: "777001"})
 	code, b = e.helper("PUT", "/api/booking-manage", secret, request)
 	expect(t, "add shooter", code, 200, b)
 	if !strings.Contains(string(b), `"status":"confirmed"`) {
@@ -175,7 +175,7 @@ func TestOnlineBooking(t *testing.T) {
 	code, b = e.do(staff, "PUT", reqPath+"/shooters", map[string]any{"shooters": fixed})
 	expect(t, "staff corrects shooters", code, 403, b)
 	code, b = e.do(admin, "PUT", reqPath+"/shooters", map[string]any{"shooters": []domain.BookingShooter{{Firstname: "X"}}})
-	expect(t, "shooter without a birthday", code, 422, b)
+	expect(t, "shooter without birthday and licence", code, 422, b)
 	code, b = e.do(admin, "PUT", reqPath+"/shooters", map[string]any{"shooters": fixed})
 	expect(t, "correct shooters", code, 200, b)
 	var corrected store.BookingRequest
