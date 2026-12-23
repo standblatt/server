@@ -14,6 +14,7 @@ import (
 )
 
 func TestResults(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Club")
@@ -164,6 +165,7 @@ func TestResults(t *testing.T) {
 // TestConcurrentSaves saves results of the same entry from many goroutines at once; before the per-registration
 // lock two saves could both delete and then both insert, which failed on the results primary key.
 func TestConcurrentSaves(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Club")
@@ -199,6 +201,7 @@ func TestConcurrentSaves(t *testing.T) {
 }
 
 func TestSingleShotResults(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Shots")
 	e.user("boss", f.tenant, store.RoleAdmin)
@@ -229,6 +232,7 @@ func TestSingleShotResults(t *testing.T) {
 }
 
 func TestEnterResult(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Quick")
 	e.user("helper", f.tenant, store.RoleStaff)
@@ -274,6 +278,7 @@ func TestEnterResult(t *testing.T) {
 }
 
 func TestImportResults(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Import")
 	e.user("boss", f.tenant, store.RoleAdmin)
@@ -335,6 +340,7 @@ func TestImportResults(t *testing.T) {
 }
 
 func TestAttempts(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Attempts")
 	e.user("boss", f.tenant, store.RoleAdmin)
@@ -427,6 +433,7 @@ func TestAttempts(t *testing.T) {
 }
 
 func TestMultiplier(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Multiplier")
 	e.user("boss", f.tenant, store.RoleAdmin)

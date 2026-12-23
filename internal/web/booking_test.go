@@ -32,6 +32,7 @@ func (m mailbox) mailTo(t *testing.T, addr string) mail.Message {
 }
 
 func TestOnlineBooking(t *testing.T) {
+	t.Parallel()
 	e, box := personalEnv(t, nil)
 	ctx := context.Background()
 	tid := e.tenant("Host club")
@@ -252,6 +253,7 @@ func TestOnlineBooking(t *testing.T) {
 }
 
 func TestOnlineBookingRateLimit(t *testing.T) {
+	t.Parallel()
 	e, _ := personalEnv(t, nil)
 	ctx := context.Background()
 	tid := e.tenant("Host club")
@@ -275,6 +277,7 @@ func TestOnlineBookingRateLimit(t *testing.T) {
 }
 
 func TestOnlineBookingWindow(t *testing.T) {
+	t.Parallel()
 	e, _ := personalEnv(t, nil)
 	ctx := context.Background()
 	tid := e.tenant("Host club")

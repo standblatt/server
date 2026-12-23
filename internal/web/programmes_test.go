@@ -44,6 +44,7 @@ func (e *env) event(tenantID int64, name string) int64 {
 }
 
 func TestProgrammes(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid, other := e.tenant("Club"), e.tenant("Other")
 	e.user("boss", tid, store.RoleAdmin)
@@ -150,6 +151,7 @@ func TestProgrammes(t *testing.T) {
 }
 
 func TestAdminTemplates(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	c := e.client()
 	resp, err := c.PostForm(e.srv.URL+"/admin/login", url.Values{"token": {adminToken}})
@@ -199,6 +201,7 @@ func TestAdminTemplates(t *testing.T) {
 }
 
 func TestCopyEvent(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Club")
@@ -263,6 +266,7 @@ func TestCopyEvent(t *testing.T) {
 // TestEventTemplates checks saving an event as a template, creating an event from it and that a template takes no
 // registrations and cannot be closed.
 func TestEventTemplates(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Templates")
 	e.user("boss", f.tenant, store.RoleAdmin)

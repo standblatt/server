@@ -13,6 +13,7 @@ import (
 
 // TestRoles checks the role API and that a member can do exactly what the permissions of their role allow.
 func TestRoles(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid := e.tenant("Roles")
 	e.user("boss", tid, store.RoleAdmin)
@@ -94,6 +95,7 @@ func TestRoles(t *testing.T) {
 // TestManagersStayWithinTheirPermissions checks that a role with club.manage but without the admin role cannot make,
 // change or remove admins, cannot take a stronger role and cannot give permissions it does not have.
 func TestManagersStayWithinTheirPermissions(t *testing.T) {
+	t.Parallel()
 	e, box := personalEnv(t, nil)
 	ctx := context.Background()
 	tid := e.tenant("Managed")

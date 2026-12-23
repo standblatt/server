@@ -6,6 +6,7 @@ import (
 )
 
 func TestTOTPVectors(t *testing.T) {
+	t.Parallel()
 	// RFC 6238 appendix B, SHA-1, secret "12345678901234567890", last six of the eight digits.
 	secret := "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
 	for _, c := range []struct {

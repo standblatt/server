@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"path"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/danielgtaylor/huma/v2"
@@ -54,6 +55,10 @@ type Server struct {
 	Matomo Matomo
 	// APIRateLimit is how many requests one API token may make per five minutes; 0 means no limit.
 	APIRateLimit int
+
+	// mailMu guards mailNext, the earliest time for the next mail (see mail).
+	mailMu   sync.Mutex
+	mailNext time.Time
 }
 
 // observeOperation, when set by tests, learns every API call with its status and whether a token made it.

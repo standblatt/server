@@ -22,9 +22,12 @@ services:
       - "1025:1025"
       - "8025:8025"
 
+  # In memory: also serves the Go tests, which create and drop a database per test and would wait for the disk.
   e2e-db:
     profiles: [e2e]
     image: postgres:18-alpine
+    ports:
+      - "127.0.0.1:5434:5432"
     environment:
       POSTGRES_USER: standblatt
       POSTGRES_PASSWORD: standblatt

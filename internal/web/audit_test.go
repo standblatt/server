@@ -80,6 +80,7 @@ func at(v any, path ...any) string {
 
 // TestAudit checks who and what the audit log names for changes, refusals and exports, and what it leaves out.
 func TestAudit(t *testing.T) {
+	t.Parallel()
 	log := &auditLog{}
 	e := newEnvWith(t, func(s *web.Server) { s.Log = slog.New(slog.NewJSONHandler(log, nil)) })
 	ctx := context.Background()
@@ -208,6 +209,7 @@ func TestAudit(t *testing.T) {
 
 // TestAuditBodies checks that no operation whose request values are logged takes secrets or personal data.
 func TestAuditBodies(t *testing.T) {
+	t.Parallel()
 	private := []string{"password", "currentPassword", "newPassword", "secret", "token", "code", "email", "emails", "firstname", "lastname", "birthday", "licenseNumber", "phone", "contact"}
 	ops := web.AuditedBodiesForTest()
 	if len(ops) == 0 {

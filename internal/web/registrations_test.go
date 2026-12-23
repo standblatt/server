@@ -50,6 +50,7 @@ func (e *env) registrationFixture(name string) regFixture {
 }
 
 func TestRegistrations(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Club")
 	e.user("helper", f.tenant, store.RoleStaff)
@@ -186,6 +187,7 @@ func TestRegistrations(t *testing.T) {
 }
 
 func TestLiveUpdates(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Club")
 	e.user("helper", f.tenant, store.RoleStaff)

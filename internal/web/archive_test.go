@@ -12,6 +12,7 @@ import (
 )
 
 func TestArchivedEvent(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Club")

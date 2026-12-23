@@ -14,6 +14,7 @@ import (
 
 // TestModules checks the gate, the default of all modules and that modules with data cannot be switched off.
 func TestModules(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Modular")
 	e.user("boss", f.tenant, store.RoleAdmin)
@@ -82,6 +83,7 @@ func TestModules(t *testing.T) {
 
 // TestClubModules checks the gate of a club module and that it cannot be switched off while it holds data.
 func TestClubModules(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid := e.tenant("Club modules")
 	e.user("boss", tid, store.RoleAdmin)
@@ -118,6 +120,7 @@ func TestClubModules(t *testing.T) {
 
 // TestLaneModule checks an event with a range that assigns no lanes.
 func TestLaneModule(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Lanes")
 	e.user("boss", f.tenant, store.RoleAdmin)

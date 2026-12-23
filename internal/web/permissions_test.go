@@ -23,6 +23,7 @@ var updatePermissions = flag.Bool("update-permissions", false, "rewrite testdata
 // testdata/permissions.txt, so any change to who may call what shows up in review. After a deliberate change run
 // go test ./internal/web -run TestPermissionTable -update-permissions.
 func TestPermissionTable(t *testing.T) {
+	t.Parallel()
 	var b strings.Builder
 	for _, op := range web.ClubOperationsForTest() {
 		if len(op.Permissions) == 0 {
@@ -68,6 +69,7 @@ func clubPath(path string, tenantID int64) string {
 // TestPermissionLeaks calls every operation of a club as a member whose role lacks its permissions (403 before any
 // validation) and with one of them (no 403 for the role), and as each helper link role outside its operations.
 func TestPermissionLeaks(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Leaks")

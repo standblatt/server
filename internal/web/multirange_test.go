@@ -13,6 +13,7 @@ import (
 )
 
 func TestMultiRangeEvent(t *testing.T) {
+	t.Parallel()
 	var srv *web.Server
 	e := newEnvWith(t, func(s *web.Server) { srv = s })
 	f := e.registrationFixture("Fest")
@@ -106,6 +107,7 @@ func TestMultiRangeEvent(t *testing.T) {
 }
 
 func TestEventWithoutRange(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Field")
 	e.user("boss", f.tenant, store.RoleAdmin)

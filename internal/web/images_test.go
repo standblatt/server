@@ -16,6 +16,7 @@ import (
 
 // TestImages checks the image library: upload rules, image elements in forms and deleting an image in use.
 func TestImages(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid := e.tenant("Images")
 	e.user("boss", tid, store.RoleAdmin)

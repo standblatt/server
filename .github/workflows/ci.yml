@@ -22,7 +22,7 @@ jobs:
           POSTGRES_PASSWORD: standblatt
           POSTGRES_DB: standblatt
         ports: ["5432:5432"]
-        options: --health-cmd "pg_isready -U standblatt" --health-interval 2s --health-retries 30
+        options: --health-cmd "pg_isready -U standblatt" --health-interval 2s --health-retries 30 --tmpfs /var/lib/postgresql
     env:
       TEST_DATABASE_URL: postgres://standblatt:standblatt@localhost:5432/standblatt
     steps:

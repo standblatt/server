@@ -34,6 +34,7 @@ func (e *env) kiosk(method, path, token string) (int, []byte) {
 }
 
 func TestRankingsAndKiosk(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Club")

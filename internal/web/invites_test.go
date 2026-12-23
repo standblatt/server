@@ -27,6 +27,7 @@ func (m mailbox) inviteToken(t *testing.T, to string) string {
 }
 
 func TestInviteUsers(t *testing.T) {
+	t.Parallel()
 	e, box := personalEnv(t, nil)
 	ctx := context.Background()
 	tid := e.tenant("PS Example")

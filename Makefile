@@ -57,12 +57,11 @@ prepare: web/node_modules internal/webui/dist/index.html
 	cd web && npm run check
 	@git status --short
 
-# Go unit and integration tests against the compose PostgreSQL, then the Playwright e2e specs against the real image.
+# Go unit and integration tests against the in-memory PostgreSQL of the e2e profile, then the Playwright e2e specs against the real image.
 test: internal/webui/dist/index.html
-	@running=$$($(COMPOSE) ps -q --status running db); \
-		$(COMPOSE) up -d --wait db; \
-		TEST_DATABASE_URL=postgres://standblatt:standblatt@localhost:5433/standblatt go test ./...; status=$$?; \
-		[ -n "$$running" ] || $(COMPOSE) stop db >/dev/null 2>&1; exit $$status
+	@$(COMPOSE) --profile e2e up -d --wait --force-recreate e2e-db; \
+		TEST_DATABASE_URL=postgres://standblatt:standblatt@localhost:5434/standblatt go test ./...; status=$$?; \
+		$(COMPOSE) --profile e2e rm --stop --force e2e-db >/dev/null 2>&1; exit $$status
 	$(COMPOSE) --profile e2e up --build --detach --force-recreate e2e
 	rm -rf e2e/test-results
 	@for i in $$(seq 30); do curl -sf -o /dev/null http://localhost:3002/healthz && break; sleep 1; done

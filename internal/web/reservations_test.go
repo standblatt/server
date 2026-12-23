@@ -13,6 +13,7 @@ import (
 )
 
 func TestReservations(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	f := e.registrationFixture("Club")
@@ -87,6 +88,7 @@ func TestReservations(t *testing.T) {
 }
 
 func TestReservationTick(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	f := e.registrationFixture("Club")

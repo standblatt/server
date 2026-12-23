@@ -10,6 +10,7 @@ import (
 )
 
 func TestErrorsFollowAcceptLanguage(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid := e.tenant("Club")
 	e.user("anna", tid, "admin")

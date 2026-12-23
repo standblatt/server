@@ -6,6 +6,7 @@ import (
 )
 
 func TestParseShooterCSV(t *testing.T) {
+	t.Parallel()
 	in := "\xef\xbb\xbflicense;Firstname;LASTNAME;birthday;postalcode;city;club\n" +
 		"13756;Sandra;Schwitter;2.6.1969;7313;St. Margrethenberg;Sargans\n" +
 		";Guest;Person;;;;\n" +

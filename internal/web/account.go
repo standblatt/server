@@ -5,7 +5,6 @@ import (
 	"errors"
 	"net/http"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/danielgtaylor/huma/v2"
@@ -36,11 +35,6 @@ func (s *Server) link(ctx context.Context, path string) string {
 // mailInterval spaces outgoing mails so a bulk invitation never sends more than four per second per pod.
 const mailInterval = 250 * time.Millisecond
 
-var (
-	mailMu   sync.Mutex
-	mailNext time.Time
-)
-
 // mail sends m in the background with a one-minute timeout and logs failures instead of returning them.
 // Sends are spaced by mailInterval, so a burst drains at four mails per second.
 func (s *Server) mail(m mail.Message) {
@@ -48,13 +42,13 @@ func (s *Server) mail(m mail.Message) {
 	if send == nil {
 		send = (&mail.Sender{Log: s.Log}).Send
 	}
-	mailMu.Lock()
-	slot := mailNext
+	s.mailMu.Lock()
+	slot := s.mailNext
 	if now := time.Now(); slot.Before(now) {
 		slot = now
 	}
-	mailNext = slot.Add(mailInterval)
-	mailMu.Unlock()
+	s.mailNext = slot.Add(mailInterval)
+	s.mailMu.Unlock()
 	go func() {
 		time.Sleep(time.Until(slot))
 		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)

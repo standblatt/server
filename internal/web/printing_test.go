@@ -47,7 +47,7 @@ type printJob struct {
 }
 
 func TestPrinting(t *testing.T) {
-	web.AgentWait = 2 * time.Second
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	f := e.registrationFixture("Club")

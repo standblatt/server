@@ -4,8 +4,10 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strconv"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/standblatt/server/internal/web"
 )
@@ -13,6 +15,10 @@ import (
 // viaTokens makes logged-in test clients call every path an API token reaches with a token of the user instead of
 // the session; TestMain runs all tests once with sessions and once with tokens.
 var viaTokens bool
+
+// maxParallel bounds the tests running at once: each has a server and database connections of its own, and PostgreSQL
+// allows 100 connections by default.
+const maxParallel = 8
 
 // called collects the operations that succeeded, per mode.
 var called = struct {
@@ -22,7 +28,13 @@ var called = struct {
 
 // TestMain runs the tests with sessions and again with API tokens, then checks on a full run that every operation
 // succeeded at least once and every operation a token reaches succeeded with a token.
+// Tests call t.Parallel unless they change something global (an environment variable, store.PairingTTL).
 func TestMain(m *testing.M) {
+	flag.Parse()
+	if n, err := strconv.Atoi(flag.Lookup("test.parallel").Value.String()); err == nil && n > maxParallel {
+		flag.Set("test.parallel", strconv.Itoa(maxParallel))
+	}
+	web.AgentWait = 2 * time.Second
 	web.ObserveOperationsForTest(func(op string, status int, token bool) {
 		if status >= 400 {
 			return

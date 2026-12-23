@@ -11,6 +11,7 @@ import (
 )
 
 func TestMailFollowsRequestLanguage(t *testing.T) {
+	t.Parallel()
 	e, box := personalEnv(t, nil)
 	id := e.user("felix", 0, "")
 	if err := e.st.SetEmail(context.Background(), id, "felix@example.org"); err != nil {
@@ -47,6 +48,7 @@ func TestMailFollowsRequestLanguage(t *testing.T) {
 }
 
 func TestVersionEnvironment(t *testing.T) {
+	t.Parallel()
 	e := newEnvWith(t, func(s *web.Server) { s.Environment = "staging" })
 	code, b := e.do(e.client(), "GET", "/api/version", nil)
 	expect(t, "version", code, 200, b)
@@ -56,6 +58,7 @@ func TestVersionEnvironment(t *testing.T) {
 }
 
 func TestChangePasswordAndFreshProfile(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid := e.tenant("Club")
 	e.user("carla", tid, "staff")

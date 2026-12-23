@@ -123,6 +123,7 @@ func TestPairing(t *testing.T) {
 }
 
 func TestPairingRateLimit(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	anon := e.client()
 	for i := range 21 {

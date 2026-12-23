@@ -202,6 +202,7 @@ func expect(t *testing.T, what string, code, want int, body []byte) {
 }
 
 func TestLoginAndSession(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid := e.tenant("Test club")
 	e.user("anna", tid, store.RoleAdmin)
@@ -240,6 +241,7 @@ func TestLoginAndSession(t *testing.T) {
 }
 
 func TestLoginRateLimitAndMaintenance(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.user("bert", 0, "")
 	c := e.client()
@@ -257,6 +259,7 @@ func TestLoginRateLimitAndMaintenance(t *testing.T) {
 }
 
 func TestTenantAccess(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	a, b := e.tenant("Club A"), e.tenant("Club B")
 	e.user("admin-a", a, store.RoleAdmin)
@@ -320,6 +323,7 @@ func TestTenantAccess(t *testing.T) {
 }
 
 func TestMembers(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid := e.tenant("Club")
 	adminID := e.user("boss", tid, store.RoleAdmin)
@@ -349,6 +353,7 @@ func TestMembers(t *testing.T) {
 }
 
 func TestAdminLoginRateLimit(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	c := e.client()
 	login := func(token string) int {
@@ -376,6 +381,7 @@ func TestAdminLoginRateLimit(t *testing.T) {
 }
 
 func TestAdminPanel(t *testing.T) {
+	t.Parallel()
 	e, box := personalEnv(t, nil)
 	c := e.client()
 	form := func(path string, v url.Values) (int, string) {
@@ -481,6 +487,7 @@ func TestAdminPanel(t *testing.T) {
 }
 
 func TestSPAFallback(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	c := e.client()
 	if code, b := e.do(c, "GET", "/t/1/events", nil); code != 200 || !strings.Contains(string(b), "spa") {

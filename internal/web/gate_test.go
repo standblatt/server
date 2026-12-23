@@ -23,6 +23,7 @@ import (
 // TestModuleOperations checks that every operation of a module names a known module and has a path parameter the
 // gate finds the event by.
 func TestModuleOperations(t *testing.T) {
+	t.Parallel()
 	s := &Server{}
 	api := humago.New(http.NewServeMux(), s.apiConfig())
 	s.registerAPI(api)
@@ -52,6 +53,7 @@ func TestModuleOperations(t *testing.T) {
 
 // TestModuleEnums keeps the enum tags of module and permission lists in the API in step with modules.All and permissions.All.
 func TestModuleEnums(t *testing.T) {
+	t.Parallel()
 	s := &Server{}
 	api := humago.New(http.NewServeMux(), s.apiConfig())
 	s.registerAPI(api)
@@ -98,6 +100,7 @@ func TestModuleEnums(t *testing.T) {
 
 // TestPermissionsUsed checks that every permission is required by at least one operation.
 func TestPermissionsUsed(t *testing.T) {
+	t.Parallel()
 	names := map[string]string{}
 	f, err := parser.ParseFile(token.NewFileSet(), "../permissions/permissions.go", nil, 0)
 	if err != nil {

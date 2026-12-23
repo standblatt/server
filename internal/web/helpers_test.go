@@ -37,6 +37,7 @@ func (e *env) helper(method, path, token string, body any) (int, []byte) {
 }
 
 func TestHelperLinks(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Club")

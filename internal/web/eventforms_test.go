@@ -34,6 +34,7 @@ func pdfWords(t *testing.T, pdf []byte) string {
 // TestEventForms checks that an event's wreath card and control strip print through its chosen print forms and fall
 // back to the built-in ones.
 func TestEventForms(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Club")
@@ -126,6 +127,7 @@ func TestEventForms(t *testing.T) {
 
 // TestCertificates checks registration documents and certificates of a programme and of a classification class.
 func TestCertificates(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	tid := e.tenant("Club")

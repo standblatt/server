@@ -13,6 +13,7 @@ import (
 )
 
 func TestClassifications(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	f := e.registrationFixture("Classes")
 	e.user("boss", f.tenant, store.RoleAdmin)

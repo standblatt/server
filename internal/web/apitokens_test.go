@@ -28,6 +28,7 @@ func withToken(token string) *http.Client {
 }
 
 func TestAPITokens(t *testing.T) {
+	t.Parallel()
 	e, _ := personalEnv(t, nil)
 	c := e.signup("tina@example.org")
 	other := e.signup("otto@example.org")
@@ -106,6 +107,7 @@ func TestAPITokens(t *testing.T) {
 // TestAPITokenClubs checks tokens on club data: only the chosen clubs, only scopes the owner's role has, the role and
 // the scopes both limit what the token may do, and the token info.
 func TestAPITokenClubs(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	a, b, c := e.tenant("Club A"), e.tenant("Club B"), e.tenant("Club C")
@@ -195,6 +197,7 @@ func TestAPITokenClubs(t *testing.T) {
 
 // TestAPITokenRateLimits checks the limit per token and the limit of unknown tokens per address.
 func TestAPITokenRateLimits(t *testing.T) {
+	t.Parallel()
 	e := newEnvWith(t, func(s *web.Server) { s.APIRateLimit = 3 })
 	tid := e.tenant("Busy")
 	e.user("owner", tid, store.RoleAdmin)

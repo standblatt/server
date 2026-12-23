@@ -74,6 +74,7 @@ func overview(t *testing.T, e *env, c *http.Client) web.MyOverview {
 }
 
 func TestSignupVerifyReset(t *testing.T) {
+	t.Parallel()
 	e, _ := personalEnv(t, func(s *web.Server) { s.Signup = false })
 	code, b := e.do(e.client(), "POST", "/api/auth/signup", map[string]string{"email": "a@example.org", "password": "long-enough-1", "firstname": "A", "lastname": "B"})
 	expect(t, "closed signup", code, 403, b)
@@ -136,6 +137,7 @@ func TestSignupVerifyReset(t *testing.T) {
 }
 
 func TestTrainings(t *testing.T) {
+	t.Parallel()
 	e, _ := personalEnv(t, nil)
 	c := e.signup("anna@example.org")
 	other := e.signup("bert@example.org")
@@ -265,6 +267,7 @@ func TestTrainings(t *testing.T) {
 }
 
 func TestWeapons(t *testing.T) {
+	t.Parallel()
 	e, _ := personalEnv(t, nil)
 	c := e.signup("carl@example.org")
 	other := e.signup("dora@example.org")
@@ -355,6 +358,7 @@ func TestWeapons(t *testing.T) {
 }
 
 func TestCompetitionImport(t *testing.T) {
+	t.Parallel()
 	e, _ := personalEnv(t, nil)
 	ctx := context.Background()
 	tid := e.tenant("PS Example")

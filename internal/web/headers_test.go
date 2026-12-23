@@ -9,6 +9,7 @@ import (
 )
 
 func TestSecureHeaders(t *testing.T) {
+	t.Parallel()
 	s := &Server{UI: fstest.MapFS{"index.html": {Data: []byte("<html><script>alert(1)</script></html>")}}}
 	h := s.secureHeaders(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {}))
 	rec := httptest.NewRecorder()
@@ -53,6 +54,7 @@ func TestSecureHeaders(t *testing.T) {
 }
 
 func TestSecureHeadersMatomo(t *testing.T) {
+	t.Parallel()
 	s := &Server{UI: fstest.MapFS{}, Matomo: Matomo{URL: "https://analytics.example.org/matomo/", SiteID: 3}}
 	rec := httptest.NewRecorder()
 	s.secureHeaders(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {})).ServeHTTP(rec, httptest.NewRequest("GET", "/", nil))

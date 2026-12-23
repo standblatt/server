@@ -12,6 +12,7 @@ import (
 )
 
 func TestTOTPLogin(t *testing.T) {
+	t.Parallel()
 	e := newEnvWith(t, func(s *web.Server) { s.TOTP = true })
 	tid := e.tenant("Club")
 	e.user("anna", tid, "admin")
@@ -62,6 +63,7 @@ func TestTOTPLogin(t *testing.T) {
 }
 
 func TestRememberMe(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.user("bea", 0, "")
 	for _, c := range []struct {

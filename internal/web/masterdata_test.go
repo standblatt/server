@@ -37,6 +37,7 @@ func (e *env) upload(c *http.Client, path, content string, clubs ...string) (int
 }
 
 func TestShootersAndClubs(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid, other := e.tenant("Club"), e.tenant("Other")
 	e.user("boss", tid, store.RoleAdmin)
@@ -115,6 +116,7 @@ func TestShootersAndClubs(t *testing.T) {
 }
 
 func TestCrossOriginUpload(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid := e.tenant("Club")
 	e.user("boss", tid, store.RoleAdmin)
@@ -207,6 +209,7 @@ func TestShooterImport(t *testing.T) {
 }
 
 func TestClubMatchAndMerge(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	tid, other := e.tenant("Club"), e.tenant("Other")
 	e.user("boss", tid, store.RoleAdmin)
