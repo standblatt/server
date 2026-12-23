@@ -2,7 +2,33 @@
 
 ## Logs
 
-Standblatt writes JSON lines to stderr: startup, background work, warnings and errors (requests are not logged one by one). `STANDBLATT_LOG_LEVEL=debug` adds more detail.
+Standblatt writes JSON lines to stderr: startup, background work, warnings, errors and the audit log. `STANDBLATT_LOG_LEVEL=debug` adds more detail.
+
+## Audit log
+
+Lines with `"msg":"audit"` tell who did what. Every API operation that changes something writes one, successful or not, and so do exports, PDFs, requests refused with 403, refused API tokens and the actions in the admin panel. Other reads are logged at `debug` level only. It is not an access log: static files, WebSocket connections and health checks are not in it; use the ingress for those.
+
+| Field | Content |
+| --- | --- |
+| `op`, `status` | the API operation (as in `/api/docs`) and the HTTP status; `admin: …` for the admin panel |
+| `actor` | `type` (`user`, `helper`, `agent`, `booking`, `operator`, `anonymous`), `id` and `name` |
+| `apiToken` | ID of the API token, when one was used |
+| `remote` | client address (needs `STANDBLATT_TRUST_PROXY` behind an ingress) |
+| `tenantId`, `eventId`, `entryId`, … | the IDs in the path; `created` is the ID of a new object |
+| `body` | what was sent; the previous values are in the earlier line of the same object |
+| `fields` | only the names of the fields sent: for accounts, shooters, online booking, the training log, and bodies that failed validation |
+| `bodyBytes` | only the size, for bodies over 16 KB |
+| `before`, `after`, `results` | old and new state of results, awards, registrations and roles of members; present only when the change was saved |
+
+Passwords, tokens and link secrets are never logged. Shooters appear only as `shooterId`; user names (which can be email addresses) and the names of helper links do appear. Free text such as the description of a reservation is logged as typed. A result import writes a further line for every result.
+
+With Loki, for example every change of one entry's results:
+
+```logql
+{namespace="standblatt-production"} | json | msg="audit" | op="save-results" | entryId="1234"
+```
+
+The server keeps nothing itself: how long the audit log lasts and who can change it is decided by where the logs are collected. A line is written after the change is saved, so a crash in between loses it; changes made directly in the database do not appear.
 
 ## Metrics
 

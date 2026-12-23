@@ -104,7 +104,7 @@ func (s *Server) apiConfig() huma.Config {
 	c.DocsPath = "/api/docs"
 	c.SchemasPath = "/api/schemas"
 	c.CreateHooks = nil
-	c.Transformers = append(c.Transformers, translateErrors)
+	c.Transformers = append(c.Transformers, translateErrors, auditCreated)
 	c.Components.SecuritySchemes = map[string]*huma.SecurityScheme{
 		"apiToken": {Type: "http", Scheme: "bearer", Description: "Personal API token (sb_…) for the training log under /api/my, created in My training → Settings. Scopes: training:read for GET, training:write for everything else. X-API-Key works too."},
 	}
@@ -119,7 +119,7 @@ func (s *Server) registerAPI(api huma.API) {
 			observeOperation(ctx.Operation().OperationID, ctx.Status(), tokenOf(ctx.Context()) != nil)
 		})
 	}
-	api.UseMiddleware(s.authorize(api), s.permissionGate(api), s.moduleGate(api))
+	api.UseMiddleware(s.audit, s.authorize(api), s.permissionGate(api), s.moduleGate(api))
 	s.registerModules(api)
 	s.registerSystem(api)
 	s.registerAuth(api)

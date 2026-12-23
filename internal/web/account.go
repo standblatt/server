@@ -172,6 +172,7 @@ func (s *Server) registerAccount(api huma.API) {
 		if err != nil {
 			return nil, err
 		}
+		auditActor(ctx, "user", id, "")
 		return nil, s.Store.VerifyEmail(ctx, id)
 	})
 
@@ -194,6 +195,7 @@ func (s *Server) registerAccount(api huma.API) {
 		if err != nil {
 			return nil, err
 		}
+		auditActor(ctx, "user", id, "")
 		hash, err := HashPassword(in.Body.Password)
 		if err != nil {
 			return nil, err

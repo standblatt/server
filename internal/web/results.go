@@ -201,6 +201,8 @@ func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryR
 	if err != nil {
 		return ResultSheet{}, err
 	}
+	change := sheetChange(before)
+	auditChange(ctx, change)
 	if err := s.defaultAwards(ctx, tenantID, e, before); err != nil {
 		return ResultSheet{}, err
 	}
@@ -228,7 +230,11 @@ func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryR
 		topics = append(topics, realtime.TopicLanes)
 	}
 	s.notify(ctx, tenantID, e.EventID, topics...)
-	return s.resultSheet(ctx, tenantID, e.RegistrationID)
+	sheet, err := s.resultSheet(ctx, tenantID, e.RegistrationID)
+	if err == nil {
+		change["after"] = auditSheet(sheet)
+	}
+	return sheet, err
 }
 
 // defaultAwards gives the saved entry and the entries that take series from it an award again: the one
@@ -359,13 +365,13 @@ func (s *Server) registerResults(api huma.API) {
 		if err != nil {
 			return nil, notFound(err, "Programme of the registration not found")
 		}
+		before, err := s.resultSheet(ctx, in.TenantID, e.RegistrationID)
+		if err != nil {
+			return nil, err
+		}
 		if in.Body.TierID != nil {
-			sheet, err := s.resultSheet(ctx, in.TenantID, e.RegistrationID)
-			if err != nil {
-				return nil, err
-			}
 			ok := false
-			for _, er := range sheet.Entries {
+			for _, er := range before.Entries {
 				if er.EntryID != e.ID {
 					continue
 				}
@@ -380,8 +386,13 @@ func (s *Server) registerResults(api huma.API) {
 		if err := s.Store.SetAward(ctx, in.TenantID, e.ID, in.Body.TierID); err != nil {
 			return nil, err
 		}
+		change := sheetChange(before)
+		auditChange(ctx, change)
 		s.notify(ctx, in.TenantID, e.EventID, realtime.TopicResults)
 		sheet, err := s.resultSheet(ctx, in.TenantID, e.RegistrationID)
+		if err == nil {
+			change["after"] = auditSheet(sheet)
+		}
 		return &sheetOut{Body: sheet}, err
 	})
 }

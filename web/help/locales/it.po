@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-22 11:37+0000\n"
+"POT-Creation-Date: 2026-12-23 07:20+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -423,11 +423,28 @@ msgstr ""
 #. type: Title ##
 #: ../src/help/en/explanation/data.md:32
 #, no-wrap
+msgid "Who changed what {#audit}"
+msgstr "Chi ha modificato cosa {#audit}"
+
+#. type: Plain text
+#: ../src/help/en/explanation/data.md:35
+msgid ""
+"The server logs every change with the time, the account or helper link and "
+"the network address; for results, awards and registrations also the old and "
+"the new values. Shooters appear in this log only with an internal number, "
+"never with their name, and passwords are never logged. The log is not "
+"visible in Standblatt: if a result is disputed, ask the operator of your "
+"server."
+msgstr "Il server registra ogni modifica con l’ora, l’account o il link aiutante e l’indirizzo di rete; per risultati, distinzioni e iscrizioni anche i valori vecchi e nuovi. I tiratori compaiono in questo registro solo con un numero interno, mai con il loro nome, e le password non vengono mai registrate. Il registro non è visibile in Standblatt: se un risultato è contestato, rivolgiti al gestore del tuo server."
+
+#. type: Title ##
+#: ../src/help/en/explanation/data.md:36
+#, no-wrap
 msgid "Live updates {#live}"
 msgstr "Aggiornamenti in diretta {#live}"
 
 #. type: Plain text
-#: ../src/help/en/explanation/data.md:35
+#: ../src/help/en/explanation/data.md:39
 msgid ""
 "Several people work on the same event at once: the desk registers, scorers "
 "enter results at the lanes, kiosk screens show the rankings in the hall. "
@@ -446,13 +463,13 @@ msgstr ""
 "pari da sola, così nulla va perso."
 
 #. type: Title ##
-#: ../src/help/en/explanation/data.md:36
+#: ../src/help/en/explanation/data.md:40
 #, no-wrap
 msgid "Offline {#offline}"
 msgstr "Offline {#offline}"
 
 #. type: Plain text
-#: ../src/help/en/explanation/data.md:39
+#: ../src/help/en/explanation/data.md:43
 msgid ""
 "Club work needs a connection. A lane can only be given once, a shooter can "
 "shoot a programme only once, and a result saved on one device must be on all "
@@ -470,7 +487,7 @@ msgstr ""
 "così può essere salvato appena la connessione torna."
 
 #. type: Plain text
-#: ../src/help/en/explanation/data.md:40
+#: ../src/help/en/explanation/data.md:44
 #, no-wrap
 msgid "*My training* is different, because nobody else works on a personal log. A session saved without a connection is kept on the device and uploaded later, without ever creating it twice, and the installed app opens without a connection with the last data. See [Unfinished sessions and offline](../my-training/logging.md#unfinished-sessions-and-offline).\n"
 msgstr "*Il mio allenamento* è diverso, perché nessun altro lavora su un diario personale. Una sessione salvata senza connessione viene conservata sul dispositivo e caricata più tardi, senza mai crearla due volte, e l’app installata si apre senza connessione con gli ultimi dati. Vedi [Sessioni incompiute e offline](../my-training/logging.md#unfinished-sessions-and-offline).\n"
@@ -3525,7 +3542,10 @@ msgid ""
 "or download the **QR code** for a notice at the range. The list keeps both: "
 "the copy and QR buttons next to a screen show them again."
 msgstr ""
-"Clicca su **Crea link chiosco**. Il link si apre con il suo codice QR: **Copia link**, oppure scarica il **codice QR** per un avviso allo stand. La lista conserva entrambi: i pulsanti per copiare e per il codice QR accanto a uno schermo li mostrano di nuovo."
+"Clicca su **Crea link chiosco**. Il link si apre con il suo codice QR: "
+"**Copia link**, oppure scarica il **codice QR** per un avviso allo stand. La "
+"lista conserva entrambi: i pulsanti per copiare e per il codice QR accanto a "
+"uno schermo li mostrano di nuovo."
 
 #. type: Bullet: '5. '
 #: ../src/help/en/how-to/kiosk.md:10
@@ -6259,7 +6279,12 @@ msgid ""
 "kept and can be copied again on **Kiosk displays** (links created before "
 "version 0.31 cannot)."
 msgstr ""
-"La parte segreta dei link aiutante, di gestione e d’invito viene mostrata o inviata una volta sola e salvata solo come hash: un link perso non può essere mostrato di nuovo, solo sostituito. I link chiosco mostrano solo ciò che è comunque esposto nella sala; per questo vengono conservati e si possono copiare di nuovo in **Display chiosco** (non i link creati prima della versione 0.31)."
+"La parte segreta dei link aiutante, di gestione e d’invito viene mostrata o "
+"inviata una volta sola e salvata solo come hash: un link perso non può "
+"essere mostrato di nuovo, solo sostituito. I link chiosco mostrano solo ciò "
+"che è comunque esposto nella sala; per questo vengono conservati e si "
+"possono copiare di nuovo in **Display chiosco** (non i link creati prima "
+"della versione 0.31)."
 
 #. type: Title ##
 #: ../src/help/en/reference/links.md:18

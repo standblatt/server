@@ -35,6 +35,9 @@ func (s *Server) agentAuth(ctx context.Context, header string) (store.AgentRef, 
 	if errors.Is(err, store.ErrNotFound) {
 		return a, unauthorized("Unknown or revoked agent token")
 	}
+	if err == nil {
+		auditActor(ctx, "agent", a.ID, "")
+	}
 	return a, err
 }
 

@@ -232,8 +232,13 @@ func (s *Server) registerRegistrations(api huma.API) {
 		if err := s.Store.UpdateRegistration(ctx, in.TenantID, current, rangeID, in.Body.Lane, in.Body.Programmes); err != nil {
 			return nil, registrationConflict(err, in.Body.Lane)
 		}
+		change := map[string]any{"before": auditRegistration(current)}
+		auditChange(ctx, change)
 		s.notify(ctx, in.TenantID, current.EventID, realtime.TopicRegistrations, realtime.TopicLanes)
 		r, err := s.Store.GetRegistration(ctx, in.TenantID, current.ID)
+		if err == nil {
+			change["after"] = auditRegistration(r)
+		}
 		return &regOut{Body: r}, err
 	})
 
@@ -249,9 +254,16 @@ func (s *Server) registerRegistrations(api huma.API) {
 			if err != nil {
 				return nil, notFound(err, "Registration not found")
 			}
+			change := map[string]any{"before": auditRegistration(current)}
+			if method == http.MethodDelete && suffix == "" {
+				if change["results"], err = s.Store.ListResults(ctx, in.TenantID, current.ID); err != nil {
+					return nil, err
+				}
+			}
 			if err := run(ctx, in.TenantID, current.ID); err != nil {
 				return nil, notFound(err, "Registration not found")
 			}
+			auditChange(ctx, change)
 			s.notify(ctx, in.TenantID, current.EventID, realtime.TopicRegistrations, realtime.TopicLanes)
 			return nil, nil
 		})

@@ -277,7 +277,7 @@ func (s *Server) adminLogin(w http.ResponseWriter, r *http.Request) {
 		Name: adminCookie, Value: signAdmin(s.AdminToken, exp), Path: "/admin",
 		HttpOnly: true, Secure: secureRequest(r), SameSite: http.SameSiteStrictMode, MaxAge: int(adminTTL.Seconds()),
 	})
-	s.Log.Info("admin login", "remote", ip)
+	s.adminLog(r, "login", "")
 	http.Redirect(w, r, "/admin", http.StatusSeeOther)
 }
 
@@ -304,9 +304,9 @@ func adminBack(r *http.Request, fallback string) string {
 	return fallback
 }
 
-// adminLog logs an admin action with its target and the client IP.
+// adminLog writes an admin action to the audit log with its target and the client IP.
 func (s *Server) adminLog(r *http.Request, action, target string) {
-	s.Log.Info("admin action", "action", action, "target", target, "remote", s.clientIP(r))
+	s.Log.Info("audit", "op", "admin: "+action, actorAttr("operator", 0, ""), "remote", s.clientIP(r), "target", target)
 }
 
 // pathID returns the {id} path value as int64, 0 when it is not a number.

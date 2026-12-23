@@ -68,6 +68,15 @@ absichtlich erstellt werden, macht ein Tippfehler aus einem Verein nicht
 zwei; wo es trotzdem passiert ist, räumt Zusammenführen auf, sogar in
 abgeschlossenen Anlässen.
 
+## Wer hat was geändert {#audit}
+
+Der Server protokolliert jede Änderung mit Zeit, Konto oder Helfer-Link und
+Netzwerkadresse; bei Resultaten, Auszeichnungen und Anmeldungen auch die
+alten und die neuen Werte. Schützen erscheinen in diesem Protokoll nur mit
+einer internen Nummer, nie mit ihrem Namen, und Passwörter werden nie
+protokolliert. In Standblatt ist das Protokoll nicht sichtbar: Ist ein
+Resultat umstritten, frage den Betreiber deines Servers.
+
 ## Live-Aktualisierung {#live}
 
 Mehrere Personen arbeiten gleichzeitig am selben Anlass: Der Desk meldet an,

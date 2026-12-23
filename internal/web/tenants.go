@@ -385,8 +385,7 @@ func (s *Server) registerMembers(api huma.API) {
 		Summary:       "Add an existing user to the tenant, or create the user with the given password",
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *addIn) (*struct{}, error) {
-		u, _, err := s.access(ctx, in.TenantID)
-		if err != nil {
+		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
 		if err := s.roleWithin(ctx, in.TenantID, in.Body.RoleID); err != nil {
@@ -418,7 +417,7 @@ func (s *Server) registerMembers(api huma.API) {
 		if err := s.Store.SetMembership(ctx, in.TenantID, target.ID, in.Body.RoleID); err != nil {
 			return nil, err
 		}
-		s.Log.Info("member added", "tenant", in.TenantID, "user", name, "role", in.Body.RoleID, "by", u.Name)
+		auditChange(ctx, map[string]any{"userId": target.ID, "user": name, "after": in.Body.RoleID})
 		return nil, nil
 	})
 
@@ -444,7 +443,15 @@ func (s *Server) registerMembers(api huma.API) {
 		if err := s.keepOneAdmin(ctx, in.TenantID, in.UserID, in.Body.RoleID); err != nil {
 			return nil, err
 		}
-		return nil, notFound(s.Store.SetMembership(ctx, in.TenantID, in.UserID, in.Body.RoleID), "Role not found")
+		before, err := s.Store.MemberRole(ctx, in.TenantID, in.UserID)
+		if err != nil {
+			return nil, notFound(err, "User not found")
+		}
+		if err := s.Store.SetMembership(ctx, in.TenantID, in.UserID, in.Body.RoleID); err != nil {
+			return nil, notFound(err, "Role not found")
+		}
+		auditChange(ctx, map[string]any{"before": before.ID, "after": in.Body.RoleID})
+		return nil, nil
 	})
 
 	huma.Register(api, huma.Operation{
@@ -460,7 +467,15 @@ func (s *Server) registerMembers(api huma.API) {
 		if err := s.keepOneAdmin(ctx, in.TenantID, in.UserID, 0); err != nil {
 			return nil, err
 		}
-		return nil, notFound(s.Store.RemoveMembership(ctx, in.TenantID, in.UserID), "User not found")
+		before, err := s.Store.MemberRole(ctx, in.TenantID, in.UserID)
+		if err != nil {
+			return nil, notFound(err, "User not found")
+		}
+		if err := s.Store.RemoveMembership(ctx, in.TenantID, in.UserID); err != nil {
+			return nil, notFound(err, "User not found")
+		}
+		auditChange(ctx, map[string]any{"before": before.ID})
+		return nil, nil
 	})
 }
 

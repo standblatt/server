@@ -114,10 +114,11 @@ func secureRequest(r *http.Request) bool {
 	return r.TLS != nil || r.Header.Get("X-Forwarded-Proto") == "https"
 }
 
-// withSession puts the request info and the caller (API token user, helper or session user) into the context of next.
+// withSession puts the request info, the audit record and the caller (API token user, helper or session user) into the context of next.
 func (s *Server) withSession(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ctx := context.WithValue(r.Context(), requestKey, requestInfo{ip: s.clientIP(r), secure: secureRequest(r), host: r.Host, lang: acceptLang(r.Header.Get("Accept-Language"))})
+		ctx = startAudit(ctx, r)
 		if token := bearerToken(r); strings.HasPrefix(token, apiTokenPrefix) {
 			if a, ok := s.tokenRequest(ctx, w, r, token); ok {
 				ctx = context.WithValue(context.WithValue(ctx, userKey, a.User), tokenKey, &a)
@@ -341,6 +342,7 @@ func (s *Server) login(ctx context.Context, in *LoginInput) (*LoginOutput, error
 	if err := s.Store.CreateSession(ctx, sessionID(token), u.ID, idle, ttl); err != nil {
 		return nil, err
 	}
+	auditActor(ctx, "user", u.ID, u.Name)
 	s.Log.Info("login", "user", name, "remote", ip, "remember", in.Body.Remember)
 	me, err := s.me(ctx, u)
 	if err != nil {

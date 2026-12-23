@@ -416,7 +416,7 @@ func (s *Server) registerMasterData(api huma.API) {
 			return nil, err
 		}
 		out.Body.ImportResult = res
-		s.Log.Info("shooters imported", "tenant", in.TenantID, "created", res.Created, "updated", res.Updated, "clubs", res.ClubsCreated)
+		auditAdd(ctx, "imported", res)
 		return out, nil
 	})
 }

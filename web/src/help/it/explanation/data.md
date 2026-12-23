@@ -70,6 +70,15 @@ di proposito, un errore di battitura non trasforma una società in due; dove
 è successo comunque, l’unione rimette ordine, anche nelle manifestazioni
 chiuse.
 
+## Chi ha modificato cosa {#audit}
+
+Il server registra ogni modifica con l’ora, l’account o il link aiutante e
+l’indirizzo di rete; per risultati, distinzioni e iscrizioni anche i valori
+vecchi e nuovi. I tiratori compaiono in questo registro solo con un numero
+interno, mai con il loro nome, e le password non vengono mai registrate. Il
+registro non è visibile in Standblatt: se un risultato è contestato,
+rivolgiti al gestore del tuo server.
+
 ## Aggiornamenti in diretta {#live}
 
 Più persone lavorano contemporaneamente sulla stessa manifestazione:

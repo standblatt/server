@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-22 11:37+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-23 07:20+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -250,29 +250,41 @@ msgstr ""
 #. type: Title ##
 #: ../src/help/en/explanation/data.md:32
 #, markdown-text, no-wrap
-msgid "Live updates {#live}"
+msgid "Who changed what {#audit}"
 msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/explanation/data.md:35
 #, markdown-text
-msgid "Several people work on the same event at once: the desk registers, scorers enter results at the lanes, kiosk screens show the rankings in the hall. Whenever something is saved, the server tells every open page of that event, and each page fetches what changed. A result entered at a lane appears on the dashboard and the kiosk screens without reloading. After a network interruption a page catches up by itself, so nothing is missed."
+msgid "The server logs every change with the time, the account or helper link and the network address; for results, awards and registrations also the old and the new values. Shooters appear in this log only with an internal number, never with their name, and passwords are never logged. The log is not visible in Standblatt: if a result is disputed, ask the operator of your server."
 msgstr ""
 
 #. type: Title ##
 #: ../src/help/en/explanation/data.md:36
 #, markdown-text, no-wrap
-msgid "Offline {#offline}"
+msgid "Live updates {#live}"
 msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/explanation/data.md:39
 #, markdown-text
+msgid "Several people work on the same event at once: the desk registers, scorers enter results at the lanes, kiosk screens show the rankings in the hall. Whenever something is saved, the server tells every open page of that event, and each page fetches what changed. A result entered at a lane appears on the dashboard and the kiosk screens without reloading. After a network interruption a page catches up by itself, so nothing is missed."
+msgstr ""
+
+#. type: Title ##
+#: ../src/help/en/explanation/data.md:40
+#, markdown-text, no-wrap
+msgid "Offline {#offline}"
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/explanation/data.md:43
+#, markdown-text
 msgid "Club work needs a connection. A lane can only be given once, a shooter can shoot a programme only once, and a result saved on one device must be on all the others; only the server can decide that for everybody at the same time. Without a connection, club pages and helper links show a red bar and save nothing, but open dialogs keep what was typed, so it can be saved once the connection is back."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/explanation/data.md:40
+#: ../src/help/en/explanation/data.md:44
 #, markdown-text, no-wrap
 msgid "*My training* is different, because nobody else works on a personal log. A session saved without a connection is kept on the device and uploaded later, without ever creating it twice, and the installed app opens without a connection with the last data. See [Unfinished sessions and offline](../my-training/logging.md#unfinished-sessions-and-offline).\n"
 msgstr ""

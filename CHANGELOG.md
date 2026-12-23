@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Audit log: every change, export and refused access is logged with user, helper link or API token, address and IDs; results, awards, registrations and member roles with the old and new values (by @HB9HIL)
+
 ## [0.31.1] - 2026-12-22
 
 ### Security

@@ -74,3 +74,37 @@ func TokenMayForTest(method, path string) bool {
 
 // ObserveOperationsForTest makes f learn every API call with its status and whether a token made it.
 func ObserveOperationsForTest(f func(op string, status int, token bool)) { observeOperation = f }
+
+// AuditedBodiesForTest lists the field names of every JSON request body whose values the audit log takes over.
+func AuditedBodiesForTest() map[string][]string {
+	s := &Server{}
+	api := humago.New(http.NewServeMux(), s.apiConfig())
+	s.registerAPI(api)
+	out := map[string][]string{}
+	seen := map[*huma.Schema]bool{}
+	var walk func(op string, v *huma.Schema)
+	walk = func(op string, v *huma.Schema) {
+		if v != nil && v.Ref != "" {
+			v = api.OpenAPI().Components.Schemas.SchemaFromRef(v.Ref)
+		}
+		if v == nil || seen[v] {
+			return
+		}
+		seen[v] = true
+		for name, p := range v.Properties {
+			out[op] = append(out[op], name)
+			walk(op, p)
+		}
+		walk(op, v.Items)
+	}
+	for _, item := range api.OpenAPI().Paths {
+		for _, op := range []*huma.Operation{item.Post, item.Put, item.Patch, item.Delete} {
+			if op == nil || !auditsBody(op) || op.RequestBody == nil || op.RequestBody.Content["application/json"] == nil {
+				continue
+			}
+			clear(seen)
+			walk(op.OperationID, op.RequestBody.Content["application/json"].Schema)
+		}
+	}
+	return out
+}

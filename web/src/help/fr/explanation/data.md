@@ -71,6 +71,16 @@ nouvelles ne sont créées que volontairement, une faute de frappe ne fait pas
 d’une société deux ; si c’est arrivé quand même, une fusion corrige cela,
 même dans les manifestations clôturées.
 
+## Qui a modifié quoi {#audit}
+
+Le serveur journalise chaque modification avec l’heure, le compte ou le lien
+d’aide et l’adresse réseau ; pour les résultats, les distinctions et les
+inscriptions, aussi les anciennes et les nouvelles valeurs. Les tireurs
+n’apparaissent dans ce journal qu’avec un numéro interne, jamais avec leur
+nom, et les mots de passe ne sont jamais journalisés. Le journal n’est pas
+visible dans Standblatt : si un résultat est contesté, adresse-toi à
+l’exploitant de ton serveur.
+
 ## Mises à jour en direct {#live}
 
 Plusieurs personnes travaillent en même temps sur la même manifestation :

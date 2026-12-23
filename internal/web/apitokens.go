@@ -92,11 +92,17 @@ func writeProblem(w http.ResponseWriter, status int, detail string) {
 // (the permission gate decides), the training paths with their scope and /api/token. It answers 429 for an IP with
 // too many unknown tokens or a token over Server.APIRateLimit, and returns ok=false after it has written an error.
 func (s *Server) tokenRequest(ctx context.Context, w http.ResponseWriter, r *http.Request, secret string) (store.TokenAuth, bool) {
+	var a store.TokenAuth
+	refuse := func(status int, detail string) {
+		s.Log.Info("audit", "op", "api-token-refused", "status", status, actorAttr("user", a.User.ID, a.User.Name), "remote", reqInfo(ctx).ip,
+			"apiToken", a.ID, "method", r.Method, "detail", detail)
+		writeProblem(w, status, detail)
+	}
 	ipKey := "token:ip:" + reqInfo(ctx).ip
 	if n, err := s.Store.RateCount(ctx, ipKey, loginWindow); err == nil && n >= loginIPMax {
 		w.Header().Set("Retry-After", strconv.Itoa(int(loginWindow.Seconds())))
-		writeProblem(w, http.StatusTooManyRequests, "Too many invalid API tokens")
-		return store.TokenAuth{}, false
+		refuse(http.StatusTooManyRequests, "Too many invalid API tokens")
+		return a, false
 	}
 	a, err := s.Store.APITokenByHash(ctx, sessionID(secret))
 	switch {
@@ -104,14 +110,14 @@ func (s *Server) tokenRequest(ctx context.Context, w http.ResponseWriter, r *htt
 		if _, err := s.Store.RateHit(ctx, ipKey, loginWindow); err != nil {
 			s.Log.Warn("rate limit", "err", err)
 		}
-		writeProblem(w, http.StatusUnauthorized, "Invalid or revoked API token")
+		refuse(http.StatusUnauthorized, "Invalid or revoked API token")
 		return a, false
 	case err != nil:
 		s.Log.Error("api token lookup", "err", err)
-		writeProblem(w, http.StatusInternalServerError, "internal error")
+		refuse(http.StatusInternalServerError, "internal error")
 		return a, false
 	case a.ExpiresAt != nil && a.ExpiresAt.Before(time.Now()):
-		writeProblem(w, http.StatusUnauthorized, "API token has expired")
+		refuse(http.StatusUnauthorized, "API token has expired")
 		return a, false
 	}
 	if s.APIRateLimit > 0 {
@@ -119,12 +125,12 @@ func (s *Server) tokenRequest(ctx context.Context, w http.ResponseWriter, r *htt
 			s.Log.Warn("rate limit", "err", err)
 		} else if n > s.APIRateLimit {
 			w.Header().Set("Retry-After", strconv.Itoa(int(apiRateWindow.Seconds())))
-			writeProblem(w, http.StatusTooManyRequests, "Too many requests for this API token")
+			refuse(http.StatusTooManyRequests, "Too many requests for this API token")
 			return a, false
 		}
 	}
 	if refusal := tokenRefusal(r.Method, r.URL.Path, a.Scopes); refusal != "" {
-		writeProblem(w, http.StatusForbidden, refusal)
+		refuse(http.StatusForbidden, refusal)
 		return a, false
 	}
 	if err := s.Store.TouchAPIToken(ctx, a.ID); err != nil {

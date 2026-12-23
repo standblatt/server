@@ -353,7 +353,8 @@ func (s *Server) registerResultImport(api huma.API) {
 			}
 			out.Body.Imported++
 		}
-		s.Log.Info("results imported", "tenant", in.TenantID, "event", in.EventID, "lines", out.Body.Imported, "shooters", out.Body.CreatedShooters)
+		auditAdd(ctx, "imported", out.Body.Imported)
+		auditAdd(ctx, "createdShooters", out.Body.CreatedShooters)
 		return out, nil
 	})
 }

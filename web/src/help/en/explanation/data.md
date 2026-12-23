@@ -29,6 +29,10 @@ Two different things are called a club:
 
 A shooter can belong to several clubs and registers for one of them. That club is printed on the documents and counts in the rankings and the club competition. Because clubs are matched by name regardless of upper case and spaces, and new ones are created only on purpose, a typo does not turn one club into two; where it happened anyway, merging cleans it up, even in closed events.
 
+## Who changed what {#audit}
+
+The server logs every change with the time, the account or helper link and the network address; for results, awards and registrations also the old and the new values. Shooters appear in this log only with an internal number, never with their name, and passwords are never logged. The log is not visible in Standblatt: if a result is disputed, ask the operator of your server.
+
 ## Live updates {#live}
 
 Several people work on the same event at once: the desk registers, scorers enter results at the lanes, kiosk screens show the rankings in the hall. Whenever something is saved, the server tells every open page of that event, and each page fetches what changed. A result entered at a lane appears on the dashboard and the kiosk screens without reloading. After a network interruption a page catches up by itself, so nothing is missed.

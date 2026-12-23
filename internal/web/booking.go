@@ -256,6 +256,7 @@ func (s *Server) bookingManaged(ctx context.Context, header string) (store.Booki
 	if err != nil {
 		return store.BookingTarget{}, req, err
 	}
+	auditActor(ctx, "booking", req.ID, "")
 	ev, err := s.Store.GetEvent(ctx, tenantID, req.EventID)
 	if err != nil {
 		return store.BookingTarget{}, req, err
