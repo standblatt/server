@@ -6,9 +6,9 @@ GitHub Actions (`.github/workflows/ci.yml`) builds and tests on every push to ma
 |---|---|
 | `go`, `govulncheck`, `funcdoc`, `helm`, `web-check`, `web` | gofmt, vet, staticcheck and tests with PostgreSQL; known vulnerabilities in called code (does not block images); every function has a doc comment; chart lint; svelte-check; build of the SPA (`binary` waits only for this one) |
 | `binary` | the server binary (built once, with `git describe` as version) |
-| `e2e` | Playwright against the binary, with PostgreSQL and Mailpit as services |
+| `e2e` | Playwright against the binary, with PostgreSQL and Mailpit as services; the spec files are split over three runners |
 | `docker-image` | pushes and tags the image on ghcr.io (master and tags only) |
-| `chart`, `release` | tags only: the chart as OCI artifact to `oci://ghcr.io/standblatt/charts`, a GitHub release with the changelog section (the print agent has its own releases) |
+| `chart`, `release` | tags only, after `docker-image`, so nothing is published when a test fails: the chart as OCI artifact to `oci://ghcr.io/standblatt/charts`, a GitHub release with the changelog section (the print agent has its own releases) |
 
 ## Deployments
 
