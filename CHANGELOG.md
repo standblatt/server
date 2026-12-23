@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Chore
-- CI: the e2e tests run on three runners at once, and the Helm chart is only published when all tests passed (by @HB9HIL)
+- CI: the e2e tests run on three runners at once, the check of the help pages loads every page only once, and the Helm chart is only published when all tests passed (by @HB9HIL)
 
 ## [0.32.0] - 2026-12-23
 

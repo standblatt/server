@@ -18,27 +18,31 @@ test.describe("help", () => {
   });
 
   test("every page, internal link and image works without login", async ({ page }) => {
-    // About 80 page loads: 5 s locally, more than 30 s on a busy CI runner.
+    // About 55 page loads: a few seconds locally, up to a minute on a busy CI runner.
     test.setTimeout(180_000);
     await page.goto("/help?lang=en");
     const nav = page.getByRole("navigation", { name: "Help pages" });
     await expect(nav.getByRole("link").first()).toBeVisible();
     const pages = await nav.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(pages.length).toBeGreaterThan(20);
-    const targets = new Set();
-    for (const href of pages) {
-      await page.goto(`${href}?lang=en`);
-      await expect(page.locator("article.help-prose h1"), href).toBeVisible();
-      for (const t of await page.locator("article a[href^='/help']").evaluateAll((links) => links.map((a) => a.getAttribute("href")))) targets.add(t);
-      for (const src of await page.locator("article img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")))) {
-        expect((await page.request.get(src)).status(), `${href}: ${src}`).toBe(200);
-      }
-    }
-    for (const t of targets) {
-      const [path, hash] = t.split("#");
+    const anchors = new Map();
+    const targets = new Map();
+    const images = new Map();
+    const visit = async (path, from) => {
       await page.goto(`${path}?lang=en`);
-      await expect(page.locator("article.help-prose h1"), t).toBeVisible();
-      if (hash) await expect(page.locator(`article [id='${hash}']`), t).toHaveCount(1);
+      await expect(page.locator("article.help-prose h1"), from).toBeVisible();
+      anchors.set(path, await page.locator("article [id]").evaluateAll((els) => els.map((e) => e.id)));
+    };
+    for (const href of pages) {
+      await visit(href, href);
+      for (const t of await page.locator("article a[href^='/help']").evaluateAll((links) => links.map((a) => a.getAttribute("href")))) targets.set(t, href);
+      for (const src of await page.locator("article img").evaluateAll((imgs) => imgs.map((i) => i.getAttribute("src")))) images.set(src, href);
+    }
+    for (const [src, from] of images) expect((await page.request.get(src)).status(), `${from}: ${src}`).toBe(200);
+    for (const [t, from] of targets) {
+      const [path, hash] = t.split("#");
+      if (!anchors.has(path)) await visit(path, `${from}: ${t}`);
+      if (hash) expect(anchors.get(path).filter((id) => id === hash), `${from}: ${t}`).toHaveLength(1);
     }
   });
 
