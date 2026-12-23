@@ -24,7 +24,7 @@ Search by a part of the name or email. The list shows the email with its status 
 
 - **Account**: sessions and last login, second factor, language, number of training sessions; **Log out everywhere** ends all sessions, **Reset second factor** removes the authenticator of a user who lost the phone.
 - **Email**: set, change or clear the address and tick *verified* when you know it is right. **Send password link** mails a link valid for seven days to set a new password; prefer it over setting a password by hand.
-- **Password**: **Set password** sets it directly (at least 10 characters).
+- **Password**: **Set password** sets it directly (at least 10 characters), logs the user out everywhere and revokes their API tokens.
 - **Clubs**: the memberships with **remove**; assign on the club page.
 - **Delete user** removes the account with its personal training log.
 

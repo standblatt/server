@@ -41,7 +41,7 @@
 </section>
 
 <section class="card">
-<div class="card-head"><div><h2>{{T "Password"}}</h2><p>{{T "Sets the password directly; prefer the password link when the user has an email address."}}</p></div></div>
+<div class="card-head"><div><h2>{{T "Password"}}</h2><p>{{T "Sets the password directly, ends all sessions and revokes the API tokens; prefer the password link when the user has an email address."}}</p></div></div>
 <div class="card-body">
 <form method="post" action="/admin/users/{{$u.ID}}/password" class="row">
 <input name="password" placeholder="{{T "New password (at least 10 characters)"}}" autocomplete="new-password" required>

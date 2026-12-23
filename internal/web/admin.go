@@ -451,10 +451,15 @@ func (s *Server) adminCreateUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if email != "" {
-		if err := s.Store.SetUserEmail(r.Context(), id, email, false); errors.Is(err, store.ErrExists) {
-			s.adminInvalid(w, r, "users", domain.Problemf("Another account uses this email address"))
-			return
-		} else if err != nil {
+		if err := s.Store.SetUserEmail(r.Context(), id, email, false); err != nil {
+			if derr := s.Store.DeleteUser(r.Context(), id); derr != nil {
+				s.adminFail(w, errors.Join(err, derr))
+				return
+			}
+			if errors.Is(err, store.ErrExists) {
+				s.adminInvalid(w, r, "users", domain.Problemf("Another account uses this email address"))
+				return
+			}
 			s.adminFail(w, err)
 			return
 		}
@@ -490,7 +495,7 @@ func (s *Server) adminSetEmail(w http.ResponseWriter, r *http.Request) {
 	s.adminDone(w, r, err, fmt.Sprintf("/admin/users/%d", id))
 }
 
-// adminSetPassword sets a new validated password for the user in the path.
+// adminSetPassword sets a new validated password for the user in the path and logs them out everywhere.
 func (s *Server) adminSetPassword(w http.ResponseWriter, r *http.Request) {
 	password := r.PostFormValue("password")
 	if errs := ValidatePassword(password); len(errs) > 0 {
@@ -503,7 +508,7 @@ func (s *Server) adminSetPassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id := pathID(r)
-	err = s.Store.SetPassword(r.Context(), id, hash)
+	err = s.replacePassword(r.Context(), id, hash)
 	if err == nil {
 		s.adminLog(r, "password set", strconv.FormatInt(id, 10))
 	}

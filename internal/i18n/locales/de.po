@@ -1990,8 +1990,8 @@ msgid "Send password link"
 msgstr "Passwort-Link senden"
 
 #: internal/web/templates/admin_user.html
-msgid "Sets the password directly; prefer the password link when the user has an email address."
-msgstr "Setzt das Passwort direkt; bevorzuge den Passwort-Link, wenn der Benutzer eine E-Mail-Adresse hat."
+msgid "Sets the password directly, ends all sessions and revokes the API tokens; prefer the password link when the user has an email address."
+msgstr "Setzt das Passwort direkt, beendet alle Sitzungen und widerruft die API-Tokens; bevorzuge den Passwort-Link, wenn der Benutzer eine E-Mail-Adresse hat."
 
 #: internal/web/templates/admin_user.html
 msgid "Switch off the second factor of %s?"

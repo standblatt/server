@@ -194,17 +194,23 @@ func (s *Server) registerAccount(api huma.API) {
 		if err != nil {
 			return nil, err
 		}
-		if err := s.Store.SetPassword(ctx, id, hash); err != nil {
-			return nil, err
-		}
-		if _, err := s.Store.DeleteUserSessions(ctx, id); err != nil {
-			return nil, err
-		}
-		if err := s.Store.DeleteUserAPITokens(ctx, id); err != nil {
+		if err := s.replacePassword(ctx, id, hash); err != nil {
 			return nil, err
 		}
 		return nil, s.Store.VerifyEmail(ctx, id)
 	})
+}
+
+// replacePassword sets a user's password hash without the old password, ends all sessions and revokes the API tokens,
+// so nobody who knew the old password stays in.
+func (s *Server) replacePassword(ctx context.Context, userID int64, hash string) error {
+	if err := s.Store.SetPassword(ctx, userID, hash); err != nil {
+		return err
+	}
+	if _, err := s.Store.DeleteUserSessions(ctx, userID); err != nil {
+		return err
+	}
+	return s.Store.DeleteUserAPITokens(ctx, userID)
 }
 
 // PasswordInput is the request of PUT /api/me/password.

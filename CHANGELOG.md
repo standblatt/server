@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Audit log: every change, export and refused access is logged with user, helper link or API token, address and IDs; results, awards, registrations and member roles with the old and new values (by @HB9HIL)
 
+### Fixed
+- Admin panel: creating a user with an email address that another account uses no longer leaves a user without email behind (by @HB9HIL)
+
+### Security
+- Setting a password in the admin panel ends all sessions of the user and revokes the API tokens (by @HB9HIL)
+
 ### Chore
 - Go tests run in parallel on an in-memory PostgreSQL: `internal/web` in about 6 instead of 70 seconds (by @HB9HIL)
 - Tests for the admin panel: access, user and club deletion, passwords, second factor, sessions, maintenance mode (by @HB9HIL)

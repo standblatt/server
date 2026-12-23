@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/standblatt/server/internal/domain"
+	"github.com/standblatt/server/internal/permissions"
 	"github.com/standblatt/server/internal/store"
 	"github.com/standblatt/server/internal/web"
 )
@@ -148,8 +149,20 @@ func TestAdminUserActions(t *testing.T) {
 	p := e.admin()
 	user := fmt.Sprintf("/admin/users/%d", uid)
 
+	p.done(user+"/email", user, "email", "anna@example.org")
+	if code, body := p.post("/admin/users", "name", "second", "email", "anna@example.org"); code != 422 || !strings.Contains(body, "Another account uses this email address") {
+		t.Errorf("new user with a taken email: %d", code)
+	}
+	if _, err := e.st.UserByName(ctx, "second"); !errors.Is(err, store.ErrNotFound) {
+		t.Errorf("the refused user exists: %v", err)
+	}
+
 	if code, body := p.post(user+"/password", "password", "short"); code != 422 || !strings.Contains(body, "at least 10 characters") {
 		t.Errorf("short password: %d", code)
+	}
+	secret := "sb_admin_test"
+	if _, err := e.st.CreateAPIToken(ctx, uid, "script", web.SessionIDForTest(secret), permissions.Scopes(), []int64{}, nil); err != nil {
+		t.Fatal(err)
 	}
 	log.take(t, "")
 	p.done(user+"/password", user, "password", "anna-new-password")
@@ -159,6 +172,15 @@ func TestAdminUserActions(t *testing.T) {
 	if old, set := e.loginStatus("anna", "password-anna"), e.loginStatus("anna", "anna-new-password"); old != 401 || set != 200 {
 		t.Errorf("old password %d, new password %d", old, set)
 	}
+	if e.loggedIn(anna) || !e.loggedIn(bruno) {
+		t.Error("setting a password: the user is still in or another one is out")
+	}
+	if _, err := e.st.APITokenByHash(ctx, web.SessionIDForTest(secret)); !errors.Is(err, store.ErrNotFound) {
+		t.Errorf("API token after setting a password: %v", err)
+	}
+	anna = e.client()
+	code, b := e.do(anna, "POST", "/api/auth/login", map[string]string{"name": "anna", "password": "anna-new-password"})
+	expect(t, "new session", code, 200, b)
 
 	if err := e.st.SetTOTP(ctx, uid, "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"); err != nil {
 		t.Fatal(err)

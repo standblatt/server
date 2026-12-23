@@ -51,7 +51,7 @@ func (s *Store) DeleteAPIToken(ctx context.Context, userID, id int64) error {
 	return affected(s.pool.Exec(ctx, `DELETE FROM api_tokens WHERE user_id = $1 AND id = $2`, userID, id))
 }
 
-// DeleteUserAPITokens revokes every token of the user (after a password reset).
+// DeleteUserAPITokens revokes every token of the user (after a password was reset or set by the operator).
 func (s *Store) DeleteUserAPITokens(ctx context.Context, userID int64) error {
 	_, err := s.pool.Exec(ctx, `DELETE FROM api_tokens WHERE user_id = $1`, userID)
 	return err
