@@ -70,12 +70,12 @@ abgeschlossenen Anlässen.
 
 ## Wer hat was geändert {#audit}
 
-Der Server protokolliert jede Änderung mit Zeit, Konto oder Helfer-Link und
-Netzwerkadresse; bei Resultaten, Auszeichnungen und Anmeldungen auch die
-alten und die neuen Werte. Schützen erscheinen in diesem Protokoll nur mit
-einer internen Nummer, nie mit ihrem Namen, und Passwörter werden nie
-protokolliert. In Standblatt ist das Protokoll nicht sichtbar: Ist ein
-Resultat umstritten, frage den Betreiber deines Servers.
+Der Server protokolliert, wer was geöffnet oder geändert hat, mit Zeit,
+Konto oder Helfer-Link und Netzwerkadresse; bei Resultaten, Auszeichnungen
+und Anmeldungen auch die alten und die neuen Werte. Schützen erscheinen in
+diesem Protokoll nur mit einer internen Nummer, nie mit ihrem Namen, und
+Passwörter werden nie protokolliert. In Standblatt ist das Protokoll nicht
+sichtbar: Ist ein Resultat umstritten, frage den Betreiber deines Servers.
 
 ## Live-Aktualisierung {#live}
 

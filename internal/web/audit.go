@@ -35,11 +35,11 @@ var auditBodyTags = []string{
 // auditBodyOps are single operations logged like auditBodyTags although their tag is not listed there.
 var auditBodyOps = []string{"create-role", "update-role", "set-user-role", "set-booking-settings", "set-print-setting"}
 
-// auditQuietOps change data but run all the time without a person behind them; they are logged at debug level.
-var auditQuietOps = []string{"agent-hello", "agent-pair-status", "agent-finish-job"}
-
-// auditExports are reads that hand out whole files as JSON or CSV; PDF and CSV responses are recognised by themselves.
-var auditExports = []string{"export-my-trainings", "export-programme"}
+// auditQuietOps are called over and over by devices without a person behind them, print agents and kiosk displays;
+// they are logged at debug level, everything else at info level.
+var auditQuietOps = []string{
+	"agent-hello", "agent-next-job", "agent-pair-status", "kiosk-event", "kiosk-rankings", "kiosk-lanes", "kiosk-classifications",
+}
 
 // auditRecord collects what the audit log says about one request besides the operation and its path.
 type auditRecord struct {
@@ -130,12 +130,15 @@ func callerAttr(ctx context.Context, rec *auditRecord) slog.Attr {
 }
 
 // audit is the huma middleware that writes the audit log: one line per operation with the actor, the client address,
-// the IDs in the path, the status and the request body (see auditBodyTags). Changes, exports and forbidden requests
-// are logged at info level, other reads at debug level.
+// the IDs in the path, the status and the request body (see auditBodyTags), at info level
+// except for auditQuietOps.
 func (s *Server) audit(ctx huma.Context, next func(huma.Context)) {
 	next(ctx)
 	op, c := ctx.Operation(), ctx.Context()
-	level := auditLevel(op, ctx.Status())
+	level := slog.LevelInfo
+	if slices.Contains(auditQuietOps, op.OperationID) {
+		level = slog.LevelDebug
+	}
 	if !s.Log.Enabled(c, level) {
 		return
 	}
@@ -162,27 +165,6 @@ func (s *Server) audit(ctx huma.Context, next func(huma.Context)) {
 	for _, change := range rec.changes {
 		s.Log.LogAttrs(c, level, "audit", slices.Concat(attrs, changeAttrs(change))...)
 	}
-}
-
-// auditLevel returns the level at which an operation is logged.
-func auditLevel(op *huma.Operation, status int) slog.Level {
-	switch {
-	case status == http.StatusForbidden:
-		return slog.LevelInfo
-	case op.Method == http.MethodGet:
-		if slices.Contains(auditExports, op.OperationID) {
-			return slog.LevelInfo
-		}
-		for _, r := range op.Responses {
-			if r.Content["application/pdf"] != nil || r.Content["text/csv"] != nil {
-				return slog.LevelInfo
-			}
-		}
-		return slog.LevelDebug
-	case slices.Contains(auditQuietOps, op.OperationID):
-		return slog.LevelDebug
-	}
-	return slog.LevelInfo
 }
 
 // auditParam returns a path parameter for the log: numeric IDs and the kind of a report or document, never the

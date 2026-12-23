@@ -176,8 +176,12 @@ func TestAudit(t *testing.T) {
 	}
 
 	e.do(clerk, "GET", fmt.Sprintf("%s/events/%d", base, ev), nil)
-	if m, _ := log.take(t, "get-event"); len(m) != 0 {
-		t.Errorf("plain read at info level: %v", m)
+	if m, _ := log.one(t, "get-event"); at(m, "level") != "INFO" || at(m, "actor", "name") != "clerk" {
+		t.Errorf("read: %v", m)
+	}
+	e.kiosk("GET", "/api/kiosk/rankings", "unknown")
+	if m, _ := log.take(t, "kiosk-rankings"); len(m) != 0 {
+		t.Errorf("a polling display at info level: %v", m)
 	}
 	code, b = e.do(clerk, "GET", fmt.Sprintf("%s/programmes/%d/ranking.csv", base, p), nil)
 	expect(t, "csv", code, 200, b)

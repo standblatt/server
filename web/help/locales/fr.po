@@ -433,14 +433,8 @@ msgstr "Qui a modifié quoi {#audit}"
 
 #. type: Plain text
 #: ../src/help/en/explanation/data.md:35
-msgid ""
-"The server logs every change with the time, the account or helper link and "
-"the network address; for results, awards and registrations also the old and "
-"the new values. Shooters appear in this log only with an internal number, "
-"never with their name, and passwords are never logged. The log is not "
-"visible in Standblatt: if a result is disputed, ask the operator of your "
-"server."
-msgstr "Le serveur journalise chaque modification avec l’heure, le compte ou le lien d’aide et l’adresse réseau ; pour les résultats, les distinctions et les inscriptions, aussi les anciennes et les nouvelles valeurs. Les tireurs n’apparaissent dans ce journal qu’avec un numéro interne, jamais avec leur nom, et les mots de passe ne sont jamais journalisés. Le journal n’est pas visible dans Standblatt : si un résultat est contesté, adresse-toi à l’exploitant de ton serveur."
+msgid "The server logs who opened or changed what, with the time, the account or helper link and the network address; for results, awards and registrations also the old and the new values. Shooters appear in this log only with an internal number, never with their name, and passwords are never logged. The log is not visible in Standblatt: if a result is disputed, ask the operator of your server."
+msgstr "Le serveur journalise qui a ouvert ou modifié quoi, avec l’heure, le compte ou le lien d’aide et l’adresse réseau ; pour les résultats, les distinctions et les inscriptions, aussi les anciennes et les nouvelles valeurs. Les tireurs n’apparaissent dans ce journal qu’avec un numéro interne, jamais avec leur nom, et les mots de passe ne sont jamais journalisés. Le journal n’est pas visible dans Standblatt : si un résultat est contesté, adresse-toi à l’exploitant de ton serveur."
 
 #. type: Title ##
 #: ../src/help/en/explanation/data.md:36

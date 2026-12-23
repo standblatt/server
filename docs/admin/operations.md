@@ -6,7 +6,7 @@ Standblatt writes JSON lines to stderr: startup, background work, warnings, erro
 
 ## Audit log
 
-Lines with `"msg":"audit"` tell who did what. Every API operation that changes something writes one, successful or not, and so do exports, PDFs, requests refused with 403, refused API tokens and the actions in the admin panel. Other reads are logged at `debug` level only. It is not an access log: static files, WebSocket connections and health checks are not in it; use the ingress for those.
+Lines with `"msg":"audit"` tell who did what. Every API operation writes one, reads as well as changes, successful or not, and so do refused API tokens and the actions in the admin panel. Only the requests that print agents and kiosk displays repeat all the time are at `debug` level. It is not an access log: static files, WebSocket connections and health checks are not in it; use the ingress for those. Opening a page of the app makes several API calls, so expect several lines.
 
 | Field | Content |
 | --- | --- |
@@ -27,6 +27,8 @@ With Loki, for example every change of one entry's results:
 ```logql
 {namespace="standblatt-production"} | json | msg="audit" | op="save-results" | entryId="1234"
 ```
+
+Only the changes: add `| op!~"(get|list|search)-.*"`.
 
 The server keeps nothing itself: how long the audit log lasts and who can change it is decided by where the logs are collected. A line is written after the change is saved, so a crash in between loses it; changes made directly in the database do not appear.
 

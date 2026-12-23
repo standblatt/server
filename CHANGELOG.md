@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Audit log: every change, export and refused access is logged with user, helper link or API token, address and IDs; results, awards, registrations and member roles with the old and new values (by @HB9HIL)
+- Audit log: every API request, reading or changing, is logged with user, helper link or API token, address and IDs; results, awards, registrations and member roles with the old and new values (by @HB9HIL)
 
 ### Fixed
 - Admin panel: creating a user with an email address that another account uses no longer leaves a user without email behind (by @HB9HIL)

@@ -31,7 +31,7 @@ A shooter can belong to several clubs and registers for one of them. That club i
 
 ## Who changed what {#audit}
 
-The server logs every change with the time, the account or helper link and the network address; for results, awards and registrations also the old and the new values. Shooters appear in this log only with an internal number, never with their name, and passwords are never logged. The log is not visible in Standblatt: if a result is disputed, ask the operator of your server.
+The server logs who opened or changed what, with the time, the account or helper link and the network address; for results, awards and registrations also the old and the new values. Shooters appear in this log only with an internal number, never with their name, and passwords are never logged. The log is not visible in Standblatt: if a result is disputed, ask the operator of your server.
 
 ## Live updates {#live}
 
