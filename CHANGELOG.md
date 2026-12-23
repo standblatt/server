@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Chore
 - Go tests run in parallel on an in-memory PostgreSQL: `internal/web` in about 6 instead of 70 seconds (by @HB9HIL)
 - Tests for the admin panel: access, user and club deletion, passwords, second factor, sessions, maintenance mode (by @HB9HIL)
+- Tests for the hourly cleanup and the requeueing of print jobs (by @HB9HIL)
 
 ## [0.31.1] - 2026-12-22
 
