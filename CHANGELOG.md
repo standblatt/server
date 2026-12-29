@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.32.1] - 2026-12-29
+
 ### Fixed
 - Age categories follow the year of the last shooting day instead of the main day, as the SSV rule asks for events over the turn of the year; existing registrations keep their category (by @HB9HIL)
 
