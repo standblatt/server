@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:05+0100\n"
+"POT-Creation-Date: 2026-12-29 13:33+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -923,6 +923,10 @@ msgstr "Vétérans"
 msgid "Wreath card %s"
 msgstr "Carte-couronne %s"
 
+#: internal/web/documents.go internal/web/reports.go
+msgid "remote"
+msgstr "à distance"
+
 #: internal/web/forms.go
 msgid "A print form with this name already exists"
 msgstr "Un modèle d’impression de ce nom existe déjà"
@@ -1148,6 +1152,10 @@ msgid "Programmes with special prizes use this module"
 msgstr "Des programmes avec prix spéciaux utilisent ce module"
 
 #: internal/web/modules.go
+msgid "Shooters are registered as remote"
+msgstr "Des tireurs sont inscrits à distance"
+
+#: internal/web/modules.go
 msgid "Shooters are registered on lanes"
 msgstr "Des tireurs sont inscrits sur des cibles"
 
@@ -1318,6 +1326,10 @@ msgid "A programme with results cannot be removed from the registration"
 msgstr "Un programme avec des résultats ne peut pas être retiré de l'inscription"
 
 #: internal/web/registrations.go
+msgid "A remote shooter has no lane"
+msgstr "Un tireur à distance n’a pas de cible"
+
+#: internal/web/registrations.go
 msgid "A template takes no registrations"
 msgstr "Un modèle n'accepte pas d'inscriptions"
 
@@ -1359,6 +1371,10 @@ msgstr "Le tireur est déjà inscrit à l’un de ces programmes pour cette mani
 #: internal/web/registrations.go
 msgid "The shooter is not a member of this club"
 msgstr "Le tireur n'est pas membre de cette société"
+
+#: internal/web/registrations.go
+msgid "This event has no remote shooters"
+msgstr "Cette manifestation n’a pas de concours à distance"
 
 #: internal/web/reports.go
 #, go-format
@@ -1543,6 +1559,10 @@ msgid "Reason"
 msgstr "Motif"
 
 #: internal/web/reports.go
+msgid "Remote"
+msgstr "À distance"
+
+#: internal/web/reports.go
 msgid "Result"
 msgstr "Résultat"
 
@@ -1607,6 +1627,10 @@ msgstr "confirmée"
 msgid "not confirmed yet"
 msgstr "pas encore confirmée"
 
+#: internal/web/reports.go
+msgid "yes"
+msgstr "oui"
+
 #: internal/web/reservations.go
 #, go-format
 msgid "Overlaps with %s"
@@ -1640,6 +1664,10 @@ msgstr "Le tireur a déjà des résultats dans ce programme"
 #: internal/web/results.go
 msgid "The shooter has no attempts left in this programme"
 msgstr "Le tireur n’a plus de tentatives dans ce programme"
+
+#: internal/web/results.go
+msgid "The shooter is registered on site; mark the registration as remote first"
+msgstr "Le tireur est inscrit sur place ; marque d’abord l’inscription comme à distance"
 
 #: internal/web/results.go
 msgid "This award has not been reached"

@@ -605,7 +605,11 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 						if line.Rank > 0 {
 							rank = strconv.Itoa(line.Rank)
 						}
-						row := []string{rank, line.Lastname + " " + line.Firstname, line.BirthYear, categoryLabel(l, line.Category), line.Club}
+						name := line.Lastname + " " + line.Firstname
+						if line.Remote {
+							name += " (" + i18n.T(l, "remote") + ")"
+						}
+						row := []string{rank, name, line.BirthYear, categoryLabel(l, line.Category), line.Club}
 						for _, p := range line.Parts {
 							v := "–"
 							if p.Points != nil {
@@ -778,6 +782,10 @@ func (s *Server) registerReports(api huma.API) {
 		if repeatable {
 			cols = append(cols, col(i18n.T(l, "Attempt"), 1, "C"), col(i18n.T(l, "Attempts"), 1, "C"))
 		}
+		remote := slices.Contains(ev.Modules, modules.Remote)
+		if remote {
+			cols = append(cols, col(i18n.T(l, "Remote"), 1, "C"))
+		}
 		sec := docs.Section{Columns: cols}
 		for _, r := range rankings {
 			if r.ProgrammeID != p.ID {
@@ -798,6 +806,13 @@ func (s *Server) registerReports(api huma.API) {
 				}
 				if repeatable {
 					row = append(row, strconv.Itoa(line.Attempt), strconv.Itoa(line.Attempts))
+				}
+				if remote {
+					mark := ""
+					if line.Remote {
+						mark = i18n.T(l, "yes")
+					}
+					row = append(row, mark)
 				}
 				sec.Rows = append(sec.Rows, row)
 			}

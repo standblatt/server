@@ -8,6 +8,7 @@
 	import { toast } from 'svelte-sonner';
 	import { api, call, type EntryResult, type ResultImportReport, type SeriesResult, type Shooter } from '#lib/api';
 	import { Button } from '#lib/components/ui/button';
+	import { Checkbox } from '#lib/components/ui/checkbox';
 	import * as Dialog from '#lib/components/ui/dialog';
 	import { Input } from '#lib/components/ui/input';
 	import * as NativeSelect from '#lib/components/ui/native-select';
@@ -18,6 +19,7 @@
 	import FormField from '#lib/FormField.svelte';
 	import { can, membershipOf, meQuery } from '#lib/me';
 	import NewShooterDialog from '#lib/NewShooterDialog.svelte';
+	import { has } from '#lib/modules';
 	import PageHeader from '#lib/PageHeader.svelte';
 	import PrintButton from '#lib/PrintButton.svelte';
 	import { eventQuery, keys, programmesQuery } from '#lib/tenant';
@@ -82,6 +84,8 @@
 	let shooter = $state<Shooter | null>(null);
 	let clubId = $state(0);
 	let programmeId = $state(0);
+	/** Stays on for the next shooter: a club's remote results are entered in one go. */
+	let remote = $state(false);
 	let creating = $state(false);
 	let entered = $state<{ registrationId: number; entryId: number; form: boolean; name: string; title: string; total: number }[]>([]);
 
@@ -126,7 +130,7 @@
 		const sheet = await call(
 			api.POST('/api/tenants/{tenantId}/events/{eventId}/results', {
 				params: { path: { tenantId, eventId } },
-				body: { shooterId: sh.id, clubId: clubId || undefined, programmeId, series, multiplier }
+				body: { shooterId: sh.id, clubId: clubId || undefined, programmeId, series, multiplier, remote: remote || undefined }
 			})
 		);
 		const entry = sheet.entries.find((e) => e.programmeId === programmeId);
@@ -164,6 +168,12 @@
 					<Input bind:ref={searchInput} class="pl-8" type="search" placeholder={$t`License number or name`} bind:value={input} oninput={onInput} onkeydown={onKeydown} autofocus />
 				</div>
 			</FormField>
+			{#if has(event.data, 'remote')}
+				<label class="flex items-center gap-2.5 text-sm sm:col-span-2">
+					<Checkbox bind:checked={remote} />
+					{$t`Shot elsewhere (remote)`}
+				</label>
+			{/if}
 			{#if q && results.data}
 				<ul class="grid gap-1 sm:col-span-2" aria-label={$t`Shooters found`}>
 					{#each results.data as s (s.id)}
@@ -224,7 +234,7 @@
 			<Dialog.Description>
 				<Trans
 					>Header row with <code>license</code> or <code>firstname</code> and <code>lastname</code> (optionally <code>birthday</code>), optionally
-					<code>club</code>, then <code>programme</code> (barcode or name) and the series <code>s1</code>, <code>s2</code>, …; optionally mouches
+					<code>club</code> and <code>remote</code> (yes or no), then <code>programme</code> (barcode or name) and the series <code>s1</code>, <code>s2</code>, …; optionally mouches
 					<code>m1</code>, … and single shots <code>s1_1</code>, <code>s1_2</code>, …. One line per shooter and programme. If any line has an error,
 					nothing is imported.</Trans
 				>

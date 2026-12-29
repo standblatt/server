@@ -287,6 +287,9 @@ func (s *Server) renderRanking(ctx context.Context, tenantID, programmeID int64)
 			if l.Multiplier != nil {
 				line.Note = strings.TrimSpace(fmt.Sprintf("%s ×%d", line.Note, *l.Multiplier))
 			}
+			if l.Remote {
+				line.Note = strings.TrimSpace(line.Note + " (" + i18n.T(i18n.Get(ev.Locale), "remote") + ")")
+			}
 			list.Lines = append(list.Lines, line)
 		}
 	}

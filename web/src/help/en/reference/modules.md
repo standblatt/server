@@ -13,6 +13,7 @@ Under **Configuration** → **Modules** of an event.
 | Lane sheet | the lane sheet printed at registration: shooter, lane, programmes and barcodes |
 | Control strip | the control strip printed at registration: the passes the shooter may shoot |
 | Ammunition desk | the **Ammo** button on the dashboard and for the ammunition desk (see [Helpers](../user-guide/helpers.md#ammunition)); leave it off where shooters bring their own, e.g. air pistol and air rifle |
+| Remote shooters | shooters who shoot elsewhere and send their results in, marked in the rankings (see [Let clubs take part remotely](../how-to/remote-shooters.md)); off in a new event |
 | Attempts | programmes that can be shot several times (see [Programmes](../user-guide/programmes.md#attempts)) |
 | Multiplier | a factor per shooter and programme that multiplies the total, e.g. a card drawn for a lucky target (see [Programmes](../user-guide/programmes.md#multiplier)) |
 | Awards | wreath cards, prizes in kind and cash prizes by points per age category |
@@ -31,6 +32,7 @@ Under **Configuration** → **Modules** of an event.
 | Lane sheet | *Print lane sheet* in the registration |
 | Control strip | *Print control strip* in the registration |
 | Ammunition desk | **Ammo** button and *ammo* badge on the dashboard and on helper links |
+| Remote shooters | *Shoots elsewhere (remote)* in the registration; list *Remote* on the dashboard; *Shot elsewhere (remote)* on **Enter results**; *remote* badge in the rankings and on kiosk displays |
 | Attempts | section **Attempts** of the programme page; counter per programme in the registration |
 | Multiplier | section **Multiplier** of the programme page; field **×** on the result card; column **×** in the ranking |
 | Awards | section **Awards** of the programme page; awards in the results; figures on **Statistics**; reports *Awards* and *Awards to hand out* |
@@ -49,6 +51,7 @@ Under **Configuration** → **Modules** of an event.
 | Lane sheet | – | – | – | – |
 | Control strip | – | – | *Print form of the control strips* | – |
 | Ammunition desk | – | – | – | – |
+| Remote shooters | – | – | – | a registration is marked as remote |
 | Attempts | – | – | – | a programme allows more than one attempt |
 | Multiplier | – | – | – | a programme has a multiplier |
 | Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |
@@ -62,7 +65,7 @@ Under **Configuration** → **Modules** of an event.
 - Modules that need a range are off in an event without a range, whatever is chosen (see [Events without lanes](../user-guide/events.md#no-lanes)).
 - The settings sit on the module's card under **Modules**; *Show lane status on the rankings* is on the page **Kiosk displays**.
 - **Copy for next year** and templates take over the chosen modules and the modules in use.
-- An event created through the API without a list of modules gets every event module except *Ammunition desk* and *Multiplier*.
+- An event created through the API without a list of modules gets every event module except *Ammunition desk*, *Remote shooters* and *Multiplier*.
 
 ## Club modules {#club-modules}
 

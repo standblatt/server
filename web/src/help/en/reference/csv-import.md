@@ -40,6 +40,7 @@ license;firstname;lastname;birthday;club;programme;s1;s2;m2;s1_1;s1_2;s1_3
 | `s1`, `s2`, … | yes | points per series, decimals with `.` or `,` |
 | `m1`, `m2`, … | no | mouches per series |
 | `s1_1`, `s1_2`, … | no | single shots of series 1, for series that record them; the series is their sum |
+| `remote` | no | `yes` for a result shot elsewhere, `no` or empty otherwise; needs the module [Remote shooters](../how-to/remote-shooters.md) |
 | `multiplier` | for programmes with a [multiplier](../user-guide/programmes.md#multiplier) | the shooter's factor, a whole number in the programme's range; it applies to all the shooter's attempts |
 
 - Every line is checked first; with any line error nothing is imported.

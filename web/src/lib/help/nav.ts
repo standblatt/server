@@ -13,6 +13,7 @@ export const nav: { label: MessageDescriptor; pages: string[] }[] = [
 			'how-to/annual-programme',
 			'how-to/section-championship',
 			'how-to/feldschiessen',
+			'how-to/remote-shooters',
 			'how-to/import-results',
 			'how-to/kiosk',
 			'how-to/connect-printer',

@@ -128,14 +128,25 @@ type ResultLine struct {
 	ProgrammeID int64                 `json:"programmeId"`
 	Series      []domain.SeriesResult `json:"series"`
 	Multiplier  *int                  `json:"multiplier,omitempty" required:"false" doc:"The shooter's factor, for programmes with a multiplier"`
+	Remote      bool                  `json:"remote,omitempty" required:"false" doc:"The shooter shot elsewhere; marks the registration that is created"`
 }
 
 // enterResult saves a result line into the shooter's first attempt at the programme without results, or into a
-// new attempt in a new registration without a lane; 409 when the shooter has no attempts left.
+// new attempt in a new registration without a lane; 409 when the shooter has no attempts left, or for a remote
+// result when the shooter is registered on site.
 func (s *Server) enterResult(ctx context.Context, tenantID, eventID int64, line ResultLine) (ResultSheet, error) {
 	e, done, err := s.Store.FindEntry(ctx, tenantID, eventID, line.ShooterID, line.ProgrammeID)
 	switch {
 	case err == nil && !done:
+		if line.Remote {
+			onSite, err := s.registeredOnSite(ctx, tenantID, eventID, line.ShooterID, line.ProgrammeID)
+			if err != nil {
+				return ResultSheet{}, err
+			}
+			if onSite {
+				return ResultSheet{}, conflict("The shooter is registered on site; mark the registration as remote first")
+			}
+		}
 	case err == nil || errors.Is(err, store.ErrNotFound):
 		p, err := s.Store.GetProgramme(ctx, tenantID, line.ProgrammeID)
 		if err != nil || p.EventID != eventID {
@@ -154,7 +165,7 @@ func (s *Server) enterResult(ctx context.Context, tenantID, eventID int64, line 
 		if errs := append(domain.ValidateResults(p.Series, line.Series), p.Multiplier.Check(line.Multiplier)...); len(errs) > 0 {
 			return ResultSheet{}, invalidList(errs)
 		}
-		if _, err := s.register(ctx, tenantID, eventID, RegistrationInput{ShooterID: line.ShooterID, ClubID: line.ClubID,
+		if _, err := s.register(ctx, tenantID, eventID, RegistrationInput{ShooterID: line.ShooterID, ClubID: line.ClubID, Remote: line.Remote,
 			Programmes: []domain.ProgrammeChoice{{ProgrammeID: line.ProgrammeID}}}); err != nil {
 			return ResultSheet{}, err
 		}
@@ -165,6 +176,20 @@ func (s *Server) enterResult(ctx context.Context, tenantID, eventID int64, line 
 		return ResultSheet{}, err
 	}
 	return s.saveResults(ctx, tenantID, e, line.Series, line.Multiplier)
+}
+
+// registeredOnSite reports whether the shooter's attempt at a programme that waits for results belongs to a
+// registration without the remote mark.
+func (s *Server) registeredOnSite(ctx context.Context, tenantID, eventID, shooterID, programmeID int64) (bool, error) {
+	e, done, err := s.Store.FindEntry(ctx, tenantID, eventID, shooterID, programmeID)
+	if errors.Is(err, store.ErrNotFound) || err == nil && done {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	reg, err := s.Store.GetRegistration(ctx, tenantID, e.RegistrationID)
+	return !reg.Remote, err
 }
 
 // attemptsLeft returns a 409 when a shooter with n completed attempts may not shoot the programme again.

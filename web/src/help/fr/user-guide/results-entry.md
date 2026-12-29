@@ -26,6 +26,11 @@ d’une manifestation :
    [multiplicateur](programmes.md#multiplier), tape d’abord le facteur du
    tireur dans **×**.
 
+Pour des résultats tirés ailleurs, coche **Tiré ailleurs (à distance)**
+(voir [Faire participer des sociétés à
+distance](../how-to/remote-shooters.md)) ; la coche reste pour les tireurs
+suivants.
+
 Le résultat est enregistré aussitôt, et le tireur apparaît sous *Saisis à
 l’instant* avec un lien vers les résultats ; pour un programme avec un
 [modèle d’impression](print-forms.md), la ligne propose **Imprimer sur le

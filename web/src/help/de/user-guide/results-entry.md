@@ -25,6 +25,11 @@ lassen sie sich mischen:
    Programm mit [Multiplikator](programmes.md#multiplier) tippe zuerst den
    Faktor des Schützen in **×**.
 
+Setze für auswärts geschossene Resultate das Häkchen **Auswärts geschossen
+(fern)** (siehe [Vereine per Fernwettkampf mitmachen
+lassen](../how-to/remote-shooters.md)); es bleibt für die nächsten Schützen
+gesetzt.
+
 Das Resultat wird sofort gespeichert, und der Schütze erscheint unter
 *Soeben erfasst* mit einem Link zu den Resultaten; bei einem Programm mit
 [Druckvorlage](print-forms.md) bietet die Zeile **Auf Vorlage drucken**

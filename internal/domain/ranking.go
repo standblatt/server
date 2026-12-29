@@ -8,7 +8,7 @@ import (
 )
 
 // RankingEntry is one programme result to rank. Series holds the points per series in series order, Shots the
-// single shots where they were recorded.
+// single shots where they were recorded. Remote marks a result shot elsewhere and never affects the order.
 type RankingEntry struct {
 	Total    float64
 	Mouches  int
@@ -16,6 +16,7 @@ type RankingEntry struct {
 	Shots    []float64
 	Birthday string
 	Category AgeCategory
+	Remote   bool
 }
 
 // TieBreak is a criterion that decides between equal totals.

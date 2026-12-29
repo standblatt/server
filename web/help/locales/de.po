@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-23 07:20+0000\n"
+"POT-Creation-Date: 2026-12-29 12:38+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3869,6 +3869,161 @@ msgstr ""
 "Was genau kopiert wird, steht unter [Anlässe](../user-guide/events.md#copy)."
 
 #. type: Title #
+#: ../src/help/en/how-to/remote-shooters.md:1
+#, no-wrap
+msgid "Let clubs take part remotely"
+msgstr "Vereine per Fernwettkampf mitmachen lassen"
+
+#. type: Plain text
+#: ../src/help/en/how-to/remote-shooters.md:4
+msgid ""
+"You need this when shooters of another club shoot the programme on their own "
+"range and send the results in. They are ranked with everybody else, and a "
+"*remote* badge tells where they shot. Switching it on needs the permission "
+"*Configure events* (see [Roles](../user-guide/users.md#roles))."
+msgstr ""
+"Das brauchst du, wenn Schützen eines anderen Vereins das Programm auf ihrem "
+"eigenen Stand schiessen und die Resultate einschicken. Sie werden zusammen "
+"mit allen anderen rangiert, und ein Abzeichen *fern* zeigt, wo geschossen "
+"wurde. Zum Einschalten braucht es das Recht *Anlässe konfigurieren* (siehe "
+"[Rollen](../user-guide/users.md#roles))."
+
+#. type: Title ##
+#: ../src/help/en/how-to/remote-shooters.md:5
+#, no-wrap
+msgid "Switch it on {#module}"
+msgstr "Einschalten {#module}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/remote-shooters.md:8
+msgid ""
+"Under **Configuration** → **Modules** of the event, switch on **Remote "
+"shooters**."
+msgstr ""
+"Schalte unter **Konfiguration** → **Module** des Anlasses **Fernwettkampf** "
+"ein."
+
+#. type: Title ##
+#: ../src/help/en/how-to/remote-shooters.md:9
+#, no-wrap
+msgid "Register the shooters {#register}"
+msgstr "Die Schützen anmelden {#register}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/remote-shooters.md:12
+msgid ""
+"If you know in advance who takes part, register them at the desk like "
+"everybody else (see [Dashboard](../user-guide/dashboard.md)) and tick "
+"**Shoots elsewhere (remote)**. The lanes disappear from the dialog: a remote "
+"shooter never takes one. The shooter waits under *Remote* on the dashboard, "
+"not under *Waiting*, until the results are in."
+msgstr ""
+"Weisst du im Voraus, wer mitmacht, melde die Schützen am Desk an wie alle "
+"anderen (siehe [Dashboard](../user-guide/dashboard.md)) und setze das "
+"Häkchen **Schiesst auswärts (fern)**. Die Scheiben verschwinden aus dem "
+"Dialog: Ein Fernschütze belegt nie eine. Bis die Resultate da sind, steht "
+"der Schütze im Dashboard unter *Fern*, nicht unter *Wartend*."
+
+#. type: Plain text
+#: ../src/help/en/how-to/remote-shooters.md:14
+msgid "You can also skip this step: entering a result registers the shooter."
+msgstr ""
+"Du kannst diesen Schritt auch weglassen: Wer ein Resultat erhält, ist damit "
+"angemeldet."
+
+#. type: Title ##
+#: ../src/help/en/how-to/remote-shooters.md:15
+#, no-wrap
+msgid "Enter the results {#results}"
+msgstr "Die Resultate erfassen {#results}"
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/remote-shooters.md:20
+msgid ""
+"**Registered shooters:** click the shooter under *Remote* on the dashboard "
+"and enter the series."
+msgstr ""
+"**Angemeldete Schützen:** Klicke im Dashboard unter *Fern* auf den Schützen "
+"und erfasse die Passen."
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/remote-shooters.md:20
+msgid ""
+"**A list from the club:** on **Enter results**, tick **Shot elsewhere "
+"(remote)** and enter shooter by shooter. The tick stays for the next "
+"shooters; remove it before you enter results shot on your range."
+msgstr ""
+"**Eine Liste des Vereins:** Setze auf **Resultate erfassen** das Häkchen "
+"**Auswärts geschossen (fern)** und erfasse Schütze um Schütze. Das Häkchen "
+"bleibt für die nächsten Schützen gesetzt; entferne es, bevor du Resultate "
+"von deinem Stand erfasst."
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/remote-shooters.md:20
+msgid ""
+"**A file:** add the column `remote` with `yes` to the [result import](../"
+"reference/csv-import.md#results)."
+msgstr ""
+"**Eine Datei:** Ergänze im [Resultatimport](../reference/csv-"
+"import.md#results) die Spalte `remote` mit `yes`."
+
+#. type: Plain text
+#: ../src/help/en/how-to/remote-shooters.md:22
+msgid ""
+"If a shooter is already registered for the programme without the mark, a "
+"remote result is refused. Open the registration, tick **Shoots elsewhere "
+"(remote)**, save and enter the result again."
+msgstr ""
+"Ist ein Schütze für das Programm bereits ohne Vermerk angemeldet, wird ein "
+"Fernresultat abgelehnt. Öffne die Anmeldung, setze das Häkchen **Schiesst "
+"auswärts (fern)**, speichere und erfasse das Resultat nochmals."
+
+#. type: Title ##
+#: ../src/help/en/how-to/remote-shooters.md:23
+#, no-wrap
+msgid "What the mark does {#mark}"
+msgstr "Was der Vermerk bewirkt {#mark}"
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/remote-shooters.md:28
+msgid ""
+"Rankings, classifications, kiosk displays and the ranking PDF show *remote* "
+"after the name; the ranking CSV has the column *Remote*."
+msgstr ""
+"Ranglisten, Wertungen, Kiosk-Anzeigen und das Ranglisten-PDF zeigen *fern* "
+"hinter dem Namen; die Ranglisten-CSV hat die Spalte *Fern*."
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/remote-shooters.md:28
+msgid ""
+"With several attempts, the mark is that of the attempt that counts. A "
+"classification shows it as soon as one of the counting results was shot "
+"remotely."
+msgstr ""
+"Bei mehreren Durchgängen gilt der Vermerk des Durchgangs, der zählt. Eine "
+"Wertung zeigt ihn, sobald eines der zählenden Resultate auswärts geschossen "
+"wurde."
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/remote-shooters.md:28
+msgid ""
+"Ranks, awards, special prizes and the club competition count remote results "
+"like all others."
+msgstr ""
+"Ränge, Auszeichnungen, Sonderpreise und die Vereinskonkurrenz "
+"berücksichtigen Fernresultate wie alle anderen."
+
+#. type: Plain text
+#: ../src/help/en/how-to/remote-shooters.md:29
+msgid ""
+"To correct the mark, open the registration, change the tick and save. The "
+"module cannot be switched off while a registration has the mark."
+msgstr ""
+"Um den Vermerk zu korrigieren, öffne die Anmeldung, ändere das Häkchen und "
+"speichere. Das Modul lässt sich nicht ausschalten, solange eine Anmeldung "
+"den Vermerk hat."
+
+#. type: Title #
 #: ../src/help/en/how-to/section-championship.md:1
 #, no-wrap
 msgid "Rank a section championship over several programmes"
@@ -5735,7 +5890,7 @@ msgstr ""
 ";Max;Muster;1990-02-02;SG Hilltown;Obligatory;;45;;9;10;8\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/csv-import.md:44
+#: ../src/help/en/reference/csv-import.md:45
 #, no-wrap
 msgid ""
 "| Column | Required | Notes |\n"
@@ -5747,6 +5902,7 @@ msgid ""
 "| `s1`, `s2`, … | yes | points per series, decimals with `.` or `,` |\n"
 "| `m1`, `m2`, … | no | mouches per series |\n"
 "| `s1_1`, `s1_2`, … | no | single shots of series 1, for series that record them; the series is their sum |\n"
+"| `remote` | no | `yes` for a result shot elsewhere, `no` or empty otherwise; needs the module [Remote shooters](../how-to/remote-shooters.md) |\n"
 "| `multiplier` | for programmes with a [multiplier](../user-guide/programmes.md#multiplier) | the shooter's factor, a whole number in the programme's range; it applies to all the shooter's attempts |\n"
 msgstr ""
 "| Spalte | Pflicht | Hinweise |\n"
@@ -5758,17 +5914,18 @@ msgstr ""
 "| `s1`, `s2`, … | ja | Punkte pro Passe, Dezimalstellen mit `.` oder `,` |\n"
 "| `m1`, `m2`, … | nein | Mouchen pro Passe |\n"
 "| `s1_1`, `s1_2`, … | nein | Einzelschüsse der Passe 1, für Passen, die sie erfassen; die Passe ist deren Summe |\n"
+"| `remote` | nein | `yes` für ein auswärts geschossenes Resultat, sonst `no` oder leer; braucht das Modul [Fernwettkampf](../how-to/remote-shooters.md) |\n"
 "| `multiplier` | bei Programmen mit [Multiplikator](../user-guide/programmes.md#multiplier) | der Faktor des Schützen, eine ganze Zahl im Bereich des Programms; er gilt für alle Durchgänge des Schützen |\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:48
+#: ../src/help/en/reference/csv-import.md:49
 msgid "Every line is checked first; with any line error nothing is imported."
 msgstr ""
 "Jede Zeile wird zuerst geprüft; bei einem Zeilenfehler wird nichts "
 "importiert."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:48
+#: ../src/help/en/reference/csv-import.md:49
 msgid ""
 "A shooter can have results in a programme only once; a line for results that "
 "exist already is an error. Programmes with several [attempts](../user-guide/"
@@ -5781,7 +5938,7 @@ msgstr ""
 "Durchgang, bis der Schütze keinen mehr übrig hat."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:48
+#: ../src/help/en/reference/csv-import.md:49
 msgid ""
 "For programmes with several attempts, importing the same file again adds its "
 "lines as further attempts."
@@ -5790,7 +5947,7 @@ msgstr ""
 "Datei ihre Zeilen als weitere Durchgänge hinzu."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/csv-import.md:48
+#: ../src/help/en/reference/csv-import.md:49
 msgid ""
 "If the shooter is registered for the programme without results, the results "
 "go into that registration."
@@ -6380,7 +6537,7 @@ msgid "Under **Configuration** → **Modules** of an event."
 msgstr "Unter **Konfiguration** → **Module** eines Anlasses."
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:24
+#: ../src/help/en/reference/modules.md:25
 #, no-wrap
 msgid ""
 "| Module | What it adds |\n"
@@ -6390,6 +6547,7 @@ msgid ""
 "| Lane sheet | the lane sheet printed at registration: shooter, lane, programmes and barcodes |\n"
 "| Control strip | the control strip printed at registration: the passes the shooter may shoot |\n"
 "| Ammunition desk | the **Ammo** button on the dashboard and for the ammunition desk (see [Helpers](../user-guide/helpers.md#ammunition)); leave it off where shooters bring their own, e.g. air pistol and air rifle |\n"
+"| Remote shooters | shooters who shoot elsewhere and send their results in, marked in the rankings (see [Let clubs take part remotely](../how-to/remote-shooters.md)); off in a new event |\n"
 "| Attempts | programmes that can be shot several times (see [Programmes](../user-guide/programmes.md#attempts)) |\n"
 "| Multiplier | a factor per shooter and programme that multiplies the total, e.g. a card drawn for a lucky target (see [Programmes](../user-guide/programmes.md#multiplier)) |\n"
 "| Awards | wreath cards, prizes in kind and cash prizes by points per age category |\n"
@@ -6406,6 +6564,7 @@ msgstr ""
 "| Standblatt | das bei der Anmeldung gedruckte Standblatt: Schütze, Scheibe, Programme und Barcodes |\n"
 "| Kontrollstreifen | der bei der Anmeldung gedruckte Kontrollstreifen: die Passen, die der Schütze schiessen darf |\n"
 "| Munitionsausgabe | der Knopf **Munition** im Dashboard und für die Munitionsausgabe (siehe [Helfer](../user-guide/helpers.md#ammunition)); aus lassen, wo die Schützen ihre eigene mitbringen, z. B. Luftpistole und Luftgewehr |\n"
+"| Fernwettkampf | Schützen, die auswärts schiessen und ihre Resultate einschicken, in den Ranglisten vermerkt (siehe [Vereine per Fernwettkampf mitmachen lassen](../how-to/remote-shooters.md)); bei einem neuen Anlass aus |\n"
 "| Durchgänge | Programme, die mehrmals geschossen werden können (siehe [Programme](../user-guide/programmes.md#attempts)) |\n"
 "| Multiplikator | ein Faktor pro Schütze und Programm, der das Total multipliziert, z. B. eine für einen Glücksstich gezogene Karte (siehe [Programme](../user-guide/programmes.md#multiplier)) |\n"
 "| Auszeichnungen | Kranzkarten, Naturalgaben und Geldpreise nach Punkten pro Alterskategorie |\n"
@@ -6416,13 +6575,13 @@ msgstr ""
 "| Helferlinks | Warner, Munitionsausgabe und Resultaterfassung ohne Konto (siehe [Helfer](../user-guide/helpers.md)) |\n"
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:25
+#: ../src/help/en/reference/modules.md:26
 #, no-wrap
 msgid "Where a module shows {#places}"
 msgstr "Wo ein Modul erscheint {#places}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:42
+#: ../src/help/en/reference/modules.md:44
 #, no-wrap
 msgid ""
 "| Module | Pages and sections |\n"
@@ -6432,6 +6591,7 @@ msgid ""
 "| Lane sheet | *Print lane sheet* in the registration |\n"
 "| Control strip | *Print control strip* in the registration |\n"
 "| Ammunition desk | **Ammo** button and *ammo* badge on the dashboard and on helper links |\n"
+"| Remote shooters | *Shoots elsewhere (remote)* in the registration; list *Remote* on the dashboard; *Shot elsewhere (remote)* on **Enter results**; *remote* badge in the rankings and on kiosk displays |\n"
 "| Attempts | section **Attempts** of the programme page; counter per programme in the registration |\n"
 "| Multiplier | section **Multiplier** of the programme page; field **×** on the result card; column **×** in the ranking |\n"
 "| Awards | section **Awards** of the programme page; awards in the results; figures on **Statistics**; reports *Awards* and *Awards to hand out* |\n"
@@ -6448,6 +6608,7 @@ msgstr ""
 "| Standblatt | *Standblatt drucken* in der Anmeldung |\n"
 "| Kontrollstreifen | *Kontrollstreifen drucken* in der Anmeldung |\n"
 "| Munitionsausgabe | Knopf **Munition** und Abzeichen *Munition* im Dashboard und auf Helferlinks |\n"
+"| Fernwettkampf | *Schiesst auswärts (fern)* in der Anmeldung; Liste *Fern* im Dashboard; *Auswärts geschossen (fern)* auf **Resultate erfassen**; Abzeichen *fern* in den Ranglisten und auf Kiosk-Anzeigen |\n"
 "| Durchgänge | Abschnitt **Durchgänge** der Programmseite; Zähler pro Programm in der Anmeldung |\n"
 "| Multiplikator | Abschnitt **Multiplikator** der Programmseite; Feld **×** auf der Resultatkarte; Spalte **×** in der Rangliste |\n"
 "| Auszeichnungen | Abschnitt **Auszeichnungen** der Programmseite; Auszeichnungen in den Resultaten; Kennzahlen unter **Statistik**; Berichte *Auszeichnungen* und *Abzugebende Auszeichnungen* |\n"
@@ -6458,13 +6619,13 @@ msgstr ""
 "| Helferlinks | Seite **Helferlinks** in der Konfiguration |\n"
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:43
+#: ../src/help/en/reference/modules.md:45
 #, no-wrap
 msgid "Rules {#rules}"
 msgstr "Regeln {#rules}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:60
+#: ../src/help/en/reference/modules.md:63
 #, no-wrap
 msgid ""
 "| Module | Requires | Needs a range | Settings | Cannot be switched off while |\n"
@@ -6474,6 +6635,7 @@ msgid ""
 "| Lane sheet | – | – | – | – |\n"
 "| Control strip | – | – | *Print form of the control strips* | – |\n"
 "| Ammunition desk | – | – | – | – |\n"
+"| Remote shooters | – | – | – | a registration is marked as remote |\n"
 "| Attempts | – | – | – | a programme allows more than one attempt |\n"
 "| Multiplier | – | – | – | a programme has a multiplier |\n"
 "| Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |\n"
@@ -6490,6 +6652,7 @@ msgstr ""
 "| Standblatt | – | – | – | – |\n"
 "| Kontrollstreifen | – | – | *Vorlage der Kontrollstreifen* | – |\n"
 "| Munitionsausgabe | – | – | – | – |\n"
+"| Fernwettkampf | – | – | – | eine Anmeldung als fern vermerkt ist |\n"
 "| Durchgänge | – | – | – | ein Programm mehr als einen Durchgang erlaubt |\n"
 "| Multiplikator | – | – | – | ein Programm einen Multiplikator hat |\n"
 "| Auszeichnungen | – | – | *Wert der Auszeichnung auf Kranzkarten drucken* (bei einem neuen Anlass an), *Vorlage der Kranzkarten* | ein Programm Auszeichnungsstufen hat |\n"
@@ -6500,13 +6663,13 @@ msgstr ""
 "| Helferlinks | – | – | – | der Anlass einen Helferlink hat |\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:66
+#: ../src/help/en/reference/modules.md:69
 msgid "A module that another one requires stays on as long as that one is on."
 msgstr ""
 "Ein Modul, das ein anderes braucht, bleibt an, solange das andere an ist."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:66
+#: ../src/help/en/reference/modules.md:69
 msgid ""
 "Modules that need a range are off in an event without a range, whatever is "
 "chosen (see [Events without lanes](../user-guide/events.md#no-lanes))."
@@ -6516,7 +6679,7 @@ msgstr ""
 "user-guide/events.md#no-lanes))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:66
+#: ../src/help/en/reference/modules.md:69
 msgid ""
 "The settings sit on the module's card under **Modules**; *Show lane status "
 "on the rankings* is on the page **Kiosk displays**."
@@ -6526,7 +6689,7 @@ msgstr ""
 "Anzeigen**."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:66
+#: ../src/help/en/reference/modules.md:69
 msgid ""
 "**Copy for next year** and templates take over the chosen modules and the "
 "modules in use."
@@ -6535,23 +6698,23 @@ msgstr ""
 "und die Module, die in Gebrauch sind."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:66
+#: ../src/help/en/reference/modules.md:69
 msgid ""
 "An event created through the API without a list of modules gets every event "
-"module except *Ammunition desk* and *Multiplier*."
+"module except *Ammunition desk*, *Remote shooters* and *Multiplier*."
 msgstr ""
 "Ein über die API ohne Liste von Modulen erstellter Anlass erhält jedes "
-"Anlassmodul ausser *Munitionsausgabe* und *Multiplikator*."
+"Anlassmodul ausser *Munitionsausgabe*, *Fernwettkampf* und *Multiplikator*."
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:67
+#: ../src/help/en/reference/modules.md:70
 #: ../src/help/en/user-guide/events.md:49
 #, no-wrap
 msgid "Club modules {#club-modules}"
 msgstr "Vereinsmodule {#club-modules}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:70
+#: ../src/help/en/reference/modules.md:73
 msgid ""
 "Under **Club modules** in the club part of the sidebar (permission *Users "
 "and club*)."
@@ -6560,7 +6723,7 @@ msgstr ""
 "Verein*)."
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:74
+#: ../src/help/en/reference/modules.md:77
 #, no-wrap
 msgid ""
 "| Module | What it adds | Cannot be switched off while |\n"
@@ -6572,7 +6735,7 @@ msgstr ""
 "| Druckvorlagen | Vorlagen für vorgedruckte Blätter und der Abschnitt *Druckvorlage* jedes Programms (siehe [Druckvorlagen](../user-guide/print-forms.md)); Seite **Druckvorlagen** und das Recht *Druckvorlagen* | der Verein eine Druckvorlage oder ein Bild hat |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:76
+#: ../src/help/en/reference/modules.md:79
 msgid ""
 "A new club starts with *Print forms* on. With it off, events print the built-"
 "in wreath card and control strip."
@@ -6582,19 +6745,19 @@ msgstr ""
 "Kontrollstreifen."
 
 #. type: Title ##
-#: ../src/help/en/reference/modules.md:77
+#: ../src/help/en/reference/modules.md:80
 #, no-wrap
 msgid "Event kinds {#kinds}"
 msgstr "Arten von Anlässen {#kinds}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:80
+#: ../src/help/en/reference/modules.md:83
 #, no-wrap
 msgid "**New event** asks for the kind; it only switches modules on, everything can be changed later.\n"
 msgstr "**Neuer Anlass** fragt nach der Art; sie schaltet nur Module ein, alles lässt sich später ändern.\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:88
+#: ../src/help/en/reference/modules.md:91
 #, no-wrap
 msgid ""
 "| Kind | Modules |\n"
@@ -6614,7 +6777,7 @@ msgstr ""
 "| Eigene Auswahl | keine |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:89
+#: ../src/help/en/reference/modules.md:92
 msgid ""
 "A [template](../user-guide/events.md#templates) of the club brings its own "
 "modules instead."
@@ -7806,7 +7969,7 @@ msgstr ""
 "Scheibe schiesst, wer wartet, wer fertig ist."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:13
+#: ../src/help/en/user-guide/dashboard.md:14
 msgid ""
 "**Shooting**: registrations on a lane, with the time since they started, the "
 "buttons **Results**, **Edit** and **Finish**. When the module *Ammunition "
@@ -7820,7 +7983,7 @@ msgstr ""
 "(helpers.md))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:13
+#: ../src/help/en/user-guide/dashboard.md:14
 msgid ""
 "**Waiting**: registrations without a lane (for example when all lanes are "
 "taken). Without [lane assignment](events.md#modules) (or without a range) "
@@ -7835,7 +7998,18 @@ msgstr ""
 "eine Anmeldung verlässt sie, sobald ihre Resultate vollständig sind."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:13
+#: ../src/help/en/user-guide/dashboard.md:14
+msgid ""
+"**Remote**: shooters who shoot elsewhere and whose results are still to "
+"come, when the module *Remote shooters* is on (see [Let clubs take part "
+"remotely](../how-to/remote-shooters.md))."
+msgstr ""
+"**Fern**: Schützen, die auswärts schiessen und deren Resultate noch "
+"ausstehen, wenn das Modul *Fernwettkampf* eingeschaltet ist (siehe [Vereine "
+"per Fernwettkampf mitmachen lassen](../how-to/remote-shooters.md))."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/dashboard.md:14
 msgid ""
 "**Completed**: registrations whose programmes all have results, with an "
 "*awards to hand out* badge that opens the results dialog for the handout, or "
@@ -7847,7 +8021,7 @@ msgstr ""
 "(results.md#handout))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:13
+#: ../src/help/en/user-guide/dashboard.md:14
 msgid ""
 "**Lanes**: every lane is *free*, *occupied* (with the shooter), *reserved* "
 "(with the reservation and its end) or *out of service*. A reservation shows "
@@ -7863,14 +8037,16 @@ msgstr ""
 "abgeschlossen und dort neu angemeldet."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:13
+#: ../src/help/en/user-guide/dashboard.md:14
 msgid ""
-"The figures at the top count waiting, shooting and completed registrations."
+"The figures at the top count waiting, shooting, remote and completed "
+"registrations."
 msgstr ""
-"Die Zahlen oben zählen wartende, schiessende und abgeschlossene Anmeldungen."
+"Die Zahlen oben zählen wartende, schiessende, ferne und abgeschlossene "
+"Anmeldungen."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:13
+#: ../src/help/en/user-guide/dashboard.md:14
 msgid ""
 "*Waiting* and *Completed* show 50 registrations per page; the arrows below "
 "the list turn the pages."
@@ -7879,7 +8055,7 @@ msgstr ""
 "unter der Liste blättern weiter."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:15
+#: ../src/help/en/user-guide/dashboard.md:16
 msgid ""
 "Everything updates live; the dot next to **live** in the header shows the "
 "connection (see [Live updates](../explanation/data.md#live)). Without a "
@@ -7892,23 +8068,23 @@ msgstr ""
 "[Offline](../explanation/data.md#offline))."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/dashboard.md:16
+#: ../src/help/en/user-guide/dashboard.md:17
 #, no-wrap
 msgid "Search and scan"
 msgstr "Suchen und scannen"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:19
+#: ../src/help/en/user-guide/dashboard.md:20
 msgid "Press ++f4++ anywhere on the dashboard to jump into the search field."
 msgstr "Drücke irgendwo im Dashboard ++f4++, um ins Suchfeld zu springen."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:21
+#: ../src/help/en/user-guide/dashboard.md:22
 msgid "![Search](../images/screenshots/search.png){ .screenshot }"
 msgstr "![Suche](../images/screenshots/search.png){ .screenshot }"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:26
+#: ../src/help/en/user-guide/dashboard.md:27
 msgid ""
 "Type a **license number** (digits only, leading zeros optional), a **name** "
 "(part of first or last name) or **first and last name** in either order."
@@ -7918,7 +8094,7 @@ msgstr ""
 "beliebiger Reihenfolge."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:26
+#: ../src/help/en/user-guide/dashboard.md:27
 msgid ""
 "Each hit offers **Register for &lt;club&gt;** for every club of the shooter, "
 "or **Open registration** if the shooter is currently registered, or "
@@ -7929,14 +8105,14 @@ msgstr ""
 "oder **Resultate**, wenn er fertig geschossen hat."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:26
+#: ../src/help/en/user-guide/dashboard.md:27
 msgid ""
 "**New shooter** creates a shooter and opens the registration right away."
 msgstr ""
 "**Neuer Schütze** legt einen Schützen an und öffnet gleich die Anmeldung."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:26
+#: ../src/help/en/user-guide/dashboard.md:27
 msgid ""
 "A hand scanner reading the [registration code](../reference/codes.md) on a "
 "lane sheet or control strip types the code and Enter: the results of that "
@@ -7947,19 +8123,19 @@ msgstr ""
 "Resultate dieser Anmeldung öffnen sich direkt."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
 msgid "All keys: [Keyboard and scanner](../reference/shortcuts.md#dashboard)."
 msgstr ""
 "Alle Tasten: [Tastatur und Scanner](../reference/shortcuts.md#dashboard)."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/dashboard.md:29
+#: ../src/help/en/user-guide/dashboard.md:30
 #, no-wrap
 msgid "Finish shooting"
 msgstr "Schiessen beenden"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:31
+#: ../src/help/en/user-guide/dashboard.md:32
 #, no-wrap
 msgid "**Finish** ends a registration before all results are in, for example when a shooter gives up or hands in the targets later. The registration moves to *Completed* and its lane becomes free; missing results can still be entered.\n"
 msgstr "**Beenden** schliesst eine Anmeldung ab, bevor alle Resultate da sind, zum Beispiel wenn ein Schütze aufgibt oder die Scheiben später abgibt. Die Anmeldung wechselt zu *Abgeschlossen* und ihre Scheibe wird frei; fehlende Resultate lassen sich weiterhin erfassen.\n"
@@ -10623,6 +10799,17 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/results-entry.md:16
 msgid ""
+"For results shot elsewhere, tick **Shot elsewhere (remote)** (see [Let clubs "
+"take part remotely](../how-to/remote-shooters.md)); the tick stays for the "
+"next shooters."
+msgstr ""
+"Setze für auswärts geschossene Resultate das Häkchen **Auswärts geschossen "
+"(fern)** (siehe [Vereine per Fernwettkampf mitmachen lassen](../how-to/"
+"remote-shooters.md)); es bleibt für die nächsten Schützen gesetzt."
+
+#. type: Plain text
+#: ../src/help/en/user-guide/results-entry.md:18
+msgid ""
 "The result is saved at once and the shooter is listed under *Entered now* "
 "with a link to the results; for a programme with a [print form](print-"
 "forms.md), the line offers **Print onto form**. If the shooter was "
@@ -10644,7 +10831,7 @@ msgstr ""
 "Resultat ein neuer Durchgang, bis keiner mehr übrig ist."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/results-entry.md:18
+#: ../src/help/en/user-guide/results-entry.md:20
 msgid ""
 "Awards are chosen as usual: the most valuable award reached is set "
 "automatically and can be changed in the results."
@@ -10654,7 +10841,7 @@ msgstr ""
 "ändern."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/results-entry.md:20
+#: ../src/help/en/user-guide/results-entry.md:22
 msgid ""
 "Keys and scanners: [Keyboard and scanner](../reference/shortcuts.md#quick-"
 "entry)."
@@ -10663,13 +10850,13 @@ msgstr ""
 "entry)."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/results-entry.md:21
+#: ../src/help/en/user-guide/results-entry.md:23
 #, no-wrap
 msgid "Import from a file {#import}"
 msgstr "Import aus einer Datei {#import}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/results-entry.md:23
+#: ../src/help/en/user-guide/results-entry.md:25
 #, no-wrap
 msgid "**Import CSV** (permission *Configure events*) on **Enter results** reads a file with one line per shooter and programme, e.g. exported from the scoring system or typed in a spreadsheet; the columns are described under [CSV import](../reference/csv-import.md#results). Every line is checked first; with any error nothing is imported. Step by step and how to fix line errors: [Import results from the scoring system](../how-to/import-results.md).\n"
 msgstr "**CSV importieren** (Recht *Anlässe konfigurieren*) unter **Resultate erfassen** liest eine Datei mit einer Zeile pro Schütze und Programm, z. B. aus der Trefferanzeige exportiert oder in einer Tabellenkalkulation getippt; die Spalten stehen unter [CSV-Import](../reference/csv-import.md#results). Jede Zeile wird zuerst geprüft; bei einem Fehler wird nichts importiert. Schritt für Schritt und wie man Zeilenfehler behebt: [Resultate aus der Trefferanzeige importieren](../how-to/import-results.md).\n"

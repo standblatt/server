@@ -281,6 +281,7 @@ type auditedRegistration struct {
 	AgeCategory    domain.AgeCategory `json:"ageCategory"`
 	RangeID        *int64             `json:"rangeId,omitempty"`
 	Lane           *int               `json:"lane,omitempty"`
+	Remote         bool               `json:"remote,omitempty"`
 	Status         string             `json:"status"`
 	RegisteredAt   time.Time          `json:"registeredAt"`
 	AmmoIssuedAt   *time.Time         `json:"ammoIssuedAt,omitempty"`
@@ -290,6 +291,6 @@ type auditedRegistration struct {
 
 // auditRegistration returns a registration for the audit log.
 func auditRegistration(r store.Registration) auditedRegistration {
-	return auditedRegistration{EventID: r.EventID, ShooterID: r.Shooter.ID, ClubID: r.ClubID, AgeCategory: r.AgeCategory, RangeID: r.RangeID, Lane: r.Lane,
+	return auditedRegistration{EventID: r.EventID, ShooterID: r.Shooter.ID, ClubID: r.ClubID, AgeCategory: r.AgeCategory, RangeID: r.RangeID, Lane: r.Lane, Remote: r.Remote,
 		Status: r.Status, RegisteredAt: r.RegisteredAt, AmmoIssuedAt: r.AmmoIssuedAt, AwardsIssuedAt: r.AwardsIssuedAt, Entries: r.Entries}
 }

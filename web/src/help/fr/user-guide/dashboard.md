@@ -15,6 +15,9 @@ sur quelle cible, qui attend, qui a terminé.
   (ou sans stand), il n’y a ni cibles ni *En tir* : la liste s’appelle alors
   **Inscrits** et propose **Résultats**, **Modifier** et **Terminer** ; une
   inscription la quitte dès que ses résultats sont complets.
+- **À distance** : les tireurs qui tirent ailleurs et dont les résultats
+  manquent encore, quand le module *Concours à distance* est activé (voir
+  [Faire participer des sociétés à distance](../how-to/remote-shooters.md)).
 - **Terminés** : inscriptions dont tous les programmes ont des résultats,
   avec le badge *distinctions à remettre*, qui ouvre le dialogue des
   résultats pour la remise, ou ensuite *distinctions remises* (voir
@@ -25,8 +28,8 @@ sur quelle cible, qui attend, qui a terminé.
   plusieurs stands affiche une grille par stand, et la fenêtre d’inscription
   groupe les cibles par stand ; un tireur qui passe sur un autre stand est
   terminé puis inscrit à nouveau là-bas.
-- Les chiffres en haut comptent les inscriptions en attente, en tir et
-  terminées.
+- Les chiffres en haut comptent les inscriptions en attente, en tir, à
+  distance et terminées.
 - *En attente* et *Terminé* affichent 50 inscriptions par page ; les flèches
   sous la liste tournent les pages.
 

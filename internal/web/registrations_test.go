@@ -269,3 +269,196 @@ func TestAgeCategoryOverNewYear(t *testing.T) {
 		t.Fatalf("born 2007, event ends 2028: got %s, want elite", reg.AgeCategory)
 	}
 }
+
+// TestRemote checks that the remote mark needs its module, excludes a lane, blocks nobody, shows in every ranking
+// and never changes a rank.
+func TestRemote(t *testing.T) {
+	t.Parallel()
+	e := newEnv(t)
+	f := e.registrationFixture("Remote")
+	e.user("boss", f.tenant, store.RoleAdmin)
+	boss := e.login("boss")
+	ctx := context.Background()
+	base := fmt.Sprintf("/api/tenants/%d", f.tenant)
+	evPath := fmt.Sprintf("%s/events/%d", base, f.event)
+	four := []map[string]any{{"points": 90}, {"points": 91}, {"points": 92}, {"points": 93}}
+	regBody := func(shooter, programme int64, lane any, remote bool) map[string]any {
+		m := map[string]any{"shooterId": shooter, "clubId": f.club, "remote": remote, "programmes": []map[string]any{{"programmeId": programme}}}
+		if lane != nil {
+			m["lane"] = lane
+		}
+		return m
+	}
+	upload := func(csv string) web.ResultImportReport {
+		t.Helper()
+		code, b := e.upload(boss, evPath+"/results/import", csv)
+		expect(t, "import", code, 200, b)
+		var rep web.ResultImportReport
+		json.Unmarshal(b, &rep)
+		return rep
+	}
+
+	code, b := e.do(boss, "POST", evPath+"/registrations", regBody(f.shooter, f.main, nil, true))
+	expect(t, "module off", code, 422, b)
+	if rep := upload("license;programme;remote;s1;s2;s3;s4\n100001;Main;yes;1;1;1;1\n"); len(rep.Errors) != 1 || rep.Imported != 0 {
+		t.Fatalf("import with the module off: %+v", rep)
+	}
+	got, _ := e.st.GetEvent(ctx, f.tenant, f.event)
+	put := func(mods []string) (int, []byte) {
+		return e.do(boss, "PUT", evPath, map[string]any{"name": got.Name, "startsOn": got.StartsOn, "rangeIds": []int64{got.Ranges[0].ID}, "modules": mods})
+	}
+	code, b = put(append(got.Modules, "remote"))
+	expect(t, "module on", code, 204, b)
+
+	code, b = e.do(boss, "POST", evPath+"/registrations", regBody(f.shooter, f.main, 3, true))
+	expect(t, "remote on a lane", code, 422, b)
+	code, b = e.do(boss, "POST", evPath+"/registrations", regBody(f.shooter, f.main, nil, true))
+	expect(t, "register remote", code, 201, b)
+	var reg store.Registration
+	json.Unmarshal(b, &reg)
+	if !reg.Remote || reg.Status != store.StatusRegistered {
+		t.Fatalf("remote registration: %s", b)
+	}
+	if st, _ := e.st.GetEventStats(ctx, f.tenant, f.event); st != (store.EventStats{Remote: 1}) {
+		t.Fatalf("stats: %+v", st)
+	}
+	code, b = put(got.Modules)
+	expect(t, "module off with a remote registration", code, 409, b)
+
+	regPath := fmt.Sprintf("%s/registrations/%d", base, reg.ID)
+	update := func(remote, lane any) (int, []byte) {
+		m := map[string]any{"programmes": []map[string]any{{"programmeId": f.main}}}
+		if remote != nil {
+			m["remote"] = remote
+		}
+		if lane != nil {
+			m["lane"] = lane
+		}
+		return e.do(boss, "PUT", regPath, m)
+	}
+	remoteNow := func() bool {
+		r, err := e.st.GetRegistration(ctx, f.tenant, reg.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return r.Remote
+	}
+	if code, b = update(nil, nil); code != 200 && code != 204 || !remoteNow() {
+		t.Fatalf("left out changes the mark: %d %s", code, b)
+	}
+	code, b = update(nil, 2)
+	expect(t, "lane for a remote shooter", code, 422, b)
+	if code, b = update(false, nil); code != 200 && code != 204 || remoteNow() {
+		t.Fatalf("clear the mark: %d %s", code, b)
+	}
+
+	line := map[string]any{"shooterId": f.shooter, "programmeId": f.main, "remote": true, "series": four}
+	code, b = e.do(boss, "POST", evPath+"/results", line)
+	expect(t, "remote result for a registration on site", code, 409, b)
+	if rep := upload("license;programme;remote;s1;s2;s3;s4\n100001;Main;ja;90;91;92;93\n"); len(rep.Errors) != 1 || rep.Imported != 0 {
+		t.Fatalf("import for a registration on site: %+v", rep)
+	}
+
+	code, b = e.do(boss, "POST", evPath+"/helper-codes", map[string]any{"name": "Ammo", "role": "ammunition"})
+	expect(t, "helper link", code, 201, b)
+	var link struct {
+		Secret string `json:"secret"`
+	}
+	json.Unmarshal(b, &link)
+	code, b = e.helper("PUT", regPath, link.Secret, map[string]any{"remote": true, "programmes": []map[string]any{{"programmeId": f.main}}})
+	expect(t, "helper sets the mark", code, 403, b)
+
+	young := regBody(f.youth, f.main, nil, false)
+	delete(young, "clubId")
+	code, b = e.do(boss, "POST", evPath+"/registrations", young)
+	expect(t, "register on site", code, 201, b)
+	delete(line, "remote")
+	for _, id := range []int64{f.shooter, f.youth} {
+		line["shooterId"] = id
+		code, b = e.do(boss, "POST", evPath+"/results", line)
+		expect(t, "enter results", code, 200, b)
+	}
+	code, b = e.do(boss, "POST", evPath+"/classifications", domain.ClassificationDefinition{Name: "Cup", TieBreak: domain.SSVTieBreak, Classes: []domain.ClassificationClass{},
+		Parts: []domain.ClassificationPart{{ProgrammeID: f.main, Count: 1}}})
+	expect(t, "classification", code, 201, b)
+	type outcome struct{ ranks, marks, competition, awards string }
+	look := func() outcome {
+		t.Helper()
+		var o outcome
+		code, b := e.do(boss, "GET", evPath+"/rankings", nil)
+		expect(t, "rankings", code, 200, b)
+		var rs []web.ProgrammeRanking
+		json.Unmarshal(b, &rs)
+		for _, r := range rs {
+			for _, l := range r.Lines {
+				o.ranks += fmt.Sprintf("%d %s %v;", l.Rank, l.Lastname, l.Total)
+				o.marks += fmt.Sprintf("%s %v;", l.Lastname, l.Remote)
+			}
+		}
+		code, b = e.do(boss, "GET", evPath+"/classification-rankings", nil)
+		expect(t, "classification rankings", code, 200, b)
+		var cs []web.ClassificationRanking
+		json.Unmarshal(b, &cs)
+		for _, l := range cs[0].Classes[0].Lines {
+			o.marks += fmt.Sprintf("%s %v;", l.Lastname, l.Remote)
+		}
+		for _, r := range []struct {
+			kind string
+			into *string
+		}{{"club_competition", &o.competition}, {"awards", &o.awards}} {
+			code, b = e.do(boss, "GET", evPath+"/reports/"+r.kind+"?format=csv", nil)
+			expect(t, r.kind, code, 200, b)
+			*r.into = string(b)
+		}
+		return o
+	}
+	before := look()
+	if strings.Contains(before.marks, "true") {
+		t.Fatalf("marks before: %s", before.marks)
+	}
+	if code, b = update(true, nil); code != 200 && code != 204 {
+		t.Fatalf("mark a completed registration: %d %s", code, b)
+	}
+	if r, _ := e.st.GetRegistration(ctx, f.tenant, reg.ID); r.Status != store.StatusCompleted || r.CompletedAt == nil {
+		t.Fatalf("a completed remote registration was reopened: %+v", r)
+	}
+	if code, b = update(false, nil); code != 200 && code != 204 {
+		t.Fatalf("clear the mark of a completed registration: %d %s", code, b)
+	}
+	if r, _ := e.st.GetRegistration(ctx, f.tenant, reg.ID); r.Status != store.StatusCompleted || r.Remote {
+		t.Fatalf("clearing the mark reopened the registration: %+v", r)
+	}
+	update(true, nil)
+	after := look()
+	if before.ranks != after.ranks || before.competition != after.competition || before.awards != after.awards {
+		t.Fatalf("the mark changed a result:\n%+v\n%+v", before, after)
+	}
+	if strings.Count(after.marks, "true") != 2 {
+		t.Fatalf("marks after: %s", after.marks)
+	}
+
+	rep := upload("license;firstname;lastname;birthday;programme;remote;s1;s2;s3;s4\n" +
+		";Rita;Remote;1990-02-02;Main;maybe;90;90;90;90\n;Rolf;Remote;1991-02-02;Main;ja;90;90;90;90\n")
+	if rep.Imported != 0 || len(rep.Errors) != 1 || rep.Errors[0].Line != 2 {
+		t.Fatalf("import with an invalid mark: %+v", rep)
+	}
+	rep = upload("license;firstname;lastname;birthday;programme;remote;s1;s2;s3;s4\n" +
+		";Rita;Remote;1990-02-02;Main;;90;90;90;90\n;Rolf;Remote;1991-02-02;Main;ja;90;90;90;90\n")
+	if rep.Imported != 2 {
+		t.Fatalf("import: %+v", rep)
+	}
+	ranking := fmt.Sprintf("%s/programmes/%d/ranking", base, f.main)
+	code, b = e.do(boss, "GET", ranking+".csv", nil)
+	expect(t, "ranking CSV", code, 200, b)
+	if got := string(b); !strings.Contains(got, ";Remote\r\n") && !strings.Contains(got, ";Remote\n") || strings.Count(got, ";yes") != 2 {
+		t.Fatalf("ranking CSV: %s", got)
+	}
+	code, b = e.do(boss, "GET", ranking, nil)
+	expect(t, "ranking PDF", code, 200, b)
+	if text := pdfWords(t, b); text != "" && strings.Count(text, "remote") != 2 {
+		t.Fatalf("ranking PDF: %s", text)
+	}
+	if marks := look().marks; !strings.Contains(marks, "Remote true") || !strings.Contains(marks, "Remote false") {
+		t.Fatalf("imported marks: %s", marks)
+	}
+}

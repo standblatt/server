@@ -6,6 +6,7 @@
 	import type { ProgrammeRanking } from './api';
 	import { ageCategoryShort } from './categories';
 	import * as Table from './components/ui/table';
+	import RemoteBadge from './RemoteBadge.svelte';
 
 	let {
 		ranking,
@@ -53,7 +54,7 @@
 						<span class="inline-flex {large ? 'size-6' : 'size-7'} items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>
 					</Table.Cell>
 					<Table.Cell class="max-sm:whitespace-normal sm:whitespace-nowrap">
-						<span class="font-semibold">{l.lastname}</span> {l.firstname}
+						<span class="font-semibold">{l.lastname}</span> {l.firstname}{#if l.remote}<RemoteBadge />{/if}
 						<div class="text-xs text-muted-foreground sm:hidden">{[l.birthYear, ageCategoryShort[l.category], l.club].filter(Boolean).join(' · ')}</div>
 					</Table.Cell>
 					<Table.Cell class="hidden sm:table-cell">{l.birthYear || '–'}</Table.Cell>

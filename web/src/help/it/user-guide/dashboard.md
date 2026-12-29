@@ -16,6 +16,9 @@ quale bersaglio, chi aspetta, chi ha finito.
   tiro*: l’elenco si chiama allora **Iscritti** e offre **Risultati**,
   **Modifica** e **Termina**; un’iscrizione lo lascia appena i suoi
   risultati sono completi.
+- **A distanza**: i tiratori che tirano altrove e i cui risultati mancano
+  ancora, quando il modulo *Gara a distanza* è attivo (vedi [Far partecipare
+  società a distanza](../how-to/remote-shooters.md)).
 - **Terminati**: iscrizioni i cui programmi hanno tutti i risultati, con il
   badge *distinzioni da consegnare*, che apre il dialogo dei risultati per
   la consegna, o poi *distinzioni consegnate* (vedi
@@ -26,7 +29,8 @@ quale bersaglio, chi aspetta, chi ha finito.
   stand mostra una griglia per stand, e la finestra d’iscrizione raggruppa i
   bersagli per stand; un tiratore che passa a un altro stand viene concluso
   e iscritto di nuovo lì.
-- Le cifre in alto contano le iscrizioni in attesa, al tiro e concluse.
+- Le cifre in alto contano le iscrizioni in attesa, al tiro, a distanza e
+  concluse.
 - *In attesa* e *Concluso* mostrano 50 iscrizioni per pagina; le frecce
   sotto l’elenco sfogliano le pagine.
 

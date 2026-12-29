@@ -16,6 +16,10 @@ Scheibe schiesst, wer wartet, wer fertig ist.
   dann **Angemeldet** und bietet **Resultate**, **Bearbeiten** und
   **Beenden**; eine Anmeldung verlässt sie, sobald ihre Resultate
   vollständig sind.
+- **Fern**: Schützen, die auswärts schiessen und deren Resultate noch
+  ausstehen, wenn das Modul *Fernwettkampf* eingeschaltet ist (siehe
+  [Vereine per Fernwettkampf mitmachen
+  lassen](../how-to/remote-shooters.md)).
 - **Beendet**: Anmeldungen, deren Programme alle Resultate haben, mit dem
   Abzeichen *Auszeichnungen abzugeben*, das den Resultatdialog für die
   Abgabe öffnet oder danach *Auszeichnungen abgegeben* (siehe
@@ -26,7 +30,7 @@ Scheibe schiesst, wer wartet, wer fertig ist.
   mehreren Ständen zeigt ein Raster pro Stand, und der Anmeldedialog
   gruppiert die Scheiben nach Stand; ein Schütze, der auf einen anderen
   Stand wechselt, wird abgeschlossen und dort neu angemeldet.
-- Die Zahlen oben zählen wartende, schiessende und abgeschlossene
+- Die Zahlen oben zählen wartende, schiessende, ferne und abgeschlossene
   Anmeldungen.
 - *Wartend* und *Abgeschlossen* zeigen 50 Anmeldungen pro Seite; die Pfeile
   unter der Liste blättern weiter.

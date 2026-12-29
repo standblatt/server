@@ -25,6 +25,10 @@ una manifestazione:
    [moltiplicatore](programmes.md#multiplier), digita prima il fattore del
    tiratore in **×**.
 
+Per risultati tirati altrove, spunta **Tirato altrove (a distanza)** (vedi
+[Far partecipare società a distanza](../how-to/remote-shooters.md)); la
+spunta resta per i tiratori seguenti.
+
 Il risultato viene salvato subito e il tiratore appare sotto *Appena
 registrati* con un link ai risultati; per un programma con un [modello di
 stampa](print-forms.md), la riga offre **Stampa sul modello**. Se il

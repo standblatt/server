@@ -1419,7 +1419,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Import results from CSV (license or firstname/lastname/birthday, optional club, programme, s1…sN, optional m1…mN and sN_M shots)
+         * Import results from CSV (license or firstname/lastname/birthday, optional club, optional remote, programme, s1…sN, optional m1…mN and sN_M shots)
          * @description Every line is checked first; with any error nothing is imported. Shooters that are not in the master data are created; unknown clubs are an error.
          */
         post: operations["import-results"];
@@ -2662,6 +2662,8 @@ export interface components {
             parts: components["schemas"]["PartScore"][];
             /** Format: int64 */
             rank: number;
+            /** @description A counting result was shot elsewhere */
+            remote: boolean;
             /** Format: int64 */
             shooterId: number;
             /** Format: double */
@@ -3068,9 +3070,9 @@ export interface components {
              */
             locale: "en" | "de" | "fr" | "it";
             /** @description The modules that are on: the chosen ones, the ones with data and what they require */
-            modules: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            modules: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
             /** @description The modules with data; they cannot be switched off */
-            modulesInUse: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            modulesInUse: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
             name: string;
             organizer: string;
             /** @description In the order shown; documents print on the first one */
@@ -3089,8 +3091,8 @@ export interface components {
         EventInput: {
             /** @enum {string} */
             locale?: "en" | "de" | "fr" | "it";
-            /** @description The modules to switch on; left out: all but the ammunition desk and the multiplier when creating, unchanged when updating */
-            modules?: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            /** @description The modules to switch on; left out: all but the ammunition desk, remote shooters and the multiplier when creating, unchanged when updating */
+            modules?: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
             name: string;
             organizer?: string;
             /** @description Empty for an event without lanes: results are entered afterwards */
@@ -3131,8 +3133,16 @@ export interface components {
         EventStats: {
             /** Format: int64 */
             completed: number;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Without a lane yet; remote registrations are counted in remote
+             */
             registered: number;
+            /**
+             * Format: int64
+             * @description Remote registrations without all results
+             */
+            remote: number;
             /** Format: int64 */
             shooting: number;
         };
@@ -3834,6 +3844,8 @@ export interface components {
             multiplier?: number;
             /** Format: int64 */
             rank: number;
+            /** @description The counting attempt was shot elsewhere */
+            remote: boolean;
             series: number[];
             /** Format: double */
             total: number;
@@ -3878,6 +3890,8 @@ export interface components {
             rangeId?: number;
             /** Format: date-time */
             registeredAt: string;
+            /** @description The shooter shoots elsewhere and sends the results in; never on a lane */
+            remote: boolean;
             shooter: components["schemas"]["RegisteredShooter"];
             /** Format: date-time */
             startedAt?: string;
@@ -3900,6 +3914,8 @@ export interface components {
              * @description Range of the lane; may be left out when the event has one range
              */
             rangeId?: number;
+            /** @description The shooter shoots elsewhere and sends the results in; needs the module remote and no lane */
+            remote?: boolean;
             /** Format: int64 */
             shooterId: number;
         };
@@ -3909,6 +3925,8 @@ export interface components {
             programmes: components["schemas"]["ProgrammeChoice"][];
             /** Format: int64 */
             rangeId?: number;
+            /** @description Left out: unchanged */
+            remote?: boolean;
         };
         ReservationInput: {
             description: string;
@@ -3965,6 +3983,8 @@ export interface components {
             multiplier?: number;
             /** Format: int64 */
             programmeId: number;
+            /** @description The shooter shot elsewhere; marks the registration that is created */
+            remote?: boolean;
             series: components["schemas"]["SeriesResult"][];
             /** Format: int64 */
             shooterId: number;

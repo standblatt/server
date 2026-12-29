@@ -25,6 +25,7 @@
 	import PrintButton from './PrintButton.svelte';
 	import RegistrationDialog from './RegistrationDialog.svelte';
 	import { has } from './modules';
+	import RemoteBadge from './RemoteBadge.svelte';
 	import ResultsDialog from './ResultsDialog.svelte';
 	import { eventQuery, keys, lanesQuery, programmesQuery, registrationsQuery } from './tenant';
 
@@ -72,9 +73,24 @@
 		enabled: !only
 	}));
 
+	const remoteOn = $derived(has(event.data, 'remote'));
+	/** Registration counts as [count, label], by what the event uses. */
+	const tiles = $derived<[number, string][]>(
+		stats.data
+			? [
+					[stats.data.registered, lanesOn ? $t`waiting` : $t`open`],
+					...(lanesOn ? [[stats.data.shooting, $t`shooting`] as [number, string]] : []),
+					...(remoteOn ? [[stats.data.remote, $t`remote`] as [number, string]] : []),
+					[stats.data.completed, $t`completed`]
+				]
+			: []
+	);
+
 	/** Whether a registration is on one of the helper's lanes (always true without a lane restriction). */
 	const mine = (r: { rangeId?: number; lane?: number }) => !only || (r.rangeId === only.rangeId && !!r.lane && only.lanes.includes(r.lane));
-	const waiting = $derived((registrations.data ?? []).filter((r) => r.status === 'registered'));
+	const waiting = $derived((registrations.data ?? []).filter((r) => r.status === 'registered' && !r.remote));
+	/** Remote registrations whose results are still to come. */
+	const remote = $derived((registrations.data ?? []).filter((r) => r.status === 'registered' && r.remote));
 	const shooting = $derived((registrations.data ?? []).filter((r) => r.status === 'shooting' && mine(r)));
 	const completed = $derived(
 		(registrations.data ?? [])
@@ -84,6 +100,7 @@
 	const pageSize = 50;
 	let waitingPage = $state(0);
 	let completedPage = $state(0);
+	let remotePage = $state(0);
 	const shownLanes = $derived(
 		(lanes.data ?? [])
 			.filter((rl) => !only || rl.rangeId === only.rangeId)
@@ -192,7 +209,7 @@
 	async function finish(r: Registration) {
 		const name = `${r.shooter.firstname} ${r.shooter.lastname}`;
 		const where = whereOf(r);
-		const description = r.lane || lanesOn ? $t`${name} leaves ${where}.` : $t`${name} is marked as finished.`;
+		const description = r.lane || (lanesOn && !r.remote) ? $t`${name} leaves ${where}.` : $t`${name} is marked as finished.`;
 		if (!(await ask({ title: $t`Finish shooting?`, description, action: $t`Finish` }))) return;
 		await call(api.POST('/api/tenants/{tenantId}/registrations/{registrationId}/finish', { params: { path: { tenantId, registrationId: r.id } } }));
 		await queryClient.invalidateQueries({ queryKey: keys.registrations(tenantId, eventId) });
@@ -250,7 +267,7 @@
 <svelte:window onkeydown={onGlobalKey} />
 
 {#snippet shooter(r: Registration)}
-	<div class="font-medium">{r.shooter.lastname} {r.shooter.firstname}</div>
+	<div class="font-medium">{r.shooter.lastname} {r.shooter.firstname}{#if r.remote && r.status === 'completed'}<RemoteBadge />{/if}</div>
 	<div class="text-xs text-muted-foreground">{r.clubName}</div>
 {/snippet}
 
@@ -442,6 +459,42 @@
 			</section>
 		{/if}
 
+		{#if remoteOn && can.results && !only}
+			<section class="overflow-hidden rounded-lg border bg-card" aria-label={$t`Remote`}>
+				{@render panel($t`Remote`, remote.length)}
+				<Table.Root>
+					<Table.Header>
+						<Table.Row>
+							<Table.Head>{$t`Shooter`}</Table.Head>
+							<Table.Head class="hidden md:table-cell">{$t`Category`}</Table.Head>
+							<Table.Head class="hidden lg:table-cell">{$t`Programmes`}</Table.Head>
+							<Table.Head class="hidden sm:table-cell">{$t`Registered since`}</Table.Head>
+							<Table.Head></Table.Head>
+						</Table.Row>
+					</Table.Header>
+					<Table.Body>
+						{#each pageOf(remote, remotePage, pageSize) as r (r.id)}
+							<Table.Row class="cursor-pointer" onclick={() => openResults(r.id)}>
+								<Table.Cell class="whitespace-normal">{@render shooter(r)}</Table.Cell>
+								<Table.Cell class="hidden md:table-cell">{$t(ageCategoryLabel(r.ageCategory))}</Table.Cell>
+								<Table.Cell class="hidden whitespace-normal lg:table-cell">{programmeNames(r)}</Table.Cell>
+								<Table.Cell class="hidden text-muted-foreground tabular-nums sm:table-cell">{registeredAt(r.registeredAt)}</Table.Cell>
+								<Table.Cell onclick={(e: MouseEvent) => e.stopPropagation()}>
+									<div class="flex items-center justify-end gap-1.5">
+										<Button size="sm" href="{base}?results={r.id}" data-sveltekit-noscroll data-sveltekit-keepfocus title={$t`Results`}><ListChecks /><span class="sr-only sm:not-sr-only">{$t`Results`}</span></Button>
+										{#if can.register}<Button size="sm" variant="outline" title={$t`Edit registration`} onclick={() => openRegistration(r.id)}><Pencil /><span class="sr-only">{$t`Edit`}</span></Button>{/if}
+									</div>
+								</Table.Cell>
+							</Table.Row>
+						{:else}
+							<Table.Row><Table.Cell colspan={5} class="py-6 text-center text-muted-foreground">{$t`No remote results to come.`}</Table.Cell></Table.Row>
+						{/each}
+					</Table.Body>
+				</Table.Root>
+				<Pager bind:page={remotePage} total={remote.length} size={pageSize} />
+			</section>
+		{/if}
+
 		{#if can.completed}
 			<section class="overflow-hidden rounded-lg border bg-card">
 				{@render panel($t`Completed`, completed.length)}
@@ -480,9 +533,9 @@
 
 	<aside class="space-y-4">
 		{#if stats.data}
-			<section class="grid {lanesOn ? 'grid-cols-3' : 'grid-cols-2'} divide-x overflow-hidden rounded-lg border bg-card" aria-label={$t`Statistics`}>
-				{#each lanesOn ? [[stats.data.registered, $t`waiting`], [stats.data.shooting, $t`shooting`], [stats.data.completed, $t`completed`]] : [[stats.data.registered, $t`open`], [stats.data.completed, $t`completed`]] as [n, label] (label)}
-					<div class="px-3 py-3 text-center"><div class="text-2xl font-semibold tabular-nums">{n}</div><div class="text-xs text-muted-foreground">{label}</div></div>
+			<section class="grid {tiles.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-px overflow-hidden rounded-lg border bg-border" aria-label={$t`Statistics`}>
+				{#each tiles as [n, label] (label)}
+					<div class="bg-card px-3 py-3 text-center"><div class="text-2xl font-semibold tabular-nums">{n}</div><div class="text-xs text-muted-foreground">{label}</div></div>
 				{/each}
 			</section>
 		{/if}

@@ -58,6 +58,7 @@ type Registration struct {
 	AgeCategory    domain.AgeCategory `json:"ageCategory" enum:"u10,u13,u15,u17,u19,u21,elite,senior,veteran,senior_veteran"`
 	RangeID        *int64             `json:"rangeId,omitempty" doc:"Range of the lane"`
 	Lane           *int               `json:"lane,omitempty"`
+	Remote         bool               `json:"remote" doc:"The shooter shoots elsewhere and sends the results in; never on a lane"`
 	Status         string             `json:"status" enum:"registered,shooting,completed"`
 	RegisteredAt   time.Time          `json:"registeredAt"`
 	StartedAt      *time.Time         `json:"startedAt,omitempty"`
@@ -76,6 +77,7 @@ type NewRegistration struct {
 	AgeCategory domain.AgeCategory
 	RangeID     *int64
 	Lane        *int
+	Remote      bool
 	Programmes  []domain.ProgrammeChoice
 }
 
@@ -91,6 +93,7 @@ type EventRules struct {
 	LastDay    string
 	Template   bool
 	Lanes      bool
+	Remote     bool
 	Ranges     map[int64]RangeRules
 	RangeOrder []int64
 	Programmes map[int64]domain.ProgrammeInfo
@@ -133,7 +136,8 @@ func (s *Store) LoadEventRules(ctx context.Context, tenantID, eventID int64) (Ev
 	}); err != nil {
 		return r, err
 	}
-	r.Lanes = slices.Contains(modules.Effective(modules.Event, chosen, used, len(r.RangeOrder) > 0), modules.Lanes)
+	on := modules.Effective(modules.Event, chosen, used, len(r.RangeOrder) > 0)
+	r.Lanes, r.Remote = slices.Contains(on, modules.Lanes), slices.Contains(on, modules.Remote)
 	rows, err = s.pool.Query(ctx, `SELECT p.id, p.name, p.variant, p.active, p.combinable_with_id, p.range_id, p.attempts,
 			(SELECT count(*) FROM programme_series s WHERE s.programme_id = p.id),
 			coalesce((SELECT array_agg(age_category::text) FROM programme_prices pp WHERE pp.programme_id = p.id), '{}')
@@ -157,7 +161,7 @@ func (s *Store) LoadEventRules(ctx context.Context, tenantID, eventID int64) (Ev
 }
 
 const registrationCols = `r.id, r.event_id, sh.id, coalesce(sh.license_number, ''), sh.firstname, sh.lastname,
-	coalesce(sh.birthday::text, ''), r.club_id, coalesce(c.name, ''), r.age_category, r.range_id, r.lane, r.status,
+	coalesce(sh.birthday::text, ''), r.club_id, coalesce(c.name, ''), r.age_category, r.range_id, r.lane, r.remote, r.status,
 	r.registered_at, r.started_at, r.completed_at, r.ammo_issued_at, r.awards_issued_at,
 	coalesce((SELECT json_agg(json_build_object('id', en.id, 'programmeId', en.programme_id, 'attempt', en.attempt, 'status', en.status,
 		'awardTierId', en.award_tier_id, 'combinedSeries', coalesce(en.combined_series, '{}'), 'multiplier', en.multiplier) ORDER BY en.id)
@@ -169,7 +173,7 @@ const registrationFrom = ` FROM registrations r JOIN shooters sh ON sh.id = r.sh
 func scanRegistration(row pgx.CollectableRow) (Registration, error) {
 	var r Registration
 	err := row.Scan(&r.ID, &r.EventID, &r.Shooter.ID, &r.Shooter.LicenseNumber, &r.Shooter.Firstname, &r.Shooter.Lastname,
-		&r.Shooter.Birthday, &r.ClubID, &r.ClubName, &r.AgeCategory, &r.RangeID, &r.Lane, &r.Status,
+		&r.Shooter.Birthday, &r.ClubID, &r.ClubName, &r.AgeCategory, &r.RangeID, &r.Lane, &r.Remote, &r.Status,
 		&r.RegisteredAt, &r.StartedAt, &r.CompletedAt, &r.AmmoIssuedAt, &r.AwardsIssuedAt, &r.Entries)
 	return r, err
 }
@@ -254,9 +258,9 @@ func (s *Store) CreateRegistration(ctx context.Context, tenantID int64, in NewRe
 			in.ClubID = &clubID
 		}
 		status := statusFor(in.Lane)
-		err := tx.QueryRow(ctx, `INSERT INTO registrations (tenant_id, event_id, shooter_id, club_id, age_category, range_id, lane, status, started_at)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8::registration_status, CASE WHEN $8::registration_status = 'shooting' THEN now() END) RETURNING id`,
-			tenantID, in.EventID, in.ShooterID, in.ClubID, in.AgeCategory, in.RangeID, in.Lane, status).Scan(&id)
+		err := tx.QueryRow(ctx, `INSERT INTO registrations (tenant_id, event_id, shooter_id, club_id, age_category, range_id, lane, status, remote, started_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8::registration_status, $9, CASE WHEN $8::registration_status = 'shooting' THEN now() END) RETURNING id`,
+			tenantID, in.EventID, in.ShooterID, in.ClubID, in.AgeCategory, in.RangeID, in.Lane, status, in.Remote).Scan(&id)
 		if err != nil {
 			return err
 		}
@@ -268,14 +272,14 @@ func (s *Store) CreateRegistration(ctx context.Context, tenantID int64, in NewRe
 // UpdateRegistration changes lane and programmes of a registration. Entries of programmes that stay keep
 // their status and award; removed ones are deleted, and so are surplus attempts when the count goes down,
 // those without results from the last one (ErrHasResults when results would be lost). The status follows the
-// lane: shooting with one, registered without.
-func (s *Store) UpdateRegistration(ctx context.Context, tenantID int64, current Registration, rangeID *int64, lane *int, choices []domain.ProgrammeChoice) error {
+// lane: shooting with one, registered without, but setting, keeping or clearing the remote mark leaves one with all results completed.
+func (s *Store) UpdateRegistration(ctx context.Context, tenantID int64, current Registration, rangeID *int64, lane *int, remote bool, choices []domain.ProgrammeChoice) error {
 	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		status := statusFor(lane)
-		_, err := tx.Exec(ctx, `UPDATE registrations SET range_id = $5, lane = $3, status = $4::registration_status, completed_at = NULL,
+		_, err := tx.Exec(ctx, `UPDATE registrations SET range_id = $5, lane = $3, remote = $6, status = $4::registration_status, completed_at = NULL,
 				started_at = CASE WHEN $4::registration_status = 'registered' THEN NULL
 					WHEN lane IS DISTINCT FROM $3 OR range_id IS DISTINCT FROM $5 OR started_at IS NULL THEN now() ELSE started_at END
-			WHERE tenant_id = $1 AND id = $2`, tenantID, current.ID, lane, status, rangeID)
+			WHERE tenant_id = $1 AND id = $2`, tenantID, current.ID, lane, status, rangeID, remote)
 		if err != nil {
 			return err
 		}
@@ -336,7 +340,12 @@ func (s *Store) UpdateRegistration(ctx context.Context, tenantID int64, current 
 				added = append(added, c)
 			}
 		}
-		return insertEntries(ctx, tx, tenantID, current.ID, current.EventID, current.Shooter.ID, added)
+		if err := insertEntries(ctx, tx, tenantID, current.ID, current.EventID, current.Shooter.ID, added); err != nil || lane != nil || current.Status != StatusCompleted || !remote && !current.Remote {
+			return err
+		}
+		_, err = tx.Exec(ctx, `UPDATE registrations SET status = 'completed', completed_at = $3 WHERE tenant_id = $1 AND id = $2
+			AND NOT EXISTS (SELECT 1 FROM entries WHERE registration_id = $2 AND status <> 'completed')`, tenantID, current.ID, current.CompletedAt)
+		return err
 	})
 	return registrationErr(err)
 }
@@ -381,7 +390,8 @@ func (s *Store) DeleteRegistration(ctx context.Context, tenantID, registrationID
 
 // EventStats counts the registrations of an event by status.
 type EventStats struct {
-	Registered int `json:"registered"`
+	Registered int `json:"registered" doc:"Without a lane yet; remote registrations are counted in remote"`
+	Remote     int `json:"remote" doc:"Remote registrations without all results"`
 	Shooting   int `json:"shooting"`
 	Completed  int `json:"completed"`
 }
@@ -390,11 +400,12 @@ type EventStats struct {
 func (s *Store) GetEventStats(ctx context.Context, tenantID, eventID int64) (EventStats, error) {
 	var st EventStats
 	err := s.pool.QueryRow(ctx, `SELECT
-			count(*) FILTER (WHERE status = 'registered'),
+			count(*) FILTER (WHERE status = 'registered' AND NOT remote),
+			count(*) FILTER (WHERE status = 'registered' AND remote),
 			count(*) FILTER (WHERE status = 'shooting'),
 			count(*) FILTER (WHERE status = 'completed')
 		FROM registrations WHERE tenant_id = $1 AND event_id = $2`, tenantID, eventID).
-		Scan(&st.Registered, &st.Shooting, &st.Completed)
+		Scan(&st.Registered, &st.Remote, &st.Shooting, &st.Completed)
 	return st, err
 }
 

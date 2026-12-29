@@ -33,13 +33,15 @@ type RegistrationInput struct {
 	ClubName   string                   `json:"clubName,omitempty" required:"false" doc:"Club by name instead of clubId, created if needed and added to the shooter's clubs"`
 	RangeID    *int64                   `json:"rangeId,omitempty" required:"false" doc:"Range of the lane; may be left out when the event has one range"`
 	Lane       *int                     `json:"lane,omitempty" required:"false"`
+	Remote     bool                     `json:"remote,omitempty" required:"false" doc:"The shooter shoots elsewhere and sends the results in; needs the module remote and no lane"`
 	Programmes []domain.ProgrammeChoice `json:"programmes"`
 }
 
-// RegistrationUpdate changes range, lane and programmes of a registration.
+// RegistrationUpdate changes range, lane, remote mark and programmes of a registration.
 type RegistrationUpdate struct {
 	RangeID    *int64                   `json:"rangeId,omitempty" required:"false"`
 	Lane       *int                     `json:"lane,omitempty" required:"false"`
+	Remote     *bool                    `json:"remote,omitempty" required:"false" doc:"Left out: unchanged"`
 	Programmes []domain.ProgrammeChoice `json:"programmes"`
 }
 
@@ -95,6 +97,19 @@ func checkLane(rangeID *int64, lane *int, rules store.EventRules) (*int64, error
 	return rangeID, nil
 }
 
+// checkRemote refuses a remote registration on a lane or while the module is off.
+func checkRemote(remote bool, lane *int, rules store.EventRules) error {
+	switch {
+	case !remote:
+		return nil
+	case !rules.Remote:
+		return invalid("This event has no remote shooters")
+	case lane != nil:
+		return invalid("A remote shooter has no lane")
+	}
+	return nil
+}
+
 // register checks and stores a new registration: the club must be one of the shooter's, or a club name that is
 // created if needed and added to the shooter's clubs, the age category follows the last shooting day, the lane must exist and be free and the programmes must suit the shooter and the lane's range.
 func (s *Server) register(ctx context.Context, tenantID, eventID int64, in RegistrationInput) (int64, error) {
@@ -117,6 +132,9 @@ func (s *Server) register(ctx context.Context, tenantID, eventID int64, in Regis
 		return 0, invalid("Give either a club or a club name")
 	}
 	category := domain.AgeCategoryFor(sh.Birthday, rules.LastDay)
+	if err := checkRemote(in.Remote, in.Lane, rules); err != nil {
+		return 0, err
+	}
 	rangeID, err := checkLane(in.RangeID, in.Lane, rules)
 	if err != nil {
 		return 0, err
@@ -126,7 +144,7 @@ func (s *Server) register(ctx context.Context, tenantID, eventID int64, in Regis
 	}
 	id, err := s.Store.CreateRegistration(ctx, tenantID, store.NewRegistration{
 		EventID: eventID, ShooterID: sh.ID, ClubID: in.ClubID, ClubName: clubName, AgeCategory: category,
-		RangeID: rangeID, Lane: in.Lane, Programmes: in.Programmes,
+		RangeID: rangeID, Lane: in.Lane, Remote: in.Remote, Programmes: in.Programmes,
 	})
 	if err != nil {
 		return 0, registrationConflict(err, in.Lane)
@@ -211,7 +229,11 @@ func (s *Server) registerRegistrations(api huma.API) {
 		if err != nil {
 			return nil, notFound(err, "Registration not found")
 		}
-		if helperOf(ctx) != nil && !sameProgrammes(current.Entries, in.Body.Programmes) {
+		remote := current.Remote
+		if in.Body.Remote != nil {
+			remote = *in.Body.Remote
+		}
+		if helperOf(ctx) != nil && (remote != current.Remote || !sameProgrammes(current.Entries, in.Body.Programmes)) {
 			return nil, forbidden("Not allowed for this helper link")
 		}
 		rules, err := s.Store.LoadEventRules(ctx, in.TenantID, current.EventID)
@@ -222,6 +244,9 @@ func (s *Server) registerRegistrations(api huma.API) {
 		for _, e := range current.Entries {
 			keep[e.ProgrammeID] = true
 		}
+		if err := checkRemote(remote, in.Body.Lane, rules); err != nil {
+			return nil, err
+		}
 		rangeID, err := checkLane(in.Body.RangeID, in.Body.Lane, rules)
 		if err != nil {
 			return nil, err
@@ -229,7 +254,7 @@ func (s *Server) registerRegistrations(api huma.API) {
 		if errs := domain.CheckProgrammes(in.Body.Programmes, rules.Programmes, current.AgeCategory, keep, rangeID); len(errs) > 0 {
 			return nil, invalidList(errs)
 		}
-		if err := s.Store.UpdateRegistration(ctx, in.TenantID, current, rangeID, in.Body.Lane, in.Body.Programmes); err != nil {
+		if err := s.Store.UpdateRegistration(ctx, in.TenantID, current, rangeID, in.Body.Lane, remote, in.Body.Programmes); err != nil {
 			return nil, registrationConflict(err, in.Body.Lane)
 		}
 		change := map[string]any{"before": auditRegistration(current)}

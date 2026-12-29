@@ -18,6 +18,7 @@
 	import PrintButton from './PrintButton.svelte';
 	import { printDocument } from './print';
 	import RegistrationForm from './RegistrationForm.svelte';
+	import RemoteBadge from './RemoteBadge.svelte';
 	import { eventQuery, keys, lanesQuery, layoutsQuery, programmesQuery, registrationsQuery } from './tenant';
 
 	let {
@@ -111,7 +112,7 @@
 	const laneLabel = (reg: { rangeId?: number; lane?: number }) => (reg.lane ? withRange(event.data?.ranges ?? [], reg.rangeId, $t`Lane ${reg.lane}`) : '');
 
 	/** Registers the shooter, prints the chosen documents and closes the dialog. */
-	async function register(r: { clubId?: number; clubName?: string; rangeId?: number; lane?: number; programmes: ProgrammeChoice[] }) {
+	async function register(r: { clubId?: number; clubName?: string; rangeId?: number; lane?: number; remote: boolean; programmes: ProgrammeChoice[] }) {
 		const reg = await call(api.POST('/api/tenants/{tenantId}/events/{eventId}/registrations', { params: { path: { tenantId, eventId } }, body: { shooterId: shooterId!, ...r } }));
 		if (r.clubName) {
 			await queryClient.invalidateQueries({ queryKey: keys.clubs(tenantId) });
@@ -131,8 +132,8 @@
 	}
 
 	/** Saves lane and programmes of the open registration and closes the dialog. */
-	async function save(r: { rangeId?: number; lane?: number; programmes: ProgrammeChoice[] }) {
-		await call(api.PUT('/api/tenants/{tenantId}/registrations/{registrationId}', { params: { path: { tenantId, registrationId: registrationId! } }, body: { rangeId: r.rangeId, lane: r.lane, programmes: r.programmes } }));
+	async function save(r: { rangeId?: number; lane?: number; remote: boolean; programmes: ProgrammeChoice[] }) {
+		await call(api.PUT('/api/tenants/{tenantId}/registrations/{registrationId}', { params: { path: { tenantId, registrationId: registrationId! } }, body: { rangeId: r.rangeId, lane: r.lane, remote: r.remote, programmes: r.programmes } }));
 		await refresh();
 		toast.success($t`Registration saved`);
 		onclose();
@@ -145,7 +146,7 @@
 		const where = laneLabel(r) || $t`the waiting list`;
 		const ok = await ask(
 			kind === 'finish'
-				? { title: $t`Finish shooting?`, description: r.lane || has(event.data, 'lanes') ? $t`${name} leaves ${where}.` : $t`${name} is marked as finished.`, action: $t`Finish` }
+				? { title: $t`Finish shooting?`, description: r.lane || (has(event.data, 'lanes') && !r.remote) ? $t`${name} leaves ${where}.` : $t`${name} is marked as finished.`, action: $t`Finish` }
 				: { title: $t`Delete registration?`, description: $t`The registration of ${name} and its results are deleted.`, action: $t`Delete`, destructive: true }
 		);
 		if (!ok) return;
@@ -169,6 +170,7 @@
 				{#if person}{person.lastname} {person.firstname}{/if}
 				{#if registration.data}
 					<Badge variant="outline">#{registration.data.id} · {$t(registrationStatus(registration.data.status))}</Badge>
+					{#if registration.data.remote}<RemoteBadge />{/if}
 				{/if}
 			</Dialog.Title>
 			<Dialog.Description>
@@ -205,6 +207,7 @@
 				<RegistrationForm
 					shooter={person}
 					lastDay={event.data!.days.at(-1) ?? event.data!.startsOn}
+					remoteOn={has(event.data, 'remote')}
 					programmes={programmes.data!}
 					lanes={lanes.data!}
 					initial={registration.data}
@@ -217,6 +220,7 @@
 				<RegistrationForm
 					shooter={person}
 					lastDay={event.data!.days.at(-1) ?? event.data!.startsOn}
+					remoteOn={has(event.data, 'remote')}
 					programmes={programmes.data!}
 					lanes={lanes.data!}
 					initialClubId={clubId}

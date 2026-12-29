@@ -191,6 +191,7 @@ func Classify(c ClassificationDefinition, results []AttemptResult) []ClassStandi
 				st.Entry.Series = append(st.Entry.Series, e.Series...)
 				st.Entry.Shots = append(st.Entry.Shots, e.Shots...)
 				st.Entry.Mouches += e.Mouches
+				st.Entry.Remote = st.Entry.Remote || e.Remote
 				st.Entry.Birthday, st.Entry.Category = e.Birthday, e.Category
 			}
 		}

@@ -32,6 +32,7 @@ type RankingLine struct {
 	Award      string             `json:"award,omitempty"`
 	Attempt    int                `json:"attempt" doc:"The counting attempt"`
 	Attempts   int                `json:"attempts" doc:"Completed attempts of the shooter"`
+	Remote     bool               `json:"remote" doc:"The counting attempt was shot elsewhere"`
 }
 
 // ProgrammeRanking is the ranking of one programme.
@@ -114,7 +115,7 @@ func (s *Server) rankings(ctx context.Context, tenantID, eventID int64, publicOn
 			line := RankingLine{
 				Rank: rank + 1, EntryID: r.EntryID, Firstname: r.Firstname, Lastname: r.Lastname, Category: r.Category,
 				Club: r.ClubName, Series: r.Series, Total: entries[i].Total, Mouches: r.Mouches, Award: r.AwardName,
-				Attempt: r.Attempt, Attempts: r.Attempts, BirthYear: birthYear(r.Birthday), Multiplier: r.Multiplier,
+				Attempt: r.Attempt, Attempts: r.Attempts, BirthYear: birthYear(r.Birthday), Multiplier: r.Multiplier, Remote: r.Remote,
 			}
 			pr.Lines = append(pr.Lines, line)
 		}

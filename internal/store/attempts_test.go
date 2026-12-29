@@ -64,21 +64,21 @@ func TestAttempts(t *testing.T) {
 		[]domain.SeriesResult{{Points: 50}, {Points: 50}}, nil); err != nil {
 		t.Fatal(err)
 	}
-	if err := st.UpdateRegistration(ctx, tid, reg, nil, nil, []domain.ProgrammeChoice{{ProgrammeID: pid, Count: 1}}); err != nil {
+	if err := st.UpdateRegistration(ctx, tid, reg, nil, nil, false, []domain.ProgrammeChoice{{ProgrammeID: pid, Count: 1}}); err != nil {
 		t.Fatal(err)
 	}
 	if got := attempts(first); len(got) != 1 || got[0] != 1 {
 		t.Fatalf("after counting down, the scored attempt stays: %v", got)
 	}
 	reg, _ = st.GetRegistration(ctx, tid, first)
-	if err := st.UpdateRegistration(ctx, tid, reg, nil, nil, []domain.ProgrammeChoice{{ProgrammeID: pid, Count: 2}}); err != nil {
+	if err := st.UpdateRegistration(ctx, tid, reg, nil, nil, false, []domain.ProgrammeChoice{{ProgrammeID: pid, Count: 2}}); err != nil {
 		t.Fatal(err)
 	}
 	if got := attempts(first); len(got) != 2 || got[1] != 4 {
 		t.Fatalf("counting up again numbers after the last attempt: %v", got)
 	}
 	reg, _ = st.GetRegistration(ctx, tid, first)
-	if err := st.UpdateRegistration(ctx, tid, reg, nil, nil, []domain.ProgrammeChoice{}); !errors.Is(err, store.ErrHasResults) {
+	if err := st.UpdateRegistration(ctx, tid, reg, nil, nil, false, []domain.ProgrammeChoice{}); !errors.Is(err, store.ErrHasResults) {
 		t.Fatalf("dropping the scored attempt: %v", err)
 	}
 

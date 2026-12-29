@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 08:53+0100\n"
+"POT-Creation-Date: 2026-12-29 13:33+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -923,6 +923,10 @@ msgstr ""
 msgid "Wreath card %s"
 msgstr ""
 
+#: internal/web/documents.go internal/web/reports.go
+msgid "remote"
+msgstr ""
+
 #: internal/web/forms.go
 msgid "A print form with this name already exists"
 msgstr ""
@@ -1148,6 +1152,10 @@ msgid "Programmes with special prizes use this module"
 msgstr ""
 
 #: internal/web/modules.go
+msgid "Shooters are registered as remote"
+msgstr ""
+
+#: internal/web/modules.go
 msgid "Shooters are registered on lanes"
 msgstr ""
 
@@ -1318,6 +1326,10 @@ msgid "A programme with results cannot be removed from the registration"
 msgstr ""
 
 #: internal/web/registrations.go
+msgid "A remote shooter has no lane"
+msgstr ""
+
+#: internal/web/registrations.go
 msgid "A template takes no registrations"
 msgstr ""
 
@@ -1358,6 +1370,10 @@ msgstr ""
 
 #: internal/web/registrations.go
 msgid "The shooter is not a member of this club"
+msgstr ""
+
+#: internal/web/registrations.go
+msgid "This event has no remote shooters"
 msgstr ""
 
 #: internal/web/reports.go
@@ -1543,6 +1559,10 @@ msgid "Reason"
 msgstr ""
 
 #: internal/web/reports.go
+msgid "Remote"
+msgstr ""
+
+#: internal/web/reports.go
 msgid "Result"
 msgstr ""
 
@@ -1607,6 +1627,10 @@ msgstr ""
 msgid "not confirmed yet"
 msgstr ""
 
+#: internal/web/reports.go
+msgid "yes"
+msgstr ""
+
 #: internal/web/reservations.go
 #, go-format
 msgid "Overlaps with %s"
@@ -1639,6 +1663,10 @@ msgstr ""
 
 #: internal/web/results.go
 msgid "The shooter has no attempts left in this programme"
+msgstr ""
+
+#: internal/web/results.go
+msgid "The shooter is registered on site; mark the registration as remote first"
 msgstr ""
 
 #: internal/web/results.go

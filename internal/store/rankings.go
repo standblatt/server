@@ -28,6 +28,7 @@ type RankingRow struct {
 	Shots       []float64
 	Attempts    int
 	Multiplier  *int
+	Remote      bool
 }
 
 // ListRankingRows returns the completed results of all programmes of an event.
@@ -36,7 +37,7 @@ func (s *Store) ListRankingRows(ctx context.Context, tenantID, eventID int64) ([
 			sh.firstname, sh.lastname, coalesce(sh.birthday::text, ''), coalesce(c.name, ''), r.age_category, coalesce(t.name, ''),
 			array_agg(re.points::float8 ORDER BY re.series_number), coalesce(sum(re.mouches), 0),
 			coalesce((SELECT array_agg(x::float8 ORDER BY r2.series_number, o) FROM results r2, unnest(r2.shots) WITH ORDINALITY u(x, o)
-				WHERE r2.entry_id = en.id), '{}'), 0, en.multiplier
+				WHERE r2.entry_id = en.id), '{}'), 0, en.multiplier, r.remote
 		FROM entries en
 		JOIN programmes p ON p.id = en.programme_id
 		JOIN registrations r ON r.id = en.registration_id
@@ -45,7 +46,7 @@ func (s *Store) ListRankingRows(ctx context.Context, tenantID, eventID int64) ([
 		LEFT JOIN award_tiers t ON t.id = en.award_tier_id
 		JOIN results re ON re.entry_id = en.id
 		WHERE en.tenant_id = $1 AND en.event_id = $2 AND en.status = 'completed'
-		GROUP BY en.id, p.attempt_rule, sh.id, c.name, r.age_category, t.name
+		GROUP BY en.id, p.attempt_rule, sh.id, c.name, r.age_category, r.remote, t.name
 		ORDER BY en.programme_id, en.shooter_id, en.attempt`, tenantID, eventID)
 	if err != nil {
 		return nil, err
@@ -109,7 +110,7 @@ func (r RankingRow) Entry() domain.RankingEntry {
 	for _, v := range r.Series {
 		total += v
 	}
-	return domain.RankingEntry{Total: domain.Multiply(math.Round(total*100)/100, r.Multiplier), Mouches: r.Mouches, Series: r.Series, Shots: r.Shots, Birthday: r.Birthday, Category: r.Category}
+	return domain.RankingEntry{Total: domain.Multiply(math.Round(total*100)/100, r.Multiplier), Mouches: r.Mouches, Series: r.Series, Shots: r.Shots, Birthday: r.Birthday, Category: r.Category, Remote: r.Remote}
 }
 
 // CountingRows keeps the counting attempt of every shooter in every programme, by the programme's attempt rule, and

@@ -110,6 +110,8 @@ func moduleUsed(e *store.ModuleUsedError) error {
 		return conflict("Shooters are registered on lanes")
 	case modules.Reservations:
 		return conflict("Switch the online booking link off first")
+	case modules.Remote:
+		return conflict("Shooters are registered as remote")
 	case modules.Attempts:
 		return conflict("Programmes with several attempts use this module")
 	case modules.Multiplier:

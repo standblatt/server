@@ -28,6 +28,7 @@ const (
 	LaneSheet       = "lane_sheet"
 	ControlStrip    = "control_strip"
 	Ammo            = "ammo"
+	Remote          = "remote"
 	Forms           = "forms"
 )
 
@@ -48,6 +49,7 @@ var All = []Module{
 	{Key: LaneSheet, Level: Event, Requires: []string{}},
 	{Key: ControlStrip, Level: Event, Requires: []string{}},
 	{Key: Ammo, Level: Event, Requires: []string{}, OffByDefault: true},
+	{Key: Remote, Level: Event, Requires: []string{}, OffByDefault: true},
 	{Key: Attempts, Level: Event, Requires: []string{}},
 	{Key: Multiplier, Level: Event, Requires: []string{}, OffByDefault: true},
 	{Key: Awards, Level: Event, Requires: []string{}},

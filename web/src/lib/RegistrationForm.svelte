@@ -26,6 +26,7 @@
 		used,
 		readonly = false,
 		lanesOnly = false,
+		remoteOn = false,
 		submitLabel,
 		onsubmit,
 		footer
@@ -43,8 +44,10 @@
 		readonly?: boolean;
 		/** Only the lane may change (ammunition desk): programmes stay as they are. */
 		lanesOnly?: boolean;
+		/** The event has remote shooters: offers the mark. */
+		remoteOn?: boolean;
 		submitLabel: string;
-		onsubmit: (r: { clubId?: number; clubName?: string; rangeId?: number; lane?: number; programmes: ProgrammeChoice[] }) => Promise<void>;
+		onsubmit: (r: { clubId?: number; clubName?: string; rangeId?: number; lane?: number; remote: boolean; programmes: ProgrammeChoice[] }) => Promise<void>;
 		footer?: Snippet;
 	} = $props();
 
@@ -55,6 +58,7 @@
 	let clubName = $state('');
 	let clubReady = $state(true);
 	let lane = $state(untrack(() => initial?.lane ?? 0));
+	let remote = $state(untrack(() => initial?.remote ?? false));
 	let rangeId = $state(untrack(() => initial?.rangeId ?? (lanes.length === 1 ? lanes[0].rangeId : 0)));
 	let selected = $state<Record<number, boolean>>(untrack(() => Object.fromEntries((initial?.entries ?? []).map((e) => [e.programmeId, true]))));
 	let combine = $state<Record<number, boolean>>(
@@ -173,6 +177,7 @@
 				clubName: clubId === -1 ? clubName.trim() : undefined,
 				rangeId: lane ? rangeId || undefined : undefined,
 				lane: lane || undefined,
+				remote,
 				programmes: programmes
 					.filter((p) => selected[p.id])
 					.map((p) => ({ programmeId: p.id, combinedSeries: combine[p.id] ? (series[p.id] ?? []) : [], count: repeatable(p) ? count(p) : undefined }))
@@ -211,7 +216,17 @@
 					</label>
 				{/if}
 
-				{#if lanes.length}
+				{#if remoteOn}
+					<label class="flex items-start gap-2.5 text-sm">
+						<Checkbox checked={remote} disabled={lanesOnly} onCheckedChange={(v) => ((remote = v), v && (lane = 0))} />
+						<span>
+							<span class="font-medium">{$t`Shoots elsewhere (remote)`}</span>
+							<span class="block text-xs text-muted-foreground">{$t`No lane; the results are sent in and marked in the rankings.`}</span>
+						</span>
+					</label>
+				{/if}
+
+				{#if lanes.length && !remote}
 				<div>
 					<div class="mb-2 flex items-baseline justify-between">
 						<h3 class="text-sm font-medium">{$t`Lane`}</h3>

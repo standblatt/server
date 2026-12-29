@@ -6,6 +6,7 @@ import reservations from './reservations';
 import lanesheet from './lane_sheet';
 import controlstrip from './control_strip';
 import ammo from './ammo';
+import remote from './remote';
 import attempts from './attempts';
 import multiplier from './multiplier';
 import awards from './awards';
@@ -26,6 +27,7 @@ export const moduleUI: Record<ModuleKey, ModuleUI> = {
 	lane_sheet: lanesheet,
 	control_strip: controlstrip,
 	ammo: ammo,
+	remote: remote,
 	attempts: attempts,
 	multiplier: multiplier,
 	awards: awards,

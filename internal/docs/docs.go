@@ -389,10 +389,18 @@ func RenderRankingList(r RankingList) ([]byte, error) {
 			if i == 1 {
 				d.SetFont("Helvetica", "B", 7)
 				d.SetXY(x+0.5, y)
-				last := d.tr(l.Lastname)
-				d.CellFormat(d.GetStringWidth(last)+0.5, 4.5, last, "", 0, "L", false, 0, "")
+				note := ""
+				if l.Note != "" {
+					note = " " + l.Note
+				}
+				noteW := d.GetStringWidth(d.tr(note))
+				last := d.fit(l.Lastname, c.w-3-noteW)
+				lastW := d.GetStringWidth(d.tr(last)) + 0.5
+				d.CellFormat(lastW, 4.5, d.tr(last), "", 0, "L", false, 0, "")
+				rest := c.w - lastW - 2
 				d.SetFont("Helvetica", "", 7)
-				d.CellFormat(c.w-d.GetStringWidth(last)-1.5, 4.5, d.tr(strings.TrimRight(" "+l.Firstname+" "+l.Note, " ")), "", 0, "L", false, 0, "")
+				d.SetX(x + 0.5 + lastW)
+				d.CellFormat(rest, 4.5, d.tr(d.fit(" "+l.Firstname, rest-noteW)+note), "", 0, "L", false, 0, "")
 			}
 			x += c.w
 		}

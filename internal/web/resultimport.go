@@ -34,13 +34,13 @@ var (
 type resultRow struct {
 	line                                                int
 	license, firstname, lastname, birthday, club, title string
-	multiplier                                          string
+	multiplier, remote                                  string
 	points, mouches                                     map[int]string
 	shots                                               map[[2]int]string
 }
 
 // parseResultCSV reads a result file: the shooter (license, or firstname and lastname with an optional birthday),
-// an optional club, the programme and per series sN, optionally mN for mouches and sN_M for single shots.
+// an optional club and remote mark, the programme and per series sN, optionally mN for mouches and sN_M for single shots.
 func parseResultCSV(r io.Reader) ([]resultRow, []ImportLineError, error) {
 	cr, header, err := openCSV(r)
 	if err != nil {
@@ -54,8 +54,8 @@ func parseResultCSV(r io.Reader) ([]resultRow, []ImportLineError, error) {
 		if h == "programme" || h == "program" {
 			col["programme"] = i
 		}
-		if h == "multiplier" {
-			col["multiplier"] = i
+		if h == "multiplier" || h == "remote" {
+			col[h] = i
 		}
 	}
 	if _, ok := col["programme"]; !ok {
@@ -89,7 +89,7 @@ func parseResultCSV(r io.Reader) ([]resultRow, []ImportLineError, error) {
 			return ""
 		}
 		row := resultRow{line: line, license: domain.NormalizeLicense(get("license")), firstname: get("firstname"), lastname: get("lastname"),
-			club: get("club"), title: get("programme"), multiplier: get("multiplier"), points: map[int]string{}, mouches: map[int]string{}, shots: map[[2]int]string{}}
+			club: get("club"), title: get("programme"), multiplier: get("multiplier"), remote: get("remote"), points: map[int]string{}, mouches: map[int]string{}, shots: map[[2]int]string{}}
 		if row.birthday, err = parseBirthday(get("birthday")); err != nil {
 			errs = append(errs, ImportLineError{Line: line, Message: err.Error()})
 			continue
@@ -119,6 +119,17 @@ func parseResultCSV(r io.Reader) ([]resultRow, []ImportLineError, error) {
 // number reads a decimal with a dot or a comma.
 func number(s string) (float64, error) {
 	return strconv.ParseFloat(strings.Replace(s, ",", ".", 1), 64)
+}
+
+// yesNo reads the remote column: yes or no in the languages of the UI, 1 or 0; empty is no.
+func yesNo(s string) (yes, ok bool) {
+	switch strings.ToLower(s) {
+	case "", "0", "no", "nein", "non":
+		return false, true
+	case "1", "yes", "ja", "oui", "si", "sì":
+		return true, true
+	}
+	return false, false
 }
 
 // resultSeries turns the columns of a row into the series of a programme.
@@ -223,7 +234,7 @@ func (s *Server) registerResultImport(api huma.API) {
 	type importOut struct{ Body ResultImportReport }
 	huma.Register(api, huma.Operation{
 		OperationID: "import-results", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/results/import", Tags: []string{"results"},
-		Summary:      "Import results from CSV (license or firstname/lastname/birthday, optional club, programme, s1…sN, optional m1…mN and sN_M shots)",
+		Summary:      "Import results from CSV (license or firstname/lastname/birthday, optional club, optional remote, programme, s1…sN, optional m1…mN and sN_M shots)",
 		Description:  "Every line is checked first; with any error nothing is imported. Shooters that are not in the master data are created; unknown clubs are an error.",
 		MaxBodyBytes: maxImportBytes,
 	}, func(ctx context.Context, in *importIn) (*importOut, error) {
@@ -232,6 +243,10 @@ func (s *Server) registerResultImport(api huma.API) {
 		}
 		if _, err := s.Store.GetEvent(ctx, in.TenantID, in.EventID); err != nil {
 			return nil, notFound(err, "Event not found")
+		}
+		rules, err := s.Store.LoadEventRules(ctx, in.TenantID, in.EventID)
+		if err != nil {
+			return nil, err
 		}
 		rows, errs, err := parseResultCSV(in.RawBody.Data().File)
 		if err != nil {
@@ -280,6 +295,15 @@ func (s *Server) registerResultImport(api huma.API) {
 				fail(row.line, domain.Join(problems, "; "))
 				continue
 			}
+			remote, ok := yesNo(row.remote)
+			if !ok {
+				fail(row.line, fmt.Sprintf("Remote %q is neither yes nor no", row.remote))
+				continue
+			}
+			if remote && !rules.Remote {
+				fail(row.line, "This event has no remote shooters")
+				continue
+			}
 			shooterID, newcomer, err := s.importShooter(ctx, in.TenantID, row)
 			if err != nil {
 				fail(row.line, err.Error())
@@ -302,6 +326,16 @@ func (s *Server) registerResultImport(api huma.API) {
 					return nil, err
 				}
 			}
+			if remote && shooterID != 0 {
+				onSite, err := s.registeredOnSite(ctx, in.TenantID, in.EventID, shooterID, p.ID)
+				if err != nil {
+					return nil, err
+				}
+				if onSite {
+					fail(row.line, "The shooter is registered on site; mark the registration as remote first")
+					continue
+				}
+			}
 			limit := p.AttemptLimit()
 			switch {
 			case limit == 1 && completed > 0:
@@ -315,7 +349,7 @@ func (s *Server) registerResultImport(api huma.API) {
 				continue
 			}
 			seen[key]++
-			plans = append(plans, plan{row: row, shooterID: shooterID, newcomer: newcomer, clubID: clubID, line: ResultLine{ProgrammeID: p.ID, ClubID: clubID, Series: series, Multiplier: multiplier}})
+			plans = append(plans, plan{row: row, shooterID: shooterID, newcomer: newcomer, clubID: clubID, line: ResultLine{ProgrammeID: p.ID, ClubID: clubID, Series: series, Multiplier: multiplier, Remote: remote}})
 		}
 		out := &importOut{Body: ResultImportReport{Errors: errs}}
 		if out.Body.Errors == nil {

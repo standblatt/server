@@ -17,6 +17,7 @@ var eventUsage = map[string]string{
 	modules.LaneSheet:       "",
 	modules.ControlStrip:    "",
 	modules.Ammo:            "",
+	modules.Remote:          `EXISTS (SELECT 1 FROM registrations x WHERE x.event_id = e.id AND x.remote)`,
 	modules.Attempts:        `EXISTS (SELECT 1 FROM programmes x WHERE x.event_id = e.id AND x.attempts <> 1)`,
 	modules.Multiplier:      `EXISTS (SELECT 1 FROM programmes x WHERE x.event_id = e.id AND x.multiplier_max IS NOT NULL)`,
 	modules.Awards:          `EXISTS (SELECT 1 FROM award_tiers t JOIN programmes x ON x.id = t.programme_id WHERE x.event_id = e.id)`,
