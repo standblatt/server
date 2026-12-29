@@ -61,6 +61,11 @@ async function visit(page, path, dark = false) {
   await page.goto(path);
 }
 
+// The event is always the next 8 January whose online booking (closes 14 days before) is still open.
+const soon = new Date(Date.now() + 21 * 86400000).toISOString();
+const year = Number(soon.slice(0, 4)) + (soon.slice(5, 10) > "01-08" ? 1 : 0);
+const eventName = `42. Example Championship ${year}`;
+
 test.describe.configure({ mode: "serial" });
 
 test.beforeEach(async ({ page }) => {
@@ -88,7 +93,7 @@ test.describe("documentation screenshots", () => {
     ids.range = range.id;
     await api(page, "POST", `${base}/ranges/${range.id}/print-agents`, { name: "Range PC" });
     const ev = await api(page, "POST", `${base}/events`, {
-      rangeIds: [range.id], name: "42. Example Championship 2027", startsOn: "2027-01-08", organizer: "PS Example", locale: "en",
+      rangeIds: [range.id], name: eventName, startsOn: `${year}-01-08`, organizer: "PS Example", locale: "en",
       settings: { showLaneStatus: true },
     });
     ids.event = ev.id;
@@ -150,7 +155,7 @@ test.describe("documentation screenshots", () => {
     await expect(c(page, "h1", "Account")).toBeVisible();
     await shot(page, "account");
     await visit(page, `/t/${ids.tenant}`);
-    await expect(c(page, "td", "42. Example Championship 2027")).toBeVisible();
+    await expect(c(page, "td", eventName)).toBeVisible();
     await shot(page, "events");
   });
 
@@ -197,7 +202,7 @@ test.describe("documentation screenshots", () => {
     await shot(page, "reservations");
     await page.context().clearCookies();
     await visit(page, `/kiosk/${ids.kiosk}?theme=dark`, true);
-    await expect(c(page, "h1", "42. Example Championship 2027")).toBeVisible();
+    await expect(c(page, "h1", eventName)).toBeVisible();
     await expect(page.locator("[title=live]")).toBeVisible();
     await shot(page, "kiosk");
   });
@@ -207,7 +212,7 @@ test.describe("documentation screenshots", () => {
     await page.context().clearCookies();
     await page.setViewportSize({ width: 390, height: 844 });
     await visit(page, `/h/${helper.secret}`);
-    await expect(c(page, "h1", "42. Example Championship 2027")).toBeVisible();
+    await expect(c(page, "h1", eventName)).toBeVisible();
     await expect(page.locator("[aria-label^='Lane 1:']")).toBeVisible();
     await shot(page, "helper-scorer");
   });
@@ -224,7 +229,7 @@ test.describe("documentation screenshots", () => {
     await shot(page, "special-prizes");
     await visit(page, `/t/${ids.tenant}/events/${ids.event}/config/close`);
     await c(c(page, "section", "Copy for next year"), "button", "Copy").click();
-    await expect(page.locator("[role=dialog] input[name=name]")).toHaveValue("43. Example Championship 2028");
+    await expect(page.locator("[role=dialog] input[name=name]")).toHaveValue(`43. Example Championship ${year + 1}`);
     await shot(page, "copy-event");
   });
 
@@ -234,7 +239,7 @@ test.describe("documentation screenshots", () => {
     await expect(page.locator("[data-testid=module-kiosk]")).toBeVisible();
     await shot(page, "modules");
 
-    await api(page, "POST", `${base}/events/${ids.event}/copy`, { name: "Example Championship", startsOn: "2027-01-08", template: true });
+    await api(page, "POST", `${base}/events/${ids.event}/copy`, { name: "Example Championship", startsOn: `${year}-01-08`, template: true });
     await visit(page, `/t/${ids.tenant}`);
     await c(page, "button", "New event").click();
     await expect(page.getByRole("dialog")).toContainText("Template of the club");
