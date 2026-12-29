@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Age categories follow the year of the last shooting day instead of the main day, as the SSV rule asks for events over the turn of the year; existing registrations keep their category (by @HB9HIL)
+
 ### Chore
 - CI: the e2e tests run on three runners at once, the check of the help pages loads every page only once, and the Helm chart is only published when all tests passed (by @HB9HIL)
 

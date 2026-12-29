@@ -17,7 +17,7 @@
 
 	let {
 		shooter,
-		eventDate,
+		lastDay,
 		programmes,
 		lanes,
 		initial,
@@ -31,7 +31,7 @@
 		footer
 	}: {
 		shooter: Pick<Shooter, 'firstname' | 'lastname' | 'licenseNumber' | 'birthday'> & { clubs?: ClubRef[] };
-		eventDate: string;
+		lastDay: string;
 		programmes: Programme[];
 		lanes: RangeLanes[];
 		initial?: Registration;
@@ -48,7 +48,7 @@
 		footer?: Snippet;
 	} = $props();
 
-	const category = $derived(initial?.ageCategory ?? ageCategoryFor(shooter.birthday, eventDate));
+	const category = $derived(initial?.ageCategory ?? ageCategoryFor(shooter.birthday, lastDay));
 	const kept = untrack(() => new Set(initial?.entries.map((e) => e.programmeId) ?? []));
 
 	let clubId = $state(untrack(() => initial?.clubId ?? initialClubId ?? shooter.clubs?.[0]?.id ?? 0));

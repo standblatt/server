@@ -13,7 +13,8 @@ ogni tiratore. Richiede il permesso *Configurare le manifestazioni* (vedi
    *Classifiche generali*; scegli invece **Campionato sociale** se la
    classifica deve apparire anche su un display chiosco.
 2. Inserisci il **Nome**, p. es. *Programma annuale 2027*, e come **Data**
-   il primo giorno della stagione. Il suo anno determina le categorie d’età.
+   il primo giorno della stagione. L’anno dell’ultimo giorno di tiro
+   determina le categorie d’età.
 3. Spunta lo stand in **Stand di tiro**, o nessuno se i risultati arrivano
    solo su carta (vedi [Manifestazioni senza
    bersagli](../user-guide/events.md#no-lanes)).

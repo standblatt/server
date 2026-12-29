@@ -15,10 +15,10 @@ export const ageCategoryShort: Record<AgeCategory, string> = {
 	senior_veteran: 'SV'
 };
 
-/** Age category from the birth year and the event year (SSV year rule, display only; the server decides). */
-export function ageCategoryFor(birthday: string, eventDate: string): AgeCategory {
+/** Age category from the birth year and the year of the last shooting day (SSV year rule, display only; the server decides). */
+export function ageCategoryFor(birthday: string, lastDay: string): AgeCategory {
 	const born = Number(birthday.slice(0, 4));
-	const year = Number(eventDate.slice(0, 4));
+	const year = Number(lastDay.slice(0, 4));
 	if (!born || !year) return 'elite';
 	const age = year - born;
 	if (age <= 9) return 'u10';

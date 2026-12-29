@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-23 07:58+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-29 11:44+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -854,7 +854,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/getting-started/concepts.md:46
 #, markdown-text
-msgid "The age category follows the SSV rule: the year of the event minus the year of birth. The day of birth does not matter, and the year is that of the event's main day, so a pre-shooting day in December counts for a January event. The category is fixed when the shooter registers and decides the prices, awards and special prizes the shooter can get. A shooter without a birthday counts as Elite. The categories and their ages are listed in [Competition rules](../reference/rules.md#age-categories)."
+msgid "The age category follows the SSV rule: the year of the event minus the year of birth. The day of birth does not matter, and the year is that of the event's last shooting day, so an event from October to March counts for the year in which it ends. The category is fixed when the shooter registers and decides the prices, awards and special prizes the shooter can get. A shooter without a birthday counts as Elite. The categories and their ages are listed in [Competition rules](../reference/rules.md#age-categories)."
 msgstr ""
 
 #. type: Title ##
@@ -1326,7 +1326,7 @@ msgstr ""
 #. type: Bullet: '2. '
 #: ../src/help/en/how-to/annual-programme.md:12
 #, markdown-text
-msgid "Enter the **Name**, e.g. *Annual programme 2027*, and as **Date** the first day of the season. Its year sets the age categories."
+msgid "Enter the **Name**, e.g. *Annual programme 2027*, and as **Date** the first day of the season. The year of the last shooting day sets the age categories."
 msgstr ""
 
 #. type: Bullet: '3. '
@@ -1907,7 +1907,7 @@ msgstr ""
 #. type: Bullet: '2. '
 #: ../src/help/en/how-to/feldschiessen.md:13
 #, markdown-text
-msgid "Enter the **Name** and as **Date** the main day, e.g. the Saturday of the official weekend. Its year sets the age categories."
+msgid "Enter the **Name** and as **Date** the main day, e.g. the Saturday of the official weekend. The year of the last shooting day sets the age categories."
 msgstr ""
 
 #. type: Bullet: '3. '
@@ -4315,7 +4315,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/rules.md:23
 #, markdown-text
-msgid "The event year is the year of the event's main day, also for shooting days in another year."
+msgid "The event year is the year of the event's last shooting day, also for shooting days in the year before."
 msgstr ""
 
 #. type: Title ##
@@ -4933,7 +4933,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/events.md:32
 #, markdown-text, no-wrap
-msgid "| Setting | Meaning |\n|---|---|\n| Name, Date, Ranges | the date is the main day; its year sets the age categories (SSV: competition year minus year of birth, the day itself does not matter, which counts for pre-shooting days in December before a January event); tick every range the event is shot on, or none for an event without lanes (see below) |\n| Shooting days | single days with optional shooting times, for pre-shooting days and multi-day events (registrations count on the day they are made); the main day is always one and comes first, with its own shooting times |\n| Period (season) | for events over weeks or months, e.g. the Feldschiessen from the opening of the range until 31 August: first and last day, plus the weekdays with their shooting times; no weekday ticked means every day. Single days, e.g. the official weekend, add to the period or replace its times on that date |\n| Organizer | printed on documents |\n| Language of documents and kiosk | language of PDFs, CSV exports and kiosk screens, independent of each user's interface language |\n"
+msgid "| Setting | Meaning |\n|---|---|\n| Name, Date, Ranges | the date is the main day; the age categories follow the year of the last shooting day (SSV: competition year minus year of birth, and an event over the turn of the year counts for the year it ends); tick every range the event is shot on, or none for an event without lanes (see below) |\n| Shooting days | single days with optional shooting times, for pre-shooting days and multi-day events (registrations count on the day they are made); the main day is always one and comes first, with its own shooting times |\n| Period (season) | for events over weeks or months, e.g. the Feldschiessen from the opening of the range until 31 August: first and last day, plus the weekdays with their shooting times; no weekday ticked means every day. Single days, e.g. the official weekend, add to the period or replace its times on that date |\n| Organizer | printed on documents |\n| Language of documents and kiosk | language of PDFs, CSV exports and kiosk screens, independent of each user's interface language |\n"
 msgstr ""
 
 #. type: Plain text

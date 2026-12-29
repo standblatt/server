@@ -5576,8 +5576,8 @@ msgid "The link stops working. Requests and confirmed reservations stay."
 msgstr "Il link smette di funzionare. Le richieste e le prenotazioni confermate restano."
 
 #: src/lib/EventForm.svelte
-msgid "The main day. Age categories follow the SSV rule: competition year minus year of birth, so only the year of this date matters."
-msgstr "Il giorno principale. Le categorie d’età seguono la regola FST: anno della gara meno anno di nascita, conta quindi solo l’anno di questa data."
+msgid "The main day. Age categories follow the SSV rule: year of the last shooting day minus year of birth."
+msgstr "Il giorno principale. Le categorie d’età seguono la regola FST: anno dell’ultimo giorno di tiro meno anno di nascita."
 
 #. placeholder {0}: range.min
 #. placeholder {1}: range.max

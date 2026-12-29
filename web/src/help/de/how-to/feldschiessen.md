@@ -12,7 +12,8 @@ Scheibe oder auf Papier kommen. Es braucht das Recht *Anlässe konfigurieren*
    **Feldschiessen**. Das schaltet Scheibenzuteilung, Auszeichnungen,
    Vereinskonkurrenz, Kiosk-Anzeigen und Helferlinks ein.
 2. Gib den **Name** ein und als **Datum** den Haupttag, z. B. den Samstag
-   des offiziellen Wochenendes. Sein Jahr bestimmt die Alterskategorien.
+   des offiziellen Wochenendes. Das Jahr des letzten Schiesstags bestimmt
+   die Alterskategorien.
 3. Kreuze unter **Schiessstände** die Schiessstände an, z. B. *Gewehr 300 m*
    und *Pistole 25 m*.
 4. Füge unter **Schiesstage** die Tage des offiziellen Wochenendes mit ihren

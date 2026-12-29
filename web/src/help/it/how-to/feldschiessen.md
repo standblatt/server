@@ -12,8 +12,8 @@ bersaglio o su carta. Richiede il permesso *Configurare le manifestazioni*
    campagna**. Attiva l’assegnazione dei bersagli, le distinzioni, il
    concorso di sezione, i display chiosco e i link aiutante.
 2. Inserisci il **Nome** e come **Data** il giorno principale, p. es. il
-   sabato del fine settimana ufficiale. Il suo anno determina le categorie
-   d’età.
+   sabato del fine settimana ufficiale. L’anno dell’ultimo giorno di tiro
+   determina le categorie d’età.
 3. Spunta gli stand in **Stand di tiro**, p. es. *Fucile 300 m* e *Pistola
    25 m*.
 4. In **Giorni di tiro** aggiungi i giorni del fine settimana ufficiale con

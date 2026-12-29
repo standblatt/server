@@ -13,7 +13,8 @@ papier. Il faut le droit *Configurer les manifestations* (voir
    distinctions, le concours de sections, les affichages kiosque et les
    liens d’aide.
 2. Saisis le **Nom** et comme **Date** le jour principal, p. ex. le samedi
-   du week-end officiel. Son année fixe les catégories d’âge.
+   du week-end officiel. L’année du dernier jour de tir fixe les catégories
+   d’âge.
 3. Coche les stands sous **Stands de tir**, p. ex. *Fusil 300 m* et
    *Pistolet 25 m*.
 4. Sous **Jours de tir**, ajoute les jours du week-end officiel avec leurs

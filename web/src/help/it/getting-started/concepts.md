@@ -90,9 +90,9 @@ la manifestazione e diventano definitive quando viene
 ## Categorie d’età {#age-categories}
 
 La categoria d’età segue la regola FST: l’anno della manifestazione meno
-l’anno di nascita. Il giorno di nascita non conta, e l’anno è quello del
-giorno principale della manifestazione, così un giorno di tiro anticipato in
-dicembre conta per una manifestazione di gennaio. La categoria viene fissata
+l’anno di nascita. Il giorno di nascita non conta, e l’anno è quello
+dell’ultimo giorno di tiro della manifestazione, così una manifestazione da
+ottobre a marzo conta per l’anno in cui finisce. La categoria viene fissata
 quando il tiratore si iscrive e decide i prezzi, le distinzioni e i premi
 speciali che il tiratore può ottenere. Un tiratore senza data di nascita
 conta come Élite. Le categorie e le loro età sono elencate in [Regole di

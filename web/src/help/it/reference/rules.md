@@ -21,8 +21,8 @@ all’iscrizione.
 | Veterani | V | 60–69 |
 | Seniori-veterani | SV | 70 e oltre |
 
-L’anno della manifestazione è l’anno del giorno principale della
-manifestazione, anche per giorni di tiro in un altro anno.
+L’anno della manifestazione è l’anno del suo ultimo giorno di tiro, anche
+per i giorni di tiro dell’anno precedente.
 
 ## Iscrizione
 

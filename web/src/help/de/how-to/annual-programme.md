@@ -13,7 +13,8 @@ Erfassen der Resultate braucht es *Anlässe durchführen*.
    ein; wähle stattdessen **Vereinsmeisterschaft**, wenn die Rangliste auch
    auf einer Kiosk-Anzeige laufen soll.
 2. Gib den **Name** ein, z. B. *Jahresprogramm 2027*, und als **Datum** den
-   ersten Tag der Saison. Sein Jahr bestimmt die Alterskategorien.
+   ersten Tag der Saison. Das Jahr des letzten Schiesstags bestimmt die
+   Alterskategorien.
 3. Kreuze unter **Schiessstände** den Schiessstand an, oder keinen, wenn die
    Resultate nur auf Papier kommen (siehe [Anlässe ohne
    Scheiben](../user-guide/events.md#no-lanes)).

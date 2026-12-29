@@ -97,10 +97,10 @@ manifestation et deviennent définitifs quand elle est
 
 La catégorie d’âge suit la règle de la FST : l’année de la manifestation
 moins l’année de naissance. Le jour de naissance ne compte pas, et l’année
-est celle du jour principal de la manifestation ; un jour de tir anticipé en
-décembre compte donc pour une manifestation de janvier. La catégorie est
-fixée à l’inscription du tireur et détermine les prix, les distinctions et
-les prix spéciaux qu’il peut obtenir. Un tireur sans date de naissance
+est celle du dernier jour de tir de la manifestation ; une manifestation
+d’octobre à mars compte donc pour l’année où elle se termine. La catégorie
+est fixée à l’inscription du tireur et détermine les prix, les distinctions
+et les prix spéciaux qu’il peut obtenir. Un tireur sans date de naissance
 compte comme Élite. Les catégories et leurs âges sont listés dans les
 [Règles de concours](../reference/rules.md#age-categories).
 

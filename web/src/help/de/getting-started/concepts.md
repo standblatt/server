@@ -91,11 +91,11 @@ ist.
 
 Die Alterskategorie folgt der Regel des SSV: Jahr des Anlasses minus
 Jahrgang. Der Geburtstag spielt keine Rolle, und das Jahr ist das des
-Haupttags des Anlasses, so zählt ein Vorschiesstag im Dezember für einen
-Anlass im Januar. Die Kategorie wird bei der Anmeldung festgelegt und
-bestimmt die Preise, Auszeichnungen und Sonderpreise, die der Schütze
-erhalten kann. Ein Schütze ohne Geburtsdatum zählt als Elite. Die Kategorien
-und ihre Alter stehen in den
+letzten Schiesstags des Anlasses, so zählt ein Anlass von Oktober bis März
+für das Jahr, in dem er endet. Die Kategorie wird bei der Anmeldung
+festgelegt und bestimmt die Preise, Auszeichnungen und Sonderpreise, die der
+Schütze erhalten kann. Ein Schütze ohne Geburtsdatum zählt als Elite. Die
+Kategorien und ihre Alter stehen in den
 [Wettkampfregeln](../reference/rules.md#age-categories).
 
 ## Dokumente und Drucken {#documents-and-printing}

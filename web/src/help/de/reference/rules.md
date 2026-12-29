@@ -21,8 +21,8 @@ Anmeldung festgelegt.
 | Veteranen | V | 60–69 |
 | Seniorveteranen | SV | 70 und älter |
 
-Das Jahr des Anlasses ist das Jahr seines Haupttags, auch für Schiesstage in
-einem anderen Jahr.
+Das Jahr des Anlasses ist das Jahr seines letzten Schiesstags, auch für
+Schiesstage im Jahr davor.
 
 ## Anmeldung
 

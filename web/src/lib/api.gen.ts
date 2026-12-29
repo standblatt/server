@@ -3079,7 +3079,7 @@ export interface components {
             settings: components["schemas"]["EventSettings"];
             /**
              * Format: date
-             * @description The main day: decides the age categories and sorts the events
+             * @description The main day: sorts the events
              */
             startsOn: string;
             /** @description A template of the club: no registrations, new events are copied from it */

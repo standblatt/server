@@ -13,7 +13,8 @@ résultats demande *Gérer les manifestations*.
    *Tentatives* et *Classements généraux* ; choisis plutôt **Championnat de
    société** si le classement doit aussi passer sur un affichage kiosque.
 2. Saisis le **Nom**, p. ex. *Programme annuel 2027*, et comme **Date** le
-   premier jour de la saison. Son année fixe les catégories d’âge.
+   premier jour de la saison. L’année du dernier jour de tir fixe les
+   catégories d’âge.
 3. Coche le stand sous **Stands de tir**, ou aucun si les résultats arrivent
    seulement sur papier (voir [Manifestations sans
    cibles](../user-guide/events.md#no-lanes)).

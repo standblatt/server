@@ -245,3 +245,27 @@ func TestLiveUpdates(t *testing.T) {
 		t.Fatalf("topics: %v", topics)
 	}
 }
+
+// TestAgeCategoryOverNewYear checks that the year of the last shooting day decides the age category.
+func TestAgeCategoryOverNewYear(t *testing.T) {
+	t.Parallel()
+	e := newEnv(t)
+	f := e.registrationFixture("Club")
+	e.user("helper", f.tenant, store.RoleStaff)
+	ev, err := e.st.GetEvent(context.Background(), f.tenant, f.event)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := e.st.UpdateEvent(context.Background(), f.tenant, f.event, store.EventInput{Name: ev.Name, StartsOn: ev.StartsOn, RangeIDs: []int64{ev.Ranges[0].ID},
+		Timezone: ev.Timezone, Modules: ev.Modules, Schedule: domain.Schedule{Days: []domain.ScheduleDay{{Date: "2028-01-08"}}}}); err != nil {
+		t.Fatal(err)
+	}
+	code, b := e.do(e.login("helper"), "POST", fmt.Sprintf("/api/tenants/%d/events/%d/registrations", f.tenant, f.event),
+		web.RegistrationInput{ShooterID: f.youth, Programmes: []domain.ProgrammeChoice{{ProgrammeID: f.main}}})
+	expect(t, "register", code, 201, b)
+	var reg store.Registration
+	json.Unmarshal(b, &reg)
+	if reg.AgeCategory != domain.Elite {
+		t.Fatalf("born 2007, event ends 2028: got %s, want elite", reg.AgeCategory)
+	}
+}

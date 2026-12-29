@@ -96,7 +96,7 @@ func checkLane(rangeID *int64, lane *int, rules store.EventRules) (*int64, error
 }
 
 // register checks and stores a new registration: the club must be one of the shooter's, or a club name that is
-// created if needed and added to the shooter's clubs, the age category follows the event date, the lane must exist and be free and the programmes must suit the shooter and the lane's range.
+// created if needed and added to the shooter's clubs, the age category follows the last shooting day, the lane must exist and be free and the programmes must suit the shooter and the lane's range.
 func (s *Server) register(ctx context.Context, tenantID, eventID int64, in RegistrationInput) (int64, error) {
 	rules, err := s.Store.LoadEventRules(ctx, tenantID, eventID)
 	if err != nil {
@@ -116,7 +116,7 @@ func (s *Server) register(ctx context.Context, tenantID, eventID int64, in Regis
 	if in.ClubID != nil && clubName != "" {
 		return 0, invalid("Give either a club or a club name")
 	}
-	category := domain.AgeCategoryFor(sh.Birthday, rules.StartsOn)
+	category := domain.AgeCategoryFor(sh.Birthday, rules.LastDay)
 	rangeID, err := checkLane(in.RangeID, in.Lane, rules)
 	if err != nil {
 		return 0, err

@@ -34,7 +34,7 @@ type Event struct {
 	ID         int64           `json:"id"`
 	Ranges     []EventRange    `json:"ranges" doc:"In the order shown; documents print on the first one"`
 	Name       string          `json:"name"`
-	StartsOn   string          `json:"startsOn" format:"date" doc:"The main day: decides the age categories and sorts the events"`
+	StartsOn   string          `json:"startsOn" format:"date" doc:"The main day: sorts the events"`
 	Days       []string        `json:"days" doc:"All shooting days including the main day, sorted"`
 	Schedule   domain.Schedule `json:"schedule"`
 	Organizer  string          `json:"organizer"`

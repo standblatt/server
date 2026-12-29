@@ -86,7 +86,7 @@
 
 <form class="grid gap-4 sm:grid-cols-2" onsubmit={submit}>
 	<FormField label={$t`Name`} class="sm:col-span-2"><Input bind:value={name} required /></FormField>
-	<FormField label={$t`Date`} hint={$t`The main day. Age categories follow the SSV rule: competition year minus year of birth, so only the year of this date matters.`}><Input type="date" bind:value={startsOn} required /></FormField>
+	<FormField label={$t`Date`} hint={$t`The main day. Age categories follow the SSV rule: year of the last shooting day minus year of birth.`}><Input type="date" bind:value={startsOn} required /></FormField>
 	<FormField label={$t`Organizer`}><Input bind:value={organizer} /></FormField>
 	<FormField label={$t`Ranges`} class="sm:col-span-2" hint={$t`Tick every range the event is shot on. No range: an event without lanes, results are entered afterwards.`}>
 		<div class="grid gap-1.5 rounded-md border p-3 sm:grid-cols-2" role="group" aria-label={$t`Ranges`}>

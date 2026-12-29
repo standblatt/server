@@ -21,8 +21,8 @@ catégorie est fixée à l’inscription.
 | Vétérans | V | 60–69 |
 | Seniors-vétérans | SV | 70 et plus |
 
-L’année de la manifestation est l’année du jour principal de la
-manifestation, même pour des jours de tir dans une autre année.
+L’année de la manifestation est l’année de son dernier jour de tir, même
+pour des jours de tir de l’année précédente.
 
 ## Inscription
 

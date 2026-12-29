@@ -5,7 +5,7 @@ You need this when the Feldschiessen is shot over weeks, e.g. from the opening o
 ## Create the event {#event}
 
 1. Under **Events**, click **New event** and choose **Feldschiessen**. It switches on lane assignment, awards, the club competition, kiosk displays and helper links.
-2. Enter the **Name** and as **Date** the main day, e.g. the Saturday of the official weekend. Its year sets the age categories.
+2. Enter the **Name** and as **Date** the main day, e.g. the Saturday of the official weekend. The year of the last shooting day sets the age categories.
 3. Tick the ranges under **Ranges**, e.g. *Rifle 300 m* and *Pistol 25 m*.
 4. Under **Shooting days**, add the days of the official weekend with their shooting times.
 5. Switch on **Period (season)**, enter the **First day** and the **Last day**, and under **Shooting times** tick the weekdays the range is open, with their times. The single days of step 4 add to the period or replace its times on that date.

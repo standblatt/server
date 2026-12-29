@@ -204,7 +204,7 @@
 			{#if registration.data}
 				<RegistrationForm
 					shooter={person}
-					eventDate={event.data!.startsOn}
+					lastDay={event.data!.days.at(-1) ?? event.data!.startsOn}
 					programmes={programmes.data!}
 					lanes={lanes.data!}
 					initial={registration.data}
@@ -216,7 +216,7 @@
 			{:else}
 				<RegistrationForm
 					shooter={person}
-					eventDate={event.data!.startsOn}
+					lastDay={event.data!.days.at(-1) ?? event.data!.startsOn}
 					programmes={programmes.data!}
 					lanes={lanes.data!}
 					initialClubId={clubId}

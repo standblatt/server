@@ -42,7 +42,7 @@ An award depends only on the shooter's own total; a rank depends on everybody el
 
 ## Age categories {#age-categories}
 
-The age category follows the SSV rule: the year of the event minus the year of birth. The day of birth does not matter, and the year is that of the event's main day, so a pre-shooting day in December counts for a January event. The category is fixed when the shooter registers and decides the prices, awards and special prizes the shooter can get. A shooter without a birthday counts as Elite. The categories and their ages are listed in [Competition rules](../reference/rules.md#age-categories).
+The age category follows the SSV rule: the year of the event minus the year of birth. The day of birth does not matter, and the year is that of the event's last shooting day, so an event from October to March counts for the year in which it ends. The category is fixed when the shooter registers and decides the prices, awards and special prizes the shooter can get. A shooter without a birthday counts as Elite. The categories and their ages are listed in [Competition rules](../reference/rules.md#age-categories).
 
 ## Documents and printing {#documents-and-printing}
 

@@ -5,15 +5,15 @@ import (
 	"strconv"
 )
 
-// AgeCategoryFor derives the SSV age category from the birth year and the year the event takes place
-// (SSV: competition year minus year of birth, the day of the competition never matters).
+// AgeCategoryFor derives the SSV age category from the birth year and the year of the event's last shooting day
+// (SSV: competition year minus year of birth; a competition over the turn of the year counts for the year it ends).
 // Both dates are YYYY-MM-DD; an unknown birthday counts as Elite.
-func AgeCategoryFor(birthday, eventDate string) AgeCategory {
-	if len(birthday) < 4 || len(eventDate) < 4 {
+func AgeCategoryFor(birthday, lastDay string) AgeCategory {
+	if len(birthday) < 4 || len(lastDay) < 4 {
 		return Elite
 	}
 	born, err1 := strconv.Atoi(birthday[:4])
-	year, err2 := strconv.Atoi(eventDate[:4])
+	year, err2 := strconv.Atoi(lastDay[:4])
 	if err1 != nil || err2 != nil {
 		return Elite
 	}

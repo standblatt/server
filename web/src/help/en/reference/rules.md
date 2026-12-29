@@ -19,7 +19,7 @@ The category follows from *event year − birth year*. Without a birthday a shoo
 | Veteran | V | 60–69 |
 | Senior veteran | SV | 70 and older |
 
-The event year is the year of the event's main day, also for shooting days in another year.
+The event year is the year of the event's last shooting day, also for shooting days in the year before.
 
 ## Registration
 

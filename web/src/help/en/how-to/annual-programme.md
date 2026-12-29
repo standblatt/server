@@ -5,7 +5,7 @@ You need this when members shoot a programme as often as they like over the seas
 ## Create the event {#event}
 
 1. Under **Events**, click **New event** and choose **Annual programme or training**. It switches on the modules *Attempts* and *Classifications*; choose **Club championship** instead if the ranking should also run on a kiosk display.
-2. Enter the **Name**, e.g. *Annual programme 2027*, and as **Date** the first day of the season. Its year sets the age categories.
+2. Enter the **Name**, e.g. *Annual programme 2027*, and as **Date** the first day of the season. The year of the last shooting day sets the age categories.
 3. Tick the range under **Ranges**, or none if the results come on paper only (see [Events without lanes](../user-guide/events.md#no-lanes)).
 4. Switch on **Period (season)**, enter the **First day** and the **Last day**, and under **Shooting times** tick the weekdays of the club's training with their times. No weekday ticked means every day of the period.
 5. Click **Create**.
