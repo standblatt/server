@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.33.1] - 2026-12-30
+
 ### Fixed
 - Existing classifications can be edited again: the editor ended on an error page when a switch was off, and saving was refused (by @HB9HIL)
 
