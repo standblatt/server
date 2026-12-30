@@ -2,8 +2,8 @@
 
 Ti serve quando i tiratori di un’altra società tirano il programma nel
 proprio stand e inviano i risultati. Sono classificati insieme a tutti gli
-altri, e un badge *a distanza* indica dove hanno tirato. Per attivarlo serve
-il permesso *Configurare le manifestazioni* (vedi
+altri, e un badge **R** indica dove hanno tirato. Per attivarlo serve il
+permesso *Configurare le manifestazioni* (vedi
 [Ruoli](../user-guide/users.md#roles)).
 
 ## Attivarlo {#module}
@@ -41,8 +41,9 @@ altrove (a distanza)**, salva e registra di nuovo il risultato.
 ## Che cosa fa il contrassegno {#mark}
 
 - Le classifiche, le classifiche generali, i display chiosco e il PDF della
-  classifica mostrano *a distanza* dopo il nome; il CSV della classifica ha
-  la colonna *A distanza*.
+  classifica mostrano **R** dopo il nome e lo spiegano sopra la tabella
+  (*Remote = gara a distanza*); il CSV della classifica ha la colonna *A
+  distanza*.
 - Con più tentativi vale il contrassegno del tentativo che conta. Una
   classifica generale lo mostra appena uno dei risultati conteggiati è stato
   tirato a distanza.

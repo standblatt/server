@@ -36,7 +36,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Standblatt | *Standblatt drucken* in der Anmeldung |
 | Kontrollstreifen | *Kontrollstreifen drucken* in der Anmeldung |
 | Munitionsausgabe | Knopf **Munition** und Abzeichen *Munition* im Dashboard und auf Helferlinks |
-| Fernwettkampf | *Schiesst auswärts (fern)* in der Anmeldung; Liste *Fern* im Dashboard; *Auswärts geschossen (fern)* auf **Resultate erfassen**; Abzeichen *fern* in den Ranglisten und auf Kiosk-Anzeigen |
+| Fernwettkampf | *Schiesst auswärts (fern)* in der Anmeldung; Liste *Fern* im Dashboard; *Auswärts geschossen (fern)* auf **Resultate erfassen**; Abzeichen **R** in den Ranglisten und auf Kiosk-Anzeigen |
 | Durchgänge | Abschnitt **Durchgänge** der Programmseite; Zähler pro Programm in der Anmeldung |
 | Multiplikator | Abschnitt **Multiplikator** der Programmseite; Feld **×** auf der Resultatkarte; Spalte **×** in der Rangliste |
 | Auszeichnungen | Abschnitt **Auszeichnungen** der Programmseite; Auszeichnungen in den Resultaten; Kennzahlen unter **Statistik**; Berichte *Auszeichnungen* und *Abzugebende Auszeichnungen* |

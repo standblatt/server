@@ -1,6 +1,6 @@
 # Let clubs take part remotely
 
-You need this when shooters of another club shoot the programme on their own range and send the results in. They are ranked with everybody else, and a *remote* badge tells where they shot. Switching it on needs the permission *Configure events* (see [Roles](../user-guide/users.md#roles)).
+You need this when shooters of another club shoot the programme on their own range and send the results in. They are ranked with everybody else, and the badge **R** tells where they shot. Switching it on needs the permission *Configure events* (see [Roles](../user-guide/users.md#roles)).
 
 ## Switch it on {#module}
 
@@ -22,7 +22,7 @@ If a shooter is already registered for the programme without the mark, a remote 
 
 ## What the mark does {#mark}
 
-- Rankings, classifications, kiosk displays and the ranking PDF show *remote* after the name; the ranking CSV has the column *Remote*.
+- Rankings, classifications, kiosk displays and the ranking PDF show **R** after the name and explain it above the table (*Remote = shot elsewhere*); the ranking CSV has the column *Remote*.
 - With several attempts, the mark is that of the attempt that counts. A classification shows it as soon as one of the counting results was shot remotely.
 - Ranks, awards, special prizes and the club competition count remote results like all others.
 

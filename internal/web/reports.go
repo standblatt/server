@@ -607,7 +607,8 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 						}
 						name := line.Lastname + " " + line.Firstname
 						if line.Remote {
-							name += " (" + i18n.T(l, "remote") + ")"
+							name += " (R)"
+							sec.Note = "R: " + i18n.T(l, "Remote = shot elsewhere")
 						}
 						row := []string{rank, name, line.BirthYear, categoryLabel(l, line.Category), line.Club}
 						for _, p := range line.Parts {

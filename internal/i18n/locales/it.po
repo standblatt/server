@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 13:33+0100\n"
+"POT-Creation-Date: 2026-12-30 08:36+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -80,6 +80,10 @@ msgstr "FOGLIO DEI RISULTATI"
 #: internal/docs/docs.go internal/web/reports.go
 msgid "Rank"
 msgstr "Rango"
+
+#: internal/docs/docs.go internal/web/reports.go
+msgid "Remote = shot elsewhere"
+msgstr "Remote = gara a distanza"
 
 #: internal/docs/docs.go internal/web/reports.go
 #, go-format
@@ -922,10 +926,6 @@ msgstr "Veterani"
 #, go-format
 msgid "Wreath card %s"
 msgstr "Carta corona %s"
-
-#: internal/web/documents.go internal/web/reports.go
-msgid "remote"
-msgstr "a distanza"
 
 #: internal/web/forms.go
 msgid "A print form with this name already exists"
@@ -2207,6 +2207,9 @@ msgstr "Questo codice è già stato usato; attendi il prossimo."
 #: internal/web/totp.go
 msgid "Wrong code."
 msgstr "Codice errato."
+
+#~ msgid "remote"
+#~ msgstr "a distanza"
 
 #, go-format
 #~ msgid "Shooter %d: birthday missing or not a date"

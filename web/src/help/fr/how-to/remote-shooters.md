@@ -2,8 +2,8 @@
 
 Tu en as besoin quand les tireurs d’une autre société tirent le programme
 dans leur propre stand et envoient les résultats. Ils sont classés avec tous
-les autres, et un badge *à distance* indique où ils ont tiré. Pour
-l’activer, il faut le droit *Configurer les manifestations* (voir
+les autres, et un badge **R** indique où ils ont tiré. Pour l’activer, il
+faut le droit *Configurer les manifestations* (voir
 [Rôles](../user-guide/users.md#roles)).
 
 ## L’activer {#module}
@@ -40,8 +40,9 @@ distance)**, enregistre et saisis de nouveau le résultat.
 ## Ce que fait la mention {#mark}
 
 - Les classements, les classements généraux, les affichages kiosque et le
-  PDF du classement indiquent *à distance* après le nom ; le CSV du
-  classement a la colonne *À distance*.
+  PDF du classement indiquent **R** après le nom et l’expliquent au-dessus
+  du tableau (*Remote = concours à distance*) ; le CSV du classement a la
+  colonne *À distance*.
 - Avec plusieurs tentatives, la mention est celle de la tentative qui
   compte. Un classement général l’affiche dès qu’un des résultats pris en
   compte a été tiré à distance.

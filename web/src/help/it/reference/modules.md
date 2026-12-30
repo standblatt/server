@@ -36,7 +36,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Foglio di stand | *Stampa foglio di stand* nell’iscrizione |
 | Striscia di controllo | *Stampa striscia di controllo* nell’iscrizione |
 | Distribuzione munizioni | pulsante **Munizione** e badge *munizione* sulla dashboard e sui link aiutante |
-| Gara a distanza | *Tira altrove (a distanza)* nell’iscrizione; elenco *A distanza* sulla dashboard; *Tirato altrove (a distanza)* su **Registra risultati**; badge *a distanza* nelle classifiche e sui display chiosco |
+| Gara a distanza | *Tira altrove (a distanza)* nell’iscrizione; elenco *A distanza* sulla dashboard; *Tirato altrove (a distanza)* su **Registra risultati**; badge **R** nelle classifiche e sui display chiosco |
 | Tentativi | sezione **Tentativi** della pagina del programma; contatore per programma nell’iscrizione |
 | Moltiplicatore | sezione **Moltiplicatore** della pagina del programma; campo **×** sulla scheda dei risultati; colonna **×** nella classifica |
 | Distinzioni | sezione **Distinzioni** della pagina del programma; distinzioni nei risultati; cifre in **Statistiche**; rapporti *Distinzioni* e *Distinzioni da consegnare* |

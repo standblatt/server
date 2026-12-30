@@ -27,7 +27,7 @@
 		<h2 class="font-semibold {large ? 'text-lg' : 'text-sm'}">
 			{#if toggle}<button type="button" class="text-left after:absolute after:inset-0" aria-expanded={shown} onclick={() => (open = !open)}>{ranking.title}</button>{:else}{ranking.title}{/if}
 		</h2>
-		<span class="text-muted-foreground {large ? 'text-sm' : 'text-xs'}">{$t`${ranking.shots} shots`} · {$plural(ranking.lines.length, { one: '# shooter', other: '# shooters' })}</span>
+		<span class="text-muted-foreground {large ? 'text-sm' : 'text-xs'}">{$t`${ranking.shots} shots`} · {$plural(ranking.lines.length, { one: '# shooter', other: '# shooters' })}{#if ranking.lines.some((l) => l.remote)}<RemoteBadge legend />{/if}</span>
 		{#if toggle}<ChevronDown class="absolute top-1/2 right-4 size-5 -translate-y-1/2 text-muted-foreground transition-transform {shown ? 'rotate-180' : ''}" />{/if}
 		{#if actions}<div class="ml-auto">{@render actions()}</div>{/if}
 	</div>

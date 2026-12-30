@@ -36,7 +36,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Feuille de stand | *Imprimer la feuille de stand* dans l’inscription |
 | Bande de contrôle | *Imprimer la bande de contrôle* dans l’inscription |
 | Distribution de munition | bouton **Munition** et badge *munition* sur le tableau de bord et sur les liens d’aide |
-| Concours à distance | *Tire ailleurs (à distance)* dans l’inscription ; liste *À distance* sur le tableau de bord ; *Tiré ailleurs (à distance)* sur **Saisir les résultats** ; badge *à distance* dans les classements et sur les affichages kiosque |
+| Concours à distance | *Tire ailleurs (à distance)* dans l’inscription ; liste *À distance* sur le tableau de bord ; *Tiré ailleurs (à distance)* sur **Saisir les résultats** ; badge **R** dans les classements et sur les affichages kiosque |
 | Tentatives | section **Tentatives** de la page du programme ; compteur par programme dans l’inscription |
 | Multiplicateur | section **Multiplicateur** de la page du programme ; champ **×** sur la carte de résultat ; colonne **×** dans le classement |
 | Distinctions | section **Distinctions** de la page du programme ; distinctions dans les résultats ; chiffres sous **Statistiques** ; rapports *Distinctions* et *Distinctions à remettre* |

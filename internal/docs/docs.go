@@ -5,6 +5,7 @@ package docs
 import (
 	"bytes"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -286,7 +287,8 @@ func RenderResultSheet(s ResultSheet) ([]byte, error) {
 	return d.bytes()
 }
 
-// RankingLine is one line of a printed ranking; Note follows the name, e.g. the counting attempt.
+// RankingLine is one line of a printed ranking; Note follows the name, e.g. the counting attempt,
+// and Remote adds a boxed R that the header explains.
 type RankingLine struct {
 	Rank          int
 	Lastname      string
@@ -297,6 +299,7 @@ type RankingLine struct {
 	Series        []float64
 	Total         float64
 	Note          string
+	Remote        bool
 }
 
 // RankingList is the ranking of one programme for printing.
@@ -354,7 +357,11 @@ func RenderRankingList(r RankingList) ([]byte, error) {
 	d.text(left, 17, width, 5, "B", 10, "C", r.Event.Name)
 	d.text(left, 23, width, 5, "B", 9, "C", r.Title)
 	d.SetTextColor(80, 80, 80)
-	d.text(left, 29, width, 4, "", 8, "C", i18n.Tf(l, "Shooters: %d", len(r.Lines))+" · "+r.Event.Date)
+	info := i18n.Tf(l, "Shooters: %d", len(r.Lines)) + " · " + r.Event.Date
+	if slices.ContainsFunc(r.Lines, func(x RankingLine) bool { return x.Remote }) {
+		info += " · R: " + i18n.T(l, "Remote = shot elsewhere")
+	}
+	d.text(left, 29, width, 4, "", 8, "C", info)
 	d.SetTextColor(0, 0, 0)
 	y := head(38)
 	for _, l := range r.Lines {
@@ -394,13 +401,22 @@ func RenderRankingList(r RankingList) ([]byte, error) {
 					note = " " + l.Note
 				}
 				noteW := d.GetStringWidth(d.tr(note))
+				if l.Remote {
+					noteW += 4
+				}
 				last := d.fit(l.Lastname, c.w-3-noteW)
 				lastW := d.GetStringWidth(d.tr(last)) + 0.5
 				d.CellFormat(lastW, 4.5, d.tr(last), "", 0, "L", false, 0, "")
 				rest := c.w - lastW - 2
 				d.SetFont("Helvetica", "", 7)
 				d.SetX(x + 0.5 + lastW)
-				d.CellFormat(rest, 4.5, d.tr(d.fit(" "+l.Firstname, rest-noteW)+note), "", 0, "L", false, 0, "")
+				first := d.tr(d.fit(" "+l.Firstname, rest-noteW) + note)
+				d.CellFormat(rest, 4.5, first, "", 0, "L", false, 0, "")
+				if l.Remote {
+					d.SetXY(x+lastW+d.GetStringWidth(first)+2.5, y+0.75)
+					d.SetFont("Helvetica", "B", 5.5)
+					d.CellFormat(3, 3, "R", "1", 0, "C", false, 0, "")
+				}
 			}
 			x += c.w
 		}

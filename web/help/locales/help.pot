@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-29 12:38+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-30 07:37+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -2419,7 +2419,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/how-to/remote-shooters.md:4
 #, markdown-text
-msgid "You need this when shooters of another club shoot the programme on their own range and send the results in. They are ranked with everybody else, and a *remote* badge tells where they shot. Switching it on needs the permission *Configure events* (see [Roles](../user-guide/users.md#roles))."
+msgid "You need this when shooters of another club shoot the programme on their own range and send the results in. They are ranked with everybody else, and the badge **R** tells where they shot. Switching it on needs the permission *Configure events* (see [Roles](../user-guide/users.md#roles))."
 msgstr ""
 
 #. type: Title ##
@@ -2491,7 +2491,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/remote-shooters.md:28
 #, markdown-text
-msgid "Rankings, classifications, kiosk displays and the ranking PDF show *remote* after the name; the ranking CSV has the column *Remote*."
+msgid "Rankings, classifications, kiosk displays and the ranking PDF show **R** after the name and explain it above the table (*Remote = shot elsewhere*); the ranking CSV has the column *Remote*."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -4074,7 +4074,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/modules.md:44
 #, markdown-text, no-wrap
-msgid "| Module | Pages and sections |\n|---|---|\n| Lane assignment | lane grid on the dashboard, lanes in the registration, lane status on kiosk displays, role *Scorer* of helper links |\n| Reservations | page **Reservations** of the event, with the booking requests and their count in the sidebar; page **Reservations** in the configuration (online booking); report *Lane bookings* |\n| Lane sheet | *Print lane sheet* in the registration |\n| Control strip | *Print control strip* in the registration |\n| Ammunition desk | **Ammo** button and *ammo* badge on the dashboard and on helper links |\n| Remote shooters | *Shoots elsewhere (remote)* in the registration; list *Remote* on the dashboard; *Shot elsewhere (remote)* on **Enter results**; *remote* badge in the rankings and on kiosk displays |\n| Attempts | section **Attempts** of the programme page; counter per programme in the registration |\n| Multiplier | section **Multiplier** of the programme page; field **×** on the result card; column **×** in the ranking |\n| Awards | section **Awards** of the programme page; awards in the results; figures on **Statistics**; reports *Awards* and *Awards to hand out* |\n| Special prizes | section **Special prizes** of the programme page; report *Special prizes* |\n| Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |\n| Classifications | page **Classifications** in the configuration; tables on **Rankings** and kiosk displays; report *Classifications* |\n| Kiosk displays | page **Kiosk displays** in the configuration; *Show on kiosk displays* on the programme page |\n| Helper links | page **Helper links** in the configuration |\n"
+msgid "| Module | Pages and sections |\n|---|---|\n| Lane assignment | lane grid on the dashboard, lanes in the registration, lane status on kiosk displays, role *Scorer* of helper links |\n| Reservations | page **Reservations** of the event, with the booking requests and their count in the sidebar; page **Reservations** in the configuration (online booking); report *Lane bookings* |\n| Lane sheet | *Print lane sheet* in the registration |\n| Control strip | *Print control strip* in the registration |\n| Ammunition desk | **Ammo** button and *ammo* badge on the dashboard and on helper links |\n| Remote shooters | *Shoots elsewhere (remote)* in the registration; list *Remote* on the dashboard; *Shot elsewhere (remote)* on **Enter results**; badge **R** in the rankings and on kiosk displays |\n| Attempts | section **Attempts** of the programme page; counter per programme in the registration |\n| Multiplier | section **Multiplier** of the programme page; field **×** on the result card; column **×** in the ranking |\n| Awards | section **Awards** of the programme page; awards in the results; figures on **Statistics**; reports *Awards* and *Awards to hand out* |\n| Special prizes | section **Special prizes** of the programme page; report *Special prizes* |\n| Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |\n| Classifications | page **Classifications** in the configuration; tables on **Rankings** and kiosk displays; report *Classifications* |\n| Kiosk displays | page **Kiosk displays** in the configuration; *Show on kiosk displays* on the programme page |\n| Helper links | page **Helper links** in the configuration |\n"
 msgstr ""
 
 #. type: Title ###

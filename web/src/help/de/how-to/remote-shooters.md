@@ -2,7 +2,7 @@
 
 Das brauchst du, wenn Schützen eines anderen Vereins das Programm auf ihrem
 eigenen Stand schiessen und die Resultate einschicken. Sie werden zusammen
-mit allen anderen rangiert, und ein Abzeichen *fern* zeigt, wo geschossen
+mit allen anderen rangiert, und ein Abzeichen **R** zeigt, wo geschossen
 wurde. Zum Einschalten braucht es das Recht *Anlässe konfigurieren* (siehe
 [Rollen](../user-guide/users.md#roles)).
 
@@ -40,8 +40,9 @@ auswärts (fern)**, speichere und erfasse das Resultat nochmals.
 
 ## Was der Vermerk bewirkt {#mark}
 
-- Ranglisten, Wertungen, Kiosk-Anzeigen und das Ranglisten-PDF zeigen *fern*
-  hinter dem Namen; die Ranglisten-CSV hat die Spalte *Fern*.
+- Ranglisten, Wertungen, Kiosk-Anzeigen und das Ranglisten-PDF zeigen **R**
+  hinter dem Namen und erklären es über der Tabelle (*Remote =
+  Fernwettkampf*); die Ranglisten-CSV hat die Spalte *Fern*.
 - Bei mehreren Durchgängen gilt der Vermerk des Durchgangs, der zählt. Eine
   Wertung zeigt ihn, sobald eines der zählenden Resultate auswärts
   geschossen wurde.

@@ -4516,6 +4516,10 @@ msgstr "a distanza"
 msgid "Remote"
 msgstr "A distanza"
 
+#: src/lib/RemoteBadge.svelte
+msgid "Remote = shot elsewhere"
+msgstr "Remote = gara a distanza"
+
 #: src/lib/modules/remote/index.ts
 msgid "Remote shooters"
 msgstr "Gara a distanza"
@@ -5204,10 +5208,6 @@ msgstr "Tiro fino alle"
 #: src/lib/RegistrationForm.svelte
 msgid "Shoots elsewhere (remote)"
 msgstr "Tira altrove (a distanza)"
-
-#: src/lib/RemoteBadge.svelte
-msgid "Shot elsewhere"
-msgstr "Tirato altrove"
 
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "Shot elsewhere (remote)"

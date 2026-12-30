@@ -133,15 +133,15 @@ func TestRankingList(t *testing.T) {
 	for i := 1; i <= 120; i++ {
 		lines = append(lines, RankingLine{Rank: i, Lastname: "Shooter", Firstname: "Number", BirthYear: "1980", CategoryShort: "E", Club: person.Club, Series: []float64{95, 90}, Total: 185})
 	}
-	lines[1].Lastname, lines[1].Firstname, lines[1].Note = "Oberhänsli-Winterberger", "Bernhardina-Magdalena", "(remote)"
-	lines[2].Note = "(remote)"
+	lines[1].Lastname, lines[1].Firstname, lines[1].Note, lines[1].Remote = "Oberhänsli-Winterberger", "Bernhardina-Magdalena", "(2/3)", true
+	lines[2].Note, lines[2].Remote = "(2/3)", true
 	pdf, err := RenderRankingList(RankingList{Event: Event{Name: "Indoor 2026", Date: "20.11.2026"}, Title: "Main", SeriesCount: 2, Lines: lines, Generated: time.Date(2026, 11, 20, 18, 5, 0, 0, time.UTC)})
 	if err != nil {
 		t.Fatal(err)
 	}
 	text := pdfText(t, pdf)
 	expectText(t, text, "RANKING", "Main", "Shooters: 120", "Generated 20.11.2026 18:05", "Oberhänsli-Winterberger")
-	if text != "" && strings.Count(text, "(remote)") != 2 {
+	if text != "" && (strings.Count(text, "(2/3)") != 2 || !strings.Contains(text, "R: Remote = shot elsewhere")) {
 		t.Errorf("a long name pushes the note out of the cell")
 	}
 	if text != "" && strings.Count(text, "Rank") < 2 {

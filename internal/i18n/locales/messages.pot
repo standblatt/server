@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 13:33+0100\n"
+"POT-Creation-Date: 2026-12-30 08:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -79,6 +79,10 @@ msgstr ""
 
 #: internal/docs/docs.go internal/web/reports.go
 msgid "Rank"
+msgstr ""
+
+#: internal/docs/docs.go internal/web/reports.go
+msgid "Remote = shot elsewhere"
 msgstr ""
 
 #: internal/docs/docs.go internal/web/reports.go
@@ -921,10 +925,6 @@ msgstr ""
 #: internal/web/documents.go
 #, go-format
 msgid "Wreath card %s"
-msgstr ""
-
-#: internal/web/documents.go internal/web/reports.go
-msgid "remote"
 msgstr ""
 
 #: internal/web/forms.go

@@ -82,6 +82,7 @@ test.describe("remote shooters", () => {
     for (const url of [`${event}/rankings`, `/kiosk/${secret}`]) {
       await page.goto(url);
       const table = page.locator("section[aria-label='Ranking Match']").first();
+      await expect(table.getByText("Remote = shot elsewhere")).toBeVisible();
       await expect(c(table, "tr", "Rolf")).toContainText("remote");
       await expect(c(table, "tr", "Rita")).toContainText("remote");
       await expect(c(table, "tr", "Lena")).not.toContainText("remote");

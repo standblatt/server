@@ -4515,6 +4515,10 @@ msgstr "remote"
 msgid "Remote"
 msgstr "Remote"
 
+#: src/lib/RemoteBadge.svelte
+msgid "Remote = shot elsewhere"
+msgstr "Remote = shot elsewhere"
+
 #: src/lib/modules/remote/index.ts
 msgid "Remote shooters"
 msgstr "Remote shooters"
@@ -5203,10 +5207,6 @@ msgstr "Shooting until"
 #: src/lib/RegistrationForm.svelte
 msgid "Shoots elsewhere (remote)"
 msgstr "Shoots elsewhere (remote)"
-
-#: src/lib/RemoteBadge.svelte
-msgid "Shot elsewhere"
-msgstr "Shot elsewhere"
 
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "Shot elsewhere (remote)"

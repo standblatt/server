@@ -32,7 +32,7 @@ Under **Configuration** → **Modules** of an event.
 | Lane sheet | *Print lane sheet* in the registration |
 | Control strip | *Print control strip* in the registration |
 | Ammunition desk | **Ammo** button and *ammo* badge on the dashboard and on helper links |
-| Remote shooters | *Shoots elsewhere (remote)* in the registration; list *Remote* on the dashboard; *Shot elsewhere (remote)* on **Enter results**; *remote* badge in the rankings and on kiosk displays |
+| Remote shooters | *Shoots elsewhere (remote)* in the registration; list *Remote* on the dashboard; *Shot elsewhere (remote)* on **Enter results**; badge **R** in the rankings and on kiosk displays |
 | Attempts | section **Attempts** of the programme page; counter per programme in the registration |
 | Multiplier | section **Multiplier** of the programme page; field **×** on the result card; column **×** in the ranking |
 | Awards | section **Awards** of the programme page; awards in the results; figures on **Statistics**; reports *Awards* and *Awards to hand out* |

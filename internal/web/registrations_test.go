@@ -455,7 +455,7 @@ func TestRemote(t *testing.T) {
 	}
 	code, b = e.do(boss, "GET", ranking, nil)
 	expect(t, "ranking PDF", code, 200, b)
-	if text := pdfWords(t, b); text != "" && strings.Count(text, "remote") != 2 {
+	if text := pdfWords(t, b); text != "" && !strings.Contains(text, "Remote = shot elsewhere") {
 		t.Fatalf("ranking PDF: %s", text)
 	}
 	if marks := look().marks; !strings.Contains(marks, "Remote true") || !strings.Contains(marks, "Remote false") {
