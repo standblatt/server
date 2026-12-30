@@ -7,8 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.33.0] - 2026-12-30
+
 ### Added
-- Remote shooters: a module for clubs that shoot on their own range and send their results in; registered without a lane at the desk, on *Enter results* or with the column `remote` of the result import, listed under *Remote* on the dashboard and marked in rankings, classifications, kiosk displays, PDF and CSV (by @HB9HIL)
+- Remote shooters: a module for clubs that shoot on their own range and send their results in; registered without a lane at the desk, on *Enter results* or with the column `remote` of the result import, listed under *Remote* on the dashboard and marked with an R in rankings, classifications, kiosk displays and PDF, and in a column of the CSV (by @HB9HIL)
 
 ### Fixed
 - Long names in the ranking PDF are shortened with … instead of cut off, so the attempts and the multiplier behind them stay readable (by @HB9HIL)
