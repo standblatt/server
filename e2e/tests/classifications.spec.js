@@ -69,6 +69,21 @@ test.describe("classifications", () => {
     await expect(c(page, "section[aria-label='Classification Section championship – Adults'] tr", "Adult Anna")).toContainText("175");
   });
 
+  test("edits a classification whose switches are off", async ({ page }) => {
+    await login(page, admin);
+    const url = `/api/tenants/${ids.tenant}/events/${ids.event}/classifications`;
+    const { id } = await api(page, "POST", url, { name: "Hidden cup", parts: [{ programmeId: ids.field, count: 1 }], tieBreak: ["series"], classes: [] });
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/classifications`);
+    await page.getByRole("button", { name: "Edit Hidden cup" }).click();
+    const kiosk = page.getByRole("dialog").getByRole("switch", { name: "Show on kiosk displays" });
+    await expect(kiosk).not.toBeChecked();
+    await kiosk.click();
+    await c(page.getByRole("dialog"), "button", /^Save$/).click();
+    await expect(c(page, "[data-sonner-toast]", "Classification \"Hidden cup\" saved")).toBeVisible();
+    expect((await api(page, "GET", url)).find((x) => x.id === id)).toMatchObject({ showOnKiosk: true });
+    await page.request.delete(`${url}/${id}`);
+  });
+
   test("filters the rankings by name", async ({ page }) => {
     await login(page, admin);
     await page.goto(`/t/${ids.tenant}/events/${ids.event}/rankings`);

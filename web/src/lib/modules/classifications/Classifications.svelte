@@ -53,11 +53,15 @@
 		return { name: '', parts: [], best: 0, complete: false, tieBreak: ['series', 'mouches', 'age'], classes: [], showOnKiosk: true };
 	}
 
-	/** Opens the editor with a copy of the classification, or an empty one. */
+	/** Opens the editor with a copy of the classification, or an empty one; the API leaves out switches that are off. */
 	function open(c: Classification | 'new') {
 		error = '';
 		editing = c;
-		draft = c === 'new' ? blank() : structuredClone($state.snapshot(c));
+		if (c === 'new') draft = blank();
+		else {
+			const { id: _, ...saved } = structuredClone($state.snapshot(c));
+			draft = { ...blank(), showOnKiosk: false, ...saved };
+		}
 	}
 
 	/** Title of a programme of the event. */
