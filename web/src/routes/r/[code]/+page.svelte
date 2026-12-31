@@ -8,6 +8,7 @@
 	import { Button } from '#lib/components/ui/button';
 	import { Input } from '#lib/components/ui/input';
 	import { formatDays, matchesLine, podium, points } from '#lib/format';
+	import { ageCategoryLabel } from '#lib/labels';
 	import { setLocale } from '#lib/locale.svelte';
 	import ClassificationTable from '#lib/modules/classifications/ClassificationTable.svelte';
 	import PublicShell from '#lib/PublicShell.svelte';
@@ -71,8 +72,12 @@
 		</header>
 
 		{#if own.length}
-			<section aria-label={$t`Your ranks`}>
-				<h2 class="mb-2 text-lg font-semibold">{$t`Your ranks`}</h2>
+			<section aria-labelledby="own-ranks">
+				<h2 id="own-ranks" class="text-lg font-semibold">{own.length === 1 ? $t`Your rank` : $t`Your ranks`}</h2>
+				<p class="mb-3 text-sm text-muted-foreground">
+					<strong class="text-base font-semibold text-foreground">{r.firstname} {r.lastname}</strong><br />
+					{[r.licenseNumber && $t`License ${r.licenseNumber}`, $t(ageCategoryLabel(r.ageCategory))].filter(Boolean).join(' · ')}
+				</p>
 				<ul class="grid gap-3 sm:grid-cols-2">
 					{#each own as o (o.key)}
 						<li class="flex items-center gap-3 rounded-lg border bg-card p-4">

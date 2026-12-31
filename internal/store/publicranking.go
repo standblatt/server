@@ -4,6 +4,8 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/base64"
+
+	"github.com/standblatt/server/internal/domain"
 )
 
 // RankingTarget is what the code of a result sheet leads to: the shooter with all their entries in the event.
@@ -12,6 +14,10 @@ type RankingTarget struct {
 	EventID   int64
 	ShooterID int64
 	EntryIDs  []int64
+	Firstname string
+	Lastname  string
+	License   string
+	Category  domain.AgeCategory
 }
 
 // RankingCode returns the code of a registration's public ranking, made up on the first call and the same ever after.
@@ -33,9 +39,11 @@ func (s *Store) RankingCode(ctx context.Context, tenantID, registrationID int64)
 func (s *Store) RankingByCode(ctx context.Context, code string) (RankingTarget, error) {
 	var t RankingTarget
 	err := s.pool.QueryRow(ctx, `SELECT r.tenant_id, r.event_id, r.shooter_id,
-			ARRAY(SELECT en.id FROM entries en WHERE en.tenant_id = r.tenant_id AND en.event_id = r.event_id AND en.shooter_id = r.shooter_id ORDER BY en.id)
-		FROM ranking_codes c JOIN registrations r ON r.id = c.registration_id AND r.tenant_id = c.tenant_id WHERE c.code = $1`, code).
-		Scan(&t.TenantID, &t.EventID, &t.ShooterID, &t.EntryIDs)
+			ARRAY(SELECT en.id FROM entries en WHERE en.tenant_id = r.tenant_id AND en.event_id = r.event_id AND en.shooter_id = r.shooter_id ORDER BY en.id),
+			sh.firstname, sh.lastname, coalesce(sh.license_number, ''), r.age_category
+		FROM ranking_codes c JOIN registrations r ON r.id = c.registration_id AND r.tenant_id = c.tenant_id
+		JOIN shooters sh ON sh.id = r.shooter_id AND sh.tenant_id = r.tenant_id WHERE c.code = $1`, code).
+		Scan(&t.TenantID, &t.EventID, &t.ShooterID, &t.EntryIDs, &t.Firstname, &t.Lastname, &t.License, &t.Category)
 	return t, mapErr(err)
 }
 

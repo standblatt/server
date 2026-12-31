@@ -15,8 +15,9 @@ imprimées avant n’en ont pas : réimprime-les si un tireur le souhaite.
 
 ## Ce que la page affiche {#page}
 
-- Les rangs du tireur à qui appartient la feuille, et les classements avec
-  ses lignes mises en évidence.
+- Les rangs du tireur à qui appartient la feuille, avec son nom, son numéro
+  de licence et sa catégorie d’âge, et les classements avec ses lignes mises
+  en évidence.
 - Les programmes avec **Afficher dans le classement par code QR** sur leur
   page de programme (activé pour les nouveaux programmes), qu’un [affichage
   kiosque](kiosk.md) les montre ou non, et les classements généraux avec

@@ -15,8 +15,8 @@ sie neu, wenn ein Schütze ihn möchte.
 
 ## Was die Seite zeigt {#page}
 
-- Die Ränge des Schützen, dem das Blatt gehört, und die Ranglisten mit
-  seinen hervorgehobenen Zeilen.
+- Die Ränge des Schützen, dem das Blatt gehört, mit Name, Lizenznummer und
+  Alterskategorie, und die Ranglisten mit seinen hervorgehobenen Zeilen.
 - Die Programme mit **In der Rangliste per QR-Code zeigen** auf ihrer
   Programmseite (bei neuen Programmen eingeschaltet), egal ob eine
   [Kiosk-Anzeige](kiosk.md) sie zeigt, und die Wertungen mit **Auf

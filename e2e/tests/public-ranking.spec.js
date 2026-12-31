@@ -18,7 +18,7 @@ test.describe("ranking by QR code", () => {
       name: "Main", showOnRankings: false, awards: [], series: [{ shots: 10, maxPoints: 100 }], prices: [{ ageCategory: "elite", price: 10 }],
     });
     for (const [firstname, lastname, points] of [["Anna", "Alpha", 95], ["Bruno", "Beta", 90]]) {
-      const sh = await api(page, "POST", `${base}/shooters`, { firstname, lastname, birthday: "1990-01-01" });
+      const sh = await api(page, "POST", `${base}/shooters`, { firstname, lastname, birthday: "1990-01-01", licenseNumber: lastname === "Beta" ? "123456" : "" });
       const reg = await api(page, "POST", `${base}/events/${ids.event}/registrations`, { shooterId: sh.id, programmes: [{ programmeId: main.id }] });
       await api(page, "PUT", `${base}/entries/${reg.entries[0].id}/results`, { series: [{ points }] });
       ids.reg = reg.id;
@@ -40,7 +40,10 @@ test.describe("ranking by QR code", () => {
     await phone.goto(new URL(ids.path, page.url()).href);
     await expect(c(phone, "h1", "Autumn cup")).toBeVisible();
     await expect(phone.locator("[role=status]")).toHaveText("Provisional ranking");
-    await expect(phone.locator("section[aria-label='Your ranks'] li")).toContainText("of 2 shooters");
+    const own = phone.getByRole("region", { name: "Your rank", exact: true });
+    await expect(own.locator("li")).toContainText("of 2 shooters");
+    await expect(own).toContainText("Bruno Beta");
+    await expect(own).toContainText("License 123456 · Elite");
     await expect(phone.locator("tr[aria-current=true]")).toHaveCount(1);
     await expect(phone.locator("tr[aria-current=true]")).toContainText("Beta");
     await expect(phone.locator("body")).not.toContainText("1990");

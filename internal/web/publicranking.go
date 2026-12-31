@@ -8,6 +8,7 @@ import (
 
 	"github.com/danielgtaylor/huma/v2"
 
+	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/modules"
 	"github.com/standblatt/server/internal/permissions"
 )
@@ -22,6 +23,10 @@ type PublicRanking struct {
 	Final           bool                    `json:"final" doc:"The event is closed, the ranks no longer change"`
 	URL             string                  `json:"url" doc:"Address of the club's own ranking, empty without one"`
 	ShooterID       int64                   `json:"shooterId" doc:"The shooter's lines in the classifications"`
+	Firstname       string                  `json:"firstname"`
+	Lastname        string                  `json:"lastname"`
+	LicenseNumber   string                  `json:"licenseNumber" doc:"The shooter's license number, empty without one"`
+	AgeCategory     domain.AgeCategory      `json:"ageCategory" enum:"u10,u13,u15,u17,u19,u21,elite,senior,veteran,senior_veteran"`
 	EntryIDs        []int64                 `json:"entryIds" doc:"The shooter's lines in the rankings"`
 	Rankings        []ProgrammeRanking      `json:"rankings"`
 	Classifications []ClassificationRanking `json:"classifications"`
@@ -46,7 +51,8 @@ func (s *Server) publicRanking(ctx context.Context, code string) (PublicRanking,
 	if err := requireModule(ev, modules.PublicRanking); err != nil {
 		return out, err
 	}
-	out = PublicRanking{Event: ev.Name, Organizer: ev.Organizer, Days: ev.Days, Locale: ev.Locale, Final: ev.ArchivedAt != nil, ShooterID: t.ShooterID, EntryIDs: t.EntryIDs}
+	out = PublicRanking{Event: ev.Name, Organizer: ev.Organizer, Days: ev.Days, Locale: ev.Locale, Final: ev.ArchivedAt != nil, ShooterID: t.ShooterID, EntryIDs: t.EntryIDs,
+		Firstname: t.Firstname, Lastname: t.Lastname, LicenseNumber: t.License, AgeCategory: t.Category}
 	if out.URL, err = s.Store.RankingURL(ctx, t.TenantID, t.EventID); err != nil {
 		return out, err
 	}

@@ -108,6 +108,9 @@ func TestPublicRanking(t *testing.T) {
 	if r.Final || r.URL != "" || len(r.Rankings) != 1 || r.Rankings[0].Title != "Open" || len(r.Rankings[0].Lines) != 2 {
 		t.Fatalf("open event: %+v", r)
 	}
+	if r.Firstname != "Anna" || r.Lastname != "Adult" || r.LicenseNumber != "100001" || r.AgeCategory != domain.Elite {
+		t.Fatalf("whose sheet it is: %+v", r)
+	}
 	if top := r.Rankings[0].Lines[0]; top.EntryID != first.Entries[0].ID || !slices.Contains(r.EntryIDs, top.EntryID) || slices.Contains(r.EntryIDs, r.Rankings[0].Lines[1].EntryID) {
 		t.Fatalf("the counting attempt of the other registration is the shooter's: %+v", r)
 	}

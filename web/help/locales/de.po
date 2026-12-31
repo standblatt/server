@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-31 21:08+0000\n"
+"POT-Creation-Date: 2026-12-31 21:14+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3923,11 +3923,11 @@ msgstr "Was die Seite zeigt {#page}"
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/public-ranking.md:14
 msgid ""
-"The ranks of the shooter whose sheet it is, and the rankings with their "
-"lines highlighted."
+"The ranks of the shooter whose sheet it is, with their name, license number "
+"and age category, and the rankings with their lines highlighted."
 msgstr ""
-"Die Ränge des Schützen, dem das Blatt gehört, und die Ranglisten mit seinen "
-"hervorgehobenen Zeilen."
+"Die Ränge des Schützen, dem das Blatt gehört, mit Name, Lizenznummer und "
+"Alterskategorie, und die Ranglisten mit seinen hervorgehobenen Zeilen."
 
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/public-ranking.md:14

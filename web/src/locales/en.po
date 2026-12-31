@@ -2989,8 +2989,10 @@ msgstr "Licence of shooter {0}"
 msgid "License"
 msgstr "License"
 
+#. placeholder {0}: r.licenseNumber
 #. placeholder {0}: shooter.licenseNumber || '–'
 #: src/lib/RegistrationForm.svelte
+#: src/routes/r/[code]/+page.svelte
 msgid "License {0}"
 msgstr "License {0}"
 
@@ -6305,6 +6307,10 @@ msgstr "Your personal training log"
 #: src/routes/signup/+page.svelte
 msgid "Your personal training log, ready in a minute."
 msgstr "Your personal training log, ready in a minute."
+
+#: src/routes/r/[code]/+page.svelte
+msgid "Your rank"
+msgstr "Your rank"
 
 #: src/routes/r/[code]/+page.svelte
 msgid "Your ranks"

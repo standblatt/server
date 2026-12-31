@@ -15,8 +15,8 @@ l’hanno: ristampali se un tiratore lo desidera.
 
 ## Che cosa mostra la pagina {#page}
 
-- I ranghi del tiratore a cui appartiene il foglio e le classifiche con le
-  sue righe evidenziate.
+- I ranghi del tiratore a cui appartiene il foglio, con nome, numero di
+  licenza e categoria d’età, e le classifiche con le sue righe evidenziate.
 - I programmi con **Mostra nella classifica tramite codice QR** nella loro
   pagina del programma (attivo per i nuovi programmi), che un [display
   chiosco](kiosk.md) li mostri o no, e le classifiche generali con **Mostra

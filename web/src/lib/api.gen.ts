@@ -3827,6 +3827,8 @@ export interface components {
             id: number;
         };
         PublicRanking: {
+            /** @enum {string} */
+            ageCategory: "u10" | "u13" | "u15" | "u17" | "u19" | "u21" | "elite" | "senior" | "veteran" | "senior_veteran";
             classifications: components["schemas"]["ClassificationRanking"][];
             days: string[];
             /** @description The shooter's lines in the rankings */
@@ -3834,6 +3836,10 @@ export interface components {
             event: string;
             /** @description The event is closed, the ranks no longer change */
             final: boolean;
+            firstname: string;
+            lastname: string;
+            /** @description The shooter's license number, empty without one */
+            licenseNumber: string;
             locale: string;
             organizer: string;
             rankings: components["schemas"]["ProgrammeRanking"][];
