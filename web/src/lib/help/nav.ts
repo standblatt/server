@@ -16,6 +16,7 @@ export const nav: { label: MessageDescriptor; pages: string[] }[] = [
 			'how-to/remote-shooters',
 			'how-to/import-results',
 			'how-to/kiosk',
+			'how-to/public-ranking',
 			'how-to/connect-printer',
 			'how-to/army-sheet',
 			'how-to/certificates',

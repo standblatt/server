@@ -25,6 +25,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Concorso di sezione | le società classificate secondo i risultati dei loro tiratori |
 | Classifiche generali | classifiche su più programmi o tentativi (vedi [Classifiche generali](../user-guide/classifications.md)) |
 | Display chiosco | classifiche su schermi nella sala (vedi [Classifiche e chiosco](../user-guide/rankings-kiosk.md)) |
+| Classifica tramite codice QR | un codice QR sul foglio dei risultati verso una pagina pubblica con il rango del tiratore e la classifica (vedi [Dare ai tiratori un link al loro rango](../how-to/public-ranking.md)); disattivato in una nuova manifestazione |
 | Link aiutante | marcatori, distribuzione munizioni e registrazione risultati senza account (vedi [Aiutanti](../user-guide/helpers.md)) |
 
 ### Dove compare un modulo {#places}
@@ -44,6 +45,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Concorso di sezione | *Conta per il concorso di sezione* sulla pagina del programma; concorso di sezione in **Statistiche**; rapporto *Concorso di sezione* |
 | Classifiche generali | pagina **Classifiche generali** nella configurazione; tabelle in **Classifiche** e sui display chiosco; rapporto *Classifiche generali* |
 | Display chiosco | pagina **Display chiosco** nella configurazione; *Mostra sugli schermi chiosco* sulla pagina del programma |
+| Classifica tramite codice QR | codice QR sul foglio dei risultati; pagina **Classifica tramite codice QR** nella configurazione |
 | Link aiutante | pagina **Link aiutante** nella configurazione |
 
 ### Regole {#rules}
@@ -63,6 +65,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Concorso di sezione | – | – | *Società esclusa dal concorso di sezione*, *Premio in denaro per rango* | – |
 | Classifiche generali | – | – | – | la manifestazione ha una classifica generale |
 | Display chiosco | – | – | *Mostra lo stato dei bersagli sulle classifiche* (con Assegnazione dei bersagli) | la manifestazione ha un link chiosco |
+| Classifica tramite codice QR | – | – | l’indirizzo della classifica della società sulla sua pagina di configurazione | – |
 | Link aiutante | – | – | – | la manifestazione ha un link aiutante |
 
 - Un modulo richiesto da un altro resta attivo finché quell’altro è attivo.
@@ -76,7 +79,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
   moduli in uso.
 - Una manifestazione creata tramite l’API senza un elenco di moduli riceve
   ogni modulo della manifestazione tranne *Distribuzione munizioni*, *Gara a
-  distanza* e *Moltiplicatore*.
+  distanza*, *Moltiplicatore* e *Classifica tramite codice QR*.
 
 ## Moduli della società {#club-modules}
 

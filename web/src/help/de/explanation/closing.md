@@ -11,7 +11,10 @@ laufenden Anlass einen fertigen.
 Abschliessen bewirkt zwei Dinge auf einmal:
 
 - **Die Ranglisten werden endgültig und freigegeben.** Bisher waren sie ein
-  Arbeitsstand; ab jetzt sind sie das Resultat des Anlasses.
+  Arbeitsstand; ab jetzt sind sie das Resultat des Anlasses. Die öffentliche
+  Seite hinter dem QR-Code der Resultatblätter zeigt dann *Definitive
+  Rangliste* (siehe [Schützen einen Link zu ihrem Rang
+  geben](../how-to/public-ranking.md)).
 - **Der Anlass wird schreibgeschützt.** Anmeldungen, Stiche, Resultate,
   Auszeichnungen, Programme mit ihren Passen, Preisen und
   Auszeichnungsstufen, Wertungen und die Einstellungen des Anlasses lassen

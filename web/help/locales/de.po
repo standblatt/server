@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-31 15:09+0000\n"
+"POT-Creation-Date: 2026-12-31 20:51+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -51,10 +51,15 @@ msgstr "Abschliessen bewirkt zwei Dinge auf einmal:"
 #: ../src/help/en/explanation/closing.md:11
 msgid ""
 "**The rankings become final and are released.** Until now they were a state "
-"of work; from now on they are the result of the event."
+"of work; from now on they are the result of the event. The public page "
+"behind the QR code of the result sheets then says *Final ranking* (see [Give "
+"shooters a link to their rank](../how-to/public-ranking.md))."
 msgstr ""
 "**Die Ranglisten werden endgültig und freigegeben.** Bisher waren sie ein "
-"Arbeitsstand; ab jetzt sind sie das Resultat des Anlasses."
+"Arbeitsstand; ab jetzt sind sie das Resultat des Anlasses. Die öffentliche "
+"Seite hinter dem QR-Code der Resultatblätter zeigt dann *Definitive "
+"Rangliste* (siehe [Schützen einen Link zu ihrem Rang geben](../how-to/public-"
+"ranking.md))."
 
 #. type: Bullet: '- '
 #: ../src/help/en/explanation/closing.md:11
@@ -3869,6 +3874,132 @@ msgstr ""
 "Was genau kopiert wird, steht unter [Anlässe](../user-guide/events.md#copy)."
 
 #. type: Title #
+#: ../src/help/en/how-to/public-ranking.md:1
+#, no-wrap
+msgid "Give shooters a link to their rank"
+msgstr "Schützen einen Link zu ihrem Rang geben"
+
+#. type: Plain text
+#: ../src/help/en/how-to/public-ranking.md:4
+msgid ""
+"You need this when shooters should find the ranking at home, also weeks "
+"after the event. The result sheet then carries a QR code that leads to a "
+"public page with the shooter's own rank and the whole ranking. Switching it "
+"on needs the permission *Configure events* (see [Roles](../user-guide/"
+"users.md#roles))."
+msgstr ""
+"Das brauchst du, wenn Schützen die Rangliste zu Hause finden sollen, auch "
+"Wochen nach dem Anlass. Das Resultatblatt trägt dann einen QR-Code, der auf "
+"eine öffentliche Seite mit dem eigenen Rang des Schützen und der ganzen "
+"Rangliste führt. Für das Einschalten braucht es das Recht *Anlässe "
+"konfigurieren* (siehe [Rollen](../user-guide/users.md#roles))."
+
+#. type: Title ##
+#: ../src/help/en/how-to/public-ranking.md:5
+#: ../src/help/en/how-to/remote-shooters.md:5
+#, no-wrap
+msgid "Switch it on {#module}"
+msgstr "Einschalten {#module}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/public-ranking.md:8
+msgid ""
+"Under **Configuration** → **Modules** of the event, switch on **Ranking by "
+"QR code**. From now on every printed result sheet carries the code; there is "
+"nothing else to do at the desk. Sheets printed before have none: print them "
+"again if a shooter wants it."
+msgstr ""
+"Schalte unter **Konfiguration** → **Module** des Anlasses **Rangliste per QR-"
+"Code** ein. Ab jetzt trägt jedes gedruckte Resultatblatt den Code; am Desk "
+"ist sonst nichts zu tun. Vorher gedruckte Blätter haben keinen: Drucke sie "
+"neu, wenn ein Schütze ihn möchte."
+
+#. type: Title ##
+#: ../src/help/en/how-to/public-ranking.md:9
+#, no-wrap
+msgid "What the page shows {#page}"
+msgstr "Was die Seite zeigt {#page}"
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/public-ranking.md:14
+msgid ""
+"The ranks of the shooter whose sheet it is, and the rankings with their "
+"lines highlighted."
+msgstr ""
+"Die Ränge des Schützen, dem das Blatt gehört, und die Ranglisten mit seinen "
+"hervorgehobenen Zeilen."
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/public-ranking.md:14
+msgid ""
+"The programmes and classifications with **Show on kiosk displays**, like a "
+"[kiosk display](kiosk.md), but without the lanes and without the year of "
+"birth."
+msgstr ""
+"Die Programme und Wertungen mit **Auf Kiosk-Anzeigen zeigen**, wie eine "
+"[Kiosk-Anzeige](kiosk.md), aber ohne die Scheiben und ohne den Jahrgang."
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/public-ranking.md:14
+msgid ""
+"*Provisional ranking* while the event is open; the page then updates by "
+"itself. Once you [close the event](../explanation/closing.md), it says "
+"*Final ranking*."
+msgstr ""
+"*Zwischenstand*, solange der Anlass offen ist; die Seite aktualisiert sich "
+"dann von selbst. Sobald du [den Anlass abschliesst](../explanation/"
+"closing.md), steht dort *Definitive Rangliste*."
+
+#. type: Plain text
+#: ../src/help/en/how-to/public-ranking.md:17
+#, no-wrap
+msgid ""
+"!!! note \"Names on a public page\"\n"
+"    Nobody needs a login, and a link can be passed on. Tell the shooters that the ranking is published this way, above all the parents of young shooters. Search engines are asked not to list the page.\n"
+msgstr ""
+"!!! note \"Namen auf einer öffentlichen Seite\"\n"
+"    Niemand braucht eine Anmeldung, und ein Link lässt sich weitergeben. Sag den Schützen, dass die Rangliste so veröffentlicht wird, vor allem den Eltern von jungen Schützen. Suchmaschinen werden gebeten, die Seite nicht aufzunehmen.\n"
+
+#. type: Title ##
+#: ../src/help/en/how-to/public-ranking.md:18
+#, no-wrap
+msgid "Lead to your club's website {#website}"
+msgstr "Zur Website deines Vereins führen {#website}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/public-ranking.md:21
+msgid ""
+"When the official ranking is on your club's website, open **Ranking by QR "
+"code** in the configuration, enter the address and click **Save**. The page "
+"then shows a button to it above the ranks. This also works after the event "
+"is closed, and the codes already printed stay the same."
+msgstr ""
+"Wenn die offizielle Rangliste auf der Website deines Vereins steht, öffne "
+"**Rangliste per QR-Code** in der Konfiguration, gib die Adresse ein und "
+"klicke auf **Speichern**. Die Seite zeigt dann über den Rängen einen Knopf "
+"dorthin. Das geht auch nach dem Abschliessen des Anlasses, und die schon "
+"gedruckten Codes bleiben gleich."
+
+#. type: Title ##
+#: ../src/help/en/how-to/public-ranking.md:22
+#, no-wrap
+msgid "Take the page away {#off}"
+msgstr "Die Seite wegnehmen {#off}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/public-ranking.md:24
+msgid ""
+"Switch the module off under **Modules**: every link of the event stops "
+"working at once. In a closed event, click **Reopen** first and close it "
+"again afterwards. When you switch the module on again, the printed codes "
+"work again."
+msgstr ""
+"Schalte das Modul unter **Module** aus: Alle Links des Anlasses "
+"funktionieren sofort nicht mehr. Klicke bei einem abgeschlossenen Anlass "
+"zuerst auf **Wiedereröffnen** und schliesse ihn danach wieder ab. Schaltest "
+"du das Modul wieder ein, funktionieren die gedruckten Codes wieder."
+
+#. type: Title #
 #: ../src/help/en/how-to/remote-shooters.md:1
 #, no-wrap
 msgid "Let clubs take part remotely"
@@ -3887,12 +4018,6 @@ msgstr ""
 "mit allen anderen rangiert, und ein Abzeichen **R** zeigt, wo geschossen "
 "wurde. Zum Einschalten braucht es das Recht *Anlässe konfigurieren* (siehe "
 "[Rollen](../user-guide/users.md#roles))."
-
-#. type: Title ##
-#: ../src/help/en/how-to/remote-shooters.md:5
-#, no-wrap
-msgid "Switch it on {#module}"
-msgstr "Einschalten {#module}"
 
 #. type: Plain text
 #: ../src/help/en/how-to/remote-shooters.md:8
@@ -6003,7 +6128,7 @@ msgid ""
 "|---|---|---|---|---|---|\n"
 "| Lane sheet | A5 | event, shooter, QR [registration code](codes.md), range (events on several ranges), lane, programmes with shots and [barcodes](codes.md) | *Print lane sheet* at registration; the registration | *Lane sheet (A5)* | Lane sheet |\n"
 "| Control strip | label 90 × 29 mm, or a [print form](../user-guide/print-forms.md#builtin) of the club | event, shooter, licence, club, age category, passes, QR registration code | *Print control strip* at registration; the registration | *Control strip (label 90 × 29 mm)* | Control strip |\n"
-"| Result sheet | A5 | event, shooter, every programme with its series, total and award | **Print result sheet** in the results, once every programme has results | *Result sheet (A5)* | – |\n"
+"| Result sheet | A5 | event, shooter, every programme with its series, total and award; with the module *Ranking by QR code* also a [QR code to the ranking](../how-to/public-ranking.md) | **Print result sheet** in the results, once every programme has results | *Result sheet (A5)* | – |\n"
 "| Wreath card | A6, printed onto pre-printed cards, or a print form of the club | shooter, year of birth, club, date, organizer, value in figures and words (setting *Print the award value on wreath cards*) | **Print wreath card** in the results, for a wreath card award | *Wreath card (A6, pre-printed)* | Awards |\n"
 "| Print form of a programme | size of the form | see [Form placeholders](form-placeholders.md#results) | **Print onto form** in the results of a completed programme | *Print forms (pre-printed)* | club module Print forms |\n"
 "| Registration document | size of the form | see [Form placeholders](form-placeholders.md#registration) | a button named after the form in the registration | *Print forms (pre-printed)* | club module Print forms |\n"
@@ -6015,7 +6140,7 @@ msgstr ""
 "|---|---|---|---|---|---|\n"
 "| Standblatt | A5 | Anlass, Schütze, QR-[Anmeldecode](codes.md), Schiessstand (bei Anlässen auf mehreren Schiessständen), Scheibe, Programme mit Schüssen und [Barcodes](codes.md) | *Standblatt drucken* bei der Anmeldung; die Anmeldung | *Standblatt (A5)* | Standblatt |\n"
 "| Kontrollstreifen | Etikette 90 × 29 mm oder eine [Druckvorlage](../user-guide/print-forms.md#builtin) des Vereins | Anlass, Schütze, Lizenz, Verein, Alterskategorie, Passen, QR-Anmeldecode | *Kontrollstreifen drucken* bei der Anmeldung; die Anmeldung | *Kontrollstreifen (Etikette 90 × 29 mm)* | Kontrollstreifen |\n"
-"| Resultatblatt | A5 | Anlass, Schütze, jedes Programm mit seinen Passen, Total und Auszeichnung | **Resultatblatt drucken** in den Resultaten, sobald jedes Programm Resultate hat | *Resultatblatt (A5)* | – |\n"
+"| Resultatblatt | A5 | Anlass, Schütze, jedes Programm mit seinen Passen, Total und Auszeichnung; mit dem Modul *Rangliste per QR-Code* auch ein [QR-Code zur Rangliste](../how-to/public-ranking.md) | **Resultatblatt drucken** in den Resultaten, sobald jedes Programm Resultate hat | *Resultatblatt (A5)* | – |\n"
 "| Kranzkarte | A6, auf vorgedruckte Karten gedruckt, oder eine Druckvorlage des Vereins | Schütze, Jahrgang, Verein, Datum, Organisator, Wert in Ziffern und Worten (Einstellung *Wert der Auszeichnung auf Kranzkarten drucken*) | **Kranzkarte drucken** in den Resultaten, bei einer Kranzkarte als Auszeichnung | *Kranzkarte (A6, vorgedruckt)* | Auszeichnungen |\n"
 "| Druckvorlage eines Programms | Grösse der Vorlage | siehe [Platzhalter in Vorlagen](form-placeholders.md#results) | **Auf Vorlage drucken** in den Resultaten eines abgeschlossenen Programms | *Druckvorlagen (vorgedruckt)* | Vereinsmodul Druckvorlagen |\n"
 "| Anmeldedokument | Grösse der Vorlage | siehe [Platzhalter in Vorlagen](form-placeholders.md#registration) | ein nach der Vorlage benannter Knopf in der Anmeldung | *Druckvorlagen (vorgedruckt)* | Vereinsmodul Druckvorlagen |\n"
@@ -6433,12 +6558,13 @@ msgstr ""
 "nutzen, schicke ihn deshalb nur den Personen, für die er gedacht ist."
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:15
+#: ../src/help/en/reference/links.md:16
 #, no-wrap
 msgid ""
 "| Link | Made by | Shows | Valid |\n"
 "|---|---|---|---|\n"
 "| Kiosk link `/kiosk/<secret>` | **Create kiosk link** on **Kiosk displays** in the configuration | the live rankings of the event: programmes and classifications with *Show on kiosk displays*, and the lane status with *Show lane status on the rankings* | until **revoke** or the event is deleted |\n"
+"| Ranking link `/r/<code>` | the QR code on the result sheet, with the module *Ranking by QR code* | the ranks of the sheet's shooter and the rankings of the event (see [Give shooters a link to their rank](../how-to/public-ranking.md)) | while the module is on and the registration exists |\n"
 "| Helper link `/h/<secret>` | **Create helper link** on **Helper links** in the configuration | a reduced desk of the event for one [helper role](permissions.md#helper-links) | until **revoke** or the event is deleted |\n"
 "| Booking link `/b/<code>` | **Switch on** on **Reservations** in the configuration | the slots of the event with the free lanes per range, and the request form | until **New link** or **Switch off**; requests only from the opening day until the deadline |\n"
 "| Booking manage link `/b/manage/<secret>` | mailed to the club after **Send request** | the status of the club's request; change or cancel it | changes and cancelling until the deadline |\n"
@@ -6450,6 +6576,7 @@ msgstr ""
 "| Link | Erstellt mit | Zeigt | Gültig |\n"
 "|---|---|---|---|\n"
 "| Kiosk-Link `/kiosk/<secret>` | **Kiosk-Link erstellen** unter **Kiosk-Anzeigen** in der Konfiguration | die Live-Ranglisten des Anlasses: Programme und Wertungen mit *Auf Kiosk-Anzeigen zeigen* und den Scheibenstatus mit *Scheibenstatus auf den Ranglisten zeigen* | bis **widerrufen** oder bis der Anlass gelöscht wird |\n"
+"| Ranglisten-Link `/r/<code>` | der QR-Code auf dem Resultatblatt, mit dem Modul *Rangliste per QR-Code* | die Ränge des Schützen, dem das Blatt gehört, und die Ranglisten des Anlasses (siehe [Schützen einen Link zu ihrem Rang geben](../how-to/public-ranking.md)) | solange das Modul ein ist und die Anmeldung besteht |\n"
 "| Helferlink `/h/<secret>` | **Helferlink erstellen** unter **Helferlinks** in der Konfiguration | einen reduzierten Desk des Anlasses für eine [Helferrolle](permissions.md#helper-links) | bis **widerrufen** oder bis der Anlass gelöscht wird |\n"
 "| Reservationslink `/b/<code>` | **Einschalten** unter **Reservationen** in der Konfiguration | die Zeitblöcke des Anlasses mit den freien Scheiben pro Schiessstand und das Anfrageformular | bis **Neuer Link** oder **Ausschalten**; Anfragen nur vom Anmeldebeginn bis zur Frist |\n"
 "| Verwaltungslink der Reservation `/b/manage/<secret>` | dem Verein nach **Anfrage senden** gemailt | den Status der Anfrage des Vereins; ändern oder stornieren | Ändern und Stornieren bis zur Frist |\n"
@@ -6459,7 +6586,7 @@ msgstr ""
 "| Passwort-Link `/reset-password?token=…` | **Passwort vergessen?**; der Betreiber im Admin-Panel | setzt ein neues Passwort | eine Stunde; vom Betreiber sieben Tage |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:17
+#: ../src/help/en/reference/links.md:18
 msgid ""
 "The secret part of helper, manage and invitation links is shown or mailed "
 "once and stored only as a hash: a lost link cannot be shown again, only "
@@ -6474,13 +6601,13 @@ msgstr ""
 "unter **Kiosk-Anzeigen** wieder kopieren (Links von vor Version 0.31 nicht)."
 
 #. type: Title ##
-#: ../src/help/en/reference/links.md:18
+#: ../src/help/en/reference/links.md:19
 #, no-wrap
 msgid "URL parameters {#parameters}"
 msgstr "URL-Parameter {#parameters}"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:28
+#: ../src/help/en/reference/links.md:29
 #, no-wrap
 msgid ""
 "| Parameter | Link | Effect |\n"
@@ -6502,7 +6629,7 @@ msgstr ""
 "| `?code=` | Verbinden | der zu bestätigende Code, von der App ausgefüllt |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:29
+#: ../src/help/en/reference/links.md:30
 #, no-wrap
 msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing and the search chosen there into the link.\n"
 msgstr "**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache, den Schiessstand, das Einklappen und die Suche in den Link.\n"
@@ -6539,7 +6666,7 @@ msgid "Under **Configuration** → **Modules** of an event."
 msgstr "Unter **Konfiguration** → **Module** eines Anlasses."
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:25
+#: ../src/help/en/reference/modules.md:26
 #, no-wrap
 msgid ""
 "| Module | What it adds |\n"
@@ -6557,6 +6684,7 @@ msgid ""
 "| Club competition | clubs ranked by their shooters' results |\n"
 "| Classifications | rankings over several programmes or attempts (see [Classifications](../user-guide/classifications.md)) |\n"
 "| Kiosk displays | rankings on screens in the hall (see [Rankings and kiosk](../user-guide/rankings-kiosk.md)) |\n"
+"| Ranking by QR code | a QR code on the result sheet to a public page with the shooter's rank and the ranking (see [Give shooters a link to their rank](../how-to/public-ranking.md)); off in a new event |\n"
 "| Helper links | scorers, ammunition desk and results clerk without an account (see [Helpers](../user-guide/helpers.md)) |\n"
 msgstr ""
 "| Modul | Was es bringt |\n"
@@ -6574,16 +6702,17 @@ msgstr ""
 "| Vereinskonkurrenz | Vereine nach den Resultaten ihrer Schützen rangiert |\n"
 "| Wertungen | Ranglisten über mehrere Programme oder Durchgänge (siehe [Wertungen](../user-guide/classifications.md)) |\n"
 "| Kiosk-Anzeigen | Ranglisten auf Bildschirmen in der Halle (siehe [Ranglisten und Kiosk](../user-guide/rankings-kiosk.md)) |\n"
+"| Rangliste per QR-Code | ein QR-Code auf dem Resultatblatt zu einer öffentlichen Seite mit dem Rang des Schützen und der Rangliste (siehe [Schützen einen Link zu ihrem Rang geben](../how-to/public-ranking.md)); in einem neuen Anlass aus |\n"
 "| Helferlinks | Warner, Munitionsausgabe und Resultaterfassung ohne Konto (siehe [Helfer](../user-guide/helpers.md)) |\n"
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:26
+#: ../src/help/en/reference/modules.md:27
 #, no-wrap
 msgid "Where a module shows {#places}"
 msgstr "Wo ein Modul erscheint {#places}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:44
+#: ../src/help/en/reference/modules.md:46
 #, no-wrap
 msgid ""
 "| Module | Pages and sections |\n"
@@ -6601,6 +6730,7 @@ msgid ""
 "| Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |\n"
 "| Classifications | page **Classifications** in the configuration; tables on **Rankings** and kiosk displays; report *Classifications* |\n"
 "| Kiosk displays | page **Kiosk displays** in the configuration; *Show on kiosk displays* on the programme page |\n"
+"| Ranking by QR code | QR code on the result sheet; page **Ranking by QR code** in the configuration |\n"
 "| Helper links | page **Helper links** in the configuration |\n"
 msgstr ""
 "| Modul | Seiten und Abschnitte |\n"
@@ -6618,16 +6748,17 @@ msgstr ""
 "| Vereinskonkurrenz | *Zählt für die Vereinskonkurrenz* auf der Programmseite; Vereinskonkurrenz unter **Statistik**; Bericht *Vereinskonkurrenz* |\n"
 "| Wertungen | Seite **Wertungen** in der Konfiguration; Tabellen unter **Ranglisten** und auf Kiosk-Anzeigen; Bericht *Wertungen* |\n"
 "| Kiosk-Anzeigen | Seite **Kiosk-Anzeigen** in der Konfiguration; *Auf Kiosk-Anzeigen zeigen* auf der Programmseite |\n"
+"| Rangliste per QR-Code | QR-Code auf dem Resultatblatt; Seite **Rangliste per QR-Code** in der Konfiguration |\n"
 "| Helferlinks | Seite **Helferlinks** in der Konfiguration |\n"
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:45
+#: ../src/help/en/reference/modules.md:47
 #, no-wrap
 msgid "Rules {#rules}"
 msgstr "Regeln {#rules}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:63
+#: ../src/help/en/reference/modules.md:66
 #, no-wrap
 msgid ""
 "| Module | Requires | Needs a range | Settings | Cannot be switched off while |\n"
@@ -6645,6 +6776,7 @@ msgid ""
 "| Club competition | – | – | *Club excluded from the club competition*, *Prize money per rank* | – |\n"
 "| Classifications | – | – | – | the event has a classification |\n"
 "| Kiosk displays | – | – | *Show lane status on the rankings* (with Lane assignment) | the event has a kiosk link |\n"
+"| Ranking by QR code | – | – | the address of the club's own ranking on its configuration page | – |\n"
 "| Helper links | – | – | – | the event has a helper link |\n"
 msgstr ""
 "| Modul | Braucht | Braucht einen Schiessstand | Einstellungen | Lässt sich nicht ausschalten, solange |\n"
@@ -6662,16 +6794,17 @@ msgstr ""
 "| Vereinskonkurrenz | – | – | *Von der Vereinskonkurrenz ausgeschlossener Verein*, *Preisgeld pro Rang* | – |\n"
 "| Wertungen | – | – | – | der Anlass eine Wertung hat |\n"
 "| Kiosk-Anzeigen | – | – | *Scheibenstatus auf den Ranglisten zeigen* (mit Scheibenzuteilung) | der Anlass einen Kiosk-Link hat |\n"
+"| Rangliste per QR-Code | – | – | die Adresse der eigenen Rangliste des Vereins auf seiner Konfigurationsseite | – |\n"
 "| Helferlinks | – | – | – | der Anlass einen Helferlink hat |\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:69
+#: ../src/help/en/reference/modules.md:72
 msgid "A module that another one requires stays on as long as that one is on."
 msgstr ""
 "Ein Modul, das ein anderes braucht, bleibt an, solange das andere an ist."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:69
+#: ../src/help/en/reference/modules.md:72
 msgid ""
 "Modules that need a range are off in an event without a range, whatever is "
 "chosen (see [Events without lanes](../user-guide/events.md#no-lanes))."
@@ -6681,7 +6814,7 @@ msgstr ""
 "user-guide/events.md#no-lanes))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:69
+#: ../src/help/en/reference/modules.md:72
 msgid ""
 "The settings sit on the module's card under **Modules**; *Show lane status "
 "on the rankings* is on the page **Kiosk displays**."
@@ -6691,7 +6824,7 @@ msgstr ""
 "Anzeigen**."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:69
+#: ../src/help/en/reference/modules.md:72
 msgid ""
 "**Copy for next year** and templates take over the chosen modules and the "
 "modules in use."
@@ -6700,23 +6833,25 @@ msgstr ""
 "und die Module, die in Gebrauch sind."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/modules.md:69
+#: ../src/help/en/reference/modules.md:72
 msgid ""
 "An event created through the API without a list of modules gets every event "
-"module except *Ammunition desk*, *Remote shooters* and *Multiplier*."
+"module except *Ammunition desk*, *Remote shooters*, *Multiplier* and "
+"*Ranking by QR code*."
 msgstr ""
 "Ein über die API ohne Liste von Modulen erstellter Anlass erhält jedes "
-"Anlassmodul ausser *Munitionsausgabe*, *Fernwettkampf* und *Multiplikator*."
+"Anlassmodul ausser *Munitionsausgabe*, *Fernwettkampf*, *Multiplikator* und "
+"*Rangliste per QR-Code*."
 
 #. type: Title ###
-#: ../src/help/en/reference/modules.md:70
+#: ../src/help/en/reference/modules.md:73
 #: ../src/help/en/user-guide/events.md:49
 #, no-wrap
 msgid "Club modules {#club-modules}"
 msgstr "Vereinsmodule {#club-modules}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:73
+#: ../src/help/en/reference/modules.md:76
 msgid ""
 "Under **Club modules** in the club part of the sidebar (permission *Users "
 "and club*)."
@@ -6725,7 +6860,7 @@ msgstr ""
 "Verein*)."
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:77
+#: ../src/help/en/reference/modules.md:80
 #, no-wrap
 msgid ""
 "| Module | What it adds | Cannot be switched off while |\n"
@@ -6737,7 +6872,7 @@ msgstr ""
 "| Druckvorlagen | Vorlagen für vorgedruckte Blätter und der Abschnitt *Druckvorlage* jedes Programms (siehe [Druckvorlagen](../user-guide/print-forms.md)); Seite **Druckvorlagen** und das Recht *Druckvorlagen* | der Verein eine Druckvorlage oder ein Bild hat |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:79
+#: ../src/help/en/reference/modules.md:82
 msgid ""
 "A new club starts with *Print forms* on. With it off, events print the built-"
 "in wreath card and control strip."
@@ -6747,19 +6882,19 @@ msgstr ""
 "Kontrollstreifen."
 
 #. type: Title ##
-#: ../src/help/en/reference/modules.md:80
+#: ../src/help/en/reference/modules.md:83
 #, no-wrap
 msgid "Event kinds {#kinds}"
 msgstr "Arten von Anlässen {#kinds}"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:83
+#: ../src/help/en/reference/modules.md:86
 #, no-wrap
 msgid "**New event** asks for the kind; it only switches modules on, everything can be changed later.\n"
 msgstr "**Neuer Anlass** fragt nach der Art; sie schaltet nur Module ein, alles lässt sich später ändern.\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:91
+#: ../src/help/en/reference/modules.md:94
 #, no-wrap
 msgid ""
 "| Kind | Modules |\n"
@@ -6779,7 +6914,7 @@ msgstr ""
 "| Eigene Auswahl | keine |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/modules.md:92
+#: ../src/help/en/reference/modules.md:95
 msgid ""
 "A [template](../user-guide/events.md#templates) of the club brings its own "
 "modules instead."

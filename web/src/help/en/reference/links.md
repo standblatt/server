@@ -5,6 +5,7 @@ These links open a page without logging in. Whoever has the link can use it, so 
 | Link | Made by | Shows | Valid |
 |---|---|---|---|
 | Kiosk link `/kiosk/<secret>` | **Create kiosk link** on **Kiosk displays** in the configuration | the live rankings of the event: programmes and classifications with *Show on kiosk displays*, and the lane status with *Show lane status on the rankings* | until **revoke** or the event is deleted |
+| Ranking link `/r/<code>` | the QR code on the result sheet, with the module *Ranking by QR code* | the ranks of the sheet's shooter and the rankings of the event (see [Give shooters a link to their rank](../how-to/public-ranking.md)) | while the module is on and the registration exists |
 | Helper link `/h/<secret>` | **Create helper link** on **Helper links** in the configuration | a reduced desk of the event for one [helper role](permissions.md#helper-links) | until **revoke** or the event is deleted |
 | Booking link `/b/<code>` | **Switch on** on **Reservations** in the configuration | the slots of the event with the free lanes per range, and the request form | until **New link** or **Switch off**; requests only from the opening day until the deadline |
 | Booking manage link `/b/manage/<secret>` | mailed to the club after **Send request** | the status of the club's request; change or cancel it | changes and cancelling until the deadline |

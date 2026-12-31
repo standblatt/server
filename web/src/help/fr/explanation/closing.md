@@ -12,7 +12,9 @@ Clôturer fait deux choses à la fois :
 
 - **Les classements deviennent définitifs et sont publiés.** Jusque-là, ils
   étaient un état de travail ; désormais, ils sont le résultat de la
-  manifestation.
+  manifestation. La page publique derrière le code QR des feuilles de
+  résultats indique alors *Classement définitif* (voir [Donner aux tireurs
+  un lien vers leur rang](../how-to/public-ranking.md)).
 - **La manifestation passe en lecture seule.** Les inscriptions,
   participations, résultats, distinctions, programmes avec leurs passes,
   prix et paliers de distinctions, les classements généraux et les réglages

@@ -25,6 +25,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Concours de sections | les sociétés classées selon les résultats de leurs tireurs |
 | Classements généraux | classements sur plusieurs programmes ou tentatives (voir [Classements généraux](../user-guide/classifications.md)) |
 | Affichages kiosque | classements sur des écrans dans la halle (voir [Classements et kiosque](../user-guide/rankings-kiosk.md)) |
+| Classement par code QR | un code QR sur la feuille de résultats vers une page publique avec le rang du tireur et le classement (voir [Donner aux tireurs un lien vers leur rang](../how-to/public-ranking.md)) ; désactivé dans une nouvelle manifestation |
 | Liens d'aide | cibarres, distribution de munition et saisie des résultats sans compte (voir [Aides](../user-guide/helpers.md)) |
 
 ### Où apparaît un module {#places}
@@ -44,6 +45,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Concours de sections | *Compte pour le concours de sections* sur la page du programme ; concours de sections sous **Statistiques** ; rapport *Concours de sections* |
 | Classements généraux | page **Classements généraux** dans la configuration ; tableaux sous **Classements** et sur les affichages kiosque ; rapport *Classements généraux* |
 | Affichages kiosque | page **Affichages kiosque** dans la configuration ; *Afficher sur les écrans kiosque* sur la page du programme |
+| Classement par code QR | code QR sur la feuille de résultats ; page **Classement par code QR** dans la configuration |
 | Liens d'aide | page **Liens d'aide** dans la configuration |
 
 ### Règles {#rules}
@@ -63,6 +65,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Concours de sections | – | – | *Société exclue du concours de sections*, *Prix en espèces par rang* | – |
 | Classements généraux | – | – | – | la manifestation a un classement général |
 | Affichages kiosque | – | – | *Afficher l’état des cibles sur les classements* (avec Attribution des cibles) | la manifestation a un lien kiosque |
+| Classement par code QR | – | – | l’adresse du classement de la société sur sa page de configuration | – |
 | Liens d'aide | – | – | – | la manifestation a un lien d’aide |
 
 - Un module demandé par un autre reste activé tant que celui-ci est activé.
@@ -76,7 +79,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
   choisis et les modules utilisés.
 - Une manifestation créée par l’API sans liste de modules reçoit tous les
   modules de manifestation sauf *Distribution de munition*, *Concours à
-  distance* et *Multiplicateur*.
+  distance*, *Multiplicateur* et *Classement par code QR*.
 
 ## Modules de la société {#club-modules}
 

@@ -21,6 +21,7 @@ Under **Configuration** → **Modules** of an event.
 | Club competition | clubs ranked by their shooters' results |
 | Classifications | rankings over several programmes or attempts (see [Classifications](../user-guide/classifications.md)) |
 | Kiosk displays | rankings on screens in the hall (see [Rankings and kiosk](../user-guide/rankings-kiosk.md)) |
+| Ranking by QR code | a QR code on the result sheet to a public page with the shooter's rank and the ranking (see [Give shooters a link to their rank](../how-to/public-ranking.md)); off in a new event |
 | Helper links | scorers, ammunition desk and results clerk without an account (see [Helpers](../user-guide/helpers.md)) |
 
 ### Where a module shows {#places}
@@ -40,6 +41,7 @@ Under **Configuration** → **Modules** of an event.
 | Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |
 | Classifications | page **Classifications** in the configuration; tables on **Rankings** and kiosk displays; report *Classifications* |
 | Kiosk displays | page **Kiosk displays** in the configuration; *Show on kiosk displays* on the programme page |
+| Ranking by QR code | QR code on the result sheet; page **Ranking by QR code** in the configuration |
 | Helper links | page **Helper links** in the configuration |
 
 ### Rules {#rules}
@@ -59,13 +61,14 @@ Under **Configuration** → **Modules** of an event.
 | Club competition | – | – | *Club excluded from the club competition*, *Prize money per rank* | – |
 | Classifications | – | – | – | the event has a classification |
 | Kiosk displays | – | – | *Show lane status on the rankings* (with Lane assignment) | the event has a kiosk link |
+| Ranking by QR code | – | – | the address of the club's own ranking on its configuration page | – |
 | Helper links | – | – | – | the event has a helper link |
 
 - A module that another one requires stays on as long as that one is on.
 - Modules that need a range are off in an event without a range, whatever is chosen (see [Events without lanes](../user-guide/events.md#no-lanes)).
 - The settings sit on the module's card under **Modules**; *Show lane status on the rankings* is on the page **Kiosk displays**.
 - **Copy for next year** and templates take over the chosen modules and the modules in use.
-- An event created through the API without a list of modules gets every event module except *Ammunition desk*, *Remote shooters* and *Multiplier*.
+- An event created through the API without a list of modules gets every event module except *Ammunition desk*, *Remote shooters*, *Multiplier* and *Ranking by QR code*.
 
 ## Club modules {#club-modules}
 

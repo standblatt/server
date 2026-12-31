@@ -6,7 +6,7 @@ While an event runs, everything in it can still change: a result is corrected, a
 
 Closing does two things at once:
 
-- **The rankings become final and are released.** Until now they were a state of work; from now on they are the result of the event.
+- **The rankings become final and are released.** Until now they were a state of work; from now on they are the result of the event. The public page behind the QR code of the result sheets then says *Final ranking* (see [Give shooters a link to their rank](../how-to/public-ranking.md)).
 - **The event becomes read-only.** Registrations, entries, results, awards, programmes with their series, prices and award tiers, classifications and the event's settings can no longer be changed.
 
 Everything stays visible: the dashboard, the results, the rankings, the statistics, the reports and the documents. A banner on every page of the event says that it is closed.

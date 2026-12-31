@@ -11,7 +11,10 @@ manifestazione in corso in una manifestazione conclusa.
 La chiusura fa due cose contemporaneamente:
 
 - **Le classifiche diventano definitive e vengono pubblicate.** Finora erano
-  uno stato di lavoro; d’ora in poi sono il risultato della manifestazione.
+  uno stato di lavoro; d’ora in poi sono il risultato della
+  manifestazione. La pagina pubblica dietro il codice QR dei fogli dei
+  risultati indica allora *Classifica definitiva* (vedi [Dare ai tiratori un
+  link al loro rango](../how-to/public-ranking.md)).
 - **La manifestazione diventa di sola lettura.** Iscrizioni, partecipazioni,
   risultati, distinzioni, programmi con le loro serie, prezzi e livelli di
   distinzione, classifiche generali e impostazioni della manifestazione non

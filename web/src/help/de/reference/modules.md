@@ -25,6 +25,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Vereinskonkurrenz | Vereine nach den Resultaten ihrer Schützen rangiert |
 | Wertungen | Ranglisten über mehrere Programme oder Durchgänge (siehe [Wertungen](../user-guide/classifications.md)) |
 | Kiosk-Anzeigen | Ranglisten auf Bildschirmen in der Halle (siehe [Ranglisten und Kiosk](../user-guide/rankings-kiosk.md)) |
+| Rangliste per QR-Code | ein QR-Code auf dem Resultatblatt zu einer öffentlichen Seite mit dem Rang des Schützen und der Rangliste (siehe [Schützen einen Link zu ihrem Rang geben](../how-to/public-ranking.md)); in einem neuen Anlass aus |
 | Helferlinks | Warner, Munitionsausgabe und Resultaterfassung ohne Konto (siehe [Helfer](../user-guide/helpers.md)) |
 
 ### Wo ein Modul erscheint {#places}
@@ -44,6 +45,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Vereinskonkurrenz | *Zählt für die Vereinskonkurrenz* auf der Programmseite; Vereinskonkurrenz unter **Statistik**; Bericht *Vereinskonkurrenz* |
 | Wertungen | Seite **Wertungen** in der Konfiguration; Tabellen unter **Ranglisten** und auf Kiosk-Anzeigen; Bericht *Wertungen* |
 | Kiosk-Anzeigen | Seite **Kiosk-Anzeigen** in der Konfiguration; *Auf Kiosk-Anzeigen zeigen* auf der Programmseite |
+| Rangliste per QR-Code | QR-Code auf dem Resultatblatt; Seite **Rangliste per QR-Code** in der Konfiguration |
 | Helferlinks | Seite **Helferlinks** in der Konfiguration |
 
 ### Regeln {#rules}
@@ -63,6 +65,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Vereinskonkurrenz | – | – | *Von der Vereinskonkurrenz ausgeschlossener Verein*, *Preisgeld pro Rang* | – |
 | Wertungen | – | – | – | der Anlass eine Wertung hat |
 | Kiosk-Anzeigen | – | – | *Scheibenstatus auf den Ranglisten zeigen* (mit Scheibenzuteilung) | der Anlass einen Kiosk-Link hat |
+| Rangliste per QR-Code | – | – | die Adresse der eigenen Rangliste des Vereins auf seiner Konfigurationsseite | – |
 | Helferlinks | – | – | – | der Anlass einen Helferlink hat |
 
 - Ein Modul, das ein anderes braucht, bleibt an, solange das andere an ist.
@@ -75,8 +78,8 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 - **Für nächstes Jahr kopieren** und Vorlagen übernehmen die gewählten
   Module und die Module, die in Gebrauch sind.
 - Ein über die API ohne Liste von Modulen erstellter Anlass erhält jedes
-  Anlassmodul ausser *Munitionsausgabe*, *Fernwettkampf* und
-  *Multiplikator*.
+  Anlassmodul ausser *Munitionsausgabe*, *Fernwettkampf*, *Multiplikator*
+  und *Rangliste per QR-Code*.
 
 ## Vereinsmodule {#club-modules}
 

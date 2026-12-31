@@ -6,6 +6,7 @@ nutzen, schicke ihn deshalb nur den Personen, für die er gedacht ist.
 | Link | Erstellt mit | Zeigt | Gültig |
 |---|---|---|---|
 | Kiosk-Link `/kiosk/<secret>` | **Kiosk-Link erstellen** unter **Kiosk-Anzeigen** in der Konfiguration | die Live-Ranglisten des Anlasses: Programme und Wertungen mit *Auf Kiosk-Anzeigen zeigen* und den Scheibenstatus mit *Scheibenstatus auf den Ranglisten zeigen* | bis **widerrufen** oder bis der Anlass gelöscht wird |
+| Ranglisten-Link `/r/<code>` | der QR-Code auf dem Resultatblatt, mit dem Modul *Rangliste per QR-Code* | die Ränge des Schützen, dem das Blatt gehört, und die Ranglisten des Anlasses (siehe [Schützen einen Link zu ihrem Rang geben](../how-to/public-ranking.md)) | solange das Modul ein ist und die Anmeldung besteht |
 | Helferlink `/h/<secret>` | **Helferlink erstellen** unter **Helferlinks** in der Konfiguration | einen reduzierten Desk des Anlasses für eine [Helferrolle](permissions.md#helper-links) | bis **widerrufen** oder bis der Anlass gelöscht wird |
 | Reservationslink `/b/<code>` | **Einschalten** unter **Reservationen** in der Konfiguration | die Zeitblöcke des Anlasses mit den freien Scheiben pro Schiessstand und das Anfrageformular | bis **Neuer Link** oder **Ausschalten**; Anfragen nur vom Anmeldebeginn bis zur Frist |
 | Verwaltungslink der Reservation `/b/manage/<secret>` | dem Verein nach **Anfrage senden** gemailt | den Status der Anfrage des Vereins; ändern oder stornieren | Ändern und Stornieren bis zur Frist |
