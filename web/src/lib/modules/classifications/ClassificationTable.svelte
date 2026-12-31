@@ -54,7 +54,7 @@
 			</Table.Header>
 			<Table.Body>
 				{#each cl.all as l (l.shooterId)}
-					<Table.Row class="{l.rank ? '' : 'text-muted-foreground'} {l.shooterId === own ? 'bg-primary/15' : ''}" aria-current={l.shooterId === own || undefined}>
+					<Table.Row class="{l.rank ? '' : 'text-muted-foreground'} {l.shooterId === own ? 'bg-amber-400/20' : ''}" aria-current={l.shooterId === own || undefined}>
 						<Table.Cell>
 							{#if l.rank}<span class="inline-flex {large ? 'size-6' : 'size-7'} items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>
 							{:else}<span title={$t`Not all counting results yet`}>–</span>{/if}

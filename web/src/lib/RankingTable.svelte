@@ -51,7 +51,7 @@
 		</Table.Header>
 		<Table.Body>
 			{#each lines as l (l.entryId)}
-				<Table.Row class={own.includes(l.entryId) ? 'bg-primary/15' : ''} aria-current={own.includes(l.entryId) || undefined}>
+				<Table.Row class={own.includes(l.entryId) ? 'bg-amber-400/20' : ''} aria-current={own.includes(l.entryId) || undefined}>
 					<Table.Cell>
 						<span class="inline-flex {large ? 'size-6' : 'size-7'} items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>
 					</Table.Cell>

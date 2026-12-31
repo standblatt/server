@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The page behind the QR code of the result sheet shows the shooter's name and ranks together in a card (by @HB9HIL)
+
 ## [0.34.0] - 2026-12-31
 
 ### Added

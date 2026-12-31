@@ -72,16 +72,16 @@
 		</header>
 
 		{#if own.length}
-			<section aria-labelledby="own-ranks">
-				<h2 id="own-ranks" class="text-lg font-semibold">{own.length === 1 ? $t`Your rank` : $t`Your ranks`}</h2>
-				<p class="mb-3 text-sm text-muted-foreground">
-					<strong class="text-base font-semibold text-foreground">{r.firstname} {r.lastname}</strong><br />
-					{[r.licenseNumber && $t`License ${r.licenseNumber}`, $t(ageCategoryLabel(r.ageCategory))].filter(Boolean).join(' · ')}
-				</p>
-				<ul class="grid gap-3 sm:grid-cols-2">
+			<section aria-labelledby="own-ranks" class="overflow-hidden rounded-xl border bg-card shadow-md sm:max-w-xl">
+				<div class="bg-brand-900 px-5 py-4 text-white">
+					<h2 id="own-ranks" class="text-sm font-semibold text-amber-400">{own.length === 1 ? $t`Your rank` : $t`Your ranks`}</h2>
+					<p class="text-2xl font-bold break-words">{r.firstname} {r.lastname}</p>
+					<p class="text-sm text-white/70">{[r.licenseNumber && $t`License ${r.licenseNumber}`, $t(ageCategoryLabel(r.ageCategory))].filter(Boolean).join(' · ')}</p>
+				</div>
+				<ul class="divide-y">
 					{#each own as o (o.key)}
-						<li class="flex items-center gap-3 rounded-lg border bg-card p-4">
-							<span class="flex size-11 shrink-0 items-center justify-center rounded-full text-lg font-semibold tabular-nums {podium[o.rank - 1] ?? 'bg-muted'}">{o.rank}</span>
+						<li class="flex items-center gap-4 px-5 py-4">
+							<span class="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-semibold tabular-nums {podium[o.rank - 1] ?? 'bg-muted'}">{o.rank}</span>
 							<div class="min-w-0">
 								<p class="font-medium break-words">{o.title}</p>
 								<p class="text-sm text-muted-foreground">{$plural(o.of, { one: 'of # shooter', other: 'of # shooters' })} · {$t`${points(o.total)} points`}</p>
