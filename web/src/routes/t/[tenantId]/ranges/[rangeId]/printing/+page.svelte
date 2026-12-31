@@ -85,22 +85,28 @@
 
 	type Draft = { printer: string; options: Record<string, string>; extra: string };
 	let drafts = $state<Record<string, Draft>>({});
+	// Each draft as last loaded or saved: a row that differs has unsaved changes, which the refetches must not replace.
+	const saved: Record<string, string> = {};
 	$effect(() => {
 		const list = settings.data;
 		if (!list) return;
-		const next: Record<string, Draft> = {};
 		for (const d of untrack(() => documents)) {
 			const s = list.find((x) => x.document === d.id);
 			const reported = printers.find((x) => x.name === s?.printer)?.options.map((o) => o.name) ?? [];
-			const options: Record<string, string> = {};
+			const options: Record<string, string> = Object.fromEntries(reported.map((k) => [k, '']));
 			const extra: string[] = [];
 			for (const [k, v] of Object.entries(s?.options ?? {})) {
 				if (reported.includes(k)) options[k] = v;
 				else extra.push(v ? `${k}=${v}` : k);
 			}
-			next[d.id] = { printer: s?.printer ?? '', options, extra: extra.join(', ') };
+			const next: Draft = { printer: s?.printer ?? '', options, extra: extra.join(', ') };
+			const json = JSON.stringify(next);
+			untrack(() => {
+				if (json === saved[d.id] || (drafts[d.id] && JSON.stringify(drafts[d.id]) !== saved[d.id])) return;
+				saved[d.id] = json;
+				drafts[d.id] = next;
+			});
 		}
-		drafts = next;
 	});
 
 	const ranges = rangesQuery(() => tenantId);
@@ -129,8 +135,10 @@
 	async function save(doc: PrintSetting['document']) {
 		error = '';
 		const d = drafts[doc];
+		const json = JSON.stringify(d);
 		try {
 			await call(api.PUT('/api/tenants/{tenantId}/ranges/{rangeId}/print-settings', { ...p, body: { document: doc, printer: d.printer, options: optionsOf(d) } }));
+			saved[doc] = json;
 			toast.success($t`Saved.`);
 			await queryClient.invalidateQueries({ queryKey: [...key, 'settings'] });
 		} catch (err) {

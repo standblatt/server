@@ -116,6 +116,38 @@ test.describe("documents and printing", () => {
     expect(settings.find((s) => s.document === "control_strip")).toMatchObject({ printer: "Brother QL-700", options: { scale: "shrink" } });
   });
 
+  test("keeps unsaved printer settings while the page refreshes and another row is saved", async ({ page }) => {
+    await login(page, admin);
+    const { secret } = await api(page, "POST", `/api/tenants/${ids.tenant}/ranges/${ids.range}/print-agents`, { name: "Busy PC" });
+    const hello = () => page.request.post("/api/agent/hello", {
+      headers: { Authorization: `Bearer ${secret}` },
+      data: { printers: [{ name: "Busy_A5", options: [{ name: "InputSlot", label: "Media Source", values: ["Auto", "Tray1"], default: "Auto" }] }], version: "v0.1.0", os: "linux" },
+    });
+    await hello();
+    await page.clock.install();
+    await page.goto(`/t/${ids.tenant}/ranges/${ids.range}/printing`);
+    const printer = page.locator("select[aria-label='Printer for Result sheet (A5)']");
+    const slot = c(c(page, "tr", "Result sheet (A5)"), "label", "Media Source").locator("select");
+    await printer.selectOption("Busy_A5");
+    await slot.selectOption("Tray1");
+
+    await hello();
+    const refetched = page.waitForResponse((r) => r.url().endsWith("/print-agents"));
+    await page.clock.fastForward(11_000);
+    await (await refetched).finished();
+    await page.clock.runFor(500);
+    await expect(printer).toHaveValue("Busy_A5");
+    await expect(slot).toHaveValue("Tray1");
+
+    const reloaded = page.waitForResponse((r) => r.url().endsWith("/print-settings") && r.request().method() === "GET");
+    await page.locator("select[aria-label='Printer for Certificates']").selectOption("Busy_A5");
+    await c(c(page, "tr", "Certificates"), "button", "Save").click();
+    await (await reloaded).finished();
+    await page.clock.runFor(500);
+    await expect(printer).toHaveValue("Busy_A5");
+    await expect(slot).toHaveValue("Tray1");
+  });
+
   test("shows an agent that stops calling in as offline without a reload", async ({ page }) => {
     await login(page, admin);
     const { secret } = await api(page, "POST", `/api/tenants/${ids.tenant}/ranges/${ids.range}/print-agents`, { name: "Stopped PC" });
