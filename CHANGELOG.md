@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.33.3] - 2026-12-31
+
 ### Fixed
 - Setting up the printers no longer loses unsaved changes when the page refreshes its printers every 10 seconds or another document is saved (by @HB9HIL)
 
