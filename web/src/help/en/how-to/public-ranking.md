@@ -8,6 +8,8 @@ Under **Configuration** → **Modules** of the event, switch on **Ranking by QR 
 
 ## What the page shows {#page}
 
+![The page behind the QR code on a phone](../images/screenshots/public-ranking.png){ .screenshot .phone }
+
 - The ranks of the shooter whose sheet it is, with their name, license number and age category, and the rankings with their lines highlighted.
 - The programmes with **Show in the ranking by QR code** on their programme page (it is on for new programmes), whether or not a [kiosk display](kiosk.md) shows them, and the classifications with **Show on kiosk displays**. The lanes and the year of birth are left out.
 - *Provisional ranking* while the event is open; the page then updates by itself. Once you [close the event](../explanation/closing.md), it says *Final ranking*.

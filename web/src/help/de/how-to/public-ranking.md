@@ -15,6 +15,9 @@ sie neu, wenn ein Schütze ihn möchte.
 
 ## Was die Seite zeigt {#page}
 
+![Die Seite hinter dem QR-Code auf einem
+Handy](../images/screenshots/public-ranking.png){ .screenshot .phone }
+
 - Die Ränge des Schützen, dem das Blatt gehört, mit Name, Lizenznummer und
   Alterskategorie, und die Ranglisten mit seinen hervorgehobenen Zeilen.
 - Die Programme mit **In der Rangliste per QR-Code zeigen** auf ihrer

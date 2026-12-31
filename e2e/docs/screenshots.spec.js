@@ -325,6 +325,19 @@ test.describe("documentation screenshots", () => {
     await expect(c(page, "h1", admin)).toBeVisible();
     await shot(page, "admin-user");
   });
+
+  test("ranking by QR code", async ({ page }) => {
+    await visit(page, `/t/${ids.tenant}/events/${ids.event}/config/modules`);
+    await page.getByRole("switch", { name: "Ranking by QR code" }).click();
+    await expect(c(page, "a", "Ranking by QR code")).toBeVisible();
+    const pdf = await page.request.get(`/api/tenants/${ids.tenant}/registrations/${ids.registration}/documents/result_sheet`);
+    const path = /\/URI \(https?:\/\/[^/]+(\/r\/[\w-]+)\)/.exec((await pdf.body()).toString("latin1"))[1];
+    await page.context().clearCookies();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await visit(page, path);
+    await expect(page.getByRole("region", { name: "Your rank" })).toBeVisible();
+    await shot(page, "public-ranking");
+  });
 });
 
 // The personal training log, on a phone. Invented shooter, generated sessions.

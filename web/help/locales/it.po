@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-31 21:14+0000\n"
+"POT-Creation-Date: 2026-12-31 21:41+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3903,8 +3903,17 @@ msgstr ""
 msgid "What the page shows {#page}"
 msgstr "Che cosa mostra la pagina {#page}"
 
+#. type: Plain text
+#: ../src/help/en/how-to/public-ranking.md:12
+msgid ""
+"![The page behind the QR code on a phone](../images/screenshots/public-"
+"ranking.png){ .screenshot .phone }"
+msgstr ""
+"![La pagina dietro il codice QR su un telefono](../images/screenshots/public-"
+"ranking.png){ .screenshot .phone }"
+
 #. type: Bullet: '- '
-#: ../src/help/en/how-to/public-ranking.md:14
+#: ../src/help/en/how-to/public-ranking.md:16
 msgid ""
 "The ranks of the shooter whose sheet it is, with their name, license number "
 "and age category, and the rankings with their lines highlighted."
@@ -3913,7 +3922,7 @@ msgstr ""
 "licenza e categoria d’età, e le classifiche con le sue righe evidenziate."
 
 #. type: Bullet: '- '
-#: ../src/help/en/how-to/public-ranking.md:14
+#: ../src/help/en/how-to/public-ranking.md:16
 msgid ""
 "The programmes with **Show in the ranking by QR code** on their programme "
 "page (it is on for new programmes), whether or not a [kiosk display]"
@@ -3926,7 +3935,7 @@ msgstr ""
 "schermi chiosco**. I bersagli e l’anno di nascita non compaiono."
 
 #. type: Bullet: '- '
-#: ../src/help/en/how-to/public-ranking.md:14
+#: ../src/help/en/how-to/public-ranking.md:16
 msgid ""
 "*Provisional ranking* while the event is open; the page then updates by "
 "itself. Once you [close the event](../explanation/closing.md), it says "
@@ -3937,7 +3946,7 @@ msgstr ""
 "closing.md), indica *Classifica definitiva*."
 
 #. type: Plain text
-#: ../src/help/en/how-to/public-ranking.md:17
+#: ../src/help/en/how-to/public-ranking.md:19
 #, no-wrap
 msgid ""
 "!!! note \"Names on a public page\"\n"
@@ -3947,13 +3956,13 @@ msgstr ""
 "    Nessuno deve accedere e un link si può inoltrare. Informa i tiratori che la classifica viene pubblicata in questo modo, soprattutto i genitori dei giovani tiratori. Ai motori di ricerca è chiesto di non elencare la pagina.\n"
 
 #. type: Title ##
-#: ../src/help/en/how-to/public-ranking.md:18
+#: ../src/help/en/how-to/public-ranking.md:20
 #, no-wrap
 msgid "Lead to your club's website {#website}"
 msgstr "Portare al sito della tua società {#website}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/public-ranking.md:21
+#: ../src/help/en/how-to/public-ranking.md:23
 msgid ""
 "When the official ranking is on your club's website, open **Ranking by QR "
 "code** in the configuration, enter the address and click **Save**. The page "
@@ -3967,13 +3976,13 @@ msgstr ""
 "codici già stampati restano gli stessi."
 
 #. type: Title ##
-#: ../src/help/en/how-to/public-ranking.md:22
+#: ../src/help/en/how-to/public-ranking.md:24
 #, no-wrap
 msgid "Take the page away {#off}"
 msgstr "Togliere la pagina {#off}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/public-ranking.md:24
+#: ../src/help/en/how-to/public-ranking.md:26
 msgid ""
 "Switch the module off under **Modules**: every link of the event stops "
 "working at once. In a closed event, click **Reopen** first and close it "

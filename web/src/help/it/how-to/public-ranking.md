@@ -15,6 +15,9 @@ l’hanno: ristampali se un tiratore lo desidera.
 
 ## Che cosa mostra la pagina {#page}
 
+![La pagina dietro il codice QR su un
+telefono](../images/screenshots/public-ranking.png){ .screenshot .phone }
+
 - I ranghi del tiratore a cui appartiene il foglio, con nome, numero di
   licenza e categoria d’età, e le classifiche con le sue righe evidenziate.
 - I programmi con **Mostra nella classifica tramite codice QR** nella loro
