@@ -24,7 +24,7 @@
 			localized = true;
 			return r;
 		},
-		refetchInterval: (q) => (q.state.data?.final ? false : 60_000)
+		refetchInterval: (q) => (q.state.data?.final ? false : 15_000)
 	}));
 
 	let search = $state('');
