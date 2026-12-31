@@ -45,7 +45,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 | Vereinskonkurrenz | *Zählt für die Vereinskonkurrenz* auf der Programmseite; Vereinskonkurrenz unter **Statistik**; Bericht *Vereinskonkurrenz* |
 | Wertungen | Seite **Wertungen** in der Konfiguration; Tabellen unter **Ranglisten** und auf Kiosk-Anzeigen; Bericht *Wertungen* |
 | Kiosk-Anzeigen | Seite **Kiosk-Anzeigen** in der Konfiguration; *Auf Kiosk-Anzeigen zeigen* auf der Programmseite |
-| Rangliste per QR-Code | QR-Code auf dem Resultatblatt; Seite **Rangliste per QR-Code** in der Konfiguration |
+| Rangliste per QR-Code | QR-Code auf dem Resultatblatt; Seite **Rangliste per QR-Code** in der Konfiguration; *In der Rangliste per QR-Code zeigen* auf der Programmseite |
 | Helferlinks | Seite **Helferlinks** in der Konfiguration |
 
 ### Regeln {#rules}

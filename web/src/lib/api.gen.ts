@@ -3707,6 +3707,8 @@ export interface components {
             description?: string;
             /** Format: int64 */
             eventId: number;
+            /** @description Leave the programme out of the public ranking behind the QR code of the result sheets */
+            hideOnPublicRanking?: boolean;
             /** Format: int64 */
             id: number;
             /** @description Shooters are registered: series are fixed, age categories and awards can only be added */
@@ -3763,6 +3765,8 @@ export interface components {
             barcode?: string;
             countsForClubCompetition?: boolean;
             description?: string;
+            /** @description Leave the programme out of the public ranking behind the QR code of the result sheets */
+            hideOnPublicRanking?: boolean;
             /** @description Every shooter gets a factor in this range; the total is the points times the factor */
             multiplier?: components["schemas"]["Multiplier"];
             name: string;

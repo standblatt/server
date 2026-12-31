@@ -35,7 +35,9 @@
   `senior`, `veteran`, `senior_veteran`.
 - `kind` è `card` (carta corona, stampata), `natural` (premio in natura) o
   `cash` (premio in denaro).
-- `showOnRankings` è l’interruttore *Mostra sugli schermi chiosco*.
+- `showOnRankings` è l’interruttore *Mostra sugli schermi chiosco*;
+  `hideOnPublicRanking` (facoltativo) è `true` quando *Mostra nella
+  classifica tramite codice QR* è disattivato.
 - Campi facoltativi: `attempts` (0 o omesso = una volta),
   `unlimitedAttempts`, `attemptRule` (`best`, `first` o `last`) e
   `awardCountingOnly` per i

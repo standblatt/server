@@ -17,8 +17,10 @@ sie neu, wenn ein Schütze ihn möchte.
 
 - Die Ränge des Schützen, dem das Blatt gehört, und die Ranglisten mit
   seinen hervorgehobenen Zeilen.
-- Die Programme und Wertungen mit **Auf Kiosk-Anzeigen zeigen**, wie eine
-  [Kiosk-Anzeige](kiosk.md), aber ohne die Scheiben und ohne den Jahrgang.
+- Die Programme mit **In der Rangliste per QR-Code zeigen** auf ihrer
+  Programmseite (bei neuen Programmen eingeschaltet), egal ob eine
+  [Kiosk-Anzeige](kiosk.md) sie zeigt, und die Wertungen mit **Auf
+  Kiosk-Anzeigen zeigen**. Die Scheiben und der Jahrgang fehlen.
 - *Zwischenstand*, solange der Anlass offen ist; die Seite aktualisiert sich
   dann von selbst. Sobald du [den Anlass
   abschliesst](../explanation/closing.md), steht dort *Definitive

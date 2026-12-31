@@ -35,7 +35,9 @@
   `elite`, `senior`, `veteran`, `senior_veteran`.
 - `kind` ist `card` (Kranzkarte, gedruckt), `natural` (Naturalgabe) oder
   `cash` (Geldpreis).
-- `showOnRankings` ist der Schalter *Auf Kiosk-Anzeigen zeigen*.
+- `showOnRankings` ist der Schalter *Auf Kiosk-Anzeigen zeigen*;
+  `hideOnPublicRanking` (optional) ist `true`, wenn *In der Rangliste per
+  QR-Code zeigen* ausgeschaltet ist.
 - Optionale Felder: `attempts` (0 oder weggelassen = einmal),
   `unlimitedAttempts`, `attemptRule` (`best`, `first` oder `last`) und
   `awardCountingOnly` für

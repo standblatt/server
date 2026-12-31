@@ -17,9 +17,10 @@ l’hanno: ristampali se un tiratore lo desidera.
 
 - I ranghi del tiratore a cui appartiene il foglio e le classifiche con le
   sue righe evidenziate.
-- I programmi e le classifiche generali con **Mostra sugli schermi
-  chiosco**, come un [display chiosco](kiosk.md), ma senza i bersagli e
-  senza l’anno di nascita.
+- I programmi con **Mostra nella classifica tramite codice QR** nella loro
+  pagina del programma (attivo per i nuovi programmi), che un [display
+  chiosco](kiosk.md) li mostri o no, e le classifiche generali con **Mostra
+  sugli schermi chiosco**. I bersagli e l’anno di nascita non compaiono.
 - *Classifica provvisoria* finché la manifestazione è aperta; la pagina si
   aggiorna allora da sola. Appena [chiudi la
   manifestazione](../explanation/closing.md), indica *Classifica

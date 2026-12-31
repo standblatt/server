@@ -85,7 +85,7 @@ func (s *Server) renderCertificates(ctx context.Context, tenantID, eventID int64
 	}
 	switch {
 	case c.ProgrammeID != 0:
-		rankings, err := s.rankings(ctx, tenantID, eventID, false)
+		rankings, err := s.rankings(ctx, tenantID, eventID, nil)
 		if err != nil {
 			return rendered{}, err
 		}

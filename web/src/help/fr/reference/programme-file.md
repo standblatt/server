@@ -35,7 +35,9 @@
   `elite`, `senior`, `veteran`, `senior_veteran`.
 - `kind` vaut `card` (carte-couronne, imprimée), `natural` (prix en nature)
   ou `cash` (prix en espèces).
-- `showOnRankings` est l’interrupteur *Afficher sur les écrans kiosque*.
+- `showOnRankings` est l’interrupteur *Afficher sur les écrans kiosque* ;
+  `hideOnPublicRanking` (facultatif) vaut `true` quand *Afficher dans le
+  classement par code QR* est désactivé.
 - Champs facultatifs : `attempts` (0 ou absent = une fois),
   `unlimitedAttempts`, `attemptRule` (`best`, `first` ou `last`) et
   `awardCountingOnly` pour les

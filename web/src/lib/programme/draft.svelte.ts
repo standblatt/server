@@ -17,6 +17,7 @@ export class ProgrammeDraft {
 	barcode = $state('');
 	countsForClubCompetition = $state(false);
 	showOnRankings = $state(true);
+	showOnPublicRanking = $state(true);
 	attempts = $state(1);
 	unlimited = $state(false);
 	attemptRule = $state<'best' | 'first' | 'last'>('best');
@@ -40,6 +41,7 @@ export class ProgrammeDraft {
 		this.barcode = start.barcode ?? '';
 		this.countsForClubCompetition = start.countsForClubCompetition ?? false;
 		this.showOnRankings = start.showOnRankings ?? true;
+		this.showOnPublicRanking = !start.hideOnPublicRanking;
 		this.attempts = start.unlimitedAttempts ? 2 : Math.max(start.attempts ?? 1, 1);
 		this.unlimited = start.unlimitedAttempts ?? false;
 		this.attemptRule = start.attemptRule ?? 'best';
@@ -88,6 +90,7 @@ export class ProgrammeDraft {
 			barcode: this.barcode,
 			countsForClubCompetition: this.countsForClubCompetition,
 			showOnRankings: this.showOnRankings,
+			hideOnPublicRanking: !this.showOnPublicRanking,
 			attempts: this.unlimited ? 0 : Number(this.attempts) || 1,
 			unlimitedAttempts: this.unlimited,
 			attemptRule: this.attemptRule,

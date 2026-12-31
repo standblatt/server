@@ -275,7 +275,7 @@ func (s *Server) renderRanking(ctx context.Context, tenantID, programmeID int64)
 	if err != nil {
 		return rendered{}, err
 	}
-	rankings, err := s.rankings(ctx, tenantID, p.EventID, false)
+	rankings, err := s.rankings(ctx, tenantID, p.EventID, nil)
 	if err != nil {
 		return rendered{}, err
 	}

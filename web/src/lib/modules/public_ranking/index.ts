@@ -7,5 +7,6 @@ export default {
 	description: msg`A QR code on the result sheet leads the shooter to a public page with their rank and the ranking, also after the event.`,
 	help: 'how-to/public-ranking',
 	icon: QrCode,
-	configPage: () => import('./ConfigPage.svelte')
+	configPage: () => import('./ConfigPage.svelte'),
+	programmeSections: [{ after: 'basics', load: () => import('./ProgrammeSection.svelte') }]
 } satisfies ModuleUI;

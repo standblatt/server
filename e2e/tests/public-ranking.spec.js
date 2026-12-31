@@ -15,7 +15,7 @@ test.describe("ranking by QR code", () => {
     const range = await api(page, "POST", `${base}/ranges`, { name: "10m", laneCount: 4 });
     ids.event = (await api(page, "POST", `${base}/events`, { rangeIds: [range.id], name: "Autumn cup", startsOn: "2026-11-20", modules: ["lanes"] })).id;
     const main = await api(page, "POST", `${base}/events/${ids.event}/programmes`, {
-      name: "Main", showOnRankings: true, awards: [], series: [{ shots: 10, maxPoints: 100 }], prices: [{ ageCategory: "elite", price: 10 }],
+      name: "Main", showOnRankings: false, awards: [], series: [{ shots: 10, maxPoints: 100 }], prices: [{ ageCategory: "elite", price: 10 }],
     });
     for (const [firstname, lastname, points] of [["Anna", "Alpha", 95], ["Bruno", "Beta", 90]]) {
       const sh = await api(page, "POST", `${base}/shooters`, { firstname, lastname, birthday: "1990-01-01" });
@@ -60,6 +60,18 @@ test.describe("ranking by QR code", () => {
     await page.goto(ids.path);
     await expect(page.locator("[role=status]")).toHaveText("Final ranking");
     await expect(c(page, "a", "Official ranking on the club's website")).toHaveAttribute("href", "https://club.example.org/ranking.pdf");
+  });
+
+  test("leaves out a programme switched off on its page", async ({ page }) => {
+    await login(page, admin);
+    await api(page, "PUT", `/api/tenants/${ids.tenant}/events/${ids.event}/archived`, { archived: false });
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/programmes`);
+    await page.locator("table a").first().click();
+    await page.getByRole("switch", { name: "Show in the ranking by QR code" }).click();
+    await c(page, "button", "Save").click();
+    await expect(c(page, "[data-sonner-toast]", "saved")).toBeVisible();
+    await page.goto(ids.path);
+    await expect(page.locator("main")).toContainText("No results yet.");
   });
 
   test("explains a link that is not available", async ({ page }) => {

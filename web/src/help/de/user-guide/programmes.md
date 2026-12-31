@@ -34,8 +34,9 @@ oder **Speichern** unten speichert sie zusammen.
   wenn der Variantenname leer oder schon vergeben ist.
 - **Barcode**: wird für die elektronische Trefferanzeige auf das Standblatt
   gedruckt (siehe [Codes](../reference/codes.md)).
-- **Zählt für die Vereinskonkurrenz** und **Auf Kiosk-Anzeigen zeigen**: nur
-  solange die Module *Vereinskonkurrenz* und *Kiosk-Anzeigen* an sind.
+- **Zählt für die Vereinskonkurrenz**, **Auf Kiosk-Anzeigen zeigen** und
+  **In der Rangliste per QR-Code zeigen**: nur solange die Module
+  *Vereinskonkurrenz*, *Kiosk-Anzeigen* und *Rangliste per QR-Code* an sind.
 - **Passen**: Schüsse, Maximalpunkte, ob Mouchen gezählt und ob
   **Einzelschüsse** erfasst werden, pro Passe. Mit Einzelschüssen lässt sich
   jeder Schuss erfassen, und die Passe ist deren Summe, z. B. um sie auf ein

@@ -41,7 +41,7 @@ Under **Configuration** → **Modules** of an event.
 | Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |
 | Classifications | page **Classifications** in the configuration; tables on **Rankings** and kiosk displays; report *Classifications* |
 | Kiosk displays | page **Kiosk displays** in the configuration; *Show on kiosk displays* on the programme page |
-| Ranking by QR code | QR code on the result sheet; page **Ranking by QR code** in the configuration |
+| Ranking by QR code | QR code on the result sheet; page **Ranking by QR code** in the configuration; *Show in the ranking by QR code* on the programme page |
 | Helper links | page **Helper links** in the configuration |
 
 ### Rules {#rules}

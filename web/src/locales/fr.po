@@ -2269,8 +2269,8 @@ msgid "Every address gets a mail with a link. The person joins the club when acc
 msgstr "Chaque adresse reçoit un e-mail avec un lien. La personne rejoint la société en l’acceptant, avec un nouveau compte ou celui qu’elle a déjà."
 
 #: src/lib/modules/public_ranking/ConfigPage.svelte
-msgid "Every result sheet carries a QR code. Whoever has the link sees the names, clubs, age categories and results of the programmes and classifications with \"Show on kiosk displays\", without logging in."
-msgstr "Chaque feuille de résultats porte un code QR. Quiconque a le lien voit, sans se connecter, les noms, sociétés, catégories d’âge et résultats des programmes et classements généraux avec « Afficher sur les écrans kiosque »."
+msgid "Every result sheet carries a QR code. Whoever has the link sees the names, clubs, age categories and results, without logging in: of the programmes with \"Show in the ranking by QR code\" and the classifications with \"Show on kiosk displays\"."
+msgstr "Chaque feuille de résultats porte un code QR. Quiconque a le lien voit, sans se connecter, les noms, sociétés, catégories d’âge et résultats : ceux des programmes avec « Afficher dans le classement par code QR » et des classements généraux avec « Afficher sur les écrans kiosque »."
 
 #: src/lib/modules/multiplier/index.ts
 msgid "Every shooter gets a factor per programme, e.g. a card drawn before shooting; the total is the points times the factor."
@@ -5299,6 +5299,10 @@ msgstr "Afficher comme réservée (minutes avant)"
 #: src/routes/t/[tenantId]/forms/[layoutId]/+page.svelte
 msgid "Show field names"
 msgstr "Afficher les noms des champs"
+
+#: src/lib/modules/public_ranking/ProgrammeSection.svelte
+msgid "Show in the ranking by QR code"
+msgstr "Afficher dans le classement par code QR"
 
 #: src/lib/modules/kiosk/ConfigPage.svelte
 msgid "Show lane status on the rankings"

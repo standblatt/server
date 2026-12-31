@@ -39,7 +39,7 @@
 
 <div class="space-y-4">
 	<section class="space-y-2 rounded-lg border bg-card p-4 text-sm">
-		<p>{$t`Every result sheet carries a QR code. Whoever has the link sees the names, clubs, age categories and results of the programmes and classifications with "Show on kiosk displays", without logging in.`}</p>
+		<p>{$t`Every result sheet carries a QR code. Whoever has the link sees the names, clubs, age categories and results, without logging in: of the programmes with "Show in the ranking by QR code" and the classifications with "Show on kiosk displays".`}</p>
 		<p>{$t`Until the event is closed, the page says that the ranking is provisional. The link keeps working after that.`}</p>
 	</section>
 	<form class="grid gap-4 rounded-lg border bg-card p-4" onsubmit={save}>

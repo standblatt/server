@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-31 20:51+0000\n"
+"POT-Creation-Date: 2026-12-31 21:08+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3932,12 +3932,15 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/public-ranking.md:14
 msgid ""
-"The programmes and classifications with **Show on kiosk displays**, like a "
-"[kiosk display](kiosk.md), but without the lanes and without the year of "
-"birth."
+"The programmes with **Show in the ranking by QR code** on their programme "
+"page (it is on for new programmes), whether or not a [kiosk display]"
+"(kiosk.md) shows them, and the classifications with **Show on kiosk "
+"displays**. The lanes and the year of birth are left out."
 msgstr ""
-"Die Programme und Wertungen mit **Auf Kiosk-Anzeigen zeigen**, wie eine "
-"[Kiosk-Anzeige](kiosk.md), aber ohne die Scheiben und ohne den Jahrgang."
+"Die Programme mit **In der Rangliste per QR-Code zeigen** auf ihrer "
+"Programmseite (bei neuen Programmen eingeschaltet), egal ob eine [Kiosk-"
+"Anzeige](kiosk.md) sie zeigt, und die Wertungen mit **Auf Kiosk-Anzeigen "
+"zeigen**. Die Scheiben und der Jahrgang fehlen."
 
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/public-ranking.md:14
@@ -6730,7 +6733,7 @@ msgid ""
 "| Club competition | *Counts for the club competition* on the programme page; club competition on **Statistics**; report *Club competition* |\n"
 "| Classifications | page **Classifications** in the configuration; tables on **Rankings** and kiosk displays; report *Classifications* |\n"
 "| Kiosk displays | page **Kiosk displays** in the configuration; *Show on kiosk displays* on the programme page |\n"
-"| Ranking by QR code | QR code on the result sheet; page **Ranking by QR code** in the configuration |\n"
+"| Ranking by QR code | QR code on the result sheet; page **Ranking by QR code** in the configuration; *Show in the ranking by QR code* on the programme page |\n"
 "| Helper links | page **Helper links** in the configuration |\n"
 msgstr ""
 "| Modul | Seiten und Abschnitte |\n"
@@ -6748,7 +6751,7 @@ msgstr ""
 "| Vereinskonkurrenz | *Zählt für die Vereinskonkurrenz* auf der Programmseite; Vereinskonkurrenz unter **Statistik**; Bericht *Vereinskonkurrenz* |\n"
 "| Wertungen | Seite **Wertungen** in der Konfiguration; Tabellen unter **Ranglisten** und auf Kiosk-Anzeigen; Bericht *Wertungen* |\n"
 "| Kiosk-Anzeigen | Seite **Kiosk-Anzeigen** in der Konfiguration; *Auf Kiosk-Anzeigen zeigen* auf der Programmseite |\n"
-"| Rangliste per QR-Code | QR-Code auf dem Resultatblatt; Seite **Rangliste per QR-Code** in der Konfiguration |\n"
+"| Rangliste per QR-Code | QR-Code auf dem Resultatblatt; Seite **Rangliste per QR-Code** in der Konfiguration; *In der Rangliste per QR-Code zeigen* auf der Programmseite |\n"
 "| Helferlinks | Seite **Helferlinks** in der Konfiguration |\n"
 
 #. type: Title ###
@@ -7291,8 +7294,14 @@ msgstr ""
 
 #. type: Bullet: '- '
 #: ../src/help/en/reference/programme-file.md:38
-msgid "`showOnRankings` is the *Show on kiosk displays* switch."
-msgstr "`showOnRankings` ist der Schalter *Auf Kiosk-Anzeigen zeigen*."
+msgid ""
+"`showOnRankings` is the *Show on kiosk displays* switch; "
+"`hideOnPublicRanking` (optional) is `true` when *Show in the ranking by QR "
+"code* is off."
+msgstr ""
+"`showOnRankings` ist der Schalter *Auf Kiosk-Anzeigen zeigen*; "
+"`hideOnPublicRanking` (optional) ist `true`, wenn *In der Rangliste per QR-"
+"Code zeigen* ausgeschaltet ist."
 
 #. type: Bullet: '- '
 #: ../src/help/en/reference/programme-file.md:38
@@ -10058,11 +10067,13 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/programmes.md:27
 msgid ""
-"**Counts for the club competition** and **Show on kiosk displays**: only "
-"while the modules *Club competition* and *Kiosk displays* are on."
+"**Counts for the club competition**, **Show on kiosk displays** and **Show "
+"in the ranking by QR code**: only while the modules *Club competition*, "
+"*Kiosk displays* and *Ranking by QR code* are on."
 msgstr ""
-"**Zählt für die Vereinskonkurrenz** und **Auf Kiosk-Anzeigen zeigen**: nur "
-"solange die Module *Vereinskonkurrenz* und *Kiosk-Anzeigen* an sind."
+"**Zählt für die Vereinskonkurrenz**, **Auf Kiosk-Anzeigen zeigen** und **In "
+"der Rangliste per QR-Code zeigen**: nur solange die Module "
+"*Vereinskonkurrenz*, *Kiosk-Anzeigen* und *Rangliste per QR-Code* an sind."
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/programmes.md:27
@@ -11470,6 +11481,17 @@ msgstr ""
 "data.md#accounts)): Ein Konto löscht der Plattformbetreiber im Admin-Panel. "
 "Für ein vergessenes Passwort siehe [Passwort vergessen](login-"
 "language.md#password)."
+
+#~ msgid ""
+#~ "The programmes and classifications with **Show on kiosk displays**, like "
+#~ "a [kiosk display](kiosk.md), but without the lanes and without the year "
+#~ "of birth."
+#~ msgstr ""
+#~ "Die Programme und Wertungen mit **Auf Kiosk-Anzeigen zeigen**, wie eine "
+#~ "[Kiosk-Anzeige](kiosk.md), aber ohne die Scheiben und ohne den Jahrgang."
+
+#~ msgid "`showOnRankings` is the *Show on kiosk displays* switch."
+#~ msgstr "`showOnRankings` ist der Schalter *Auf Kiosk-Anzeigen zeigen*."
 
 #~ msgid ""
 #~ "Click **Create kiosk link** and **copy** the link. It is shown only once."

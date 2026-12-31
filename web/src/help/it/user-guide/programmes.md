@@ -35,9 +35,10 @@ insieme.
   avvisa se il nome della variante è vuoto o già usato.
 - **Codice a barre**: stampato sul foglio di stand per la segnalazione
   elettronica (vedi [Codici](../reference/codes.md)).
-- **Conta per il concorso di sezione** e **Mostra sugli schermi chiosco**:
-  solo finché i moduli *Concorso di sezione* e *Display chiosco* sono
-  attivati.
+- **Conta per il concorso di sezione**, **Mostra sugli schermi chiosco** e
+  **Mostra nella classifica tramite codice QR**: solo finché i moduli
+  *Concorso di sezione*, *Display chiosco* e *Classifica tramite codice QR*
+  sono attivati.
 - **Serie**: colpi, punti massimi, se si contano le mouche e se si
   registrano i **Colpi singoli**, per serie. Con i colpi singoli si può
   registrare ogni colpo e la serie ne è la somma, p. es. per stamparli su un

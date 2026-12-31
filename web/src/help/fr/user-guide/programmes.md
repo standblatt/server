@@ -35,9 +35,10 @@ ou **Enregistrer** en bas les enregistre ensemble.
   avertit si le nom de variante est vide ou déjà pris.
 - **Code-barres** : imprimé sur la feuille de stand pour le marquage
   électronique (voir [Codes](../reference/codes.md)).
-- **Compte pour le concours de sections** et **Afficher sur les écrans
-  kiosque** : seulement tant que les modules *Concours de sections* et
-  *Affichages kiosque* sont activés.
+- **Compte pour le concours de sections**, **Afficher sur les écrans
+  kiosque** et **Afficher dans le classement par code QR** : seulement tant
+  que les modules *Concours de sections*, *Affichages kiosque* et
+  *Classement par code QR* sont activés.
 - **Passes** : coups, points maximum, si les mouches sont comptées et si les
   **Coups individuels** sont saisis, par passe. Avec les coups individuels,
   chaque coup peut être saisi et la passe en est la somme, p. ex. pour les

@@ -35,7 +35,7 @@ func loadProgrammes(ctx context.Context, q querier, where string, args ...any) (
 	rows, err := q.Query(ctx, `SELECT id, event_id, active, combinable_with_id, range_id, layout_id, name, variant, description, barcode,
 			counts_for_club_competition, show_on_rankings, prize_ranks, prize_min_category, prize_min_club, prize_amounts::float8[],
 			EXISTS (SELECT 1 FROM entries e WHERE e.programme_id = p.id), attempts, attempt_rule, award_counting_only,
-			multiplier_min, multiplier_max
+			multiplier_min, multiplier_max, hide_on_public_ranking
 		FROM programmes p WHERE `+where+` ORDER BY lower(name), lower(variant), id`, args...)
 	if err != nil {
 		return nil, err
@@ -45,7 +45,7 @@ func loadProgrammes(ctx context.Context, q querier, where string, args ...any) (
 		var lo, hi *int
 		err := row.Scan(&p.ID, &p.EventID, &p.Active, &p.CombinableWithID, &p.RangeID, &p.LayoutID, &p.Name, &p.Variant, &p.Description, &p.Barcode,
 			&p.CountsForClubCompetition, &p.ShowOnRankings, &p.SpecialPrizes.Ranks, &p.SpecialPrizes.MinCategory, &p.SpecialPrizes.MinClub, &p.SpecialPrizes.Amounts, &p.InUse,
-			&p.Attempts, &p.AttemptRule, &p.AwardCountingOnly, &lo, &hi)
+			&p.Attempts, &p.AttemptRule, &p.AwardCountingOnly, &lo, &hi, &p.HideOnPublicRanking)
 		p.UnlimitedAttempts = p.Attempts == 0
 		if lo != nil && hi != nil {
 			p.Multiplier = &domain.Multiplier{Min: *lo, Max: *hi}
@@ -164,10 +164,10 @@ func insertDefinition(ctx context.Context, tx pgx.Tx, programmeID int64, d domai
 func createProgramme(ctx context.Context, tx pgx.Tx, tenantID, eventID int64, d domain.ProgrammeDefinition) (int64, error) {
 	var id int64
 	err := tx.QueryRow(ctx, `INSERT INTO programmes (tenant_id, event_id, name, variant, description, barcode,
-			counts_for_club_competition, show_on_rankings, attempts, attempt_rule, award_counting_only, multiplier_min, multiplier_max)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING id`,
+			counts_for_club_competition, show_on_rankings, attempts, attempt_rule, award_counting_only, multiplier_min, multiplier_max, hide_on_public_ranking)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING id`,
 		tenantID, eventID, d.Name, d.Variant, d.Description, d.Barcode, d.CountsForClubCompetition, d.ShowOnRankings,
-		d.AttemptLimit(), d.Rule(), d.AwardCountingOnly, multiplierMin(d.Multiplier), multiplierMax(d.Multiplier)).Scan(&id)
+		d.AttemptLimit(), d.Rule(), d.AwardCountingOnly, multiplierMin(d.Multiplier), multiplierMax(d.Multiplier), d.HideOnPublicRanking).Scan(&id)
 	if err != nil {
 		return 0, err
 	}
@@ -240,10 +240,10 @@ func (s *Store) UpdateProgramme(ctx context.Context, tenantID, programmeID int64
 		}
 		tag, err := tx.Exec(ctx, `UPDATE programmes SET name = $3, variant = $4, description = $5, barcode = $6,
 				counts_for_club_competition = $7, show_on_rankings = $8, attempts = $9, attempt_rule = $10, award_counting_only = $11,
-				multiplier_min = $12, multiplier_max = $13
+				multiplier_min = $12, multiplier_max = $13, hide_on_public_ranking = $14
 			WHERE tenant_id = $1 AND id = $2`,
 			tenantID, programmeID, d.Name, d.Variant, d.Description, d.Barcode, d.CountsForClubCompetition, d.ShowOnRankings,
-			d.AttemptLimit(), d.Rule(), d.AwardCountingOnly, multiplierMin(d.Multiplier), multiplierMax(d.Multiplier))
+			d.AttemptLimit(), d.Rule(), d.AwardCountingOnly, multiplierMin(d.Multiplier), multiplierMax(d.Multiplier), d.HideOnPublicRanking)
 		if err != nil {
 			return err
 		}

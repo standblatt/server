@@ -72,6 +72,7 @@ type ProgrammeDefinition struct {
 	Barcode                  string      `json:"barcode" maxLength:"50" required:"false"`
 	CountsForClubCompetition bool        `json:"countsForClubCompetition" required:"false"`
 	ShowOnRankings           bool        `json:"showOnRankings" required:"false"`
+	HideOnPublicRanking      bool        `json:"hideOnPublicRanking,omitempty" required:"false" doc:"Leave the programme out of the public ranking behind the QR code of the result sheets"`
 	Attempts                 int         `json:"attempts,omitempty" required:"false" minimum:"0" maximum:"1000" doc:"How often a shooter may shoot the programme at the event; left out or 0 = once"`
 	UnlimitedAttempts        bool        `json:"unlimitedAttempts,omitempty" required:"false" doc:"Any number of attempts; Attempts is ignored"`
 	AttemptRule              AttemptRule `json:"attemptRule,omitempty" required:"false" enum:"best,first,last" doc:"Which attempt counts in the ranking; default best"`

@@ -68,8 +68,14 @@ type KioskEvent struct {
 	ShowLaneStatus bool         `json:"showLaneStatus"`
 }
 
-// rankings ranks every programme of an event; publicOnly leaves out programmes not shown on rankings (kiosk).
-func (s *Server) rankings(ctx context.Context, tenantID, eventID int64, publicOnly bool) ([]ProgrammeRanking, error) {
+// onKiosk tells whether a programme shows on kiosk displays.
+func onKiosk(p store.Programme) bool { return p.ShowOnRankings }
+
+// onPublicRanking tells whether a programme shows on the public ranking behind the QR code of the result sheets.
+func onPublicRanking(p store.Programme) bool { return !p.HideOnPublicRanking }
+
+// rankings ranks the programmes of an event for which show returns true, all of them when it is nil.
+func (s *Server) rankings(ctx context.Context, tenantID, eventID int64, show func(store.Programme) bool) ([]ProgrammeRanking, error) {
 	programmes, err := s.Store.ListProgrammes(ctx, tenantID, eventID)
 	if err != nil {
 		return nil, err
@@ -92,7 +98,7 @@ func (s *Server) rankings(ctx context.Context, tenantID, eventID int64, publicOn
 	}
 	out := []ProgrammeRanking{}
 	for _, p := range programmes {
-		if publicOnly && !p.ShowOnRankings {
+		if show != nil && !show(p) {
 			continue
 		}
 		pr := ProgrammeRanking{
@@ -154,7 +160,7 @@ func (s *Server) registerRankings(api huma.API) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
-		list, err := s.rankings(ctx, in.TenantID, in.EventID, false)
+		list, err := s.rankings(ctx, in.TenantID, in.EventID, nil)
 		return &rankingsOut{Body: list}, err
 	})
 
@@ -255,7 +261,7 @@ func (s *Server) registerRankings(api huma.API) {
 		if err != nil {
 			return nil, err
 		}
-		list, err := s.rankings(ctx, tenantID, eventID, true)
+		list, err := s.rankings(ctx, tenantID, eventID, onKiosk)
 		return &rankingsOut{Body: list}, err
 	})
 

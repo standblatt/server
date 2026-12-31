@@ -30,12 +30,19 @@ func TestPublicRanking(t *testing.T) {
 	settings := base + "/public-ranking"
 
 	def := func(name string, public bool) domain.ProgrammeDefinition {
-		return domain.ProgrammeDefinition{Name: name, ShowOnRankings: public, Attempts: 2, Series: []domain.Series{{Shots: 10, MaxPoints: 100}},
+		return domain.ProgrammeDefinition{Name: name, ShowOnRankings: !public, HideOnPublicRanking: !public, Attempts: 2, Series: []domain.Series{{Shots: 10, MaxPoints: 100}},
 			Prices: []domain.Price{{AgeCategory: domain.Elite, Price: 10}, {AgeCategory: domain.U21, Price: 10}}, Awards: []domain.AwardTier{}}
 	}
 	open, err := e.st.CreateProgramme(ctx, f.tenant, f.event, def("Open", true))
 	if err != nil {
 		t.Fatal(err)
+	}
+	for _, id := range []int64{f.main, f.section, f.junior} {
+		p, _ := e.st.GetProgramme(ctx, f.tenant, id)
+		p.HideOnPublicRanking = true
+		if err := e.st.UpdateProgramme(ctx, f.tenant, id, p.ProgrammeDefinition); err != nil {
+			t.Fatal(err)
+		}
 	}
 	hidden, _ := e.st.CreateProgramme(ctx, f.tenant, f.event, def("Hidden", false))
 	if _, err := e.st.CreateClassification(ctx, f.tenant, f.event, domain.ClassificationDefinition{Name: "Champion", ShowOnKiosk: true, TieBreak: domain.SSVTieBreak,

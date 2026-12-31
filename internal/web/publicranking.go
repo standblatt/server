@@ -50,7 +50,7 @@ func (s *Server) publicRanking(ctx context.Context, code string) (PublicRanking,
 	if out.URL, err = s.Store.RankingURL(ctx, t.TenantID, t.EventID); err != nil {
 		return out, err
 	}
-	if out.Rankings, err = s.rankings(ctx, t.TenantID, t.EventID, true); err != nil {
+	if out.Rankings, err = s.rankings(ctx, t.TenantID, t.EventID, onPublicRanking); err != nil {
 		return out, err
 	}
 	if out.Classifications, err = s.classificationRankings(ctx, t.TenantID, t.EventID, true); err != nil {

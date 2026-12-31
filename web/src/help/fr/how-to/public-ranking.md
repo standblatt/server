@@ -17,9 +17,11 @@ imprimées avant n’en ont pas : réimprime-les si un tireur le souhaite.
 
 - Les rangs du tireur à qui appartient la feuille, et les classements avec
   ses lignes mises en évidence.
-- Les programmes et classements généraux avec **Afficher sur les écrans
-  kiosque**, comme un [affichage kiosque](kiosk.md), mais sans les cibles et
-  sans l’année de naissance.
+- Les programmes avec **Afficher dans le classement par code QR** sur leur
+  page de programme (activé pour les nouveaux programmes), qu’un [affichage
+  kiosque](kiosk.md) les montre ou non, et les classements généraux avec
+  **Afficher sur les écrans kiosque**. Les cibles et l’année de naissance
+  n’y figurent pas.
 - *Classement provisoire* tant que la manifestation est ouverte ; la page
   s’actualise alors d’elle-même. Dès que tu [clôtures la
   manifestation](../explanation/closing.md), elle indique *Classement

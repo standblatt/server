@@ -737,7 +737,7 @@ func (s *Server) registerReports(api huma.API) {
 			}
 		}
 		if in.Report == ReportSpecialPrizes {
-			if d.rankings, err = s.rankings(ctx, in.TenantID, in.EventID, false); err != nil {
+			if d.rankings, err = s.rankings(ctx, in.TenantID, in.EventID, nil); err != nil {
 				return nil, err
 			}
 		}
@@ -766,7 +766,7 @@ func (s *Server) registerReports(api huma.API) {
 		if err != nil {
 			return nil, err
 		}
-		rankings, err := s.rankings(ctx, in.TenantID, p.EventID, false)
+		rankings, err := s.rankings(ctx, in.TenantID, p.EventID, nil)
 		if err != nil {
 			return nil, err
 		}

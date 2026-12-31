@@ -45,7 +45,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 | Concours de sections | *Compte pour le concours de sections* sur la page du programme ; concours de sections sous **Statistiques** ; rapport *Concours de sections* |
 | Classements généraux | page **Classements généraux** dans la configuration ; tableaux sous **Classements** et sur les affichages kiosque ; rapport *Classements généraux* |
 | Affichages kiosque | page **Affichages kiosque** dans la configuration ; *Afficher sur les écrans kiosque* sur la page du programme |
-| Classement par code QR | code QR sur la feuille de résultats ; page **Classement par code QR** dans la configuration |
+| Classement par code QR | code QR sur la feuille de résultats ; page **Classement par code QR** dans la configuration ; *Afficher dans le classement par code QR* sur la page du programme |
 | Liens d'aide | page **Liens d'aide** dans la configuration |
 
 ### Règles {#rules}

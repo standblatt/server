@@ -45,7 +45,7 @@ In **Configurazione** → **Moduli** di una manifestazione.
 | Concorso di sezione | *Conta per il concorso di sezione* sulla pagina del programma; concorso di sezione in **Statistiche**; rapporto *Concorso di sezione* |
 | Classifiche generali | pagina **Classifiche generali** nella configurazione; tabelle in **Classifiche** e sui display chiosco; rapporto *Classifiche generali* |
 | Display chiosco | pagina **Display chiosco** nella configurazione; *Mostra sugli schermi chiosco* sulla pagina del programma |
-| Classifica tramite codice QR | codice QR sul foglio dei risultati; pagina **Classifica tramite codice QR** nella configurazione |
+| Classifica tramite codice QR | codice QR sul foglio dei risultati; pagina **Classifica tramite codice QR** nella configurazione; *Mostra nella classifica tramite codice QR* nella pagina del programma |
 | Link aiutante | pagina **Link aiutante** nella configurazione |
 
 ### Regole {#rules}

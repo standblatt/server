@@ -19,7 +19,7 @@ A click on a programme in the list opens its page. It has the sections of the pr
 
 - **Name** and **Variant**: programmes with the same name are variants of each other; a shooter registers for one of them. The name field suggests the names of the event's programmes, and as soon as the name matches one, the page says that you are creating a variant and warns when the variant name is empty or already taken.
 - **Barcode**: printed on the lane sheet for electronic scoring (see [Codes](../reference/codes.md)).
-- **Counts for the club competition** and **Show on kiosk displays**: only while the modules *Club competition* and *Kiosk displays* are on.
+- **Counts for the club competition**, **Show on kiosk displays** and **Show in the ranking by QR code**: only while the modules *Club competition*, *Kiosk displays* and *Ranking by QR code* are on.
 - **Series**: shots, maximum points, whether mouches are tracked and whether **Single shots** are recorded, per series. With single shots, every shot can be entered and the series is their sum, e.g. to print them onto a form; the series total alone can still be entered.
 - **Attempts** (module *Attempts*, see below): how often a shooter may shoot the programme at the event.
 - **Prices (CHF)**: only the ticked age categories may shoot the programme. With several attempts, a second field per category is the price of every further attempt (*Nachdoppel*); empty means the same price, 0 means the programme is paid once.
