@@ -19,7 +19,7 @@ updates:
       web:
         update-types: [minor, patch]
     ignore:
-      # svelte-check supports TypeScript up to 6.
+      # openapi-typescript needs ts.factory, which TypeScript 7 no longer has.
       - dependency-name: typescript
         versions: [">= 7"]
 
