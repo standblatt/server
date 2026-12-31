@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Chore
+- Updated dependencies (by @HB9HIL)
+
 ## [0.33.3] - 2026-12-31
 
 ### Fixed
