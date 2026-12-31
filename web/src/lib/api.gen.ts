@@ -842,6 +842,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public-ranking/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The rankings of an event for the holder of a result sheet, no login needed */
+        get: operations["public-ranking"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/tenants/{tenantId}/booking-requests/{requestId}/confirm": {
         parameters: {
             query?: never;
@@ -1335,6 +1352,23 @@ export interface paths {
         put?: never;
         /** Add a programme from an export file */
         post: operations["import-programme"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tenants/{tenantId}/events/{eventId}/public-ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get-public-ranking-settings"];
+        /** Set the address of the club's own ranking; works on closed events too */
+        put: operations["set-public-ranking-settings"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3070,9 +3104,9 @@ export interface components {
              */
             locale: "en" | "de" | "fr" | "it";
             /** @description The modules that are on: the chosen ones, the ones with data and what they require */
-            modules: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            modules: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "public_ranking" | "helpers")[];
             /** @description The modules with data; they cannot be switched off */
-            modulesInUse: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            modulesInUse: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "public_ranking" | "helpers")[];
             name: string;
             organizer: string;
             /** @description In the order shown; documents print on the first one */
@@ -3092,7 +3126,7 @@ export interface components {
             /** @enum {string} */
             locale?: "en" | "de" | "fr" | "it";
             /** @description The modules to switch on; left out: all but the ammunition desk, remote shooters and the multiplier when creating, unchanged when updating */
-            modules?: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "helpers")[];
+            modules?: ("lanes" | "reservations" | "lane_sheet" | "control_strip" | "ammo" | "remote" | "attempts" | "multiplier" | "awards" | "special_prizes" | "club_competition" | "classifications" | "kiosk" | "public_ranking" | "helpers")[];
             name: string;
             organizer?: string;
             /** @description Empty for an event without lanes: results are entered afterwards */
@@ -3787,6 +3821,29 @@ export interface components {
             definition: components["schemas"]["ProgrammeDefinition"];
             /** Format: int64 */
             id: number;
+        };
+        PublicRanking: {
+            classifications: components["schemas"]["ClassificationRanking"][];
+            days: string[];
+            /** @description The shooter's lines in the rankings */
+            entryIds: number[];
+            event: string;
+            /** @description The event is closed, the ranks no longer change */
+            final: boolean;
+            locale: string;
+            organizer: string;
+            rankings: components["schemas"]["ProgrammeRanking"][];
+            /**
+             * Format: int64
+             * @description The shooter's lines in the classifications
+             */
+            shooterId: number;
+            /** @description Address of the club's own ranking, empty without one */
+            url: string;
+        };
+        PublicRankingSettings: {
+            /** @description Address of the club's own ranking (http or https), shown as a button; empty for none */
+            url: string;
         };
         Range: {
             disabledLanes: number[];
@@ -6282,6 +6339,37 @@ export interface operations {
             };
         };
     };
+    "public-ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicRanking"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
     "confirm-booking-request": {
         parameters: {
             query?: never;
@@ -7733,6 +7821,72 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Programme"];
                 };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-public-ranking-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: number;
+                eventId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicRankingSettings"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "set-public-ranking-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: number;
+                eventId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicRankingSettings"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Error */
             default: {

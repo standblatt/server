@@ -25,6 +25,7 @@ var eventUsage = map[string]string{
 	modules.ClubCompetition: "",
 	modules.Classifications: `EXISTS (SELECT 1 FROM classifications x WHERE x.event_id = e.id)`,
 	modules.Kiosk:           `EXISTS (SELECT 1 FROM kiosk_tokens x WHERE x.event_id = e.id)`,
+	modules.PublicRanking:   "",
 	modules.Helpers:         `EXISTS (SELECT 1 FROM helper_codes x WHERE x.event_id = e.id)`,
 }
 

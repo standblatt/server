@@ -231,11 +231,12 @@ type ResultSheetProgramme struct {
 	Award     string
 }
 
-// ResultSheet is the A5 result sheet handed to the shooter.
+// ResultSheet is the A5 result sheet handed to the shooter; RankingURL adds a QR code to the public ranking.
 type ResultSheet struct {
 	Event      Event
 	Person     Person
 	Programmes []ResultSheetProgramme
+	RankingURL string
 }
 
 // RenderResultSheet renders the result sheet on A5 portrait.
@@ -281,8 +282,21 @@ func RenderResultSheet(s ResultSheet) ([]byte, error) {
 		}
 		y += 3
 	}
+	if s.RankingURL != "" && y > 175 {
+		d.AddPage()
+		y = 10
+	}
 	d.Line(left, y, right, y)
-	d.text(left, y+3, right-left, 6, "I", 10, "C", i18n.T(l, "Thank you for taking part!"))
+	if s.RankingURL == "" {
+		d.text(left, y+3, right-left, 6, "I", 10, "C", i18n.T(l, "Thank you for taking part!"))
+	} else {
+		x := left + 26
+		d.qr(s.RankingURL, left, y+3, 22)
+		d.text(x, y+3, right-x, 6, "B", 10, "L", i18n.T(l, "Your rank and the ranking"))
+		d.text(x, y+9, right-x, 4, "", 7, "L", s.RankingURL)
+		d.LinkString(x, y+9, right-x, 4, s.RankingURL)
+		d.text(x, y+18, right-x, 6, "I", 10, "L", i18n.T(l, "Thank you for taking part!"))
+	}
 	d.text(left, 202, right-left, 4, "", 7, "C", "www.standblatt.ch")
 	return d.bytes()
 }

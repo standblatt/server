@@ -2,6 +2,7 @@ package docs
 
 import (
 	"bytes"
+	"fmt"
 	"os"
 	"os/exec"
 	"strings"
@@ -17,7 +18,7 @@ var person = Person{
 func pdfText(t *testing.T, pdf []byte) string {
 	t.Helper()
 	if dir := os.Getenv("DOCS_OUT"); dir != "" {
-		os.WriteFile(dir+"/"+t.Name()+".pdf", pdf, 0o644)
+		os.WriteFile(dir+"/"+strings.ReplaceAll(t.Name(), "/", "_")+".pdf", pdf, 0o644)
 	}
 	if !bytes.HasPrefix(pdf, []byte("%PDF-")) {
 		t.Fatalf("not a PDF: %q", pdf[:min(20, len(pdf))])
@@ -113,6 +114,30 @@ func TestResultSheet(t *testing.T) {
 		t.Fatal(err)
 	}
 	expectText(t, pdfText(t, pdf), "RESULT SHEET", "Böckli Fritz, 1930", "88.5", "380.5 / 400", "Award: Wreath")
+}
+
+// TestResultSheetLink checks the QR code block, on a page of its own when the results fill the sheet.
+func TestResultSheetLink(t *testing.T) {
+	const url = "https://app.example.org/r/AbCdEfGhIjKlMnOpQrStUv"
+	for n, pages := range map[int]int{1: 1, 6: 2} {
+		t.Run(fmt.Sprint(n), func(t *testing.T) {
+			s := ResultSheet{Event: Event{Name: "Indoor 2026", Date: "20.11.2026"}, Person: person, RankingURL: url}
+			for range n {
+				s.Programmes = append(s.Programmes, ResultSheetProgramme{Title: "Main", Series: []float64{95, 88.5}, Total: 183.5, MaxPoints: 200, Award: "Wreath"})
+			}
+			pdf, err := RenderResultSheet(s)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Contains(pdf, []byte("/URI ("+url+")")) {
+				t.Error("the address is not a link")
+			}
+			if got := bytes.Count(pdf, []byte("/Type /Page\n")); got != pages {
+				t.Errorf("%d pages, want %d", got, pages)
+			}
+			expectText(t, strings.ReplaceAll(pdfText(t, pdf), "\f", ""), "Your rank and the ranking", url, "Thank you")
+		})
+	}
 }
 
 func TestWreathCard(t *testing.T) {

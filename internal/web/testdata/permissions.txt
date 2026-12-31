@@ -41,6 +41,8 @@ POST   /api/tenants/{tenantId}/events/{eventId}/programmes                      
 POST   /api/tenants/{tenantId}/events/{eventId}/programmes/copy                       events.configure
 POST   /api/tenants/{tenantId}/events/{eventId}/programmes/from-template              events.configure
 POST   /api/tenants/{tenantId}/events/{eventId}/programmes/import                     events.configure
+GET    /api/tenants/{tenantId}/events/{eventId}/public-ranking                        events.configure
+PUT    /api/tenants/{tenantId}/events/{eventId}/public-ranking                        events.configure
 GET    /api/tenants/{tenantId}/events/{eventId}/rankings                              events.view
 GET    /api/tenants/{tenantId}/events/{eventId}/registrations                         events.operate
 POST   /api/tenants/{tenantId}/events/{eventId}/registrations                         events.operate

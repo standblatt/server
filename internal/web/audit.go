@@ -35,10 +35,10 @@ var auditBodyTags = []string{
 // auditBodyOps are single operations logged like auditBodyTags although their tag is not listed there.
 var auditBodyOps = []string{"create-role", "update-role", "set-user-role", "set-booking-settings", "set-print-setting"}
 
-// auditQuietOps are called over and over by devices without a person behind them, print agents and kiosk displays;
+// auditQuietOps are called over and over by devices without a person behind them, print agents, kiosk displays and open public rankings;
 // they are logged at debug level, everything else at info level.
 var auditQuietOps = []string{
-	"agent-hello", "agent-next-job", "agent-pair-status", "kiosk-event", "kiosk-rankings", "kiosk-lanes", "kiosk-classifications",
+	"agent-hello", "agent-next-job", "agent-pair-status", "kiosk-event", "kiosk-rankings", "kiosk-lanes", "kiosk-classifications", "public-ranking",
 }
 
 // auditRecord collects what the audit log says about one request besides the operation and its path.

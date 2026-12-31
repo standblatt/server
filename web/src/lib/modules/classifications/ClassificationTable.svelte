@@ -13,8 +13,10 @@
 		large = false,
 		filter = '',
 		collapsible = false,
+		own,
 		actions
-	}: { ranking: ClassificationRanking; large?: boolean; filter?: string; collapsible?: boolean; actions?: Snippet } = $props();
+	}: { ranking: ClassificationRanking; large?: boolean; filter?: string; collapsible?: boolean; own?: number; actions?: Snippet } = $props();
+	const years = $derived(ranking.classes.some((cl) => [...cl.lines, ...cl.unranked].some((l) => l.birthYear)));
 	let open = $state<Record<string, boolean>>({});
 	const toggle = $derived(collapsible && !filter);
 	const classes = $derived(
@@ -43,7 +45,7 @@
 				<Table.Row>
 					<Table.Head class="w-14">{$t`Rank`}</Table.Head>
 					<Table.Head>{$t`Name`}</Table.Head>
-					<Table.Head class="hidden sm:table-cell">{$t`Year`}</Table.Head>
+					{#if years}<Table.Head class="hidden sm:table-cell">{$t`Year`}</Table.Head>{/if}
 					<Table.Head class="hidden sm:table-cell">{$t`Cat.`}</Table.Head>
 					<Table.Head class="hidden sm:table-cell">{$t`Club`}</Table.Head>
 					{#each ranking.parts as p (p.programmeId)}<Table.Head class="hidden text-right sm:table-cell">{p.title}</Table.Head>{/each}
@@ -52,7 +54,7 @@
 			</Table.Header>
 			<Table.Body>
 				{#each cl.all as l (l.shooterId)}
-					<Table.Row class={l.rank ? '' : 'text-muted-foreground'}>
+					<Table.Row class="{l.rank ? '' : 'text-muted-foreground'} {l.shooterId === own ? 'bg-primary/15' : ''}" aria-current={l.shooterId === own || undefined}>
 						<Table.Cell>
 							{#if l.rank}<span class="inline-flex {large ? 'size-6' : 'size-7'} items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>
 							{:else}<span title={$t`Not all counting results yet`}>–</span>{/if}
@@ -61,7 +63,7 @@
 							<span class="font-semibold">{l.lastname}</span> {l.firstname}{#if l.remote}<RemoteBadge />{/if}
 							<div class="text-xs text-muted-foreground sm:hidden">{[l.birthYear, ageCategoryShort[l.category], l.club].filter(Boolean).join(' · ')}</div>
 						</Table.Cell>
-						<Table.Cell class="hidden sm:table-cell">{l.birthYear || '–'}</Table.Cell>
+						{#if years}<Table.Cell class="hidden sm:table-cell">{l.birthYear || '–'}</Table.Cell>{/if}
 						<Table.Cell class="hidden sm:table-cell">{ageCategoryShort[l.category]}</Table.Cell>
 						<Table.Cell class="hidden max-w-48 truncate sm:table-cell">{l.club}</Table.Cell>
 						{#each l.parts as p, i (i)}

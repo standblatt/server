@@ -138,6 +138,7 @@ func (s *Server) registerAPI(api huma.API) {
 	s.registerRegistrations(api)
 	s.registerResults(api)
 	s.registerRankings(api)
+	s.registerPublicRanking(api)
 	s.registerClassifications(api)
 	s.registerDocuments(api)
 	s.registerPrinting(api)

@@ -190,6 +190,14 @@ msgid_plural "Copied # programmes."
 msgstr[0] "Copied # programme."
 msgstr[1] "Copied # programmes."
 
+#. placeholder {0}: o.of
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7Bof+%23+shooter%7D+other+%7Bof+%23+shooters%7D%7D&pluralize_on=0
+#: src/routes/r/[code]/+page.svelte
+msgid "of # shooter"
+msgid_plural "of # shooters"
+msgstr[0] "of # shooter"
+msgstr[1] "of # shooters"
+
 #. placeholder {0}: data.competitions
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7BWe+found+%23+competition+result+of+yours.+Add+it+to+your+log+with+one+tap.%7D+other+%7BWe+found+%23+competition+results+of+yours.+Add+them+to+your+log+with+one+tap.%7D%7D&pluralize_on=0
 #: src/routes/my/+page.svelte
@@ -199,7 +207,9 @@ msgstr[0] "We found # competition result of yours. Add it to your log with one t
 msgstr[1] "We found # competition results of yours. Add them to your log with one tap."
 
 #. placeholder {0}: event.data.name
+#. placeholder {0}: ranking.data.event
 #: src/routes/kiosk/[token]/+page.svelte
+#: src/routes/r/[code]/+page.svelte
 msgid "{0} – Rankings"
 msgstr "{0} – Rankings"
 
@@ -327,6 +337,11 @@ msgstr "{0} per shot below your last 30 days"
 #: src/lib/my/Result.svelte
 msgid "{0} per shot better than your last 30 days"
 msgstr "{0} per shot better than your last 30 days"
+
+#. placeholder {0}: points(o.total)
+#: src/routes/r/[code]/+page.svelte
+msgid "{0} points"
+msgstr "{0} points"
 
 #. placeholder {0}: m.name
 #: src/routes/t/[tenantId]/users/+page.svelte
@@ -551,6 +566,10 @@ msgstr "A new role may only see the events until you give it more permissions."
 msgid "A new version of Standblatt is available."
 msgstr "A new version of Standblatt is available."
 
+#: src/lib/modules/public_ranking/index.ts
+msgid "A QR code on the result sheet leads the shooter to a public page with their rank and the ranking, also after the event."
+msgstr "A QR code on the result sheet leads the shooter to a public page with their rank and the ranking, also after the event."
+
 #: src/lib/forms/sources.ts
 msgid "A rank"
 msgstr "A rank"
@@ -713,6 +732,10 @@ msgstr "Add weapon"
 #: src/lib/ProgrammeList.svelte
 msgid "Added {0} from the library."
 msgstr "Added {0} from the library."
+
+#: src/lib/modules/public_ranking/ConfigPage.svelte
+msgid "Address of the official ranking"
+msgstr "Address of the official ranking"
 
 #: src/lib/modules/reservations/booking/parts/BookingHoursForm.svelte
 msgid "Adjust"
@@ -2244,6 +2267,10 @@ msgstr "Events, programmes, rankings and classifications."
 msgid "Every address gets a mail with a link. The person joins the club when accepting it, with a new account or the one they have."
 msgstr "Every address gets a mail with a link. The person joins the club when accepting it, with a new account or the one they have."
 
+#: src/lib/modules/public_ranking/ConfigPage.svelte
+msgid "Every result sheet carries a QR code. Whoever has the link sees the names, clubs, age categories and results of the programmes and classifications with \"Show on kiosk displays\", without logging in."
+msgstr "Every result sheet carries a QR code. Whoever has the link sees the names, clubs, age categories and results of the programmes and classifications with \"Show on kiosk displays\", without logging in."
+
 #: src/lib/modules/multiplier/index.ts
 msgid "Every shooter gets a factor per programme, e.g. a card drawn before shooting; the total is the points times the factor."
 msgstr "Every shooter gets a factor per programme, e.g. a card drawn before shooting; the total is the points times the factor."
@@ -2327,9 +2354,14 @@ msgid "Filter"
 msgstr "Filter"
 
 #: src/routes/kiosk/[token]/+page.svelte
+#: src/routes/r/[code]/+page.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
 msgid "Filter rankings"
 msgstr "Filter rankings"
+
+#: src/routes/r/[code]/+page.svelte
+msgid "Final ranking"
+msgstr "Final ranking"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Financial report"
@@ -3042,6 +3074,7 @@ msgstr "Live updates"
 #: src/routes/+page.svelte
 #: src/routes/h/[code]/+page.svelte
 #: src/routes/kiosk/[token]/+page.svelte
+#: src/routes/r/[code]/+page.svelte
 #: src/routes/t/[tenantId]/+page.svelte
 #: src/routes/t/[tenantId]/shooters/+page.svelte
 msgid "Loading …"
@@ -3294,6 +3327,7 @@ msgid "Name"
 msgstr "Name"
 
 #: src/routes/kiosk/[token]/+page.svelte
+#: src/routes/r/[code]/+page.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
 msgid "Name or club"
 msgstr "Name or club"
@@ -3557,6 +3591,7 @@ msgstr "No reservations."
 
 #: src/lib/modules/classifications/ClassificationTable.svelte
 #: src/lib/RankingTable.svelte
+#: src/routes/r/[code]/+page.svelte
 msgid "No results yet."
 msgstr "No results yet."
 
@@ -3574,6 +3609,7 @@ msgstr "No sessions yet."
 
 #: src/lib/EventDesk.svelte
 #: src/routes/kiosk/[token]/+page.svelte
+#: src/routes/r/[code]/+page.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
 msgid "No shooter found."
@@ -3687,6 +3723,10 @@ msgstr "Number of lanes"
 #: src/lib/my/GroupInfo.svelte
 msgid "Off centre"
 msgstr "Off centre"
+
+#: src/routes/r/[code]/+page.svelte
+msgid "Official ranking on the club's website"
+msgstr "Official ranking on the club's website"
 
 #: src/lib/labels.ts
 msgid "offline"
@@ -4255,6 +4295,10 @@ msgstr "Properties"
 msgid "Protect your login with a code from an authenticator app (TOTP)."
 msgstr "Protect your login with a code from an authenticator app (TOTP)."
 
+#: src/routes/r/[code]/+page.svelte
+msgid "Provisional ranking"
+msgstr "Provisional ranking"
+
 #: src/lib/forms/Palette.svelte
 #: src/lib/forms/Properties.svelte
 #: src/lib/modules/kiosk/KioskTokens.svelte
@@ -4366,8 +4410,13 @@ msgstr "Ranking"
 msgid "Ranking {0}"
 msgstr "Ranking {0}"
 
+#: src/lib/modules/public_ranking/index.ts
+msgid "Ranking by QR code"
+msgstr "Ranking by QR code"
+
 #: src/lib/AppSidebar.svelte
 #: src/routes/kiosk/[token]/+page.svelte
+#: src/routes/r/[code]/+page.svelte
 #: src/routes/t/[tenantId]/+layout.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/rankings/+page.svelte
 msgid "Rankings"
@@ -4818,6 +4867,7 @@ msgstr "S{0}"
 
 #: src/lib/EntryCard.svelte
 #: src/lib/modules/classifications/Classifications.svelte
+#: src/lib/modules/public_ranking/ConfigPage.svelte
 #: src/lib/modules/reservations/booking/parts/BookingHoursForm.svelte
 #: src/lib/modules/reservations/booking/RequestSheet.svelte
 #: src/lib/modules/reservations/Page.svelte
@@ -4875,6 +4925,7 @@ msgstr "Saved at once, also while shooters are registered."
 msgid "Saved on this device"
 msgstr "Saved on this device"
 
+#: src/lib/modules/public_ranking/ConfigPage.svelte
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Saved."
 msgstr "Saved."
@@ -5584,6 +5635,10 @@ msgstr "The deadline has passed. Contact the organizer for changes."
 msgid "The event is closed."
 msgstr "The event is closed."
 
+#: src/routes/r/[code]/+page.svelte
+msgid "The event is still running, ranks can change."
+msgstr "The event is still running, ranks can change."
+
 #: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "The file is not a print form."
 msgstr "The file is not a print form."
@@ -5649,6 +5704,10 @@ msgstr "The print form has changes that are not saved yet."
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "The printers appear here once an agent has connected."
 msgstr "The printers appear here once an agent has connected."
+
+#: src/lib/modules/public_ranking/ConfigPage.svelte
+msgid "The ranking on your club's website. The page then shows a button to it; this can also be set after the event is closed."
+msgstr "The ranking on your club's website. The page then shows a button to it; this can also be set after the event is closed."
 
 #: src/lib/RegistrationDialog.svelte
 msgid "The registration of {name} and its results are deleted."
@@ -5738,6 +5797,10 @@ msgstr "This module is off."
 #: src/lib/help/HelpArticle.svelte
 msgid "This page is not translated yet."
 msgstr "This page is not translated yet."
+
+#: src/routes/r/[code]/+page.svelte
+msgid "This ranking is not available (anymore). Ask the organizer."
+msgstr "This ranking is not available (anymore). Ask the organizer."
 
 #: src/lib/EventForm.svelte
 msgid "Tick every range the event is shot on. No range: an event without lanes, results are entered afterwards."
@@ -5878,6 +5941,10 @@ msgstr "Unlimited"
 #: src/lib/EventDesk.svelte
 msgid "until {0}"
 msgstr "until {0}"
+
+#: src/lib/modules/public_ranking/ConfigPage.svelte
+msgid "Until the event is closed, the page says that the ranking is provisional. The link keeps working after that."
+msgstr "Until the event is closed, the page says that the ranking is provisional. The link keeps working after that."
 
 #: src/lib/my/GroupInfo.svelte
 msgid "up"
@@ -6234,6 +6301,10 @@ msgstr "Your personal training log"
 #: src/routes/signup/+page.svelte
 msgid "Your personal training log, ready in a minute."
 msgstr "Your personal training log, ready in a minute."
+
+#: src/routes/r/[code]/+page.svelte
+msgid "Your ranks"
+msgstr "Your ranks"
 
 #: src/routes/b/manage/[token]/+page.svelte
 msgid "Your request"

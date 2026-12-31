@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -225,6 +226,13 @@ func (s *Server) renderRegistrationDoc(ctx context.Context, tenantID, registrati
 				award = er.Award.Name
 			}
 			rs.Programmes = append(rs.Programmes, docs.ResultSheetProgramme{Title: er.Title, Series: points, Total: er.Total, MaxPoints: er.MaxPoints, Award: award})
+		}
+		if slices.Contains(ev.Modules, modules.PublicRanking) {
+			code, err := s.Store.RankingCode(ctx, tenantID, reg.ID)
+			if err != nil {
+				return out, err
+			}
+			rs.RankingURL = s.link(ctx, "/r/"+code)
 		}
 		out.pdf, err = docs.RenderResultSheet(rs)
 		out.filename, out.title = filename("Result_sheet", reg.Shooter.Lastname, reg.Shooter.Firstname), i18n.Tf(l, "Result sheet %s", name)

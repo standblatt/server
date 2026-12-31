@@ -152,6 +152,15 @@ func TestTenantIsolation(t *testing.T) {
 	if _, err := st.CreateBookingRequest(ctx, b, evA, booking, "booking-b"); !errors.Is(err, store.ErrInUse) {
 		t.Fatalf("booking request of B on event of A: %v", err)
 	}
+	if _, err := st.RankingURL(ctx, b, evA); !errors.Is(err, store.ErrNotFound) {
+		t.Fatalf("RankingURL across tenants: %v", err)
+	}
+	if err := st.SetRankingURL(ctx, b, evA, "https://b.example.org"); !errors.Is(err, store.ErrNotFound) {
+		t.Fatalf("SetRankingURL across tenants: %v", err)
+	}
+	if err := st.SetRankingURL(ctx, a, evA, "https://a.example.org"); err != nil {
+		t.Fatal(err)
+	}
 	if err := st.DeleteTenant(ctx, a); err != nil {
 		t.Fatal(err)
 	}

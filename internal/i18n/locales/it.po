@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 08:36+0100\n"
+"POT-Creation-Date: 2026-12-31 21:47+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -110,6 +110,10 @@ msgstr "Totale"
 #: internal/docs/docs.go internal/web/reports.go
 msgid "Year"
 msgstr "Anno"
+
+#: internal/docs/docs.go
+msgid "Your rank and the ranking"
+msgstr "Il tuo rango e la classifica"
 
 #: internal/docs/report.go
 #, go-format
@@ -738,9 +742,9 @@ msgstr "Conferma o rifiuta la richiesta qui:"
 
 #: internal/web/booking.go internal/web/certificates.go
 #: internal/web/classifications.go internal/web/helpers.go
-#: internal/web/programmes.go internal/web/rankings.go
-#: internal/web/registrations.go internal/web/reports.go
-#: internal/web/resultimport.go internal/web/tenants.go
+#: internal/web/programmes.go internal/web/publicranking.go
+#: internal/web/rankings.go internal/web/registrations.go
+#: internal/web/reports.go internal/web/resultimport.go internal/web/tenants.go
 msgid "Event not found"
 msgstr "Manifestazione non trovata"
 
@@ -1308,6 +1312,14 @@ msgstr "Modello non trovato"
 #: internal/web/programmes.go
 msgid "The event already has a programme with this name and variant"
 msgstr "La manifestazione ha già un programma con questo nome e questa variante"
+
+#: internal/web/publicranking.go
+msgid "Enter a complete address starting with https://"
+msgstr "Inserisci un indirizzo completo che inizia con https://"
+
+#: internal/web/publicranking.go
+msgid "Unknown link"
+msgstr "Link sconosciuto"
 
 #: internal/web/rankings.go
 msgid "Kiosk token missing"

@@ -18,6 +18,7 @@ const (
 	Lanes           = "lanes"
 	Reservations    = "reservations"
 	Kiosk           = "kiosk"
+	PublicRanking   = "public_ranking"
 	Helpers         = "helpers"
 	Classifications = "classifications"
 	Attempts        = "attempts"
@@ -57,6 +58,7 @@ var All = []Module{
 	{Key: ClubCompetition, Level: Event, Requires: []string{}},
 	{Key: Classifications, Level: Event, Requires: []string{}},
 	{Key: Kiosk, Level: Event, Requires: []string{}},
+	{Key: PublicRanking, Level: Event, Requires: []string{}, OffByDefault: true},
 	{Key: Helpers, Level: Event, Requires: []string{}},
 	{Key: Forms, Level: Club, Requires: []string{}},
 }

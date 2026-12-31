@@ -14,6 +14,7 @@ import specialprizes from './special_prizes';
 import clubcompetition from './club_competition';
 import classifications from './classifications';
 import kiosk from './kiosk';
+import publicranking from './public_ranking';
 import helpers from './helpers';
 import forms from './forms';
 import type { ClubModuleKey, ClubModuleUI, ModuleKey, ModuleUI } from './types';
@@ -35,6 +36,7 @@ export const moduleUI: Record<ModuleKey, ModuleUI> = {
 	club_competition: clubcompetition,
 	classifications: classifications,
 	kiosk: kiosk,
+	public_ranking: publicranking,
 	helpers: helpers
 };
 

@@ -13,9 +13,11 @@
 		large = false,
 		filter = '',
 		collapsible = false,
+		own = [],
 		actions
-	}: { ranking: ProgrammeRanking; large?: boolean; filter?: string; collapsible?: boolean; actions?: Snippet } = $props();
+	}: { ranking: ProgrammeRanking; large?: boolean; filter?: string; collapsible?: boolean; own?: number[]; actions?: Snippet } = $props();
 	const lines = $derived(filter ? ranking.lines.filter((l) => matchesLine(l, filter)) : ranking.lines);
+	const years = $derived(ranking.lines.some((l) => l.birthYear));
 	let open = $state(false);
 	const toggle = $derived(collapsible && !filter);
 	const shown = $derived(!toggle || open);
@@ -37,7 +39,7 @@
 			<Table.Row>
 				<Table.Head class="w-14">{$t`Rank`}</Table.Head>
 				<Table.Head>{$t`Name`}</Table.Head>
-				<Table.Head class="hidden sm:table-cell">{$t`Year`}</Table.Head>
+				{#if years}<Table.Head class="hidden sm:table-cell">{$t`Year`}</Table.Head>{/if}
 				<Table.Head class="hidden sm:table-cell">{$t`Cat.`}</Table.Head>
 				<Table.Head class="hidden sm:table-cell">{$t`Club`}</Table.Head>
 				{#each Array(ranking.seriesCount) as _, i (i)}<Table.Head class="hidden sm:table-cell text-right">{$t`S${i + 1}`}</Table.Head>{/each}
@@ -49,7 +51,7 @@
 		</Table.Header>
 		<Table.Body>
 			{#each lines as l (l.entryId)}
-				<Table.Row>
+				<Table.Row class={own.includes(l.entryId) ? 'bg-primary/15' : ''} aria-current={own.includes(l.entryId) || undefined}>
 					<Table.Cell>
 						<span class="inline-flex {large ? 'size-6' : 'size-7'} items-center justify-center rounded-full font-semibold {podium[l.rank - 1] ?? 'text-muted-foreground'}">{l.rank}</span>
 					</Table.Cell>
@@ -57,7 +59,7 @@
 						<span class="font-semibold">{l.lastname}</span> {l.firstname}{#if l.remote}<RemoteBadge />{/if}
 						<div class="text-xs text-muted-foreground sm:hidden">{[l.birthYear, ageCategoryShort[l.category], l.club].filter(Boolean).join(' · ')}</div>
 					</Table.Cell>
-					<Table.Cell class="hidden sm:table-cell">{l.birthYear || '–'}</Table.Cell>
+					{#if years}<Table.Cell class="hidden sm:table-cell">{l.birthYear || '–'}</Table.Cell>{/if}
 					<Table.Cell class="hidden sm:table-cell">{ageCategoryShort[l.category]}</Table.Cell>
 					<Table.Cell class="hidden sm:table-cell max-w-48 truncate">{l.club}</Table.Cell>
 					{#each Array(ranking.seriesCount) as _, i (i)}<Table.Cell class="hidden sm:table-cell text-right text-muted-foreground">{l.series[i] !== undefined ? points(l.series[i]) : '–'}</Table.Cell>{/each}
