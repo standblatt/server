@@ -180,9 +180,60 @@ jobs:
             e2e/test-results/
           retention-days: 7
 
+  # The newest print agent release, the one the clubs run, against this server; catches protocol breaks before an image
+  # is built. A deliberately incompatible change stays red until a matching agent is released.
+  contract:
+    runs-on: ubuntu-latest
+    needs: binary
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: standblatt
+          POSTGRES_PASSWORD: standblatt
+          POSTGRES_DB: standblatt
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U standblatt" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgres://standblatt:standblatt@localhost:5432/standblatt
+      STANDBLATT_METRICS_LISTEN: ""
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: binary
+          path: bin/
+      - id: agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view -R standblatt/print-agent --json tagName --jq .tagName)
+          echo "tag=$tag" | tee -a "$GITHUB_OUTPUT"
+          gh release download "$tag" -R standblatt/print-agent -p standblatt-print-agent-linux-amd64 -D bin
+          chmod +x bin/*
+      - uses: actions/checkout@v7
+        with:
+          repository: standblatt/print-agent
+          ref: ${{ steps.agent.outputs.tag }}
+          path: print-agent
+      - run: |
+          ./bin/standblatt > standblatt.log 2>&1 &
+          timeout 60 sh -c 'until curl -sf http://localhost:8080/readyz; do sleep 1; done'
+          psql -q -v ON_ERROR_STOP=1 "$DATABASE_URL" < docker/dev-seed.sql
+      - working-directory: print-agent
+        run: AGENT=../bin/standblatt-print-agent-linux-amd64 scripts/contract.sh
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: print-agent/go.mod
+          cache-dependency-path: print-agent/go.sum
+      - working-directory: print-agent
+        run: STANDBLATT_CONTRACT_URL=http://localhost:8080 go test ./internal/agent -run Contract -count=1 -v
+      - if: failure()
+        run: cat standblatt.log
+
   docker-image:
     runs-on: ubuntu-latest
-    needs: [go, web-check, helm, e2e, binary]
+    needs: [go, web-check, helm, e2e, contract, binary]
     if: github.event_name == 'push'
     permissions:
       contents: read

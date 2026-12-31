@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 - Updated dependencies (by @HB9HIL)
+- The CI tests the newest print agent release against the server before it builds an image (by @HB9HIL)
 
 ## [0.33.3] - 2026-12-31
 
