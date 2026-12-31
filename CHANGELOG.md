@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.34.0] - 2026-12-31
+
 ### Added
 - Ranking by QR code: a module that prints a QR code on the result sheet, leading the shooter to a public page with their name, license number, age category and rank and the ranking, provisional while the event runs and final once it is closed; the club can add a button to the ranking on its own website, also after closing; each programme chooses separately whether it shows there and on kiosk displays (by @HB9HIL)
 
