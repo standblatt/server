@@ -21,5 +21,5 @@ Per collegare una stampante passo per passo: [Collegare una stampante allo
 stand](../how-to/connect-printer.md).
 
 Uno stand con manifestazioni non si può eliminare. Le prenotazioni dei
-bersagli appartengono allo stand e compaiono in tutte le sue manifestazioni
-(vedi [Prenotazioni](reservations.md)).
+bersagli appartengono allo stand e compaiono in ogni manifestazione nei cui
+giorni cadono (vedi [Prenotazioni](reservations.md)).

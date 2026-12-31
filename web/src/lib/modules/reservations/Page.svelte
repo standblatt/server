@@ -39,8 +39,14 @@
 	const ranges = $derived(event.ranges);
 	const tz = $derived(event.timezone);
 	const me = meQuery();
-	const isAdmin = $derived(can(membershipOf(me.data, tenantId), 'events.configure'));
-	let showPast = $state(false);
+	const closed = $derived(!!event.archivedAt);
+	const isAdmin = $derived(!closed && can(membershipOf(me.data, tenantId), 'events.configure'));
+	const periodStart = $derived(`${event.days[0]}T00:00`);
+	const periodEnd = $derived(`${event.days[event.days.length - 1]}T23:59`);
+	/** Whether a reservation of the range touches the time from the event's first to its last shooting day. */
+	const inPeriod = (r: ReservationView) => zonedInput(new Date(r.startsAt), tz) <= periodEnd && zonedInput(new Date(r.endsAt), tz) > periodStart;
+	let past = $state(false);
+	const showPast = $derived(past || closed);
 	const key = $derived([...keys.reservations(tenantId, eventId), showPast, ranges.map((r) => r.id).join(',')]);
 	const reservations = createQuery(() => ({
 		queryKey: key,
@@ -54,25 +60,26 @@
 	}));
 	type Row = ReservationView & { rangeName: string };
 
-	/** The next full quarter hour from now. */
-	function nextQuarter() {
+	/** The next full quarter hour from now, or 08:00 on the first shooting day when that is outside the event. */
+	function defaultStart() {
 		const d = new Date();
 		d.setSeconds(0, 0);
 		d.setMinutes(Math.ceil((d.getMinutes() + 1) / 15) * 15);
-		return d;
+		const local = zonedInput(d, tz);
+		return local >= periodStart && local <= periodEnd ? d : fromZonedInput(`${event.days[0]}T08:00`, tz);
 	}
 
 	type Form = { id: number; rangeId: number; lanes: string; start: string; end: string; lead: number; description: string };
 	let form = $state<Form | null>(null);
 	let error = $state('');
 
-	/** Opens the form to edit or copy a reservation, or for a new one starting at the next quarter hour. */
+	/** Opens the form to edit or copy a reservation, or for a new one. */
 	function open(r?: ReservationView, copy = false) {
 		error = '';
 		if (r) {
 			form = { id: copy ? 0 : r.id, rangeId: r.rangeId, lanes: r.lanesText, start: zonedInput(new Date(r.startsAt), tz), end: zonedInput(new Date(r.endsAt), tz), lead: r.leadMinutes, description: r.description };
 		} else {
-			const start = nextQuarter();
+			const start = defaultStart();
 			form = { id: 0, rangeId: ranges[0]?.id ?? 0, lanes: '', start: zonedInput(start, tz), end: zonedInput(new Date(start.getTime() + 3600000), tz), lead: 30, description: '' };
 		}
 	}
@@ -143,7 +150,7 @@
 	const days = $derived(
 		byDay<Line>(
 			[
-				...(reservations.data ?? []).map((r) => ({ key: `r${r.id}`, start: r.startsAt, end: r.endsAt, rangeId: r.rangeId, reservation: r })),
+				...(reservations.data ?? []).filter(inPeriod).map((r) => ({ key: `r${r.id}`, start: r.startsAt, end: r.endsAt, rangeId: r.rangeId, reservation: r })),
 				...(requests.data ?? [])
 					.filter((q) => q.status === 'pending')
 					.flatMap((q) => q.items.map((it, i) => ({ key: `q${q.id}-${i}`, start: it.start, end: it.end, rangeId: it.rangeId, request: q, item: it })))
@@ -151,7 +158,7 @@
 			tz
 		)
 	);
-	const closed = $derived((requests.data ?? []).filter((q) => q.status === 'declined' || q.status === 'cancelled'));
+	const rejected = $derived((requests.data ?? []).filter((q) => q.status === 'declined' || q.status === 'cancelled'));
 	/** The range of the event with that ID. */
 	const rangeOf = (id: number) => ranges.find((r) => r.id === id);
 	let requestId = $state<number | null>(null);
@@ -160,8 +167,10 @@
 
 <PageHeader help="user-guide/reservations" title={$t`Reservations`} description={$t`Lanes reserved for trainings or groups; they show as reserved from the lead time on.`}>
 	{#snippet actions()}
-		<label class="flex items-center gap-2 text-sm text-muted-foreground"><Switch bind:checked={showPast} />{$t`show past`}</label>
-		<Button onclick={() => open()}><Plus />{$t`New reservation`}</Button>
+		{#if !closed}
+			<label class="flex items-center gap-2 text-sm text-muted-foreground"><Switch bind:checked={past} />{$t`show past`}</label>
+			<Button onclick={() => open()}><Plus />{$t`New reservation`}</Button>
+		{/if}
 	{/snippet}
 </PageHeader>
 
@@ -193,22 +202,24 @@
 							</span>
 							{#if range}<LaneStrip count={range.laneCount} lanes={r.lanes} disabled={range.disabledLanes} />{/if}
 							<span class="text-muted-foreground sm:w-48">{ranges.length > 1 ? `${r.rangeName} · ` : ''}{$t`lanes ${r.lanesText}`}</span>
-							<DropdownMenu.Root>
-								<DropdownMenu.Trigger>
-									{#snippet child({ props })}<Button variant="ghost" size="icon-sm" class="ml-auto" aria-label={$t`Actions for ${nameOf(r)}`} {...props}><MoreHorizontal /></Button>{/snippet}
-								</DropdownMenu.Trigger>
-								<DropdownMenu.Content align="end">
-									{#if r.bookingRequestId}
-										{@const qid = r.bookingRequestId}
-										<DropdownMenu.Item onSelect={() => (requestId = qid)}><Info />{$t`Request details`}</DropdownMenu.Item>
+							{#if !closed}
+								<DropdownMenu.Root>
+									<DropdownMenu.Trigger>
+										{#snippet child({ props })}<Button variant="ghost" size="icon-sm" class="ml-auto" aria-label={$t`Actions for ${nameOf(r)}`} {...props}><MoreHorizontal /></Button>{/snippet}
+									</DropdownMenu.Trigger>
+									<DropdownMenu.Content align="end">
+										{#if r.bookingRequestId}
+											{@const qid = r.bookingRequestId}
+											<DropdownMenu.Item onSelect={() => (requestId = qid)}><Info />{$t`Request details`}</DropdownMenu.Item>
+											<DropdownMenu.Separator />
+										{/if}
+										<DropdownMenu.Item onSelect={() => open(r)}><Pencil />{$t`Edit`}</DropdownMenu.Item>
+										<DropdownMenu.Item onSelect={() => open(r, true)}><Copy />{$t`Copy`}</DropdownMenu.Item>
 										<DropdownMenu.Separator />
-									{/if}
-									<DropdownMenu.Item onSelect={() => open(r)}><Pencil />{$t`Edit`}</DropdownMenu.Item>
-									<DropdownMenu.Item onSelect={() => open(r, true)}><Copy />{$t`Copy`}</DropdownMenu.Item>
-									<DropdownMenu.Separator />
-									<DropdownMenu.Item variant="destructive" onSelect={() => remove(r)}><Trash />{$t`Delete`}</DropdownMenu.Item>
-								</DropdownMenu.Content>
-							</DropdownMenu.Root>
+										<DropdownMenu.Item variant="destructive" onSelect={() => remove(r)}><Trash />{$t`Delete`}</DropdownMenu.Item>
+									</DropdownMenu.Content>
+								</DropdownMenu.Root>
+							{/if}
 						</li>
 					{:else if l.request && l.item}
 						{@const q = l.request}
@@ -238,11 +249,11 @@
 	{:else}
 		<div class="rounded-lg border border-dashed py-12 text-center text-sm text-muted-foreground">{$t`No reservations.`}</div>
 	{/each}
-	{#if closed.length > 0}
+	{#if rejected.length > 0}
 		<details class="text-sm">
-			<summary class="cursor-pointer text-muted-foreground">{$plural(closed.length, { one: '# declined or cancelled request', other: '# declined or cancelled requests' })}</summary>
+			<summary class="cursor-pointer text-muted-foreground">{$plural(rejected.length, { one: '# declined or cancelled request', other: '# declined or cancelled requests' })}</summary>
 			<ul class="mt-2 divide-y rounded-lg border bg-card">
-				{#each closed as q (q.id)}
+				{#each rejected as q (q.id)}
 					<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
 						<BookingStatus status={q.status} />
 						<button type="button" class="font-semibold hover:underline" onclick={() => (requestId = q.id)}>{clubOf(q)}</button>
@@ -270,8 +281,8 @@
 					</FormField>
 				{/if}
 				<FormField label={$t`Lanes`} class="sm:col-span-2" hint={$t`e.g. 5 or 1, 5, 7-10`}><Input bind:value={form.lanes} placeholder={$t`e.g. 5 or 1, 5, 7-10`} required /></FormField>
-				<FormField label={$t`From`}><Input type="datetime-local" bind:value={form.start} onchange={startChanged} required /></FormField>
-				<FormField label={$t`To`}><Input type="datetime-local" bind:value={form.end} required /></FormField>
+				<FormField label={$t`From`}><Input type="datetime-local" bind:value={form.start} max={periodEnd} onchange={startChanged} required /></FormField>
+				<FormField label={$t`To`}><Input type="datetime-local" bind:value={form.end} min={`${event.days[0]}T00:01`} required /></FormField>
 				<FormField label={$t`Show as reserved (minutes before)`} class="sm:col-span-2"><Input class="w-28" type="number" min="0" max="1440" bind:value={form.lead} /></FormField>
 				<FormError message={error} class="sm:col-span-2" />
 				<Dialog.Footer class="sm:col-span-2"><Button type="submit">{$t`Save`}</Button></Dialog.Footer>

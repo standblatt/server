@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The reservations page shows only the reservations between the first and last shooting day of the event instead of all of its range, and is read-only once the event is closed; before, reservations of the next event could be changed or deleted from a closed one (by @HB9HIL)
+
 ## [0.33.1] - 2026-12-30
 
 ### Fixed

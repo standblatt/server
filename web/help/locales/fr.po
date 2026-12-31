@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-30 07:36+0000\n"
+"POT-Creation-Date: 2026-12-31 15:09+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -10406,11 +10406,12 @@ msgstr ""
 #: ../src/help/en/user-guide/ranges.md:14
 msgid ""
 "A range with events cannot be deleted. Lane reservations belong to the range "
-"and show in all of its events (see [Reservations](reservations.md))."
+"and show in every event whose days they fall on (see [Reservations]"
+"(reservations.md))."
 msgstr ""
 "Un stand avec des manifestations ne peut pas être supprimé. Les réservations "
-"de cibles appartiennent au stand et apparaissent dans toutes ses "
-"manifestations (voir [Réservations](reservations.md))."
+"de cibles appartiennent au stand et apparaissent dans chaque manifestation "
+"pendant laquelle elles ont lieu (voir [Réservations](reservations.md))."
 
 #. type: Title #
 #: ../src/help/en/user-guide/rankings-kiosk.md:1
@@ -10792,18 +10793,30 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/reservations.md:17
 msgid ""
-"Reservations belong to the range, so they appear in every event on that "
-"range. Reserved lanes can still be assigned to a shooter after a "
-"confirmation. The server announces the start and end of reservations by "
-"itself, so screens change without reloading."
+"Reservations belong to the range. An event shows those between its first and "
+"its last shooting day, also when they were made in another event on the same "
+"range, and takes new ones only for this time. In a closed event the page "
+"shows all of them and nothing can be changed."
 msgstr ""
-"Les réservations appartiennent au stand et apparaissent donc dans chaque "
-"manifestation sur ce stand. Les cibles réservées peuvent quand même être "
-"attribuées à un tireur après confirmation. Le serveur annonce lui-même le "
-"début et la fin des réservations, les écrans changent donc sans recharger."
+"Les réservations appartiennent au stand. Une manifestation affiche celles "
+"situées entre son premier et son dernier jour de tir, même si elles ont été "
+"saisies dans une autre manifestation sur le même stand, et n’en accepte de "
+"nouvelles que pour cette période. Dans une manifestation clôturée, la page "
+"les affiche toutes et rien ne peut plus être modifié."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/reservations.md:18
+#: ../src/help/en/user-guide/reservations.md:19
+msgid ""
+"Reserved lanes can still be assigned to a shooter after a confirmation. The "
+"server announces the start and end of reservations by itself, so screens "
+"change without reloading."
+msgstr ""
+"Les cibles réservées peuvent quand même être attribuées à un tireur après "
+"confirmation. Le serveur annonce lui-même le début et la fin des "
+"réservations, les écrans changent donc sans recharger."
+
+#. type: Plain text
+#: ../src/help/en/user-guide/reservations.md:20
 msgid ""
 "Open requests that external clubs send through [online booking](online-"
 "booking.md) appear in the same list, one line per slot marked *requested*, "

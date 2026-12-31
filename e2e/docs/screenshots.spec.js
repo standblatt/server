@@ -122,6 +122,9 @@ test.describe("documentation screenshots", () => {
     await api(page, "POST", `${base}/ranges/${range.id}/reservations`, {
       lanes: "9-11", startsAt: start.toISOString(), endsAt: new Date(start.getTime() + 2 * 3600000).toISOString(), leadMinutes: 60, description: "Junior training",
     });
+    await api(page, "POST", `${base}/ranges/${range.id}/reservations`, {
+      lanes: "1-3", startsAt: `${year}-01-08T17:00:00+01:00`, endsAt: `${year}-01-08T19:00:00+01:00`, leadMinutes: 60, description: "Junior training",
+    });
     ids.kiosk = (await api(page, "POST", `${evBase}/kiosk-tokens`, { name: "Hall screen" })).secret;
 
     for (const [i, [lastname, firstname, birthday, clubName, series]] of shooters.entries()) {

@@ -49,7 +49,7 @@ msgstr "« {name} » n’est pas encore dans la liste des sociétés."
 msgid "“{name}” will be added as a new club."
 msgstr "« {name} » sera ajoutée comme nouvelle société."
 
-#. placeholder {0}: closed.length
+#. placeholder {0}: rejected.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+declined+or+cancelled+request%7D+other+%7B%23+declined+or+cancelled+requests%7D%7D&pluralize_on=0
 #: src/lib/modules/reservations/Page.svelte
 msgid "# declined or cancelled request"

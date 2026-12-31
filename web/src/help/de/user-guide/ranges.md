@@ -23,4 +23,5 @@ verbinden](../how-to/connect-printer.md).
 
 Ein Schiessstand mit Anlässen lässt sich nicht
 löschen. Scheibenreservationen gehören zum Schiessstand und erscheinen in
-all seinen Anlässen (siehe [Reservationen](reservations.md)).
+jedem Anlass, auf dessen Tage sie fallen (siehe
+[Reservationen](reservations.md)).

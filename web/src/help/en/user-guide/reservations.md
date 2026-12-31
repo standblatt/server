@@ -13,6 +13,8 @@
 
 The list shows one block per day in the order of time. It marks a reservation *active* from its lead time on and *finished* afterwards, and a strip of small boxes shows which lanes of the range it takes (from tablet width on); **show past** adds the finished ones. Its menu offers **Edit**, **Copy** and **Delete**.
 
-Reservations belong to the range, so they appear in every event on that range. Reserved lanes can still be assigned to a shooter after a confirmation. The server announces the start and end of reservations by itself, so screens change without reloading.
+Reservations belong to the range. An event shows those between its first and its last shooting day, also when they were made in another event on the same range, and takes new ones only for this time. In a closed event the page shows all of them and nothing can be changed.
+
+Reserved lanes can still be assigned to a shooter after a confirmation. The server announces the start and end of reservations by itself, so screens change without reloading.
 
 Open requests that external clubs send through [online booking](online-booking.md) appear in the same list, one line per slot marked *requested*, with the wanted lanes in amber. Once confirmed, they become ordinary reservations named after the club they were assigned to and marked with a globe; declined and cancelled requests are folded away below the list.

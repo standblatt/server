@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-30 07:36+0000\n"
+"POT-Creation-Date: 2026-12-31 15:09+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -10305,11 +10305,12 @@ msgstr ""
 #: ../src/help/en/user-guide/ranges.md:14
 msgid ""
 "A range with events cannot be deleted. Lane reservations belong to the range "
-"and show in all of its events (see [Reservations](reservations.md))."
+"and show in every event whose days they fall on (see [Reservations]"
+"(reservations.md))."
 msgstr ""
 "Ein Schiessstand mit Anlässen lässt sich nicht löschen. "
-"Scheibenreservationen gehören zum Schiessstand und erscheinen in all seinen "
-"Anlässen (siehe [Reservationen](reservations.md))."
+"Scheibenreservationen gehören zum Schiessstand und erscheinen in jedem "
+"Anlass, auf dessen Tage sie fallen (siehe [Reservationen](reservations.md))."
 
 #. type: Title #
 #: ../src/help/en/user-guide/rankings-kiosk.md:1
@@ -10690,18 +10691,30 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/reservations.md:17
 msgid ""
-"Reservations belong to the range, so they appear in every event on that "
-"range. Reserved lanes can still be assigned to a shooter after a "
-"confirmation. The server announces the start and end of reservations by "
-"itself, so screens change without reloading."
+"Reservations belong to the range. An event shows those between its first and "
+"its last shooting day, also when they were made in another event on the same "
+"range, and takes new ones only for this time. In a closed event the page "
+"shows all of them and nothing can be changed."
 msgstr ""
-"Reservationen gehören zum Schiessstand und erscheinen darum in jedem Anlass "
-"auf diesem Stand. Reservierte Scheiben lassen sich nach einer Bestätigung "
-"trotzdem einem Schützen zuweisen. Der Server kündigt Beginn und Ende von "
-"Reservationen selbst an, so wechseln die Bildschirme ohne Neuladen."
+"Reservationen gehören zum Schiessstand. Ein Anlass zeigt jene zwischen "
+"seinem ersten und seinem letzten Schiesstag, auch wenn sie in einem anderen "
+"Anlass auf demselben Stand erfasst wurden, und nimmt neue nur für diese Zeit "
+"an. In einem abgeschlossenen Anlass zeigt die Seite alle davon, und nichts "
+"kann mehr geändert werden."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/reservations.md:18
+#: ../src/help/en/user-guide/reservations.md:19
+msgid ""
+"Reserved lanes can still be assigned to a shooter after a confirmation. The "
+"server announces the start and end of reservations by itself, so screens "
+"change without reloading."
+msgstr ""
+"Reservierte Scheiben lassen sich nach einer Bestätigung trotzdem einem "
+"Schützen zuweisen. Der Server kündigt Beginn und Ende von Reservationen "
+"selbst an, so wechseln die Bildschirme ohne Neuladen."
+
+#. type: Plain text
+#: ../src/help/en/user-guide/reservations.md:20
 msgid ""
 "Open requests that external clubs send through [online booking](online-"
 "booking.md) appear in the same list, one line per slot marked *requested*, "

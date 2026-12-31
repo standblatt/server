@@ -11,4 +11,4 @@
 
 To connect a printer step by step: [Connect a printer at the range](../how-to/connect-printer.md).
 
-A range with events cannot be deleted. Lane reservations belong to the range and show in all of its events (see [Reservations](reservations.md)).
+A range with events cannot be deleted. Lane reservations belong to the range and show in every event whose days they fall on (see [Reservations](reservations.md)).

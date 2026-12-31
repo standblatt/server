@@ -20,10 +20,15 @@ occupe (à partir de la largeur d’une tablette) ; **afficher les passées**
 ajoute celles qui sont terminées. Son menu propose **Modifier**, **copier**
 et **Supprimer**.
 
-Les réservations appartiennent au stand et apparaissent donc dans chaque
-manifestation sur ce stand. Les cibles réservées peuvent quand même être
-attribuées à un tireur après confirmation. Le serveur annonce lui-même le
-début et la fin des réservations, les écrans changent donc sans recharger.
+Les réservations appartiennent au stand. Une manifestation affiche celles
+situées entre son premier et son dernier jour de tir, même si elles ont été
+saisies dans une autre manifestation sur le même stand, et n’en accepte de
+nouvelles que pour cette période. Dans une manifestation clôturée, la page
+les affiche toutes et rien ne peut plus être modifié.
+
+Les cibles réservées peuvent quand même être attribuées à un tireur après
+confirmation. Le serveur annonce lui-même le début et la fin des
+réservations, les écrans changent donc sans recharger.
 
 Les demandes ouvertes que les sociétés externes envoient par la [réservation
 en ligne](online-booking.md) figurent dans la même liste, une ligne par

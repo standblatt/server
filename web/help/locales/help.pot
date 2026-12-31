@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-30 07:37+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-31 15:09+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -6279,7 +6279,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/ranges.md:14
 #, markdown-text
-msgid "A range with events cannot be deleted. Lane reservations belong to the range and show in all of its events (see [Reservations](reservations.md))."
+msgid "A range with events cannot be deleted. Lane reservations belong to the range and show in every event whose days they fall on (see [Reservations](reservations.md))."
 msgstr ""
 
 #. type: Title #
@@ -6555,11 +6555,17 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/reservations.md:17
 #, markdown-text
-msgid "Reservations belong to the range, so they appear in every event on that range. Reserved lanes can still be assigned to a shooter after a confirmation. The server announces the start and end of reservations by itself, so screens change without reloading."
+msgid "Reservations belong to the range. An event shows those between its first and its last shooting day, also when they were made in another event on the same range, and takes new ones only for this time. In a closed event the page shows all of them and nothing can be changed."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/reservations.md:18
+#: ../src/help/en/user-guide/reservations.md:19
+#, markdown-text
+msgid "Reserved lanes can still be assigned to a shooter after a confirmation. The server announces the start and end of reservations by itself, so screens change without reloading."
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/user-guide/reservations.md:20
 #, markdown-text
 msgid "Open requests that external clubs send through [online booking](online-booking.md) appear in the same list, one line per slot marked *requested*, with the wanted lanes in amber. Once confirmed, they become ordinary reservations named after the club they were assigned to and marked with a globe; declined and cancelled requests are folded away below the list."
 msgstr ""

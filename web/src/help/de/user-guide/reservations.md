@@ -19,10 +19,15 @@ und ein Streifen kleiner Kästchen zeigt, welche Scheiben des Stands sie
 belegt (ab Tablet-Breite); **vergangene zeigen** fügt die vergangenen
 hinzu. Ihr Menü bietet **Bearbeiten**, **Kopieren** und **Löschen**.
 
-Reservationen gehören zum Schiessstand und erscheinen darum in jedem Anlass
-auf diesem Stand. Reservierte Scheiben lassen sich nach einer Bestätigung
-trotzdem einem Schützen zuweisen. Der Server kündigt Beginn und Ende von
-Reservationen selbst an, so wechseln die Bildschirme ohne Neuladen.
+Reservationen gehören zum Schiessstand. Ein Anlass zeigt jene zwischen
+seinem ersten und seinem letzten Schiesstag, auch wenn sie in einem anderen
+Anlass auf demselben Stand erfasst wurden, und nimmt neue nur für diese Zeit
+an. In einem abgeschlossenen Anlass zeigt die Seite alle davon, und nichts
+kann mehr geändert werden.
+
+Reservierte Scheiben lassen sich nach einer Bestätigung trotzdem einem
+Schützen zuweisen. Der Server kündigt Beginn und Ende von Reservationen
+selbst an, so wechseln die Bildschirme ohne Neuladen.
 
 Offene Anfragen, die externe Vereine über die
 [Online-Reservation](online-booking.md) schicken, stehen in derselben Liste,

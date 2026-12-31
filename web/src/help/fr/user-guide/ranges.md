@@ -22,5 +22,5 @@ Pour connecter une imprimante pas à pas : [Connecter une imprimante au
 stand](../how-to/connect-printer.md).
 
 Un stand avec des manifestations ne peut pas être supprimé. Les réservations
-de cibles appartiennent au stand et apparaissent dans toutes ses
-manifestations (voir [Réservations](reservations.md)).
+de cibles appartiennent au stand et apparaissent dans chaque manifestation
+pendant laquelle elles ont lieu (voir [Réservations](reservations.md)).

@@ -19,10 +19,15 @@ seguito, e una striscia di piccole caselle mostra quali bersagli del
 poligono occupa (dalla larghezza di un tablet); **mostra passate** aggiunge
 quelle concluse. Il suo menu offre **Modifica**, **copia** ed **Elimina**.
 
-Le prenotazioni appartengono allo stand e compaiono quindi in ogni
-manifestazione su quello stand. I bersagli prenotati si possono comunque
-assegnare a un tiratore dopo una conferma. Il server annuncia da sé inizio e
-fine delle prenotazioni, così gli schermi cambiano senza ricaricare.
+Le prenotazioni appartengono allo stand. Una manifestazione mostra quelle
+comprese tra il suo primo e il suo ultimo giorno di tiro, anche se inserite
+in un’altra manifestazione sullo stesso stand, e ne accetta di nuove solo
+per questo periodo. In una manifestazione chiusa la pagina le mostra tutte e
+non si può più modificare nulla.
+
+I bersagli prenotati si possono comunque assegnare a un tiratore dopo una
+conferma. Il server annuncia da sé inizio e fine delle prenotazioni, così
+gli schermi cambiano senza ricaricare.
 
 Le richieste aperte che le società esterne inviano tramite la [prenotazione
 online](online-booking.md) compaiono nello stesso elenco, una riga per
