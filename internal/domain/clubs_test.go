@@ -34,6 +34,32 @@ func TestSimilarClubs(t *testing.T) {
 	}
 }
 
+func TestSimilarClubsWordOrderAndPlace(t *testing.T) {
+	names := []string{
+		"Hilltown Feldschützen", "Hilltown Pistolenschützen", "Lakeside Pistolenschützen", "Riverbank Pistolenschützen",
+		"Valley-Mountain Pistolenschützen", "Wil Stadtschützen",
+	}
+	for _, c := range []struct {
+		name string
+		want []string
+	}{
+		{"Pistolenschützen Hilltown", []string{"Hilltown Pistolenschützen", "Hilltown Feldschützen"}},
+		{"Pistolenschüzen Lakeside", []string{"Lakeside Pistolenschützen"}},
+		{"PS Riverbank", []string{"Riverbank Pistolenschützen"}},
+		{"PC Mountain", []string{"Valley-Mountain Pistolenschützen"}},
+		{"PS Wil", []string{"Wil Stadtschützen"}},
+		{"Pistolenschützen Seaport", nil},
+	} {
+		var got []string
+		for _, i := range SimilarClubs(c.name, names) {
+			got = append(got, names[i])
+		}
+		if !slices.Equal(got, c.want) {
+			t.Errorf("%q: got %v, want %v", c.name, got, c.want)
+		}
+	}
+}
+
 func TestDigitsLicense(t *testing.T) {
 	for in, want := range map[string]string{"": "", " 123 456 ": "123456", "12-3": "000123", "abc": "", "A-1234567": "1234567"} {
 		if got := DigitsLicense(in); got != want {

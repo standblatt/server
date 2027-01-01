@@ -22,14 +22,39 @@ func looseKey(key string) string {
 	}, key)
 }
 
+// clubWords returns the words of a club key in alphabetical order, only letters and digits, so "Pistol Club Hilltown"
+// and "Hilltown Pistol Club" meet.
+func clubWords(key string) []string {
+	words := strings.FieldsFunc(key, func(r rune) bool { return unicode.IsSpace(r) || r == '-' || r == '/' })
+	for i, w := range words {
+		words[i] = looseKey(w)
+	}
+	slices.Sort(words)
+	return slices.Compact(words)
+}
+
 // SimilarClubs returns the indexes of names that look like name without matching its key: the same letters and
-// digits, a few typos apart, or one containing the other. Best first, at most five.
+// digits or the same words in another order, a few typos apart, one containing the other, or a shared word that
+// few names have, usually the place. Best first, at most five.
 func SimilarClubs(name string, names []string) []int {
 	key := ClubKey(name)
 	loose := looseKey(key)
 	limit := 2
 	if len([]rune(loose)) >= 12 {
 		limit = 3
+	}
+	words := clubWords(key)
+	nameWords := make([][]string, len(names))
+	uses := map[string]int{}
+	for i, n := range names {
+		nameWords[i] = clubWords(ClubKey(n))
+		for _, w := range nameWords[i] {
+			uses[w]++
+		}
+	}
+	// ponytail: rarity tells places from words like "Pistolenschützen", so a very short list suggests one club too many
+	rareShared := func(w string) bool {
+		return len([]rune(w)) >= 3 && uses[w] <= 3 && slices.Contains(words, w)
 	}
 	type hit struct{ i, score int }
 	var hits []hit
@@ -43,11 +68,13 @@ func SimilarClubs(name string, names []string) []int {
 		if len(short) > len(long) {
 			short, long = long, short
 		}
-		switch d := levenshtein(loose, l); {
+		switch d := min(levenshtein(loose, l), levenshtein(strings.Join(words, ""), strings.Join(nameWords[i], ""))); {
 		case d <= limit:
 			hits = append(hits, hit{i, d})
 		case len([]rune(short)) >= 4 && strings.Contains(long, short):
 			hits = append(hits, hit{i, limit + 1})
+		case slices.ContainsFunc(nameWords[i], rareShared):
+			hits = append(hits, hit{i, limit + 2})
 		}
 	}
 	slices.SortStableFunc(hits, func(a, b hit) int { return cmp.Compare(a.score, b.score) })

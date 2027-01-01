@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Club suggestions also find names with the words in another order (*Pistol Club Hilltown* for *Hilltown Pistol Club*) and clubs of the same place, e.g. when confirming a booking request (by @HB9HIL)
+
 ## [0.36.0] - 2027-01-01
 
 ### Added
