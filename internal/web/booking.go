@@ -23,10 +23,11 @@ import (
 
 const (
 	// bookingPrefix marks the secret of a club's manage link (bk_…).
-	bookingPrefix   = "bk_"
-	bookingWindow   = time.Hour
-	bookingIPMax    = 20
-	bookingEmailMax = 5
+	bookingPrefix    = "bk_"
+	bookingWindow    = time.Hour
+	bookingIPMax     = 20
+	bookingEmailMax  = 5
+	bookingChangeMax = 20
 )
 
 // BookingRange is a range clubs can book lanes on.
@@ -265,6 +266,17 @@ func (s *Server) bookingManaged(ctx context.Context, header string) (store.Booki
 	return store.BookingTarget{TenantID: tenantID, Event: ev, Settings: set}, req, err
 }
 
+// publicBooking leaves out of a request what the organizer's master data knows about its club and shooters, so the
+// manage link cannot be used to find out licences or birthdays by trial.
+func publicBooking(req store.BookingRequest) store.BookingRequest {
+	req.ClubID = nil
+	req.Shooters = slices.Clone(req.Shooters)
+	for i := range req.Shooters {
+		req.Shooters[i].ShooterID, req.Shooters[i].Known = nil, false
+	}
+	return req
+}
+
 // slotText formats a slot for mails in the event's time zone, e.g. "13.03.2027 08:00–08:30".
 func slotText(start, end time.Time, loc *time.Location) string {
 	return start.In(loc).Format("02.01.2006 15:04") + "–" + end.In(loc).Format("15:04")
@@ -424,7 +436,7 @@ func (s *Server) registerBooking(api huma.API) {
 			return nil, err
 		}
 		out := &manageOut{}
-		out.Body.Request = req
+		out.Body.Request = publicBooking(req)
 		out.Body.Info, err = s.bookingInfo(ctx, t, req)
 		return out, err
 	})
@@ -439,6 +451,9 @@ func (s *Server) registerBooking(api huma.API) {
 	}, func(ctx context.Context, in *updateIn) (*struct{ Body store.BookingRequest }, error) {
 		t, req, err := s.bookingManaged(ctx, in.Authorization)
 		if err != nil {
+			return nil, err
+		}
+		if err := s.rateLimited(ctx, fmt.Sprintf("booking:change:%d", req.ID), bookingWindow, bookingChangeMax); err != nil {
 			return nil, err
 		}
 		if req.Status != store.BookingPending && req.Status != store.BookingConfirmed {
@@ -458,12 +473,12 @@ func (s *Server) registerBooking(api huma.API) {
 		}
 		updated, err := s.Store.GetBookingRequest(ctx, t.TenantID, req.ID)
 		if err != nil || !changed {
-			return &struct{ Body store.BookingRequest }{Body: updated}, err
+			return &struct{ Body store.BookingRequest }{Body: publicBooking(updated)}, err
 		}
 		l := i18n.Get(t.Event.Locale)
 		s.mailAdmins(ctx, t.TenantID, t.Event, updated, i18n.Tf(l, "%s changed the lane request", updated.Club))
 		s.notifyBooking(ctx, t.TenantID, t.Event, reopened)
-		return &struct{ Body store.BookingRequest }{Body: updated}, nil
+		return &struct{ Body store.BookingRequest }{Body: publicBooking(updated)}, nil
 	})
 
 	huma.Register(api, huma.Operation{

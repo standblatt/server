@@ -158,12 +158,23 @@ func TestOnlineBooking(t *testing.T) {
 	if !strings.Contains(string(b), `"status":"confirmed"`) {
 		t.Fatalf("manage: %s", b)
 	}
+	noMasterData := func(what string, b []byte) {
+		t.Helper()
+		if s := string(b); strings.Contains(s, `"known":true`) || strings.Contains(s, "shooterId") || strings.Contains(s, "clubId") {
+			t.Fatalf("%s tells what is in the master data: %s", what, s)
+		}
+	}
+	noMasterData("manage", b)
 	request.Shooters = append(request.Shooters, domain.BookingShooter{Firstname: "Max", Lastname: "Neu", LicenseNumber: "777001"})
 	code, b = e.helper("PUT", "/api/booking-manage", secret, request)
 	expect(t, "add shooter", code, 200, b)
 	if !strings.Contains(string(b), `"status":"confirmed"`) {
 		t.Fatalf("shooter change reopened: %s", b)
 	}
+	noMasterData("changed request", b)
+	code, b = e.helper("PUT", "/api/booking-manage", secret, request)
+	expect(t, "unchanged request", code, 200, b)
+	noMasterData("unchanged request", b)
 	box.mailTo(t, "boss@example.org")
 	code, b = e.do(admin, "POST", reqPath+"/shooters", nil)
 	expect(t, "adopt shooters", code, 200, b)
@@ -275,6 +286,16 @@ func TestOnlineBookingRateLimit(t *testing.T) {
 	}
 	code, b = e.do(anon, "POST", "/api/booking/"+cfg.Code+"/requests", in)
 	expect(t, "sixth request of the same email", code, 429, b)
+
+	if _, err := e.st.CreateBookingRequest(ctx, tid, ev, in, web.SessionIDForTest("bk_change")); err != nil {
+		t.Fatal(err)
+	}
+	for i := range 20 {
+		code, b = e.helper("PUT", "/api/booking-manage", "bk_change", in)
+		expect(t, fmt.Sprintf("change %d", i+1), code, 200, b)
+	}
+	code, b = e.helper("PUT", "/api/booking-manage", "bk_change", in)
+	expect(t, "21st change within the hour", code, 429, b)
 }
 
 func TestOnlineBookingWindow(t *testing.T) {

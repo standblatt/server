@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- The link to manage a booking request no longer tells whether its shooters and club are in the organizer's master data, which allowed finding out birthdays and licence numbers by trial; changes of a request are limited to 20 per hour (by @HB9HIL)
+
 ## [0.37.0] - 2027-01-01
 
 ### Added
