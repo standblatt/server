@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.38.0] - 2027-01-01
+
 ### Added
 - **Lane sheet and result sheet as print forms**: both print with built-in print forms that a club can copy and change, like the wreath card and the control strip. Forms of a registration have two new elements that list every programme, with barcodes or with results, and continue on another page when they are full (by @HB9HIL)
 
