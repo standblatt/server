@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.37.1] - 2027-01-01
+
 ### Changed
 - Helper links stop working when the event is closed and seven days after the last shooting day, or after their creation if that is later (by @HB9HIL)
 
