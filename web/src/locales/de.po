@@ -518,6 +518,10 @@ msgstr[1] "# offene Anfragen"
 msgid "{shots} boxes"
 msgstr "{shots} Kästchen"
 
+#: src/lib/forms/BlockPreview.svelte
+msgid "{shots} shots"
+msgstr "{shots} Schüsse"
+
 #: src/routes/my/progress/+page.svelte
 msgid "{standard} shots"
 msgstr "{standard} Schuss"
@@ -2888,6 +2892,7 @@ msgid "Lane numbers, e.g. 3, 7"
 msgstr "Scheibennummern, z. B. 3, 7"
 
 #: src/lib/modules/lane_sheet/index.ts
+#: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "Lane sheet"
 msgstr "Standblatt"
 
@@ -3096,6 +3101,10 @@ msgstr "Links von vor dieser Version wurden nur einmal angezeigt. Erstelle einen
 #: src/lib/modules/reservations/booking/parts/ShooterList.svelte
 msgid "List of shooters"
 msgstr "Schützenliste"
+
+#: src/lib/forms/Properties.svelte
+msgid "Lists every programme of the registration; what does not fit into the height prints on another page."
+msgstr "Listet jedes Programm der Anmeldung auf; was nicht in die Höhe passt, kommt auf eine weitere Seite."
 
 #: src/lib/labels.ts
 msgid "live"
@@ -4150,6 +4159,14 @@ msgstr "Druckvorlage gelöscht"
 msgid "Print form of the control strips"
 msgstr "Vorlage der Kontrollstreifen"
 
+#: src/lib/modules/lane_sheet/Settings.svelte
+msgid "Print form of the lane sheets"
+msgstr "Vorlage der Standblätter"
+
+#: src/routes/t/[tenantId]/events/[eventId]/config/+page.svelte
+msgid "Print form of the result sheets"
+msgstr "Vorlage der Resultatblätter"
+
 #: src/lib/modules/awards/Settings.svelte
 msgid "Print form of the wreath cards"
 msgstr "Vorlage der Kranzkarten"
@@ -4325,6 +4342,11 @@ msgstr "verkaufte Programme"
 msgid "Programmes that use it no longer print a form."
 msgstr "Programme, die sie nutzen, drucken danach keine Vorlage mehr."
 
+#: src/lib/forms/Palette.svelte
+#: src/lib/forms/Properties.svelte
+msgid "Programmes with barcodes"
+msgstr "Programme mit Barcodes"
+
 #: src/routes/my/+layout.svelte
 #: src/routes/my/progress/+page.svelte
 msgid "Progress"
@@ -4369,10 +4391,15 @@ msgstr "QR-Code des Kiosk-Links"
 msgid "QR code of the registration"
 msgstr "QR-Code der Anmeldung"
 
+#: src/lib/forms/Palette.svelte
+msgid "QR code to the ranking"
+msgstr "QR-Code zur Rangliste"
+
 #: src/lib/labels.ts
 msgid "queued"
 msgstr "in Warteschlange"
 
+#: src/lib/forms/Palette.svelte
 #: src/lib/modules/helpers/HelperCodes.svelte
 #: src/lib/modules/kiosk/KioskTokens.svelte
 #: src/lib/modules/reservations/Page.svelte
@@ -4813,6 +4840,10 @@ msgstr "Reserviert: {0}, {1}"
 msgid "Result"
 msgstr "Resultat"
 
+#: src/routes/t/[tenantId]/forms/+page.svelte
+msgid "Result sheet"
+msgstr "Resultatblatt"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Result sheet (A5)"
 msgstr "Resultatblatt (A5)"
@@ -4838,6 +4869,11 @@ msgstr "Resultate vom Papier oder aus der Trefferanzeige, Schütze für Schütze
 #: src/lib/forms/sources.ts
 msgid "Results of a programme"
 msgstr "Resultate eines Programms"
+
+#: src/lib/forms/Palette.svelte
+#: src/lib/forms/Properties.svelte
+msgid "Results of all programmes"
+msgstr "Resultate aller Programme"
 
 #: src/lib/modules/presets.ts
 msgid "Results over the season with several attempts and classifications, no desk."
@@ -5645,6 +5681,10 @@ msgstr "Testdruck"
 #: src/lib/forms/Properties.svelte
 msgid "Text"
 msgstr "Text"
+
+#: src/lib/forms/Palette.svelte
+msgid "Text beside the QR code to the ranking"
+msgstr "Text neben dem QR-Code zur Rangliste"
 
 #: src/routes/verify/+page.svelte
 msgid "Thank you. Time for a training!"

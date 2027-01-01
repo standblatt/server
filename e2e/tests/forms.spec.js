@@ -178,6 +178,25 @@ test.describe("print forms", () => {
     await expect(page.getByLabel("Print form of the control strips")).toHaveCount(0);
   });
 
+  test("copies the built-in result sheet and chooses it for an event", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/forms`);
+    await page.getByLabel("Copy Result sheet").click();
+    await page.waitForURL(/\/forms\/\d+$/);
+    const sheet = Number(page.url().split("/").pop());
+    await expect(page.getByRole("application", { name: "Sheet" })).toContainText("Field match");
+    const fields = page.getByRole("complementary", { name: "Fields" });
+    expect(await fields.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/config`);
+    await page.getByLabel("Print form of the result sheets").selectOption({ label: "Result sheet" });
+    await expect(c(page, "[data-sonner-toast]", "Event saved")).toBeVisible();
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await expect(page.locator("[data-sonner-toast]")).toHaveCount(2);
+    const ev = await api(page, "GET", `/api/tenants/${ids.tenant}/events/${ids.event}`);
+    expect(ev.settings.resultSheetFormId).toBe(sheet);
+  });
+
   test("prints registration forms and certificates", async ({ page }) => {
     await login(page, admin);
     const base = `/api/tenants/${ids.tenant}`;

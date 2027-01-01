@@ -9,7 +9,7 @@
 	import { Input } from '../components/ui/input';
 	import * as NativeSelect from '../components/ui/native-select';
 	import FormField from '../FormField.svelte';
-	import type { FormEditor } from './editor.svelte';
+	import { isBlock, type FormEditor } from './editor.svelte';
 
 	let { editor, images = [] }: { editor: FormEditor; images?: LibraryImage[] } = $props();
 
@@ -60,6 +60,15 @@
 				<FormField label={$t`Height (mm)`}><Input type="number" step="0.1" bind:value={item.h} /></FormField>
 			</div>
 			<Button variant="outline" size="sm" onclick={() => keepRatio(item)}>{$t`Keep the aspect ratio`}</Button>
+		{:else if item && isBlock(item)}
+			<p class="text-sm font-medium">{item.type === 'results' ? $t`Results of all programmes` : $t`Programmes with barcodes`}</p>
+			<div class="grid grid-cols-2 gap-2">
+				<FormField label={$t`x (mm)`}><Input type="number" step="0.1" bind:value={item.x} /></FormField>
+				<FormField label={$t`y (mm)`}><Input type="number" step="0.1" bind:value={item.y} /></FormField>
+				<FormField label={$t`Width (mm)`}><Input type="number" step="0.1" bind:value={item.w} /></FormField>
+				<FormField label={$t`Height (mm)`}><Input type="number" step="0.1" bind:value={item.h} /></FormField>
+			</div>
+			<p class="text-xs text-muted-foreground">{$t`Lists every programme of the registration; what does not fit into the height prints on another page.`}</p>
 		{:else if item}
 			<FormField label={$t`Type`}>
 				<NativeSelect.Root class="w-full" value={item.type} onchange={(e) => setAll('type', e.currentTarget.value as LayoutElement['type'])}>
@@ -111,7 +120,7 @@
 			</FormField>
 		{/if}
 
-		{#if item}
+		{#if item && !isBlock(item)}
 			<fieldset class="grid grid-cols-3 gap-2 rounded-md border p-2">
 				<legend class="px-1 text-xs font-medium text-muted-foreground">{$t`Repeat`}</legend>
 				<FormField label={$t`Times`}><Input type="number" min="0" max="100" bind:value={item.repeat} /></FormField>

@@ -52,16 +52,30 @@ Wert.
 
 ## Eine Anmeldung {#registration}
 
-Kontrollstreifen und Anmeldedokumente.
+Standblätter, Kontrollstreifen, Resultatblätter und Anmeldedokumente.
 
 | Platzhalter | Feld | Beispiel |
 |---|---|---|
 | `{{category.short}}` | Alterskategorie, kurz | E |
+| `{{range}}` | Schiessstand der Scheibe, bei Anlässen auf mehreren Schiessständen | Rifle 300 m |
 | `{{lane}}` | Scheibe | 7 |
 | `{{registration}}` | Anmeldenummer | 1042 |
 | `{{registration.code}}` | QR-Code der Anmeldung (der [Anmeldecode](codes.md)) | REGCODEAAAA1042AAAAL123456 |
 | `{{programmes}}` | Programme, durch Komma getrennt | Obligatorisch, Feldschiessen |
 | `{{passes}}` | Passen: `P1 P2` pro Programm, `P0` für ein Programm, das seine Passen aus einem anderen übernimmt, `*` bei den übernommenen Passen | P1 P2 + P0 |
+| `{{p1.title}}`, `{{p2.title}}`, `{{p#.title}}`, … | Titel des ersten, zweiten, … Programms | Obligatory |
+| `{{p1.shots}}`, … | seine Anzahl Schüsse | 20 |
+| `{{p1.barcode}}`, … | sein Barcode | 123456 |
+| `{{p1.combined}}`, … | das Programm, von dem es die Passen übernimmt | Field match |
+| `{{p1.s1}}`, `{{p1.s2}}`, … | seine Passen 1, 2, … | 47 |
+| `{{p1.total}}`, `{{p1.max}}`, … | sein Total und das Maximum | 85 |
+| `{{p1.award}}`, … | seine Auszeichnung | Card |
+| `{{ranking.url}}` | Adresse der [öffentlichen Rangliste](../how-to/public-ranking.md) | https://example.org/r/… |
+| `{{ranking.title}}` | Text neben dem QR-Code zur Rangliste, in der Sprache des Anlasses | Your rank and the ranking |
+
+Passen, Total, Maximum und Auszeichnung eines Programms sind leer, bis es
+Resultate hat. Die beiden Felder zur Rangliste sind leer, bis jedes Programm
+Resultate hat, und solange das Modul *Rangliste per QR-Code* aus ist.
 
 ## Ein Rang {#rank}
 
@@ -85,4 +99,6 @@ eines Programms](#results) aus dem zählenden Durchgang.
 | *QR-Code* | seinen Wert als QR-Code |
 | *Barcode* | seinen Wert als Barcode Code 128 |
 | *Linie* | eine Linie |
+| *Programme mit Barcodes* | jedes Programm einer Anmeldung mit Schüssen und Barcode (siehe [Listen von Programmen](../user-guide/print-forms.md#lists)) |
+| *Resultate aller Programme* | jedes Programm einer Anmeldung mit Passen, Total und Auszeichnung |
 | Bild | ein Bild aus der [Bildbibliothek](../user-guide/print-forms.md#images) des Vereins |

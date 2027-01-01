@@ -54,7 +54,7 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 |---|---|---|---|---|
 | Scheibenzuteilung | – | ja | – | eine Anmeldung eine Scheibe hat |
 | Reservationen | Scheibenzuteilung | ja | die Online-Reservation auf ihrer Konfigurationsseite | der Link der Online-Reservation aktiv ist |
-| Standblatt | – | – | – | – |
+| Standblatt | – | – | *Vorlage der Standblätter* | – |
 | Kontrollstreifen | – | – | *Vorlage der Kontrollstreifen* | – |
 | Munitionsausgabe | – | – | – | – |
 | Fernwettkampf | – | – | – | eine Anmeldung als fern vermerkt ist |
@@ -91,8 +91,8 @@ Verein*).
 | Druckvorlagen | Vorlagen für vorgedruckte Blätter und der Abschnitt *Druckvorlage* jedes Programms (siehe [Druckvorlagen](../user-guide/print-forms.md)); Seite **Druckvorlagen** und das Recht *Druckvorlagen* | der Verein eine Druckvorlage oder ein Bild hat |
 
 Ein neuer Verein startet mit eingeschalteten *Druckvorlagen*. Sind sie aus,
-drucken Anlässe die eingebaute Kranzkarte und den eingebauten
-Kontrollstreifen.
+drucken Anlässe das eingebaute Standblatt, den Kontrollstreifen, das
+Resultatblatt und die Kranzkarte.
 
 ## Arten von Anlässen {#kinds}
 

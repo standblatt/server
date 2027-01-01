@@ -41,7 +41,12 @@
 		queryKey: ['tenants', tenantId, 'layouts', 'builtin'],
 		queryFn: () => call(api.GET('/api/tenants/{tenantId}/layouts/builtin', { params: { path: { tenantId } } }))
 	}));
-	const builtinNames = $derived<Record<string, string>>({ wreath_card: $t`Wreath card`, control_strip: $t`Control strip` });
+	const builtinNames = $derived<Record<string, string>>({
+		lane_sheet: $t`Lane sheet`,
+		control_strip: $t`Control strip`,
+		result_sheet: $t`Result sheet`,
+		wreath_card: $t`Wreath card`
+	});
 
 	/** Creates an editable copy of a built-in form. */
 	async function copyBuiltin(key: string, layout: LayoutInput) {

@@ -1634,7 +1634,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The built-in print forms (wreath card, control strip), to copy and change */
+        /** The built-in print forms (lane sheet, control strip, result sheet, wreath card) in the language of the request, to copy and change */
         get: operations["list-builtin-layouts"];
         put?: never;
         post?: never;
@@ -2621,7 +2621,7 @@ export interface components {
         };
         BuiltinLayout: {
             /** @enum {string} */
-            key: "wreath_card" | "control_strip";
+            key: "lane_sheet" | "control_strip" | "result_sheet" | "wreath_card";
             /** @description Name is the key; the client names its copy */
             layout: components["schemas"]["LayoutInput"];
         };
@@ -2987,7 +2987,7 @@ export interface components {
              */
             size?: number;
             /** @enum {string} */
-            type: "text" | "qr" | "barcode" | "line" | "image";
+            type: "text" | "qr" | "barcode" | "line" | "image" | "programmes" | "results";
             value?: string;
             /**
              * Format: double
@@ -3174,7 +3174,17 @@ export interface components {
             controlStripFormId?: number;
             /** Format: int64 */
             excludedClubId?: number;
+            /**
+             * Format: int64
+             * @description The print form of the lane sheets; the built-in one when left out
+             */
+            laneSheetFormId?: number;
             printAwardValue?: boolean;
+            /**
+             * Format: int64
+             * @description The print form of the result sheets; the built-in one when left out
+             */
+            resultSheetFormId?: number;
             showLaneStatus?: boolean;
             /**
              * Format: int64

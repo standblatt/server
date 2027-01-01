@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:10+0100\n"
+"POT-Creation-Date: 2027-01-01 23:30+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,32 +17,69 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: internal/docs/docs.go
+#: internal/docs/blocks.go
 #, go-format
 msgid "%s – %d shots"
 msgstr "%s – %d coups"
 
-#: internal/docs/docs.go
+#: internal/docs/blocks.go
 #, go-format
 msgid "Award: %s"
 msgstr "Distinction : %s"
 
-#: internal/docs/docs.go
-msgid "Cat."
-msgstr "Cat."
-
-#: internal/docs/docs.go internal/web/reports.go
-msgid "Category"
-msgstr "Catégorie"
-
-#: internal/docs/docs.go internal/web/reports.go
-msgid "Club"
-msgstr "Société"
-
-#: internal/docs/docs.go
+#: internal/docs/blocks.go
 #, go-format
 msgid "Combined with %s"
 msgstr "Combiné avec %s"
+
+#: internal/docs/blocks.go internal/docs/docs.go internal/web/reports.go
+#, go-format
+msgid "S%d"
+msgstr "P%d"
+
+#: internal/docs/blocks.go
+msgid "TOTAL"
+msgstr "TOTAL"
+
+#: internal/docs/builtin.go internal/web/reports.go
+msgid "Category"
+msgstr "Catégorie"
+
+#: internal/docs/builtin.go internal/docs/docs.go internal/web/reports.go
+msgid "Club"
+msgstr "Société"
+
+#: internal/docs/builtin.go
+msgid "LANE"
+msgstr "CIBLE"
+
+#: internal/docs/builtin.go
+msgid "LANE SHEET"
+msgstr "FEUILLE DE STAND"
+
+#: internal/docs/builtin.go
+msgid "License"
+msgstr "Licence"
+
+#: internal/docs/builtin.go internal/docs/docs.go internal/web/reports.go
+msgid "Name"
+msgstr "Nom"
+
+#: internal/docs/builtin.go
+msgid "PROGRAMMES"
+msgstr "PROGRAMMES"
+
+#: internal/docs/builtin.go
+msgid "RESULT SHEET"
+msgstr "FEUILLE DE RÉSULTATS"
+
+#: internal/docs/builtin.go
+msgid "Thank you for taking part!"
+msgstr "Merci de votre participation !"
+
+#: internal/docs/docs.go
+msgid "Cat."
+msgstr "Cat."
 
 #: internal/docs/docs.go
 #, go-format
@@ -50,32 +87,8 @@ msgid "Generated %s"
 msgstr "Généré le %s"
 
 #: internal/docs/docs.go
-msgid "LANE"
-msgstr "CIBLE"
-
-#: internal/docs/docs.go
-msgid "LANE SHEET"
-msgstr "FEUILLE DE STAND"
-
-#: internal/docs/docs.go
-msgid "License"
-msgstr "Licence"
-
-#: internal/docs/docs.go internal/web/reports.go
-msgid "Name"
-msgstr "Nom"
-
-#: internal/docs/docs.go
-msgid "PROGRAMMES"
-msgstr "PROGRAMMES"
-
-#: internal/docs/docs.go
 msgid "RANKING"
 msgstr "CLASSEMENT"
-
-#: internal/docs/docs.go
-msgid "RESULT SHEET"
-msgstr "FEUILLE DE RÉSULTATS"
 
 #: internal/docs/docs.go internal/web/reports.go
 msgid "Rank"
@@ -85,23 +98,10 @@ msgstr "Rang"
 msgid "Remote = shot elsewhere"
 msgstr "Remote = concours à distance"
 
-#: internal/docs/docs.go internal/web/reports.go
-#, go-format
-msgid "S%d"
-msgstr "P%d"
-
 #: internal/docs/docs.go
 #, go-format
 msgid "Shooters: %d"
 msgstr "Tireurs : %d"
-
-#: internal/docs/docs.go
-msgid "TOTAL"
-msgstr "TOTAL"
-
-#: internal/docs/docs.go
-msgid "Thank you for taking part!"
-msgstr "Merci de votre participation !"
 
 #: internal/docs/docs.go internal/web/reports.go
 msgid "Total"
@@ -110,10 +110,6 @@ msgstr "Total"
 #: internal/docs/docs.go internal/web/reports.go
 msgid "Year"
 msgstr "Année"
-
-#: internal/docs/docs.go
-msgid "Your rank and the ranking"
-msgstr "Ton rang et le classement"
 
 #: internal/docs/report.go
 #, go-format
@@ -966,6 +962,10 @@ msgstr "Le scan doit être une image PNG ou JPEG"
 #: internal/web/forms.go
 msgid "This programme has no print form"
 msgstr "Ce programme n’a pas de modèle d’impression"
+
+#: internal/web/forms.go
+msgid "Your rank and the ranking"
+msgstr "Ton rang et le classement"
 
 #: internal/web/helpers.go
 msgid "Choose a range of the event for the scorer"

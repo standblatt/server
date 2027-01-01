@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 17:10+0100\n"
+"POT-Creation-Date: 2027-01-01 23:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,31 +17,68 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: internal/docs/docs.go
+#: internal/docs/blocks.go
 #, go-format
 msgid "%s – %d shots"
 msgstr ""
 
-#: internal/docs/docs.go
+#: internal/docs/blocks.go
 #, go-format
 msgid "Award: %s"
 msgstr ""
 
-#: internal/docs/docs.go
-msgid "Cat."
+#: internal/docs/blocks.go
+#, go-format
+msgid "Combined with %s"
 msgstr ""
 
-#: internal/docs/docs.go internal/web/reports.go
+#: internal/docs/blocks.go internal/docs/docs.go internal/web/reports.go
+#, go-format
+msgid "S%d"
+msgstr ""
+
+#: internal/docs/blocks.go
+msgid "TOTAL"
+msgstr ""
+
+#: internal/docs/builtin.go internal/web/reports.go
 msgid "Category"
 msgstr ""
 
-#: internal/docs/docs.go internal/web/reports.go
+#: internal/docs/builtin.go internal/docs/docs.go internal/web/reports.go
 msgid "Club"
 msgstr ""
 
+#: internal/docs/builtin.go
+msgid "LANE"
+msgstr ""
+
+#: internal/docs/builtin.go
+msgid "LANE SHEET"
+msgstr ""
+
+#: internal/docs/builtin.go
+msgid "License"
+msgstr ""
+
+#: internal/docs/builtin.go internal/docs/docs.go internal/web/reports.go
+msgid "Name"
+msgstr ""
+
+#: internal/docs/builtin.go
+msgid "PROGRAMMES"
+msgstr ""
+
+#: internal/docs/builtin.go
+msgid "RESULT SHEET"
+msgstr ""
+
+#: internal/docs/builtin.go
+msgid "Thank you for taking part!"
+msgstr ""
+
 #: internal/docs/docs.go
-#, go-format
-msgid "Combined with %s"
+msgid "Cat."
 msgstr ""
 
 #: internal/docs/docs.go
@@ -50,31 +87,7 @@ msgid "Generated %s"
 msgstr ""
 
 #: internal/docs/docs.go
-msgid "LANE"
-msgstr ""
-
-#: internal/docs/docs.go
-msgid "LANE SHEET"
-msgstr ""
-
-#: internal/docs/docs.go
-msgid "License"
-msgstr ""
-
-#: internal/docs/docs.go internal/web/reports.go
-msgid "Name"
-msgstr ""
-
-#: internal/docs/docs.go
-msgid "PROGRAMMES"
-msgstr ""
-
-#: internal/docs/docs.go
 msgid "RANKING"
-msgstr ""
-
-#: internal/docs/docs.go
-msgid "RESULT SHEET"
 msgstr ""
 
 #: internal/docs/docs.go internal/web/reports.go
@@ -85,22 +98,9 @@ msgstr ""
 msgid "Remote = shot elsewhere"
 msgstr ""
 
-#: internal/docs/docs.go internal/web/reports.go
-#, go-format
-msgid "S%d"
-msgstr ""
-
 #: internal/docs/docs.go
 #, go-format
 msgid "Shooters: %d"
-msgstr ""
-
-#: internal/docs/docs.go
-msgid "TOTAL"
-msgstr ""
-
-#: internal/docs/docs.go
-msgid "Thank you for taking part!"
 msgstr ""
 
 #: internal/docs/docs.go internal/web/reports.go
@@ -109,10 +109,6 @@ msgstr ""
 
 #: internal/docs/docs.go internal/web/reports.go
 msgid "Year"
-msgstr ""
-
-#: internal/docs/docs.go
-msgid "Your rank and the ranking"
 msgstr ""
 
 #: internal/docs/report.go
@@ -965,6 +961,10 @@ msgstr ""
 
 #: internal/web/forms.go
 msgid "This programme has no print form"
+msgstr ""
+
+#: internal/web/forms.go
+msgid "Your rank and the ranking"
 msgstr ""
 
 #: internal/web/helpers.go

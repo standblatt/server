@@ -31,8 +31,8 @@ func pdfWords(t *testing.T, pdf []byte) string {
 	return string(out)
 }
 
-// TestEventForms checks that an event's wreath card and control strip print through its chosen print forms and fall
-// back to the built-in ones.
+// TestEventForms checks that an event's documents print through its chosen print forms and fall back
+// to the built-in ones.
 func TestEventForms(t *testing.T) {
 	t.Parallel()
 	e := newEnv(t)
@@ -87,12 +87,17 @@ func TestEventForms(t *testing.T) {
 	}
 	card := form("Own card", "results", "CARD {{shooter.lastname}} {{award.value}}")
 	label := form("Own strip", "registration", "STRIP {{passes}}")
+	lane := form("Own lane sheet", "registration", "LANES {{p1.title}} {{p1.shots}}")
+	result := form("Own result sheet", "registration", "RESULT {{p1.s1}} {{p1.total}}/{{p1.max}} {{p1.award}}")
 	update := func(set map[string]any) (int, []byte) {
 		return e.do(c, "PUT", evPath, map[string]any{"name": "Match", "startsOn": "2026-11-20", "settings": set})
 	}
 	code, b = update(map[string]any{"wreathCardFormId": label})
 	expect(t, "registration form as wreath card", code, 422, b)
-	code, b = update(map[string]any{"wreathCardFormId": card, "controlStripFormId": label, "printAwardValue": true})
+	code, b = update(map[string]any{"resultSheetFormId": card})
+	expect(t, "results form as result sheet", code, 422, b)
+	code, b = update(map[string]any{"wreathCardFormId": card, "controlStripFormId": label,
+		"laneSheetFormId": lane, "resultSheetFormId": result, "printAwardValue": true})
 	expect(t, "choose the forms", code, 204, b)
 
 	code, b = e.do(c, "GET", wreath, nil)
@@ -104,6 +109,14 @@ func TestEventForms(t *testing.T) {
 	expect(t, "own control strip", code, 200, b)
 	if txt := pdfWords(t, b); txt != "" && !strings.Contains(txt, "STRIP P") {
 		t.Fatalf("own control strip: %s", txt)
+	}
+
+	for doc, want := range map[string]string{"lane_sheet": "LANES Main 10", "result_sheet": "RESULT 95 95/100 Wreath"} {
+		code, b = e.do(c, "GET", fmt.Sprintf("%s/registrations/%d/documents/%s", base, reg.ID, doc), nil)
+		expect(t, "own "+doc, code, 200, b)
+		if txt := pdfWords(t, b); txt != "" && !strings.Contains(txt, want) {
+			t.Fatalf("own %s: %s", doc, txt)
+		}
 	}
 
 	code, b = e.do(c, "DELETE", fmt.Sprintf("%s/layouts/%d", base, card), nil)

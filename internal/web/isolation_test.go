@@ -414,11 +414,15 @@ func TestClubIsolation(t *testing.T) {
 		"set-award tierId":                         {"tierId", func(id int64) any { return obj{"tierId": id} }},
 		"create-event rangeIds":                    {"rangeId", func(id int64) any { return event(func(ev obj) { ev["rangeIds"] = []int64{id} }) }},
 		"create-event settings.controlStripFormId": {"layoutId", settings("controlStripFormId")},
+		"create-event settings.laneSheetFormId":    {"layoutId", settings("laneSheetFormId")},
+		"create-event settings.resultSheetFormId":  {"layoutId", settings("resultSheetFormId")},
 		"create-event settings.wreathCardFormId":   {"resultsLayout", settings("wreathCardFormId")},
 		"update-event rangeIds": {"rangeId", func(id int64) any {
 			return event(func(ev obj) { ev["rangeIds"] = slices.Compact([]int64{o["rangeId"], id}) })
 		}},
 		"update-event settings.controlStripFormId": {"layoutId", settings("controlStripFormId")},
+		"update-event settings.laneSheetFormId":    {"layoutId", settings("laneSheetFormId")},
+		"update-event settings.resultSheetFormId":  {"layoutId", settings("resultSheetFormId")},
 		"update-event settings.wreathCardFormId":   {"resultsLayout", settings("wreathCardFormId")},
 		"create-classification parts.programmeId":  {"programmeId", func(id int64) any { return isolationClassification("New", id) }},
 		"update-classification parts.programmeId":  {"programmeId", func(id int64) any { return isolationClassification("Changed", id) }},

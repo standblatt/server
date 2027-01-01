@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
-	"slices"
 	"strings"
 	"time"
 
@@ -83,14 +82,7 @@ func printRange(ev store.Event, reg *store.Registration) int64 {
 
 // docEvent returns the event header of documents with its days and language.
 func docEvent(ev store.Event) docs.Event {
-	return docs.Event{Name: ev.Name, Date: swissDateSpan(ev.Days), Organizer: ev.Organizer, Lang: i18n.Get(ev.Locale)}
-}
-
-// regEvent returns the event header of a registration's documents, dated with the day the shooter registered.
-func regEvent(ev store.Event, reg store.Registration) docs.Event {
-	d := docEvent(ev)
-	d.Date = shootingDay(ev, reg)
-	return d
+	return docs.Event{Name: ev.Name, Date: swissDateSpan(ev.Days), Lang: i18n.Get(ev.Locale)}
 }
 
 // shootingDay is the day a registration was made in the event's time zone, as DD.MM.YYYY.
@@ -166,80 +158,38 @@ func (s *Server) renderRegistrationDoc(ctx context.Context, tenantID, registrati
 			return rendered{}, err
 		}
 	}
-	byID := map[int64]store.Programme{}
-	for _, p := range programmes {
-		byID[p.ID] = p
-	}
 	l := i18n.Get(ev.Locale)
-	person := docPerson(l, reg)
 	out := rendered{document: document, rangeID: printRange(ev, &reg), eventID: ev.ID}
 	name := reg.Shooter.Lastname + " " + reg.Shooter.Firstname
+	var chosen *int64
+	var builtin string
 	switch document {
 	case store.DocLaneSheet:
-		sheet := docs.LaneSheet{Event: regEvent(ev, reg), Person: person, RegistrationID: reg.ID, Lane: reg.Lane}
-		if reg.RangeID != nil && len(ev.Ranges) > 1 {
-			for _, r := range ev.Ranges {
-				if r.ID == *reg.RangeID {
-					sheet.Range = r.Name
-				}
-			}
-		}
-		for _, e := range reg.Entries {
-			p := byID[e.ProgrammeID]
-			lp := docs.LaneSheetProgramme{Title: programmeTitle(p.Name, p.Variant), Shots: p.Shots, Barcode: p.Barcode}
-			if len(e.CombinedSeries) > 0 && p.CombinableWithID != nil {
-				t := byID[*p.CombinableWithID]
-				lp.CombinedWith, lp.Shots = programmeTitle(t.Name, t.Variant), 0
-			}
-			sheet.Programmes = append(sheet.Programmes, lp)
-		}
-		out.pdf, err = docs.RenderLaneSheet(sheet)
+		chosen, builtin = ev.Settings.LaneSheetFormID, docs.BuiltinLaneSheet
 		out.filename, out.title = filename("Lane_sheet", reg.Shooter.LicenseNumber, reg.Shooter.Lastname), i18n.Tf(l, "Lane sheet %s", name)
 	case store.DocControlStrip:
-		layout, images, err := s.eventLayout(ctx, tenantID, ev.Settings.ControlStripFormID, docs.BuiltinControlStrip)
-		if err != nil {
-			return out, err
-		}
-		sh, club, err := s.shooterClub(ctx, tenantID, reg)
-		if err != nil {
-			return out, err
-		}
-		out.pdf, err = docs.RenderLayout(layout, []map[string]string{registrationValues(l, ev, sh, club, reg, programmes)}, nil, images, false)
+		chosen, builtin = ev.Settings.ControlStripFormID, docs.BuiltinControlStrip
 		out.filename, out.title = filename("Control_strip", reg.Shooter.LicenseNumber, reg.Shooter.Lastname), i18n.Tf(l, "Control strip %s", name)
-		return out, err
 	case store.DocResultSheet:
-		sheet, err := s.resultSheet(ctx, tenantID, reg.ID)
-		if err != nil {
-			return out, err
-		}
-		rs := docs.ResultSheet{Event: regEvent(ev, reg), Person: person}
-		for _, er := range sheet.Entries {
-			if er.Status != "completed" {
+		for _, e := range reg.Entries {
+			if e.Status != "completed" {
 				return out, conflict("Not all programmes have results yet")
 			}
-			points := make([]float64, len(er.Results))
-			for i, r := range er.Results {
-				points[i] = r.Points
-			}
-			award := ""
-			if er.Award != nil {
-				award = er.Award.Name
-			}
-			rs.Programmes = append(rs.Programmes, docs.ResultSheetProgramme{Title: er.Title, Series: points, Total: er.Total, MaxPoints: er.MaxPoints, Award: award})
 		}
-		if slices.Contains(ev.Modules, modules.PublicRanking) {
-			code, err := s.Store.RankingCode(ctx, tenantID, reg.ID)
-			if err != nil {
-				return out, err
-			}
-			rs.RankingURL = s.link(ctx, "/r/"+code)
-		}
-		out.pdf, err = docs.RenderResultSheet(rs)
+		chosen, builtin = ev.Settings.ResultSheetFormID, docs.BuiltinResultSheet
 		out.filename, out.title = filename("Result_sheet", reg.Shooter.Lastname, reg.Shooter.Firstname), i18n.Tf(l, "Result sheet %s", name)
-		return out, err
 	default:
 		return out, invalid("Unknown document %s", document)
 	}
+	layout, images, err := s.eventLayout(ctx, tenantID, chosen, builtin, l)
+	if err != nil {
+		return out, err
+	}
+	values, err := s.registrationValues(ctx, tenantID, ev, reg, programmes)
+	if err != nil {
+		return out, err
+	}
+	out.pdf, err = docs.RenderLayout(l, layout, []map[string]string{values}, nil, images, false)
 	return out, err
 }
 
@@ -252,13 +202,13 @@ func (s *Server) renderWreathCard(ctx context.Context, tenantID, entryID int64) 
 	if f.result.Award == nil || f.result.Award.Kind != domain.AwardCard {
 		return rendered{}, conflict("This programme has no wreath card award")
 	}
-	layout, images, err := s.eventLayout(ctx, tenantID, f.ev.Settings.WreathCardFormID, docs.BuiltinWreathCard)
+	l := i18n.Get(f.ev.Locale)
+	layout, images, err := s.eventLayout(ctx, tenantID, f.ev.Settings.WreathCardFormID, docs.BuiltinWreathCard, l)
 	if err != nil {
 		return rendered{}, err
 	}
-	l := i18n.Get(f.ev.Locale)
 	name := f.reg.Shooter.Lastname + " " + f.reg.Shooter.Firstname
-	pdf, err := docs.RenderLayout(layout, []map[string]string{f.values}, nil, images, false)
+	pdf, err := docs.RenderLayout(l, layout, []map[string]string{f.values}, nil, images, false)
 	return rendered{
 		pdf: pdf, filename: filename("Wreath_card", f.reg.Shooter.Lastname, f.reg.Shooter.Firstname), title: i18n.Tf(l, "Wreath card %s", name),
 		document: store.DocWreathCard, rangeID: printRange(f.ev, &f.reg), eventID: f.ev.ID,

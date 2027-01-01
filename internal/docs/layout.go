@@ -12,6 +12,7 @@ import (
 	"github.com/go-pdf/fpdf/contrib/barcode"
 
 	"github.com/standblatt/server/internal/domain"
+	"github.com/standblatt/server/internal/i18n"
 )
 
 var placeholder = regexp.MustCompile(`\{\{\s*([A-Za-z0-9_.#]+)\s*\}\}`)
@@ -26,21 +27,27 @@ func Fill(s string, values map[string]string, n int) string {
 
 // RenderLayout prints every set of values onto a page of the layout's size. A preview draws background (a PNG or
 // JPEG of the empty form) under the elements and leaves out the printer offset; a print never shows the background.
-// Images holds the PNG or JPEG of every image element by ID; an image element without one is left out.
-func RenderLayout(l domain.Layout, pages []map[string]string, background []byte, images map[int64][]byte, preview bool) ([]byte, error) {
+// Images holds the PNG or JPEG of every image element by ID; an image element without one is left out. A set of
+// values takes another page while a block of programmes does not fit; lang is the language of the blocks' labels.
+func RenderLayout(lang i18n.Lang, l domain.Layout, pages []map[string]string, background []byte, images map[int64][]byte, preview bool) ([]byte, error) {
 	d := newDoc("P", "", l.Width, l.Height)
 	if l.Width > l.Height {
 		d = newDoc("L", "", l.Height, l.Width)
 	}
 	for _, values := range pages {
-		d.AddPage()
-		d.page(l, values, background, images, preview)
+		next := map[int]int{}
+		for more := true; more; {
+			d.AddPage()
+			more = d.page(lang, l, values, next, background, images, preview)
+		}
 	}
 	return d.bytes()
 }
 
-// page draws the elements of a layout with one set of values onto the current page.
-func (d *doc) page(l domain.Layout, values map[string]string, background []byte, images map[int64][]byte, preview bool) {
+// page draws the elements of a layout with one set of values onto the current page. Next holds the programme each
+// block continues with, by element; page reports whether a block needs another page.
+func (d *doc) page(lang i18n.Lang, l domain.Layout, values map[string]string, next map[int]int, background []byte, images map[int64][]byte, preview bool) bool {
+	more := false
 	ox, oy := l.OffsetX, l.OffsetY
 	if preview {
 		ox, oy = 0, 0
@@ -49,7 +56,14 @@ func (d *doc) page(l domain.Layout, values map[string]string, background []byte,
 		}
 	}
 	d.SetLineWidth(0.2)
-	for _, e := range l.Elements {
+	for i, e := range l.Elements {
+		if e.Type == "programmes" || e.Type == "results" {
+			e.X, e.Y = e.X+ox, e.Y+oy
+			e.W, e.H = cmp.Or(e.W, l.Width-e.X), cmp.Or(e.H, l.Height-e.Y)
+			next[i] = d.block(lang, e, values, max(next[i], 1))
+			more = more || values[programmeKey(next[i], "title")] != ""
+			continue
+		}
 		for k := range max(e.Repeat, 1) {
 			x, y := e.X+float64(k)*e.DX+ox, e.Y+float64(k)*e.DY+oy
 			v := Fill(e.Value, values, k+1)
@@ -82,6 +96,9 @@ func (d *doc) page(l domain.Layout, values map[string]string, background []byte,
 					v = d.fit(v, w)
 				}
 				d.text(x, y, w, h, style, size, e.Align, v)
+				if strings.HasPrefix(v, "https://") || strings.HasPrefix(v, "http://") {
+					d.LinkString(x, y, cmp.Or(w, d.GetStringWidth(v)), h, v)
+				}
 			case "qr":
 				if v != "" && e.W > 0 {
 					d.qr(v, x, y, e.W)
@@ -99,6 +116,7 @@ func (d *doc) page(l domain.Layout, values map[string]string, background []byte,
 			}
 		}
 	}
+	return more
 }
 
 // image draws a PNG or JPEG in w×h (h 0 keeps the aspect ratio), registering it once under name.
@@ -126,7 +144,10 @@ func SampleValues(source string) map[string]string {
 	switch source {
 	case domain.SourceRegistration:
 		for k, s := range map[string]string{"category.short": "E", "lane": "7", "registration": "1042", "registration.code": Code(1042, "123456"),
-			"programmes": "Obligatory, Field match", "passes": "P1 P2 + P0", "price": "CHF 25.00"} {
+			"programmes": "Obligatory, Field match", "passes": "P1 P2 + P0", "price": "CHF 25.00",
+			"range": "Rifle 300 m", "ranking.title": "Your rank and the ranking", "ranking.url": "https://example.org/r/AbCdEfGhIjKlMnOpQrStUv",
+			"p1.title": "Obligatory", "p1.shots": "20", "p1.barcode": "123456", "p1.s1": "47", "p1.s2": "38", "p1.total": "85", "p1.max": "100", "p1.award": "Card",
+			"p2.title": "Field match", "p2.shots": "18", "p2.barcode": "234567", "p2.s1": "29", "p2.s2": "33", "p2.total": "62", "p2.max": "72"} {
 			v[k] = s
 		}
 		return v

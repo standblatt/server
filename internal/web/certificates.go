@@ -48,11 +48,11 @@ func (s *Server) renderRegistrationForm(ctx context.Context, tenantID, registrat
 	if err != nil {
 		return rendered{}, err
 	}
-	sh, club, err := s.shooterClub(ctx, tenantID, reg)
+	values, err := s.registrationValues(ctx, tenantID, ev, reg, programmes)
 	if err != nil {
 		return rendered{}, err
 	}
-	pdf, err := docs.RenderLayout(l.Layout, []map[string]string{registrationValues(i18n.Get(ev.Locale), ev, sh, club, reg, programmes)}, nil, images, false)
+	pdf, err := docs.RenderLayout(i18n.Get(ev.Locale), l.Layout, []map[string]string{values}, nil, images, false)
 	return rendered{
 		pdf: pdf, filename: filename(l.Name, reg.Shooter.Lastname, reg.Shooter.Firstname), title: l.Name + " " + reg.Shooter.Lastname + " " + reg.Shooter.Firstname,
 		document: store.DocForm, rangeID: printRange(ev, &reg), eventID: ev.ID,
@@ -145,7 +145,7 @@ func (s *Server) renderCertificates(ctx context.Context, tenantID, eventID int64
 	if len(pages) == 0 {
 		return rendered{}, conflict("Nobody is ranked in these ranks")
 	}
-	pdf, err := docs.RenderLayout(l.Layout, pages, nil, images, false)
+	pdf, err := docs.RenderLayout(lang, l.Layout, pages, nil, images, false)
 	return rendered{
 		pdf: pdf, filename: filename(l.Name, ev.Name), title: l.Name + " " + ev.Name,
 		document: store.DocCertificate, rangeID: printRange(ev, nil), eventID: ev.ID,

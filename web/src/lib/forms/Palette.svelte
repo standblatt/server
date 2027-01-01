@@ -32,7 +32,9 @@
 				{ key: 'text', label: $t`Own text`, example: '', el: { type: 'text', value: $t`Text`, size: 10 } },
 				{ key: 'qr', label: $t`QR code`, example: '{{registration}}', el: { type: 'qr', value: '{{registration}}', w: 15 } },
 				{ key: 'barcode', label: $t`Barcode`, example: '{{shooter.license}}', el: { type: 'barcode', value: '{{shooter.license}}', w: 40, h: 8 } },
-				{ key: 'line', label: $t`Line`, example: '', el: { type: 'line', w: 50, h: 0 } }
+				{ key: 'line', label: $t`Line`, example: '', el: { type: 'line', w: 50, h: 0 } },
+				{ key: 'p1.title', label: $t`Programmes with barcodes`, example: '', el: { type: 'programmes', w: 128, h: 95 }, field: true },
+				{ key: 'p1.total', label: $t`Results of all programmes`, example: '', el: { type: 'results', w: 128, h: 110 }, field: true }
 			]
 		},
 		{
@@ -59,6 +61,7 @@
 				field('event.organizer', $t`Organizer`),
 				field('today', $t`Today`),
 				field('programme', $t`Programme`),
+				field('range', $t`Range`),
 				field('lane', $t`Lane`),
 				field('registration', $t`Registration number`)
 			]
@@ -81,7 +84,9 @@
 				field('category.short', $t`Age category, short`),
 				field('programmes', $t`Programmes`),
 				field('passes', $t`Passes`),
-				{ key: 'registration.code', label: $t`QR code of the registration`, example: '', el: { type: 'qr', value: '{{registration.code}}', w: 20 }, field: true }
+				{ key: 'registration.code', label: $t`QR code of the registration`, example: '', el: { type: 'qr', value: '{{registration.code}}', w: 20 }, field: true },
+				{ key: 'ranking.url', label: $t`QR code to the ranking`, example: '', el: { type: 'qr', value: '{{ranking.url}}', w: 22 }, field: true },
+				field('ranking.title', $t`Text beside the QR code to the ranking`)
 			]
 		},
 		{

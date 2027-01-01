@@ -52,16 +52,32 @@ abbia un valore.
 
 ## Un’iscrizione {#registration}
 
-Strisce di controllo e documenti d’iscrizione.
+Fogli di stand, strisce di controllo, fogli dei risultati e documenti
+d’iscrizione.
 
 | Segnaposto | Campo | Esempio |
 |---|---|---|
 | `{{category.short}}` | Categoria d’età, abbreviata | E |
+| `{{range}}` | Stand del bersaglio, per le manifestazioni su più stand | Rifle 300 m |
 | `{{lane}}` | Bersaglio | 7 |
 | `{{registration}}` | Numero d’iscrizione | 1042 |
 | `{{registration.code}}` | Codice QR dell’iscrizione (il [codice d’iscrizione](codes.md)) | REGCODEAAAA1042AAAAL123456 |
 | `{{programmes}}` | Programmi, separati da virgola | Obbligatorio, Tiro in campagna |
 | `{{passes}}` | Serie: `P1 P2` per programma, `P0` per un programma che prende le sue serie da un altro, `*` sulle serie che vengono prese | P1 P2 + P0 |
+| `{{p1.title}}`, `{{p2.title}}`, `{{p#.title}}`, … | titolo del primo, secondo, … programma | Obligatory |
+| `{{p1.shots}}`, … | il suo numero di colpi | 20 |
+| `{{p1.barcode}}`, … | il suo codice a barre | 123456 |
+| `{{p1.combined}}`, … | il programma da cui riprende le serie | Field match |
+| `{{p1.s1}}`, `{{p1.s2}}`, … | le sue serie 1, 2, … | 47 |
+| `{{p1.total}}`, `{{p1.max}}`, … | il suo totale e il massimo | 85 |
+| `{{p1.award}}`, … | la sua distinzione | Card |
+| `{{ranking.url}}` | indirizzo della [classifica pubblica](../how-to/public-ranking.md) | https://example.org/r/… |
+| `{{ranking.title}}` | Testo accanto al codice QR per la classifica, nella lingua della manifestazione | Your rank and the ranking |
+
+Serie, totale, massimo e distinzione di un programma sono vuoti finché non
+ha risultati. I due campi della classifica sono vuoti finché non tutti i
+programmi hanno risultati e finché il modulo *Classifica tramite codice QR*
+è disattivato.
 
 ## Un rango {#rank}
 
@@ -85,4 +101,6 @@ programma](#results) dal tentativo che conta.
 | *Codice QR* | il suo valore come codice QR |
 | *Codice a barre* | il suo valore come codice a barre Code 128 |
 | *Linea* | una linea |
+| *Programmi con codici a barre* | tutti i programmi di un’iscrizione con colpi e codice a barre (vedi [Elenchi di programmi](../user-guide/print-forms.md#lists)) |
+| *Risultati di tutti i programmi* | tutti i programmi di un’iscrizione con serie, totale e distinzione |
 | immagine | un’immagine della [biblioteca di immagini](../user-guide/print-forms.md#images) della società |

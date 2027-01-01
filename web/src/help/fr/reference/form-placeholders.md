@@ -52,16 +52,32 @@ distinction a une valeur.
 
 ## Une inscription {#registration}
 
-Bandes de contrôle et documents d’inscription.
+Feuilles de stand, bandes de contrôle, feuilles de résultats et documents
+d’inscription.
 
 | Espace réservé | Champ | Exemple |
 |---|---|---|
 | `{{category.short}}` | Catégorie d’âge, abrégée | E |
+| `{{range}}` | Stand de la cible, pour les manifestations sur plusieurs stands | Rifle 300 m |
 | `{{lane}}` | Cible | 7 |
 | `{{registration}}` | Numéro d’inscription | 1042 |
 | `{{registration.code}}` | Code QR de l’inscription (le [code d’inscription](codes.md)) | REGCODEAAAA1042AAAAL123456 |
 | `{{programmes}}` | Programmes, séparés par des virgules | Obligatoire, Tir en campagne |
 | `{{passes}}` | Passes : `P1 P2` par programme, `P0` pour un programme qui reprend ses passes d’un autre, `*` sur les passes reprises | P1 P2 + P0 |
+| `{{p1.title}}`, `{{p2.title}}`, `{{p#.title}}`, … | titre du premier, deuxième, … programme | Obligatory |
+| `{{p1.shots}}`, … | son nombre de coups | 20 |
+| `{{p1.barcode}}`, … | son code-barres | 123456 |
+| `{{p1.combined}}`, … | le programme dont il reprend les passes | Field match |
+| `{{p1.s1}}`, `{{p1.s2}}`, … | ses passes 1, 2, … | 47 |
+| `{{p1.total}}`, `{{p1.max}}`, … | son total et le maximum | 85 |
+| `{{p1.award}}`, … | sa distinction | Card |
+| `{{ranking.url}}` | adresse du [classement public](../how-to/public-ranking.md) | https://example.org/r/… |
+| `{{ranking.title}}` | Texte à côté du code QR vers le classement, dans la langue de la manifestation | Your rank and the ranking |
+
+Les passes, le total, le maximum et la distinction d’un programme sont vides
+tant qu’il n’a pas de résultats. Les deux champs du classement sont vides
+tant que tous les programmes n’ont pas de résultats et que le module
+*Classement par code QR* est désactivé.
 
 ## Un rang {#rank}
 
@@ -85,4 +101,6 @@ d’un programme](#results) à partir de la tentative qui compte.
 | *Code QR* | sa valeur sous forme de code QR |
 | *Code-barres* | sa valeur sous forme de code-barres Code 128 |
 | *Ligne* | une ligne |
+| *Programmes avec codes-barres* | tous les programmes d’une inscription avec leurs coups et leur code-barres (voir [Listes de programmes](../user-guide/print-forms.md#lists)) |
+| *Résultats de tous les programmes* | tous les programmes d’une inscription avec leurs passes, leur total et leur distinction |
 | image | une image de la [bibliothèque d’images](../user-guide/print-forms.md#images) de la société |

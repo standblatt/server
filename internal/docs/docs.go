@@ -1,5 +1,5 @@
-// Package docs renders the printed documents as PDF: lane sheet, result sheet, ranking list, reports and print
-// forms (layouts), among them the built-in wreath card and control strip. It works on plain data and knows nothing about storage or HTTP.
+// Package docs renders the printed documents as PDF: ranking list, reports and print forms (layouts),
+// among them the built-in lane sheet, control strip, result sheet and wreath card. It works on plain data and knows nothing about storage or HTTP.
 package docs
 
 import (
@@ -19,10 +19,9 @@ import (
 
 // Event is the event as printed in document headers; Lang is the language of the documents.
 type Event struct {
-	Name      string
-	Date      string
-	Organizer string
-	Lang      i18n.Lang
+	Name string
+	Date string
+	Lang i18n.Lang
 }
 
 // Person is the shooter as printed on a document.
@@ -119,186 +118,12 @@ func digits(s string) string {
 	return b.String()
 }
 
-// header draws the title and the event name, date and organizer with a rule below; it returns the next y.
-func header(d *doc, title string, ev Event, left, right, y float64) float64 {
-	d.text(left, y, 70, 9, "B", 16, "L", title)
-	d.text(left+60, y, right-left-60, 6, "B", 11, "R", ev.Name)
-	d.text(left+60, y+6, right-left-60, 5, "", 9, "R", ev.Date)
-	if ev.Organizer != "" {
-		d.text(left+60, y+11, right-left-60, 5, "", 9, "R", ev.Organizer)
-	}
-	y += 18
-	d.Line(left, y, right, y)
-	return y + 4
-}
-
-// personRows draws the name, club, category and licence rows of a shooter; it returns the next y.
-func personRows(d *doc, l i18n.Lang, p Person, left, y, width float64, nameLine string) float64 {
-	rows := [][2]string{{i18n.T(l, "Name"), nameLine}, {i18n.T(l, "Club"), p.Club}, {i18n.T(l, "Category"), p.Category}, {i18n.T(l, "License"), orDash(p.License)}}
-	for i, r := range rows {
-		d.text(left, y, 25, 5, "", 9, "L", r[0]+":")
-		style := ""
-		if i == 0 {
-			style = "B"
-		}
-		d.SetFont("Helvetica", style, 9)
-		d.text(left+25, y, width-25, 5, style, 9, "L", d.fit(r[1], width-26))
-		y += 5.5
-	}
-	return y
-}
-
 // orDash returns s, or a dash when s is empty.
 func orDash(s string) string {
 	if s == "" {
 		return "–"
 	}
 	return s
-}
-
-// LaneSheetProgramme is a programme printed on the lane sheet.
-type LaneSheetProgramme struct {
-	Title        string
-	Shots        int
-	Barcode      string
-	CombinedWith string
-}
-
-// LaneSheet is the A5 sheet that goes with the shooter to the lane.
-type LaneSheet struct {
-	Event          Event
-	Person         Person
-	RegistrationID int64
-	Range          string
-	Lane           *int
-	Programmes     []LaneSheetProgramme
-}
-
-// RenderLaneSheet renders the lane sheet on A5 portrait.
-func RenderLaneSheet(s LaneSheet) ([]byte, error) {
-	d := newDoc("P", "A5", 0, 0)
-	d.AddPage()
-	left, right := 10.0, 138.0
-	l := s.Event.Lang
-	y := header(d, i18n.T(l, "LANE SHEET"), s.Event, left, right, 10)
-	code := Code(s.RegistrationID, s.Person.License)
-	d.qr(code, right-26, y, 26)
-	d.text(right-28, y+26.5, 30, 3, "", 6, "C", fmt.Sprintf("ID %d", s.RegistrationID))
-	y = personRows(d, l, s.Person, left, y+2, right-left-30, s.Person.Lastname+" "+s.Person.Firstname+", "+s.Person.Birthday)
-	y += 8
-	d.Line(left, y, right, y)
-	y += 4
-	if s.Range != "" {
-		d.text(left, y, right-left, 6, "B", 11, "L", d.fit(s.Range, right-left))
-		y += 7
-	}
-	if s.Lane != nil {
-		d.text(left, y, right-left, 16, "B", 36, "L", i18n.T(l, "LANE")+fmt.Sprintf("  %d", *s.Lane))
-		y += 20
-	} else {
-		d.text(left, y, right-left, 10, "B", 18, "L", i18n.T(l, "LANE")+"  ________")
-		y += 14
-	}
-	d.Line(left, y, right, y)
-	y += 4
-	d.text(left, y, 60, 6, "B", 11, "L", i18n.T(l, "PROGRAMMES"))
-	y += 9
-	for _, p := range s.Programmes {
-		d.Rect(left, y+1, 3.5, 3.5, "D")
-		d.text(left+6, y, 70, 6, "", 10, "L", d.fit(i18n.Tf(l, "%s – %d shots", p.Title, p.Shots), 70))
-		switch {
-		case p.CombinedWith != "":
-			d.text(left+70, y, right-left-70, 6, "I", 9, "R", i18n.Tf(l, "Combined with %s", p.CombinedWith))
-			y += 10
-		case digits(p.Barcode) != "":
-			key := barcode.RegisterTwoOfFive(d.Fpdf, digits(p.Barcode), true)
-			barcode.Barcode(d.Fpdf, key, left+72, y, right-left-72, 12, false)
-			d.text(left+72, y+12.5, right-left-72, 3, "", 7, "C", digits(p.Barcode))
-			y += 19
-		default:
-			y += 10
-		}
-	}
-	return d.bytes()
-}
-
-// ResultSheetProgramme is a programme with its results on the result sheet.
-type ResultSheetProgramme struct {
-	Title     string
-	Series    []float64
-	Total     float64
-	MaxPoints int
-	Award     string
-}
-
-// ResultSheet is the A5 result sheet handed to the shooter; RankingURL adds a QR code to the public ranking.
-type ResultSheet struct {
-	Event      Event
-	Person     Person
-	Programmes []ResultSheetProgramme
-	RankingURL string
-}
-
-// RenderResultSheet renders the result sheet on A5 portrait.
-func RenderResultSheet(s ResultSheet) ([]byte, error) {
-	d := newDoc("P", "A5", 0, 0)
-	left, right := 10.0, 138.0
-	d.AddPage()
-	l := s.Event.Lang
-	y := header(d, i18n.T(l, "RESULT SHEET"), s.Event, left, right, 10)
-	name := s.Person.Lastname + " " + s.Person.Firstname
-	if s.Person.BirthYear != "" {
-		name += ", " + s.Person.BirthYear
-	}
-	y = personRows(d, l, s.Person, left, y+2, right-left, name)
-	y += 4
-	d.Line(left, y, right, y)
-	y += 5
-	for _, p := range s.Programmes {
-		if y > 180 {
-			d.AddPage()
-			y = 10
-		}
-		d.text(left, y, right-left, 6, "B", 10, "L", p.Title)
-		y += 7
-		x := left
-		for i, v := range p.Series {
-			if x+14 > right-30 {
-				x = left
-				y += 13
-			}
-			d.Rect(x, y, 13, 11, "D")
-			d.text(x, y+0.5, 13, 4, "", 7, "C", i18n.Tf(l, "S%d", i+1))
-			d.text(x, y+4.5, 13, 6, "B", 10, "C", Points(v))
-			x += 14.5
-		}
-		d.Rect(right-28, y, 28, 11, "D")
-		d.text(right-28, y+0.5, 28, 4, "", 7, "C", i18n.T(l, "TOTAL"))
-		d.text(right-28, y+4.5, 28, 6, "B", 10, "C", fmt.Sprintf("%s / %d", Points(p.Total), p.MaxPoints))
-		y += 12
-		if p.Award != "" {
-			d.text(right-60, y, 60, 4, "", 8, "R", i18n.Tf(l, "Award: %s", p.Award))
-			y += 5
-		}
-		y += 3
-	}
-	if s.RankingURL != "" && y > 175 {
-		d.AddPage()
-		y = 10
-	}
-	d.Line(left, y, right, y)
-	if s.RankingURL == "" {
-		d.text(left, y+3, right-left, 6, "I", 10, "C", i18n.T(l, "Thank you for taking part!"))
-	} else {
-		x := left + 26
-		d.qr(s.RankingURL, left, y+3, 22)
-		d.text(x, y+3, right-x, 6, "B", 10, "L", i18n.T(l, "Your rank and the ranking"))
-		d.text(x, y+9, right-x, 4, "", 7, "L", s.RankingURL)
-		d.LinkString(x, y+9, right-x, 4, s.RankingURL)
-		d.text(x, y+18, right-x, 6, "I", 10, "L", i18n.T(l, "Thank you for taking part!"))
-	}
-	d.text(left, 202, right-left, 4, "", 7, "C", "www.standblatt.ch")
-	return d.bytes()
 }
 
 // RankingLine is one line of a printed ranking; Note follows the name, e.g. the counting attempt,

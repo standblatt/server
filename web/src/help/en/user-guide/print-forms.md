@@ -24,7 +24,7 @@ What a form **Prints** decides its fields and where it is printed:
 | Prints | Fields | Printed from |
 |---|---|---|
 | Results of a programme | shooter, club, event, series, single shots, total, award and its value | the results of a programme (see [Use a form](#use)) or as the event's wreath card |
-| A registration | shooter, club, event, lane, programmes, passes, QR code of the registration | as the event's control strip |
+| A registration | shooter, club, event, range and lane, every programme with its shots, barcode and results, passes, QR codes of the registration and to the ranking | as the event's lane sheet, control strip or result sheet; with a button in the registration |
 | A rank | shooter, club, event, rank, total, ranking, class | certificates from the rankings |
 
 The source can be changed in the editor under **Form**; fields the new source does not know print nothing.
@@ -33,13 +33,19 @@ Every placeholder: [Form placeholders](../reference/form-placeholders.md).
 
 ## Built-in forms {#builtin}
 
-Standblatt prints the wreath card and the control strip with **built-in forms**, listed below the forms of the club. **Copy** turns one into a form of the club that can be changed like any other, e.g. to move the fields onto another pre-printed wreath card or to add the club's logo. An event then chooses it under **Configuration** → **Modules**: *Print form of the wreath cards* in the module *Awards*, *Print form of the control strips* in the module *Control strip*. Without a choice, or when the chosen form is deleted, the built-in form prints.
+Standblatt prints the lane sheet, the control strip, the result sheet and the wreath card with **built-in forms**, listed below the forms of the club. **Copy** turns one into a form of the club that can be changed like any other, e.g. to move the fields onto another pre-printed wreath card or to add the club's logo. An event then chooses it under **Configuration** → **Modules**: *Print form of the wreath cards* in the module *Awards*, *Print form of the lane sheets* in the module *Lane sheet*, *Print form of the control strips* in the module *Control strip*. *Print form of the result sheets* is on the page **General**. The choices appear once the club has a form that fits. Without a choice, or when the chosen form is deleted, the built-in form prints.
+
+A copy takes its fixed texts, such as the titles, in your language; the built-in forms print them in the language of the event.
+
+## Lists of programmes {#lists}
+
+A registration can have any number of programmes. Two elements of forms that print **A registration** list all of them: **Programmes with barcodes** as on the lane sheet, with a box to tick, the shots and the barcode, and **Results of all programmes** as on the result sheet, with the series, the total and the award; programmes without results are left out there. The list fills the width and height of its element. Programmes that do not fit print on another page, which repeats everything else on the form.
 
 ![Print forms with the built-in forms and the image library](../images/screenshots/print-forms.png){ .screenshot }
 
 ## Registration documents and certificates {#certificates}
 
-A form that prints **A registration** besides the event's control strip, e.g. a participant card or a receipt, appears in the registration with a button of its own name; it prints on the printer of *Print forms (pre-printed)*.
+A form that prints **A registration** besides the event's own lane sheet, control strip and result sheet, e.g. a participant card or a receipt, appears in the registration with a button of its own name; it prints on the printer of *Print forms (pre-printed)*.
 
 A form that prints **A rank** makes certificates through **Certificates** on **Rankings**, printed on the printer of *Certificates* of the event's first range; see [Print certificates for the best ranks](../how-to/certificates.md).
 

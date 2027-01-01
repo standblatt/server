@@ -85,9 +85,11 @@ Un modèle a une **source de données** : les résultats d’un programme, une
 inscription ou un rang. La source détermine quelles valeurs le modèle peut
 imprimer et où il est utilisé : les modèles de résultats s’impriment une
 fois un programme terminé ou comme cartes-couronnes, ceux d’une inscription
-comme bandes de contrôle ou cartes de participant, ceux d’un rang comme
-diplômes depuis les classements. La carte-couronne et la bande de contrôle
-sont elles-mêmes des modèles intégrés qu’une société peut copier et adapter.
+comme feuilles de stand, bandes de contrôle, feuilles de résultats ou cartes
+de participant, ceux d’un rang comme diplômes depuis les classements. La
+feuille de stand, la bande de contrôle, la feuille de résultats et la
+carte-couronne sont elles-mêmes des modèles intégrés qu’une société peut
+copier et adapter.
 
 Un scan de la feuille vide peut se trouver derrière le modèle dans
 l’éditeur, pour placer les champs sur ses cases. Le scan ne sert qu’au

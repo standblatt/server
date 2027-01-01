@@ -18,6 +18,8 @@ type EventSettings struct {
 	PrintAwardValue       bool      `json:"printAwardValue" required:"false"`
 	WreathCardFormID      *int64    `json:"wreathCardFormId,omitempty" required:"false" doc:"The print form of the wreath cards; the built-in one when left out"`
 	ControlStripFormID    *int64    `json:"controlStripFormId,omitempty" required:"false" doc:"The print form of the control strips; the built-in one when left out"`
+	LaneSheetFormID       *int64    `json:"laneSheetFormId,omitempty" required:"false" doc:"The print form of the lane sheets; the built-in one when left out"`
+	ResultSheetFormID     *int64    `json:"resultSheetFormId,omitempty" required:"false" doc:"The print form of the result sheets; the built-in one when left out"`
 	ClubCompetitionPrizes []float64 `json:"clubCompetitionPrizes,omitempty" required:"false" maxItems:"20" doc:"Prize money per rank of the club competition, first rank first"`
 }
 

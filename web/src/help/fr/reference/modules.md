@@ -54,7 +54,7 @@ Sous **Configuration** → **Modules** d’une manifestation.
 |---|---|---|---|---|
 | Attribution des cibles | – | oui | – | une inscription a une cible |
 | Réservations | Attribution des cibles | oui | la réservation en ligne sur sa page de configuration | le lien de réservation en ligne est actif |
-| Feuille de stand | – | – | – | – |
+| Feuille de stand | – | – | *Modèle des feuilles de stand* | – |
 | Bande de contrôle | – | – | *Modèle des bandes de contrôle* | – |
 | Distribution de munition | – | – | – | – |
 | Concours à distance | – | – | – | une inscription est signalée à distance |
@@ -91,8 +91,8 @@ Sous **Modules de la société** dans la partie société de la barre latérale
 | Modèles d’impression | des modèles pour feuilles préimprimées et la section *Modèle d’impression* de chaque programme (voir [Modèles d’impression](../user-guide/print-forms.md)) ; page **Modèles d’impression** et droit *Modèles d’impression* | la société a un modèle d’impression ou une image |
 
 Une nouvelle société commence avec *Modèles d’impression* activé. Désactivé,
-les manifestations impriment la carte-couronne et la bande de contrôle
-intégrées.
+les manifestations impriment la feuille de stand, la bande de contrôle, la
+feuille de résultats et la carte-couronne intégrées.
 
 ## Genres de manifestations {#kinds}
 

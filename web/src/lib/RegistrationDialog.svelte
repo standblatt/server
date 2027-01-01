@@ -97,9 +97,10 @@
 		() => tenantId,
 		() => forms
 	);
-	/** Print forms with the registration as data source, besides the event's control strip. */
+	const documentForms = $derived([event.data?.settings.controlStripFormId, event.data?.settings.laneSheetFormId, event.data?.settings.resultSheetFormId]);
+	/** Print forms with the registration as data source, besides those of the event's own documents. */
 	const registrationForms = $derived(
-		forms ? (layouts.data ?? []).filter((l) => l.source === 'registration' && l.id !== event.data?.settings.controlStripFormId) : []
+		forms ? (layouts.data ?? []).filter((l) => l.source === 'registration' && !documentForms.includes(l.id)) : []
 	);
 	const laneSheet = $derived(has(event.data, 'lane_sheet'));
 	const controlStrip = $derived(has(event.data, 'control_strip'));

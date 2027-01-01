@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { t } from 'lingui-for-svelte/macro';
 	import * as ContextMenu from '../components/ui/context-menu';
-	import { fill, num, tenth, type FormEditor, type Item } from './editor.svelte';
+	import BlockPreview from './BlockPreview.svelte';
+	import { fill, isBlock, num, tenth, type FormEditor, type Item } from './editor.svelte';
 
 	let {
 		editor,
@@ -404,6 +405,7 @@
 										oncontextmenu={() => context(it)}
 									>
 										{#if it.type === 'text'}{fill(it.value, samples, c.k + 1, names)}{/if}
+										{#if isBlock(it)}<BlockPreview type={it.type} {samples} mm={scale} />{/if}
 										{#if it.type === 'image' && it.image}<img src={imageUrl(it.image)} alt="" draggable="false" class="pointer-events-none h-full w-full" />{/if}
 										{#if single === it && c.k === 0}
 											<span class="absolute -right-1 -bottom-1 size-2.5 cursor-nwse-resize bg-sky-600" role="presentation" onpointerdown={(e) => grab(e, it, 'size')}></span>

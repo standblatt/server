@@ -50,7 +50,7 @@ Under **Configuration** → **Modules** of an event.
 |---|---|---|---|---|
 | Lane assignment | – | yes | – | a registration has a lane |
 | Reservations | Lane assignment | yes | the online booking on its configuration page | the online booking link is active |
-| Lane sheet | – | – | – | – |
+| Lane sheet | – | – | *Print form of the lane sheets* | – |
 | Control strip | – | – | *Print form of the control strips* | – |
 | Ammunition desk | – | – | – | – |
 | Remote shooters | – | – | – | a registration is marked as remote |
@@ -78,7 +78,7 @@ Under **Club modules** in the club part of the sidebar (permission *Users and cl
 |---|---|---|
 | Print forms | forms for pre-printed sheets and the *Print form* section of every programme (see [Print forms](../user-guide/print-forms.md)); page **Print forms** and the permission *Print forms* | the club has a print form or an image |
 
-A new club starts with *Print forms* on. With it off, events print the built-in wreath card and control strip.
+A new club starts with *Print forms* on. With it off, events print the built-in lane sheet, control strip, result sheet and wreath card.
 
 ## Event kinds {#kinds}
 

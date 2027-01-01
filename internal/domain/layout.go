@@ -31,8 +31,10 @@ func (l Layout) DataSource() string {
 // Element is one thing printed on a form. Value is text with placeholders like {{shooter.lastname}}; with Repeat
 // the element is printed that often, moved by DX/DY each time, and # inside a placeholder becomes the count from 1,
 // so {{s1.shot#}} with Repeat 10 prints the ten shots of series 1. An image shows Image of the club's library in W×H.
+// The blocks programmes and results list every programme of a registration; what does not fit into H continues on
+// another page.
 type Element struct {
-	Type   string  `json:"type" enum:"text,qr,barcode,line,image"`
+	Type   string  `json:"type" enum:"text,qr,barcode,line,image,programmes,results"`
 	X      float64 `json:"x"`
 	Y      float64 `json:"y"`
 	W      float64 `json:"w" required:"false" doc:"Width; 0 lets text run to the right edge"`

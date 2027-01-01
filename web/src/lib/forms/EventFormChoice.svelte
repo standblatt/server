@@ -16,7 +16,7 @@
 		setting,
 		source,
 		label
-	}: { tenantId: number; event: Event; setting: 'wreathCardFormId' | 'controlStripFormId'; source: Source; label: string } = $props();
+	}: { tenantId: number; event: Event; setting: 'wreathCardFormId' | 'controlStripFormId' | 'laneSheetFormId' | 'resultSheetFormId'; source: Source; label: string } = $props();
 	const queryClient = useQueryClient();
 	const me = meQuery();
 	const forms = $derived(hasClub(membershipOf(me.data, tenantId), 'forms'));

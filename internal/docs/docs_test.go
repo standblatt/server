@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/standblatt/server/internal/i18n"
 )
 
 var person = Person{
@@ -74,27 +76,48 @@ func TestCode(t *testing.T) {
 	}
 }
 
-func TestLaneSheet(t *testing.T) {
-	lane := 7
-	pdf, err := RenderLaneSheet(LaneSheet{
-		Event: Event{Name: "Indoor 2026", Date: "20.11.2026", Organizer: "SV Muster"}, Person: person, RegistrationID: 42, Lane: &lane,
-		Programmes: []LaneSheetProgramme{
-			{Title: "Field match (Stgw 90)", Shots: 18, Barcode: "706625002584250(75)"},
-			{Title: "Section", Shots: 0, CombinedWith: "Main"},
-		},
-	})
+// sheetValues are the values of person's registration with n programmes.
+func sheetValues(n int) map[string]string {
+	v := map[string]string{"event.name": "Indoor 2026", "event.date": "20.11.2026", "event.organizer": "SV Muster", "shooter.name": "Böckli Fritz",
+		"shooter.birthday": "02.05.1930", "shooter.birthyear": "1930", "club": person.Club, "registration": "42", "registration.code": Code(42, "")}
+	for i := 1; i <= n; i++ {
+		for k, s := range map[string]string{"title": fmt.Sprintf("Main %d", i), "shots": "20", "barcode": "706625002584250(75)",
+			"s1": "95", "s2": "88.5", "total": "183.5", "max": "200", "award": "Wreath"} {
+			v[programmeKey(i, k)] = s
+		}
+	}
+	return v
+}
+
+// renderBuiltin renders a built-in form with values and checks its number of pages.
+func renderBuiltin(t *testing.T, key string, v map[string]string, pages int) []byte {
+	t.Helper()
+	l, _ := Builtin(key, i18n.Get("en"))
+	pdf, err := RenderLayout(i18n.Get("en"), l, []map[string]string{v}, nil, nil, false)
 	if err != nil {
 		t.Fatal(err)
 	}
-	expectText(t, pdfText(t, pdf), "LANE SHEET", "Indoor 2026", "Böckli Fritz, 02.05.1930", "LANE 7", "Field match (Stgw 90) – 18 shots", "070662500258425075", "Combined with Main")
-	if s := pageSize(t, pdf); s != "" && !strings.HasSuffix(s, "(A5)") {
-		t.Errorf("lane sheet should be A5, got %s", s)
+	if got := bytes.Count(pdf, []byte("/Type /Page\n")); got != pages {
+		t.Errorf("%d pages, want %d", got, pages)
 	}
+	if s := pageSize(t, pdf); s != "" && !strings.HasPrefix(s, "419.5") {
+		t.Errorf("the sheet should be A5, got %s", s)
+	}
+	return pdf
+}
+
+// TestLaneSheet checks the built-in lane sheet, also when its programmes need a second page.
+func TestLaneSheet(t *testing.T) {
+	v := sheetValues(1)
+	v["lane"] = "7"
+	v["p2.title"], v["p2.combined"] = "Section", "Main"
+	expectText(t, pdfText(t, renderBuiltin(t, BuiltinLaneSheet, v, 1)), "LANE SHEET", "Indoor 2026", "Böckli Fritz, 02.05.1930", "LANE 7", "Main 1 – 20 shots", "070662500258425075", "Combined with Main")
+	expectText(t, pdfText(t, renderBuiltin(t, BuiltinLaneSheet, sheetValues(8), 2)), "Main 1 –", "Main 5 –", "Main 6 –", "Main 8 –")
 }
 
 func TestControlStrip(t *testing.T) {
-	l, _ := Builtin(BuiltinControlStrip)
-	pdf, err := RenderLayout(l, []map[string]string{{"event.name": "Indoor 2026", "shooter.lastname": "Böckli", "shooter.firstname": "Fritz",
+	l, _ := Builtin(BuiltinControlStrip, i18n.Get("en"))
+	pdf, err := RenderLayout(i18n.Get("en"), l, []map[string]string{{"event.name": "Indoor 2026", "shooter.lastname": "Böckli", "shooter.firstname": "Fritz",
 		"shooter.birthday": "02.05.1930", "club": "SV", "category.short": "SV", "passes": "P1 P2 + P0", "registration": "42", "registration.code": Code(42, "")}}, nil, nil, false)
 	if err != nil {
 		t.Fatal(err)
@@ -105,44 +128,31 @@ func TestControlStrip(t *testing.T) {
 	}
 }
 
+// TestResultSheet checks the built-in result sheet with the link to the ranking, also over several pages, and that
+// programmes without results are left out.
 func TestResultSheet(t *testing.T) {
-	pdf, err := RenderResultSheet(ResultSheet{
-		Event: Event{Name: "Indoor 2026", Date: "20.11.2026"}, Person: person,
-		Programmes: []ResultSheetProgramme{{Title: "Main", Series: []float64{95, 88.5, 100, 97}, Total: 380.5, MaxPoints: 400, Award: "Wreath"}},
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	expectText(t, pdfText(t, pdf), "RESULT SHEET", "Böckli Fritz, 1930", "88.5", "380.5 / 400", "Award: Wreath")
-}
-
-// TestResultSheetLink checks the QR code block, on a page of its own when the results fill the sheet.
-func TestResultSheetLink(t *testing.T) {
 	const url = "https://app.example.org/r/AbCdEfGhIjKlMnOpQrStUv"
-	for n, pages := range map[int]int{1: 1, 6: 2} {
+	for n, pages := range map[int]int{1: 1, 4: 1, 6: 2} {
 		t.Run(fmt.Sprint(n), func(t *testing.T) {
-			s := ResultSheet{Event: Event{Name: "Indoor 2026", Date: "20.11.2026"}, Person: person, RankingURL: url}
-			for range n {
-				s.Programmes = append(s.Programmes, ResultSheetProgramme{Title: "Main", Series: []float64{95, 88.5}, Total: 183.5, MaxPoints: 200, Award: "Wreath"})
-			}
-			pdf, err := RenderResultSheet(s)
-			if err != nil {
-				t.Fatal(err)
-			}
+			v := sheetValues(n)
+			v["ranking.url"], v["ranking.title"] = url, "Your rank and the ranking"
+			v[programmeKey(n+1, "title")] = "Not shot yet"
+			pdf := renderBuiltin(t, BuiltinResultSheet, v, pages)
 			if !bytes.Contains(pdf, []byte("/URI ("+url+")")) {
 				t.Error("the address is not a link")
 			}
-			if got := bytes.Count(pdf, []byte("/Type /Page\n")); got != pages {
-				t.Errorf("%d pages, want %d", got, pages)
+			text := pdfText(t, pdf)
+			expectText(t, text, "RESULT SHEET", "Böckli Fritz, 1930", "88.5", "183.5 / 200", "Award: Wreath", fmt.Sprintf("Main %d", n), "Your rank and the ranking", url, "Thank you")
+			if strings.Contains(text, "Not shot yet") {
+				t.Error("a programme without results is on the sheet")
 			}
-			expectText(t, strings.ReplaceAll(pdfText(t, pdf), "\f", ""), "Your rank and the ranking", url, "Thank you")
 		})
 	}
 }
 
 func TestWreathCard(t *testing.T) {
-	l, _ := Builtin(BuiltinWreathCard)
-	pdf, err := RenderLayout(l, []map[string]string{{"shooter.lastname": "Böckli", "shooter.firstname": "Fritz", "shooter.birthyear": "1930", "club": "SV",
+	l, _ := Builtin(BuiltinWreathCard, i18n.Get("en"))
+	pdf, err := RenderLayout(i18n.Get("en"), l, []map[string]string{{"shooter.lastname": "Böckli", "shooter.firstname": "Fritz", "shooter.birthyear": "1930", "club": "SV",
 		"event.date": "20.11.2026", "award.value": "CHF 25.00", "award.value.words": "Twenty-five francs", "event.organizer": "SV Muster"}}, nil, nil, false)
 	if err != nil {
 		t.Fatal(err)

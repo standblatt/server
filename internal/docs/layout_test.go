@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/standblatt/server/internal/domain"
+	"github.com/standblatt/server/internal/i18n"
 )
 
 func TestFill(t *testing.T) {
@@ -26,7 +27,7 @@ func TestRenderLayout(t *testing.T) {
 		{Type: "barcode", X: 20, Y: 180, W: 60, H: 10, Value: "{{shooter.license}}"},
 		{Type: "line", X: 20, Y: 60, W: 100},
 	}}
-	pdf, err := RenderLayout(l, []map[string]string{SampleValues("")}, nil, nil, false)
+	pdf, err := RenderLayout(i18n.Get("en"), l, []map[string]string{SampleValues("")}, nil, nil, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -37,7 +38,7 @@ func TestRenderLayout(t *testing.T) {
 
 	var bg bytes.Buffer
 	png.Encode(&bg, image.NewGray(image.Rect(0, 0, 10, 14)))
-	preview, err := RenderLayout(l, []map[string]string{SampleValues("")}, bg.Bytes(), nil, true)
+	preview, err := RenderLayout(i18n.Get("en"), l, []map[string]string{SampleValues("")}, bg.Bytes(), nil, true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -48,7 +49,7 @@ func TestRenderLayout(t *testing.T) {
 	var logo bytes.Buffer
 	png.Encode(&logo, image.NewGray(image.Rect(0, 0, 40, 20)))
 	l.Elements = append(l.Elements, domain.Element{Type: "image", Image: 7, X: 10, Y: 10, W: 30, H: 15, Repeat: 2, DX: 40}, domain.Element{Type: "image", Image: 8, X: 10, Y: 30, W: 30})
-	withLogo, err := RenderLayout(l, []map[string]string{SampleValues("")}, nil, map[int64][]byte{7: logo.Bytes()}, false)
+	withLogo, err := RenderLayout(i18n.Get("en"), l, []map[string]string{SampleValues("")}, nil, map[int64][]byte{7: logo.Bytes()}, false)
 	if err != nil {
 		t.Fatal(err)
 	}

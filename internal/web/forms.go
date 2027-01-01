@@ -49,9 +49,19 @@ func baseValues(ev store.Event, sh store.Shooter, club store.Club, p docs.Person
 	}
 }
 
-// registrationValues are the placeholder values of a registration, as printed onto its control strip or another
-// form with the registration as data source.
-func registrationValues(l i18n.Lang, ev store.Event, sh store.Shooter, club store.Club, reg store.Registration, programmes []store.Programme) map[string]string {
+// registrationValues are the placeholder values of a registration, as printed onto its lane sheet, control strip,
+// result sheet or another form with the registration as data source. The ranking's address is there once every
+// programme has results.
+func (s *Server) registrationValues(ctx context.Context, tenantID int64, ev store.Event, reg store.Registration, programmes []store.Programme) (map[string]string, error) {
+	sh, club, err := s.shooterClub(ctx, tenantID, reg)
+	if err != nil {
+		return nil, err
+	}
+	sheet, err := s.resultSheet(ctx, tenantID, reg.ID)
+	if err != nil {
+		return nil, err
+	}
+	l := i18n.Get(ev.Locale)
 	p := docPerson(l, reg)
 	v := baseValues(ev, sh, club, p, shootingDay(ev, reg))
 	v["category.short"] = p.CategoryShort
@@ -59,6 +69,13 @@ func registrationValues(l i18n.Lang, ev store.Event, sh store.Shooter, club stor
 	v["registration.code"] = docs.Code(reg.ID, reg.Shooter.LicenseNumber)
 	if reg.Lane != nil {
 		v["lane"] = strconv.Itoa(*reg.Lane)
+	}
+	if reg.RangeID != nil && len(ev.Ranges) > 1 {
+		for _, r := range ev.Ranges {
+			if r.ID == *reg.RangeID {
+				v["range"] = r.Name
+			}
+		}
 	}
 	byID := map[int64]store.Programme{}
 	for _, pr := range programmes {
@@ -73,7 +90,36 @@ func registrationValues(l i18n.Lang, ev store.Event, sh store.Shooter, club stor
 	}
 	v["programmes"] = strings.Join(titles, ", ")
 	v["passes"] = domain.PassesText(passes)
-	return v
+	completed := true
+	for i, er := range sheet.Entries {
+		p := fmt.Sprintf("p%d.", i+1)
+		v[p+"title"] = er.Title
+		if er.CombinedFrom != "" {
+			v[p+"combined"] = er.CombinedFrom
+			v[p+"shots"] = "0"
+		} else {
+			v[p+"shots"], v[p+"barcode"] = strconv.Itoa(byID[er.ProgrammeID].Shots), byID[er.ProgrammeID].Barcode
+		}
+		if er.Status != "completed" {
+			completed = false
+			continue
+		}
+		for j, r := range er.Results {
+			v[p+"s"+strconv.Itoa(j+1)] = docs.Points(r.Points)
+		}
+		v[p+"total"], v[p+"max"] = docs.Points(er.Total), strconv.Itoa(er.MaxPoints)
+		if er.Award != nil {
+			v[p+"award"] = er.Award.Name
+		}
+	}
+	if completed && slices.Contains(ev.Modules, modules.PublicRanking) {
+		code, err := s.Store.RankingCode(ctx, tenantID, reg.ID)
+		if err != nil {
+			return nil, err
+		}
+		v["ranking.title"], v["ranking.url"] = i18n.T(l, "Your rank and the ranking"), s.link(ctx, "/r/"+code)
+	}
+	return v, nil
 }
 
 // formValues are the placeholder values of an entry of a registration, as printed onto its form or wreath card.
@@ -123,8 +169,8 @@ func (s *Server) shooterClub(ctx context.Context, tenantID int64, reg store.Regi
 
 // eventLayout returns the print form an event chose for a built-in document, with its images, or the built-in form
 // when the event chose none, the form is gone or has another data source, or the club switched print forms off.
-func (s *Server) eventLayout(ctx context.Context, tenantID int64, chosen *int64, builtin string) (domain.Layout, map[int64][]byte, error) {
-	def, _ := docs.Builtin(builtin)
+func (s *Server) eventLayout(ctx context.Context, tenantID int64, chosen *int64, builtin string, lang i18n.Lang) (domain.Layout, map[int64][]byte, error) {
+	def, _ := docs.Builtin(builtin, lang)
 	if chosen == nil {
 		return def, nil, nil
 	}
@@ -143,13 +189,14 @@ func (s *Server) eventLayout(ctx context.Context, tenantID int64, chosen *int64,
 	return l.Layout, images, err
 }
 
-// checkEventForms answers 422 when an event chooses a print form for its wreath card or control strip that the club
-// does not have or that prints another data source.
+// checkEventForms answers 422 when an event chooses a print form for one of its documents that the club does
+// not have or that prints another data source.
 func (s *Server) checkEventForms(ctx context.Context, tenantID int64, set store.EventSettings) error {
 	for _, c := range []struct {
 		id     *int64
 		source string
-	}{{set.WreathCardFormID, domain.SourceResults}, {set.ControlStripFormID, domain.SourceRegistration}} {
+	}{{set.WreathCardFormID, domain.SourceResults}, {set.ControlStripFormID, domain.SourceRegistration},
+		{set.LaneSheetFormID, domain.SourceRegistration}, {set.ResultSheetFormID, domain.SourceRegistration}} {
 		if c.id == nil {
 			continue
 		}
@@ -214,7 +261,7 @@ func (s *Server) renderForm(ctx context.Context, tenantID, entryID int64) (rende
 	if err != nil {
 		return rendered{}, err
 	}
-	pdf, err := docs.RenderLayout(l.Layout, []map[string]string{values}, nil, images, false)
+	pdf, err := docs.RenderLayout(i18n.Get(f.ev.Locale), l.Layout, []map[string]string{values}, nil, images, false)
 	name := values["shooter.name"]
 	return rendered{
 		pdf: pdf, filename: filename(l.Name, values["shooter.lastname"], values["shooter.firstname"]),
@@ -240,20 +287,20 @@ func (s *Server) registerForms(api huma.API) {
 		Source string `query:"source" required:"false" enum:"results,registration,rank," doc:"The data source of the form; results when left out"`
 	}
 	type builtinLayout struct {
-		Key    string            `json:"key" enum:"wreath_card,control_strip"`
+		Key    string            `json:"key" enum:"lane_sheet,control_strip,result_sheet,wreath_card"`
 		Layout store.LayoutInput `json:"layout" doc:"Name is the key; the client names its copy"`
 	}
 	type builtinOut struct{ Body []builtinLayout }
 	huma.Register(api, huma.Operation{
 		OperationID: "list-builtin-layouts", Metadata: needs(modules.Forms, permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/layouts/builtin", Tags: []string{"forms"},
-		Summary: "The built-in print forms (wreath card, control strip), to copy and change",
+		Summary: "The built-in print forms (lane sheet, control strip, result sheet, wreath card) in the language of the request, to copy and change",
 	}, func(ctx context.Context, in *TenantPath) (*builtinOut, error) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
 		out := &builtinOut{Body: []builtinLayout{}}
 		for _, k := range docs.BuiltinKeys {
-			l, _ := docs.Builtin(k)
+			l, _ := docs.Builtin(k, mailLang(ctx, ""))
 			out.Body = append(out.Body, builtinLayout{Key: k, Layout: store.LayoutInput{Name: k, Layout: l}})
 		}
 		return out, nil
@@ -428,7 +475,7 @@ func (s *Server) registerForms(api huma.API) {
 			if err != nil {
 				return nil, err
 			}
-			pdf, err := docs.RenderLayout(l.Layout, []map[string]string{values}, bg, images, !in.Print)
+			pdf, err := docs.RenderLayout(mailLang(ctx, ""), l.Layout, []map[string]string{values}, bg, images, !in.Print)
 			return pdfOut(rendered{pdf: pdf, filename: filename(l.Name, "preview")}, err)
 		})
 

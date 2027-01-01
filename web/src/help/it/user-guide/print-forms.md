@@ -52,7 +52,7 @@ Ciò che un modello **Stampa** ne determina i campi e dove viene stampato:
 | Stampa | Campi | Stampato da |
 |---|---|---|
 | Risultati di un programma | tiratore, società, manifestazione, serie, colpi singoli, totale, distinzione e il suo valore | i risultati di un programma (vedi [Usare un modello](#use)) o come carta corona della manifestazione |
-| Un'iscrizione | tiratore, società, manifestazione, bersaglio, programmi, serie, codice QR dell’iscrizione | come striscia di controllo della manifestazione |
+| Un'iscrizione | tiratore, società, manifestazione, stand e bersaglio, ogni programma con colpi, codice a barre e risultati, serie, codici QR dell’iscrizione e per la classifica | come foglio di stand, striscia di controllo o foglio dei risultati della manifestazione; con un pulsante nell’iscrizione |
 | Un rango | tiratore, società, manifestazione, rango, totale, classifica, classe | diplomi dalle classifiche |
 
 La fonte si può cambiare nell’editor sotto **Modello**; i campi che la nuova
@@ -63,24 +63,43 @@ modelli](../reference/form-placeholders.md).
 
 ## Modelli integrati {#builtin}
 
-Standblatt stampa la carta corona e la striscia di controllo con **modelli
-integrati**, elencati sotto i modelli della società. **Copia** ne fa un
-modello della società che si modifica come ogni altro, p. es. per spostare i
-campi su un’altra carta corona prestampata o per aggiungere il logo della
-società. Una manifestazione lo sceglie poi in **Configurazione** →
-**Moduli**: *Modello delle carte corona* nel modulo *Distinzioni*, *Modello
-delle strisce di controllo* nel modulo *Striscia di controllo*. Senza
-scelta, o se il modello scelto è eliminato, stampa il modello integrato.
+Standblatt stampa il foglio di stand, la striscia di controllo, il foglio
+dei risultati e la carta corona con **modelli integrati**, elencati sotto i
+modelli della società. **Copia** ne fa un modello della società che si
+modifica come ogni altro, p. es. per spostare i campi su un’altra carta
+corona prestampata o per aggiungere il logo della società. Una
+manifestazione lo sceglie poi in **Configurazione** → **Moduli**: *Modello
+delle carte corona* nel modulo *Distinzioni*, *Modello dei fogli di stand*
+nel modulo *Foglio di stand*, *Modello delle strisce di controllo* nel
+modulo *Striscia di controllo*. *Modello dei fogli dei risultati* si trova
+nella pagina **Generale**. La scelta appare appena la società ha un modello
+adatto. Senza scelta, o se il modello scelto è eliminato, stampa il modello
+integrato.
+
+Una copia riprende i testi fissi, come i titoli, nella tua lingua; i modelli
+integrati li stampano nella lingua della manifestazione.
+
+## Elenchi di programmi {#lists}
+
+Un’iscrizione può avere un numero qualsiasi di programmi. Due elementi dei
+modelli che stampano **Un'iscrizione** li elencano tutti: **Programmi con
+codici a barre** come sul foglio di stand, con una casella da spuntare, i
+colpi e il codice a barre, e **Risultati di tutti i programmi** come sul
+foglio dei risultati, con le serie, il totale e la distinzione; i programmi
+senza risultati lì mancano. L’elenco riempie la larghezza e l’altezza del
+suo elemento. I programmi che non ci stanno vengono stampati su un’altra
+pagina, che ripete tutto il resto del modello.
 
 ![Modelli di stampa con i modelli integrati e la biblioteca di
 immagini](../images/screenshots/print-forms.png){ .screenshot }
 
 ## Documenti d’iscrizione e diplomi {#certificates}
 
-Un modello che stampa **Un'iscrizione**, oltre alla striscia di controllo
-della manifestazione, p. es. una tessera di partecipazione o una ricevuta,
-compare nell’iscrizione con un pulsante con il proprio nome; viene stampato
-sulla stampante dei *Modelli di stampa (prestampati)*.
+Un modello che stampa **Un'iscrizione**, oltre al foglio di stand, alla
+striscia di controllo e al foglio dei risultati della manifestazione,
+p. es. una tessera di partecipazione o una ricevuta, compare nell’iscrizione
+con un pulsante con il proprio nome; viene stampato sulla stampante dei
+*Modelli di stampa (prestampati)*.
 
 Un modello che stampa **Un rango** crea diplomi tramite **Diplomi** in
 **Classifiche**, stampati sulla stampante dei *Diplomi* del primo stand

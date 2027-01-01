@@ -13,6 +13,9 @@ const historyMax = 100;
 /** A number from a field that may still hold the string an input typed into it. */
 export const num = (v: unknown) => Number(v) || 0;
 
+/** Whether an element is a block that lists every programme of a registration. */
+export const isBlock = (e: LayoutElement) => e.type === 'programmes' || e.type === 'results';
+
 /** Rounds millimetres to a tenth, the precision the editor stores. */
 export const tenth = (v: number) => Math.round(v * 10) / 10;
 

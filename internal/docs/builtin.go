@@ -1,15 +1,20 @@
 package docs
 
-import "github.com/standblatt/server/internal/domain"
+import (
+	"github.com/standblatt/server/internal/domain"
+	"github.com/standblatt/server/internal/i18n"
+)
 
 // Built-in print forms: the documents Standblatt prints unless an event chooses a form of the club instead.
 const (
 	BuiltinWreathCard   = "wreath_card"
 	BuiltinControlStrip = "control_strip"
+	BuiltinLaneSheet    = "lane_sheet"
+	BuiltinResultSheet  = "result_sheet"
 )
 
-// Builtin returns a built-in print form by key; clubs copy them to change them.
-func Builtin(key string) (domain.Layout, bool) {
+// Builtin returns a built-in print form by key with its texts in lang; clubs copy them to change them.
+func Builtin(key string, lang i18n.Lang) (domain.Layout, bool) {
 	switch key {
 	case BuiltinWreathCard:
 		return domain.Layout{Width: 105, Height: 148, Source: domain.SourceResults, Elements: []domain.Element{
@@ -33,9 +38,51 @@ func Builtin(key string) (domain.Layout, bool) {
 			{Type: "qr", X: 63, Y: 1.5, W: 24, Value: "{{registration.code}}"},
 			{Type: "text", X: 62, Y: 25.5, W: 26, H: 2.5, Size: 5, Bold: true, Align: "C", Value: "ID {{registration}}"},
 		}}, true
+	case BuiltinLaneSheet:
+		return domain.Layout{Width: 148, Height: 210, Source: domain.SourceRegistration, Elements: append(
+			sheetHead(i18n.T(lang, "LANE SHEET"), "{{shooter.name}}, {{shooter.birthday}}", 98, lang),
+			domain.Element{Type: "qr", X: 112, Y: 32, W: 26, Value: "{{registration.code}}"},
+			domain.Element{Type: "text", X: 110, Y: 58.5, W: 30, H: 3, Size: 6, Align: "C", Value: "ID {{registration}}"},
+			domain.Element{Type: "line", X: 10, Y: 64, W: 128},
+			domain.Element{Type: "text", X: 10, Y: 67, W: 128, H: 6, Size: 11, Bold: true, Value: "{{range}}"},
+			domain.Element{Type: "text", X: 10, Y: 74, W: 128, H: 16, Size: 36, Bold: true, Value: i18n.T(lang, "LANE") + "  {{lane}}"},
+			domain.Element{Type: "line", X: 10, Y: 93, W: 128},
+			domain.Element{Type: "text", X: 10, Y: 97, W: 128, H: 6, Size: 11, Bold: true, Value: i18n.T(lang, "PROGRAMMES")},
+			domain.Element{Type: "programmes", X: 10, Y: 106, W: 128, H: 98},
+		)}, true
+	case BuiltinResultSheet:
+		return domain.Layout{Width: 148, Height: 210, Source: domain.SourceRegistration, Elements: append(
+			sheetHead(i18n.T(lang, "RESULT SHEET"), "{{shooter.name}}, {{shooter.birthyear}}", 128, lang),
+			domain.Element{Type: "line", X: 10, Y: 60, W: 128},
+			domain.Element{Type: "results", X: 10, Y: 64, W: 128, H: 111},
+			domain.Element{Type: "line", X: 10, Y: 177, W: 128},
+			domain.Element{Type: "qr", X: 10, Y: 179, W: 22, Value: "{{ranking.url}}"},
+			domain.Element{Type: "text", X: 36, Y: 179, W: 102, H: 6, Size: 10, Bold: true, Value: "{{ranking.title}}"},
+			domain.Element{Type: "text", X: 36, Y: 185, W: 102, H: 4, Size: 7, Value: "{{ranking.url}}"},
+			domain.Element{Type: "text", X: 36, Y: 194, W: 102, H: 6, Size: 10, Italic: true, Value: i18n.T(lang, "Thank you for taking part!")},
+			domain.Element{Type: "text", X: 10, Y: 203, W: 128, H: 4, Size: 7, Align: "C", Value: "www.standblatt.ch"},
+		)}, true
 	}
 	return domain.Layout{}, false
 }
 
+// sheetHead is the top of the built-in A5 sheets: title, event and the shooter's data in rows w wide.
+func sheetHead(title, name string, w float64, lang i18n.Lang) []domain.Element {
+	els := []domain.Element{
+		{Type: "text", X: 10, Y: 10, W: 70, H: 9, Size: 16, Bold: true, Value: title},
+		{Type: "text", X: 80, Y: 10, W: 58, H: 6, Size: 11, Bold: true, Align: "R", Value: "{{event.name}}"},
+		{Type: "text", X: 80, Y: 16, W: 58, H: 5, Size: 9, Align: "R", Value: "{{event.date}}"},
+		{Type: "text", X: 80, Y: 21, W: 58, H: 5, Size: 9, Align: "R", Value: "{{event.organizer}}"},
+		{Type: "line", X: 10, Y: 28, W: 128},
+	}
+	for i, r := range [][2]string{{i18n.T(lang, "Name"), name}, {i18n.T(lang, "Club"), "{{club}}"}, {i18n.T(lang, "Category"), "{{category}}"}, {i18n.T(lang, "License"), "{{shooter.license}}"}} {
+		y := 34 + float64(i)*5.5
+		els = append(els,
+			domain.Element{Type: "text", X: 10, Y: y, W: 25, H: 5, Size: 9, Value: r[0] + ":"},
+			domain.Element{Type: "text", X: 35, Y: y, W: w - 25, H: 5, Size: 9, Bold: i == 0, Value: r[1]})
+	}
+	return els
+}
+
 // BuiltinKeys lists the built-in print forms.
-var BuiltinKeys = []string{BuiltinWreathCard, BuiltinControlStrip}
+var BuiltinKeys = []string{BuiltinLaneSheet, BuiltinControlStrip, BuiltinResultSheet, BuiltinWreathCard}

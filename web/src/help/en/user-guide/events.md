@@ -29,6 +29,7 @@ The configuration needs the permission *Configure events*, the operation *Run ev
 | Period (season) | for events over weeks or months, e.g. the Feldschiessen from the opening of the range until 31 August: first and last day, plus the weekdays with their shooting times; no weekday ticked means every day. Single days, e.g. the official weekend, add to the period or replace its times on that date |
 | Organizer | printed on documents |
 | Language of documents and kiosk | language of PDFs, CSV exports and kiosk screens, independent of each user's interface language |
+| Print form of the result sheets | a [print form](print-forms.md#builtin) of the club instead of the built-in result sheet; only shown when the club has one |
 
 Shooting times also give the online booking its slots, unless the booking sets other hours for a day (see [Online booking](online-booking.md)).
 

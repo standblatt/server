@@ -32,7 +32,7 @@ The same holds for events without a range: there is no agent to send to, so ever
 
 Some documents are not designed by Standblatt but supplied on paper: wreath cards, the lane sheets the army supplies for the obligatory programme, a club's own certificates. A **print form** describes such a sheet: where on the paper each value goes, in millimetres from the top left corner. Printing a form puts only the values onto the sheet that is already in the printer.
 
-A form has a **data source**: the results of a programme, a registration or a rank. The source decides which values the form can print and where it is used: forms of results are printed after a programme is completed or as wreath cards, forms of a registration as control strips or participant cards, forms of a rank as certificates from the rankings. The wreath card and the control strip are themselves built-in forms that a club can copy and adjust.
+A form has a **data source**: the results of a programme, a registration or a rank. The source decides which values the form can print and where it is used: forms of results are printed after a programme is completed or as wreath cards, forms of a registration as lane sheets, control strips, result sheets or participant cards, forms of a rank as certificates from the rankings. The lane sheet, the control strip, the result sheet and the wreath card are themselves built-in forms that a club can copy and adjust.
 
 A scan of the empty sheet can lie behind the form in the editor, so the fields can be placed onto its boxes. The scan is for placing only and is never printed.
 

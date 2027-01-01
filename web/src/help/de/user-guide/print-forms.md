@@ -51,7 +51,7 @@ Was eine Vorlage **Druckt**, bestimmt ihre Felder und wo sie gedruckt wird:
 | Druckt | Felder | Gedruckt aus |
 |---|---|---|
 | Resultate eines Programms | Schütze, Verein, Anlass, Passen, Einzelschüsse, Total, Auszeichnung und ihr Wert | den Resultaten eines Programms (siehe [Vorlage verwenden](#use)) oder als Kranzkarte des Anlasses |
-| Eine Anmeldung | Schütze, Verein, Anlass, Scheibe, Programme, Passen, QR-Code der Anmeldung | als Kontrollstreifen des Anlasses |
+| Eine Anmeldung | Schütze, Verein, Anlass, Schiessstand und Scheibe, jedes Programm mit Schüssen, Barcode und Resultaten, Passen, QR-Codes der Anmeldung und zur Rangliste | als Standblatt, Kontrollstreifen oder Resultatblatt des Anlasses; mit einem Knopf in der Anmeldung |
 | Ein Rang | Schütze, Verein, Anlass, Rang, Total, Rangliste, Klasse | Urkunden aus den Ranglisten |
 
 Die Quelle lässt sich im Editor unter **Vorlage** ändern; Felder, die die
@@ -62,25 +62,42 @@ Vorlagen](../reference/form-placeholders.md).
 
 ## Eingebaute Vorlagen {#builtin}
 
-Standblatt druckt die Kranzkarte und den Kontrollstreifen mit **eingebauten
-Vorlagen**, aufgeführt unter den Vorlagen des Vereins. **Kopieren** macht
-daraus eine Vorlage des Vereins, die sich wie jede andere ändern lässt,
-z. B. um die Felder auf eine andere vorgedruckte Kranzkarte zu setzen oder
-das Logo des Vereins hinzuzufügen. Ein Anlass wählt sie dann unter
-**Konfiguration** → **Module**: *Vorlage der Kranzkarten* im Modul
-*Auszeichnungen*, *Vorlage der Kontrollstreifen* im Modul
-*Kontrollstreifen*. Ohne Wahl, oder wenn die gewählte Vorlage gelöscht ist,
-druckt die eingebaute Vorlage.
+Standblatt druckt das Standblatt, den Kontrollstreifen, das Resultatblatt
+und die Kranzkarte mit **eingebauten Vorlagen**, aufgeführt unter den
+Vorlagen des Vereins. **Kopieren** macht daraus eine Vorlage des Vereins,
+die sich wie jede andere ändern lässt, z. B. um die Felder auf eine andere
+vorgedruckte Kranzkarte zu setzen oder das Logo des Vereins
+hinzuzufügen. Ein Anlass wählt sie dann unter **Konfiguration** →
+**Module**: *Vorlage der Kranzkarten* im Modul *Auszeichnungen*, *Vorlage
+der Standblätter* im Modul *Standblatt*, *Vorlage der Kontrollstreifen* im
+Modul *Kontrollstreifen*. *Vorlage der Resultatblätter* steht auf der Seite
+**Allgemein**. Die Auswahl erscheint, sobald der Verein eine passende
+Vorlage hat. Ohne Wahl, oder wenn die gewählte Vorlage gelöscht ist, druckt
+die eingebaute Vorlage.
+
+Eine Kopie übernimmt feste Texte wie die Titel in deiner Sprache; die
+eingebauten Vorlagen drucken sie in der Sprache des Anlasses.
+
+## Listen von Programmen {#lists}
+
+Eine Anmeldung kann beliebig viele Programme haben. Zwei Elemente von
+Vorlagen, die **Eine Anmeldung** drucken, listen alle auf: **Programme mit
+Barcodes** wie auf dem Standblatt, mit einem Kästchen zum Ankreuzen, den
+Schüssen und dem Barcode, und **Resultate aller Programme** wie auf dem
+Resultatblatt, mit den Passen, dem Total und der Auszeichnung; Programme
+ohne Resultate fehlen dort. Die Liste füllt die Breite und Höhe ihres
+Elements. Programme, die nicht hineinpassen, kommen auf eine weitere Seite,
+die alles andere der Vorlage wiederholt.
 
 ![Druckvorlagen mit den eingebauten Vorlagen und der
 Bildbibliothek](../images/screenshots/print-forms.png){ .screenshot }
 
 ## Anmeldedokumente und Urkunden {#certificates}
 
-Eine Vorlage, die **Eine Anmeldung** druckt, erscheint neben dem
-Kontrollstreifen des Anlasses in der Anmeldung als Knopf mit ihrem eigenen
-Namen, z. B. eine Teilnehmerkarte oder eine Quittung; sie druckt auf dem
-Drucker der *Druckvorlagen (vorgedruckt)*.
+Eine Vorlage, die **Eine Anmeldung** druckt, erscheint neben dem Standblatt,
+dem Kontrollstreifen und dem Resultatblatt des Anlasses in der Anmeldung als
+Knopf mit ihrem eigenen Namen, z. B. eine Teilnehmerkarte oder eine
+Quittung; sie druckt auf dem Drucker der *Druckvorlagen (vorgedruckt)*.
 
 Eine Vorlage, die **Ein Rang** druckt, erzeugt Urkunden über **Urkunden**
 unter **Ranglisten**, gedruckt auf dem Drucker der *Urkunden* des ersten

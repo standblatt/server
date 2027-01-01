@@ -54,7 +54,7 @@ imprimé :
 | Imprime | Champs | Imprimé depuis |
 |---|---|---|
 | Résultats d'un programme | tireur, société, manifestation, passes, coups isolés, total, distinction et sa valeur | les résultats d’un programme (voir [Utiliser un modèle](#use)) ou comme carte-couronne de la manifestation |
-| Une inscription | tireur, société, manifestation, cible, programmes, passes, code QR de l’inscription | comme bande de contrôle de la manifestation |
+| Une inscription | tireur, société, manifestation, stand et cible, chaque programme avec ses coups, son code-barres et ses résultats, passes, codes QR de l’inscription et vers le classement | comme feuille de stand, bande de contrôle ou feuille de résultats de la manifestation ; avec un bouton dans l’inscription |
 | Un rang | tireur, société, manifestation, rang, total, classement, classe | diplômes depuis les classements |
 
 La source peut être changée dans l’éditeur sous **Modèle** ; les champs que
@@ -65,25 +65,44 @@ modèles](../reference/form-placeholders.md).
 
 ## Modèles intégrés {#builtin}
 
-Standblatt imprime la carte-couronne et la bande de contrôle avec des
-**modèles intégrés**, listés sous les modèles de la société. **Copier** en
-fait un modèle de la société qui se modifie comme tout autre, p. ex. pour
-déplacer les champs sur une autre carte-couronne préimprimée ou pour ajouter
-le logo de la société. Une manifestation le choisit ensuite sous
-**Configuration** → **Modules** : *Modèle des cartes-couronnes* dans le
-module *Distinctions*, *Modèle des bandes de contrôle* dans le module *Bande
-de contrôle*. Sans choix, ou si le modèle choisi est supprimé, le modèle
-intégré imprime.
+Standblatt imprime la feuille de stand, la bande de contrôle, la feuille de
+résultats et la carte-couronne avec des **modèles intégrés**, listés sous
+les modèles de la société. **Copier** en fait un modèle de la société qui se
+modifie comme tout autre, p. ex. pour déplacer les champs sur une autre
+carte-couronne préimprimée ou pour ajouter le logo de la société. Une
+manifestation le choisit ensuite sous **Configuration** → **Modules** :
+*Modèle des cartes-couronnes* dans le module *Distinctions*, *Modèle des
+feuilles de stand* dans le module *Feuille de stand*, *Modèle des bandes de
+contrôle* dans le module *Bande de contrôle*. *Modèle des feuilles de
+résultats* se trouve sur la page **Général**. Le choix apparaît dès que la
+société a un modèle qui convient. Sans choix, ou si le modèle choisi est
+supprimé, le modèle intégré imprime.
+
+Une copie reprend les textes fixes, comme les titres, dans ta langue ; les
+modèles intégrés les impriment dans la langue de la manifestation.
+
+## Listes de programmes {#lists}
+
+Une inscription peut avoir un nombre quelconque de programmes. Deux éléments
+des modèles qui impriment **Une inscription** les listent tous :
+**Programmes avec codes-barres** comme sur la feuille de stand, avec une
+case à cocher, les coups et le code-barres, et **Résultats de tous les
+programmes** comme sur la feuille de résultats, avec les passes, le total et
+la distinction ; les programmes sans résultats n’y figurent pas. La liste
+remplit la largeur et la hauteur de son élément. Les programmes qui n’y
+tiennent pas s’impriment sur une autre page, qui répète tout le reste du
+modèle.
 
 ![Modèles d’impression avec les modèles intégrés et la bibliothèque
 d'images](../images/screenshots/print-forms.png){ .screenshot }
 
 ## Documents d’inscription et diplômes {#certificates}
 
-Un modèle qui imprime **Une inscription**, en plus de la bande de contrôle
-de la manifestation, p. ex. une carte de participant ou une quittance,
-apparaît dans l’inscription avec un bouton portant son propre nom ; il
-s’imprime sur l’imprimante des *Modèles d’impression (préimprimés)*.
+Un modèle qui imprime **Une inscription**, en plus de la feuille de stand,
+de la bande de contrôle et de la feuille de résultats de la manifestation,
+p. ex. une carte de participant ou une quittance, apparaît dans
+l’inscription avec un bouton portant son propre nom ; il s’imprime sur
+l’imprimante des *Modèles d’impression (préimprimés)*.
 
 Un modèle qui imprime **Un rang** crée des diplômes par **Diplômes** sous
 **Classements**, imprimés sur l’imprimante des *Diplômes* du premier stand

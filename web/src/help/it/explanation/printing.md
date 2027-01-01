@@ -81,9 +81,11 @@ Un modello ha una **fonte di dati**: i risultati di un programma,
 un’iscrizione o un rango. La fonte decide quali valori il modello può
 stampare e dove viene usato: i modelli dei risultati si stampano dopo che un
 programma è concluso o come carte corona, i modelli di un’iscrizione come
-strisce di controllo o tessere di partecipazione, i modelli di un rango come
-diplomi dalle classifiche. La carta corona e la striscia di controllo sono a
-loro volta modelli integrati che una società può copiare e adattare.
+fogli di stand, strisce di controllo, fogli dei risultati o tessere di
+partecipazione, i modelli di un rango come diplomi dalle classifiche. Il
+foglio di stand, la striscia di controllo, il foglio dei risultati e la
+carta corona sono a loro volta modelli integrati che una società può copiare
+e adattare.
 
 Una scansione del foglio vuoto può stare dietro il modello nell’editor, così
 i campi si possono posizionare sulle sue caselle. La scansione serve solo

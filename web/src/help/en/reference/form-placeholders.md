@@ -45,16 +45,28 @@ Programme forms and wreath cards.
 
 ## A registration {#registration}
 
-Control strips and registration documents.
+Lane sheets, control strips, result sheets and registration documents.
 
 | Placeholder | Field | Example |
 |---|---|---|
 | `{{category.short}}` | Age category, short | E |
+| `{{range}}` | Range of the lane, for events on several ranges | Rifle 300 m |
 | `{{lane}}` | Lane | 7 |
 | `{{registration}}` | Registration number | 1042 |
 | `{{registration.code}}` | QR code of the registration (the [registration code](codes.md)) | REGCODEAAAA1042AAAAL123456 |
 | `{{programmes}}` | Programmes, comma separated | Obligatory, Field match |
 | `{{passes}}` | Passes: `P1 P2` per programme, `P0` for a programme that takes its series from another one, `*` on the series that are taken | P1 P2 + P0 |
+| `{{p1.title}}`, `{{p2.title}}`, `{{p#.title}}`, … | title of the first, second, … programme | Obligatory |
+| `{{p1.shots}}`, … | its number of shots | 20 |
+| `{{p1.barcode}}`, … | its barcode | 123456 |
+| `{{p1.combined}}`, … | the programme it takes its series from | Field match |
+| `{{p1.s1}}`, `{{p1.s2}}`, … | its series 1, 2, … | 47 |
+| `{{p1.total}}`, `{{p1.max}}`, … | its total and the maximum | 85 |
+| `{{p1.award}}`, … | its award | Card |
+| `{{ranking.url}}` | address of the [public ranking](../how-to/public-ranking.md) | https://example.org/r/… |
+| `{{ranking.title}}` | Text beside the QR code to the ranking, in the event's language | Your rank and the ranking |
+
+Series, total, maximum and award of a programme are empty until it has results. The two ranking fields are empty until every programme has results, and while the module *Ranking by QR code* is off.
 
 ## A rank {#rank}
 
@@ -77,4 +89,6 @@ A certificate of a programme also fills every placeholder of [Results of a progr
 | *QR code* | its value as a QR code |
 | *Barcode* | its value as a Code 128 barcode |
 | *Line* | a line |
+| *Programmes with barcodes* | every programme of a registration with its shots and barcode (see [Lists of programmes](../user-guide/print-forms.md#lists)) |
+| *Results of all programmes* | every programme of a registration with its series, total and award |
 | image | an image of the club's [image library](../user-guide/print-forms.md#images) |

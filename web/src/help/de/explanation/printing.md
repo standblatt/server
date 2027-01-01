@@ -82,9 +82,10 @@ Eine Vorlage hat eine **Datenquelle**: die Resultate eines Programms, eine
 Anmeldung oder einen Rang. Die Quelle bestimmt, welche Werte die Vorlage
 drucken kann und wo sie verwendet wird: Vorlagen von Resultaten werden nach
 Abschluss eines Programms oder als Kranzkarten gedruckt, Vorlagen einer
-Anmeldung als Kontrollstreifen oder Teilnehmerkarten, Vorlagen eines Rangs
-als Urkunden aus den Ranglisten. Die Kranzkarte und der Kontrollstreifen
-sind selbst eingebaute Vorlagen, die ein Verein kopieren und anpassen kann.
+Anmeldung als Standblätter, Kontrollstreifen, Resultatblätter oder
+Teilnehmerkarten, Vorlagen eines Rangs als Urkunden aus den Ranglisten. Das
+Standblatt, der Kontrollstreifen, das Resultatblatt und die Kranzkarte sind
+selbst eingebaute Vorlagen, die ein Verein kopieren und anpassen kann.
 
 Ein Scan des leeren Blatts kann im Editor hinter der Vorlage liegen, damit
 sich die Felder auf seine Kästchen setzen lassen. Der Scan dient nur zum
