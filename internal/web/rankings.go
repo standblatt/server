@@ -178,7 +178,7 @@ func (s *Server) registerRankings(api huma.API) {
 			return nil, err
 		}
 		list, err := s.rankings(ctx, in.TenantID, in.EventID, func(p store.Programme) bool { return in.Programme == 0 || p.ID == in.Programme })
-		return &rankingsOut{Body: in.programmes(list)}, err
+		return &rankingsOut{Body: in.programmes(list)}, notFound(err, "Event not found")
 	})
 
 	type tokensOut struct{ Body []KioskTokenInfo }

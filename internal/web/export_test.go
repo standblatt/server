@@ -108,3 +108,54 @@ func AuditedBodiesForTest() map[string][]string {
 	}
 	return out
 }
+
+// ReferencesForTest lists the IDs an operation takes outside its path as "operation field", from query parameters and
+// JSON bodies, such as "create-registration programmes.programmeId".
+func ReferencesForTest() []string {
+	s := &Server{}
+	api := humago.New(http.NewServeMux(), s.apiConfig())
+	s.registerAPI(api)
+	isID := func(name string) bool {
+		return strings.HasSuffix(name, "Id") || strings.HasSuffix(name, "Ids") ||
+			slices.Contains([]string{"image", "layout", "programme", "classification"}, name)
+	}
+	var out []string
+	var walk func(op, prefix string, v *huma.Schema)
+	walk = func(op, prefix string, v *huma.Schema) {
+		if v != nil && v.Ref != "" {
+			v = api.OpenAPI().Components.Schemas.SchemaFromRef(v.Ref)
+		}
+		if v == nil {
+			return
+		}
+		for name, p := range v.Properties {
+			if isID(name) && p.Type != "object" && p.Ref == "" {
+				out = append(out, op+" "+prefix+name)
+			}
+			walk(op, prefix+name+".", p)
+		}
+		walk(op, prefix, v.Items)
+	}
+	for path, item := range api.OpenAPI().Paths {
+		if !strings.HasPrefix(path, "/api/tenants/{tenantId}") {
+			continue
+		}
+		for _, op := range []*huma.Operation{item.Get, item.Post, item.Put, item.Patch, item.Delete} {
+			if op == nil {
+				continue
+			}
+			for _, p := range op.Parameters {
+				if p.In == "query" && isID(p.Name) {
+					out = append(out, op.OperationID+" "+p.Name)
+				}
+			}
+			if op.RequestBody != nil {
+				for _, c := range op.RequestBody.Content {
+					walk(op.OperationID, "", c.Schema)
+				}
+			}
+		}
+	}
+	slices.Sort(out)
+	return slices.Compact(out)
+}

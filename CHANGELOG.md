@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Helper links stop working when the event is closed and seven days after the last shooting day, or after their creation if that is later (by @HB9HIL)
 
 ### Fixed
+- The rankings of an unknown event answer 404 instead of 500 (by @HB9HIL)
 
 ### Security
 - An account whose email address is not confirmed can no longer be added to a club by that address, so nobody gets a role by signing up with somebody else's address; an invitation still works (by @HB9HIL)
