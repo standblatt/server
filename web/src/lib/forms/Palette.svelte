@@ -119,7 +119,7 @@
 	}
 </script>
 
-<div class="grid content-start gap-2">
+<div class="grid grid-cols-[minmax(0,1fr)] content-start gap-2">
 	<div class="relative">
 		<Search class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
 		<Input class="h-8 pl-8" type="search" placeholder={$t`Search fields`} bind:value={q} />
@@ -127,7 +127,7 @@
 	{#each shown as g (g.label)}
 		<details class="rounded-md border" open>
 			<summary class="cursor-pointer px-2.5 py-1.5 text-xs font-semibold text-muted-foreground uppercase">{g.label}</summary>
-			<div class="grid gap-0.5 p-1">
+			<div class="grid grid-cols-[minmax(0,1fr)] gap-0.5 p-1">
 				{#if g.label === $t`Images` && !g.entries.length}
 					<p class="px-2 py-1 text-xs text-muted-foreground">{$t`No images yet.`} <a class="underline" href={library}>{$t`Upload images`}</a></p>
 				{/if}
@@ -141,7 +141,7 @@
 						onclick={() => onadd(entry.el)}
 					>
 						<span class="truncate">{entry.label}</span>
-						{#if entry.example}<span class="shrink-0 truncate text-xs text-muted-foreground">{entry.example}</span>{/if}
+						{#if entry.example}<span class="min-w-0 shrink-[99] truncate text-xs text-muted-foreground">{entry.example}</span>{/if}
 					</button>
 				{/each}
 			</div>

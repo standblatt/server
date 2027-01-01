@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The field list of the print form editor no longer runs under the sheet (by @HB9HIL)
+
 ## [0.37.1] - 2027-01-01
 
 ### Changed
