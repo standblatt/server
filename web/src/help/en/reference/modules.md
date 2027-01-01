@@ -50,13 +50,13 @@ Under **Configuration** → **Modules** of an event.
 |---|---|---|---|---|
 | Lane assignment | – | yes | – | a registration has a lane |
 | Reservations | Lane assignment | yes | the online booking on its configuration page | the online booking link is active |
-| Lane sheet | – | – | *Print form of the lane sheets* | – |
-| Control strip | – | – | *Print form of the control strips* | – |
+| Lane sheet | – | – | – | – |
+| Control strip | – | – | – | – |
 | Ammunition desk | – | – | – | – |
 | Remote shooters | – | – | – | a registration is marked as remote |
 | Attempts | – | – | – | a programme allows more than one attempt |
 | Multiplier | – | – | – | a programme has a multiplier |
-| Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |
+| Awards | – | – | *Print the award value on wreath cards* (on for a new event) | a programme has award tiers |
 | Special prizes | Awards | – | – | a programme awards special prizes |
 | Club competition | – | – | *Club excluded from the club competition*, *Prize money per rank* | – |
 | Classifications | – | – | – | the event has a classification |
@@ -76,7 +76,7 @@ Under **Club modules** in the club part of the sidebar (permission *Users and cl
 
 | Module | What it adds | Cannot be switched off while |
 |---|---|---|
-| Print forms | forms for pre-printed sheets and the *Print form* section of every programme (see [Print forms](../user-guide/print-forms.md)); page **Print forms** and the permission *Print forms* | the club has a print form or an image |
+| Print forms | forms for pre-printed sheets and the *Print form* section of every programme, page **Print forms** in the configuration of every event (see [Print forms](../user-guide/print-forms.md)); page **Print forms** and the permission *Print forms* | the club has a print form or an image |
 
 A new club starts with *Print forms* on. With it off, events print the built-in lane sheet, control strip, result sheet and wreath card.
 

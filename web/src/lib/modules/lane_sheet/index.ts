@@ -6,6 +6,5 @@ export default {
 	label: msg`Lane sheet`,
 	description: msg`Printed at registration: shooter, lane, programmes and barcodes.`,
 	help: 'user-guide/registrations',
-	icon: FileText,
-	settings: () => import('./Settings.svelte')
+	icon: FileText
 } satisfies ModuleUI;

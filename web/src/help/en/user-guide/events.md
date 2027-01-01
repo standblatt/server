@@ -13,6 +13,7 @@ An event has two areas. The **operation** is what you work with on the day: *Das
 | **General** | name, days, ranges, organizer and language (see below) |
 | **Modules** | the building blocks the event uses (see below) |
 | **Programmes** | what can be shot (see [Programmes](programmes.md)) |
+| **Print forms** | the form of the club or the built-in one for each document of the event (see [Choose the forms of an event](print-forms.md#event)), only while the club module *Print forms* is on |
 | Pages of modules | e.g. **Reservations** (with the online booking), **Classifications**, **Kiosk displays**, **Helper links**, only while the module is on |
 | **Copy & close** | copy for next year, close, reopen and delete |
 
@@ -29,7 +30,6 @@ The configuration needs the permission *Configure events*, the operation *Run ev
 | Period (season) | for events over weeks or months, e.g. the Feldschiessen from the opening of the range until 31 August: first and last day, plus the weekdays with their shooting times; no weekday ticked means every day. Single days, e.g. the official weekend, add to the period or replace its times on that date |
 | Organizer | printed on documents |
 | Language of documents and kiosk | language of PDFs, CSV exports and kiosk screens, independent of each user's interface language |
-| Print form of the result sheets | a [print form](print-forms.md#builtin) of the club instead of the built-in result sheet; only shown when the club has one |
 
 Shooting times also give the online booking its slots, unless the booking sets other hours for a day (see [Online booking](online-booking.md)).
 

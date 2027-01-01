@@ -70,16 +70,14 @@ résultats et la carte-couronne avec des **modèles intégrés**, listés sous
 les modèles de la société. **Copier** en fait un modèle de la société qui se
 modifie comme tout autre, p. ex. pour déplacer les champs sur une autre
 carte-couronne préimprimée ou pour ajouter le logo de la société. Une
-manifestation le choisit ensuite sous **Configuration** → **Modules** :
-*Modèle des cartes-couronnes* dans le module *Distinctions*, *Modèle des
-feuilles de stand* dans le module *Feuille de stand*, *Modèle des bandes de
-contrôle* dans le module *Bande de contrôle*. *Modèle des feuilles de
-résultats* se trouve sur la page **Général**. Le choix apparaît dès que la
-société a un modèle qui convient. Sans choix, ou si le modèle choisi est
-supprimé, le modèle intégré imprime.
+manifestation le choisit ensuite (voir plus bas).
 
 Une copie reprend les textes fixes, comme les titres, dans ta langue ; les
 modèles intégrés les impriment dans la langue de la manifestation.
+
+## Choisir les modèles d’une manifestation {#event}
+
+**Configuration** → **Modèles d’impression** d’une manifestation liste ses documents : la feuille de résultats toujours, *Feuille de stand*, *Bande de contrôle* et *Carte-couronne* tant que leur module est activé (la carte-couronne fait partie de *Distinctions*). Chacun s’imprime avec le modèle **Intégré** ou avec un modèle de la société qui imprime les mêmes données ; le choix est enregistré aussitôt. Si le modèle choisi est supprimé, le modèle intégré imprime à nouveau. Le modèle d’un programme se choisit sur sa page (voir [Utiliser un modèle](#use)).
 
 ## Listes de programmes {#lists}
 

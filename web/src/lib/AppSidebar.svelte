@@ -26,7 +26,7 @@
 	import Puzzle from '@lucide/svelte/icons/puzzle';
 	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
 	import ModuleSlot from '#lib/modules/ModuleSlot.svelte';
-	import { enabled, enabledClub, type Lazy } from '#lib/modules';
+	import { clubModuleUI, enabled, enabledClub, hasClub, type Lazy } from '#lib/modules';
 	import Users from '@lucide/svelte/icons/users';
 	import type { Event, Me } from '#lib/api';
 	import { liveLabel, roleLabel } from '#lib/labels';
@@ -82,6 +82,7 @@
 		{ href: `${eventBase}/config`, label: $t`General`, icon: SlidersHorizontal, active: path === `${eventBase}/config` },
 		{ href: `${eventBase}/config/modules`, label: $t`Modules`, icon: Puzzle },
 		{ href: `${eventBase}/config/programmes`, label: $t`Programmes`, icon: ListChecks },
+		...(hasClub(membership, 'forms') ? [{ href: `${eventBase}/config/forms`, label: $t`Print forms`, icon: clubModuleUI.forms.icon }] : []),
 		...modules.filter((m) => m.configPage).map((m) => ({ href: `${eventBase}/config/${m.key}`, label: $t(m.label), icon: m.icon })),
 		{ href: `${eventBase}/config/close`, label: $t`Copy & close`, icon: Archive }
 	]);

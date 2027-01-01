@@ -5,7 +5,6 @@
 	import { toast } from 'svelte-sonner';
 	import type { EventInput } from '#lib/api';
 	import EventForm from '#lib/EventForm.svelte';
-	import EventFormChoice from '#lib/forms/EventFormChoice.svelte';
 	import PageHeader from '#lib/PageHeader.svelte';
 	import { eventQuery, keys, rangesQuery, updateEvent } from '#lib/tenant';
 
@@ -18,9 +17,9 @@
 		() => eventId
 	);
 
-	/** Saves the general settings of the event; the form chosen below stays as it is now. */
+	/** Saves the general settings of the event. */
 	async function save(input: EventInput) {
-		await updateEvent(queryClient, tenantId, event.data!, { ...input, settings: event.data!.settings });
+		await updateEvent(queryClient, tenantId, event.data!, input);
 		await queryClient.invalidateQueries({ queryKey: keys.lanes(tenantId, eventId) });
 		toast.success($t`Event saved`);
 	}
@@ -38,8 +37,5 @@
 		<section class="max-w-3xl rounded-lg border bg-card p-4">
 			{#key ev.id}<EventForm ranges={ranges.data} initial={{ ...ev, rangeIds: ev.ranges.map((r) => r.id) }} submitLabel={$t`Save`} onsubmit={save} />{/key}
 		</section>
-		<div class="mt-4 max-w-3xl">
-			<EventFormChoice {tenantId} event={ev} setting="resultSheetFormId" source="registration" label={$t`Print form of the result sheets`} />
-		</div>
 	{/if}
 {/if}

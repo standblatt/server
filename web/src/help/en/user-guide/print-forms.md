@@ -33,9 +33,13 @@ Every placeholder: [Form placeholders](../reference/form-placeholders.md).
 
 ## Built-in forms {#builtin}
 
-Standblatt prints the lane sheet, the control strip, the result sheet and the wreath card with **built-in forms**, listed below the forms of the club. **Copy** turns one into a form of the club that can be changed like any other, e.g. to move the fields onto another pre-printed wreath card or to add the club's logo. An event then chooses it under **Configuration** → **Modules**: *Print form of the wreath cards* in the module *Awards*, *Print form of the lane sheets* in the module *Lane sheet*, *Print form of the control strips* in the module *Control strip*. *Print form of the result sheets* is on the page **General**. The choices appear once the club has a form that fits. Without a choice, or when the chosen form is deleted, the built-in form prints.
+Standblatt prints the lane sheet, the control strip, the result sheet and the wreath card with **built-in forms**, listed below the forms of the club. **Copy** turns one into a form of the club that can be changed like any other, e.g. to move the fields onto another pre-printed wreath card or to add the club's logo. An event then chooses it (see below).
 
 A copy takes its fixed texts, such as the titles, in your language; the built-in forms print them in the language of the event.
+
+## Choose the forms of an event {#event}
+
+**Configuration** → **Print forms** of an event lists its documents: the result sheet always, *Lane sheet*, *Control strip* and *Wreath card* while their module is on (the wreath card belongs to *Awards*). Each prints with the **Built-in** form or with a form of the club that prints the same data; the choice is saved at once. When the chosen form is deleted, the built-in form prints again. The form of a programme is chosen on its page (see [Use a form](#use)).
 
 ## Lists of programmes {#lists}
 

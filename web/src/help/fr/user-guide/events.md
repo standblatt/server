@@ -19,6 +19,7 @@ liste alors ses pages, et *Retour à la manifestation* ramène au déroulement
 | **Général** | nom, jours, stands, organisateur et langue (voir plus bas) |
 | **Modules** | les éléments dont la manifestation se sert (voir plus bas) |
 | **Programmes** | ce qui peut être tiré (voir [Programmes](programmes.md)) |
+| **Modèles d’impression** | le modèle de la société ou le modèle intégré pour chaque document de la manifestation (voir [Choisir les modèles d’une manifestation](print-forms.md#event)), seulement tant que le module de la société *Modèles d’impression* est activé |
 | Pages des modules | p. ex. **Réservations** (avec la réservation en ligne), **Classements généraux**, **Affichages kiosque**, **Liens d'aide**, seulement tant que le module est activé |
 | **Copier & clôturer** | copier pour l’année prochaine, clôturer, rouvrir et supprimer |
 
@@ -38,7 +39,6 @@ déroulement](../explanation/modules.md#configuration).
 | Période (saison) | pour les manifestations sur des semaines ou des mois, p. ex. le Tir en campagne de l’ouverture du stand jusqu’au 31 août : premier et dernier jour, plus les jours de la semaine avec leurs heures de tir ; aucun jour coché signifie chaque jour. Les jours isolés, p. ex. le week-end officiel, s’ajoutent à la période ou remplacent ses heures à cette date |
 | Organisateur | imprimé sur les documents |
 | Langue des documents et du kiosque | langue des PDF, des exports CSV et des écrans kiosque, indépendamment de la langue d’interface de chaque utilisateur |
-| Modèle des feuilles de résultats | un [modèle d’impression](print-forms.md#builtin) de la société à la place de la feuille de résultats intégrée ; ne s’affiche que si la société en a un |
 
 Les heures de tir donnent aussi ses créneaux à la réservation en ligne, sauf
 si la réservation fixe d’autres horaires pour un jour (voir [réservation en

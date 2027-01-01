@@ -1167,13 +1167,17 @@ msgstr "Bring to front"
 msgid "browser (PDF)"
 msgstr "browser (PDF)"
 
-#: src/lib/forms/EventFormChoice.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 msgid "Built-in"
 msgstr "Built-in"
 
 #: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "Built-in forms"
 msgstr "Built-in forms"
+
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
+msgid "Built-in; the club has no form for it yet."
+msgstr "Built-in; the club has no form for it yet."
 
 #: src/routes/my/progress/+page.svelte
 msgid "By (optional)"
@@ -1615,6 +1619,7 @@ msgid "Contents"
 msgstr "Contents"
 
 #: src/lib/modules/control_strip/index.ts
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 #: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "Control strip"
 msgstr "Control strip"
@@ -1662,6 +1667,10 @@ msgstr "Copy {0}"
 #: src/routes/t/[tenantId]/events/[eventId]/config/close/+page.svelte
 msgid "Copy & close"
 msgstr "Copy & close"
+
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
+msgid "Copy a built-in form or make a new one under <0>Print forms</0>."
+msgstr "Copy a built-in form or make a new one under <0>Print forms</0>."
 
 #: src/lib/ProgrammeList.svelte
 msgid "Copy all programmes"
@@ -2283,11 +2292,11 @@ msgstr "Event language"
 msgid "Event reopened"
 msgstr "Event reopened"
 
-#: src/lib/forms/EventFormChoice.svelte
 #: src/lib/modules/awards/Settings.svelte
 #: src/lib/modules/club_competition/Settings.svelte
 #: src/lib/modules/kiosk/ConfigPage.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/config/+page.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 msgid "Event saved"
 msgstr "Event saved"
 
@@ -2891,6 +2900,7 @@ msgid "Lane numbers, e.g. 3, 7"
 msgstr "Lane numbers, e.g. 3, 7"
 
 #: src/lib/modules/lane_sheet/index.ts
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 #: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "Lane sheet"
 msgstr "Lane sheet"
@@ -4154,29 +4164,15 @@ msgstr "Print form"
 msgid "Print form deleted"
 msgstr "Print form deleted"
 
-#: src/lib/modules/control_strip/Settings.svelte
-msgid "Print form of the control strips"
-msgstr "Print form of the control strips"
-
-#: src/lib/modules/lane_sheet/Settings.svelte
-msgid "Print form of the lane sheets"
-msgstr "Print form of the lane sheets"
-
-#: src/routes/t/[tenantId]/events/[eventId]/config/+page.svelte
-msgid "Print form of the result sheets"
-msgstr "Print form of the result sheets"
-
-#: src/lib/modules/awards/Settings.svelte
-msgid "Print form of the wreath cards"
-msgstr "Print form of the wreath cards"
-
 #: src/routes/t/[tenantId]/forms/[layoutId]/+page.svelte
 msgid "Print form saved"
 msgstr "Print form saved"
 
+#: src/lib/AppSidebar.svelte
 #: src/lib/modules/forms/index.ts
 #: src/lib/permissions.ts
 #: src/routes/t/[tenantId]/+layout.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 #: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "Print forms"
 msgstr "Print forms"
@@ -4839,6 +4835,7 @@ msgstr "Reserved: {0}, {1}"
 msgid "Result"
 msgstr "Result"
 
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 #: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "Result sheet"
 msgstr "Result sheet"
@@ -5784,6 +5781,10 @@ msgstr "The file is not valid JSON"
 msgid "The first"
 msgstr "The first"
 
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
+msgid "The form a programme's results are printed onto is chosen on the page of the programme."
+msgstr "The form a programme's results are printed onto is chosen on the page of the programme."
+
 #: src/lib/modules/forms/ProgrammeSection.svelte
 msgid "The form the results of this programme are printed onto."
 msgstr "The form the results of this programme are printed onto."
@@ -5923,6 +5924,7 @@ msgstr "This link is not valid."
 msgid "This module is off for this event."
 msgstr "This module is off for this event."
 
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 #: src/routes/t/[tenantId]/forms/+layout.svelte
 msgid "This module is off."
 msgstr "This module is off."
@@ -6276,6 +6278,10 @@ msgstr "Where"
 msgid "Where to?"
 msgstr "Where to?"
 
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
+msgid "Which form each document of this event prints with."
+msgstr "Which form each document of this event prints with."
+
 #: src/lib/modules/classifications/Classifications.svelte
 msgid "Which programmes count, how ties are decided and who is ranked together."
 msgstr "Which programmes count, how ties are decided and who is ranked together."
@@ -6316,6 +6322,7 @@ msgstr "Wrap text"
 
 #: src/lib/modules/awards/ProgrammeSection.svelte
 #: src/lib/modules/awards/StatisticsSection.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 #: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "Wreath card"
 msgstr "Wreath card"

@@ -67,16 +67,14 @@ und die Kranzkarte mit **eingebauten Vorlagen**, aufgeführt unter den
 Vorlagen des Vereins. **Kopieren** macht daraus eine Vorlage des Vereins,
 die sich wie jede andere ändern lässt, z. B. um die Felder auf eine andere
 vorgedruckte Kranzkarte zu setzen oder das Logo des Vereins
-hinzuzufügen. Ein Anlass wählt sie dann unter **Konfiguration** →
-**Module**: *Vorlage der Kranzkarten* im Modul *Auszeichnungen*, *Vorlage
-der Standblätter* im Modul *Standblatt*, *Vorlage der Kontrollstreifen* im
-Modul *Kontrollstreifen*. *Vorlage der Resultatblätter* steht auf der Seite
-**Allgemein**. Die Auswahl erscheint, sobald der Verein eine passende
-Vorlage hat. Ohne Wahl, oder wenn die gewählte Vorlage gelöscht ist, druckt
-die eingebaute Vorlage.
+hinzuzufügen. Ein Anlass wählt sie dann aus (siehe unten).
 
 Eine Kopie übernimmt feste Texte wie die Titel in deiner Sprache; die
 eingebauten Vorlagen drucken sie in der Sprache des Anlasses.
+
+## Die Vorlagen eines Anlasses wählen {#event}
+
+**Konfiguration** → **Druckvorlagen** eines Anlasses listet seine Dokumente auf: das Resultatblatt immer, *Standblatt*, *Kontrollstreifen* und *Kranzkarte*, solange ihr Modul an ist (die Kranzkarte gehört zu *Auszeichnungen*). Jedes druckt mit der Vorlage **Eingebaut** oder mit einer Vorlage des Vereins, die dieselben Daten druckt; die Wahl wird sofort gespeichert. Ist die gewählte Vorlage gelöscht, druckt wieder die eingebaute. Die Vorlage eines Programms wählst du auf seiner Seite (siehe [Eine Vorlage verwenden](#use)).
 
 ## Listen von Programmen {#lists}
 

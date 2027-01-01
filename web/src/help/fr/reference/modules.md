@@ -54,13 +54,13 @@ Sous **Configuration** → **Modules** d’une manifestation.
 |---|---|---|---|---|
 | Attribution des cibles | – | oui | – | une inscription a une cible |
 | Réservations | Attribution des cibles | oui | la réservation en ligne sur sa page de configuration | le lien de réservation en ligne est actif |
-| Feuille de stand | – | – | *Modèle des feuilles de stand* | – |
-| Bande de contrôle | – | – | *Modèle des bandes de contrôle* | – |
+| Feuille de stand | – | – | – | – |
+| Bande de contrôle | – | – | – | – |
 | Distribution de munition | – | – | – | – |
 | Concours à distance | – | – | – | une inscription est signalée à distance |
 | Tentatives | – | – | – | un programme permet plus d’une tentative |
 | Multiplicateur | – | – | – | un programme a un multiplicateur |
-| Distinctions | – | – | *Imprimer la valeur de la distinction sur les cartes-couronnes* (activé pour une nouvelle manifestation), *Modèle des cartes-couronnes* | un programme a des paliers de distinctions |
+| Distinctions | – | – | *Imprimer la valeur de la distinction sur les cartes-couronnes* (activé pour une nouvelle manifestation) | un programme a des paliers de distinctions |
 | Prix spéciaux | Distinctions | – | – | un programme décerne des prix spéciaux |
 | Concours de sections | – | – | *Société exclue du concours de sections*, *Prix en espèces par rang* | – |
 | Classements généraux | – | – | – | la manifestation a un classement général |
@@ -88,7 +88,7 @@ Sous **Modules de la société** dans la partie société de la barre latérale
 
 | Module | Ce qu’il ajoute | Ne peut pas être désactivé tant que |
 |---|---|---|
-| Modèles d’impression | des modèles pour feuilles préimprimées et la section *Modèle d’impression* de chaque programme (voir [Modèles d’impression](../user-guide/print-forms.md)) ; page **Modèles d’impression** et droit *Modèles d’impression* | la société a un modèle d’impression ou une image |
+| Modèles d’impression | des modèles pour feuilles préimprimées et la section *Modèle d’impression* de chaque programme (voir [Modèles d’impression](../user-guide/print-forms.md)) ; page **Modèles d’impression** dans la configuration de chaque manifestation (voir [Choisir les modèles d’une manifestation](../user-guide/print-forms.md#event)) ; page **Modèles d’impression** de la société et droit *Modèles d’impression* | la société a un modèle d’impression ou une image |
 
 Une nouvelle société commence avec *Modèles d’impression* activé. Désactivé,
 les manifestations impriment la feuille de stand, la bande de contrôle, la

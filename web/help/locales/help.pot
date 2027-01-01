@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-01 22:31+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-01 22:43+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -1711,7 +1711,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/how-to/certificates.md:27
-#: ../src/help/en/user-guide/print-forms.md:53
+#: ../src/help/en/user-guide/print-forms.md:57
 #, markdown-text
 msgid "![Certificates from a ranking](../images/screenshots/certificates.png){ .screenshot }"
 msgstr ""
@@ -4171,7 +4171,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/modules.md:66
 #, markdown-text, no-wrap
-msgid "| Module | Requires | Needs a range | Settings | Cannot be switched off while |\n|---|---|---|---|---|\n| Lane assignment | – | yes | – | a registration has a lane |\n| Reservations | Lane assignment | yes | the online booking on its configuration page | the online booking link is active |\n| Lane sheet | – | – | *Print form of the lane sheets* | – |\n| Control strip | – | – | *Print form of the control strips* | – |\n| Ammunition desk | – | – | – | – |\n| Remote shooters | – | – | – | a registration is marked as remote |\n| Attempts | – | – | – | a programme allows more than one attempt |\n| Multiplier | – | – | – | a programme has a multiplier |\n| Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |\n| Special prizes | Awards | – | – | a programme awards special prizes |\n| Club competition | – | – | *Club excluded from the club competition*, *Prize money per rank* | – |\n| Classifications | – | – | – | the event has a classification |\n| Kiosk displays | – | – | *Show lane status on the rankings* (with Lane assignment) | the event has a kiosk link |\n| Ranking by QR code | – | – | the address of the club's own ranking on its configuration page | – |\n| Helper links | – | – | – | the event has a helper link |\n"
+msgid "| Module | Requires | Needs a range | Settings | Cannot be switched off while |\n|---|---|---|---|---|\n| Lane assignment | – | yes | – | a registration has a lane |\n| Reservations | Lane assignment | yes | the online booking on its configuration page | the online booking link is active |\n| Lane sheet | – | – | – | – |\n| Control strip | – | – | – | – |\n| Ammunition desk | – | – | – | – |\n| Remote shooters | – | – | – | a registration is marked as remote |\n| Attempts | – | – | – | a programme allows more than one attempt |\n| Multiplier | – | – | – | a programme has a multiplier |\n| Awards | – | – | *Print the award value on wreath cards* (on for a new event) | a programme has award tiers |\n| Special prizes | Awards | – | – | a programme awards special prizes |\n| Club competition | – | – | *Club excluded from the club competition*, *Prize money per rank* | – |\n| Classifications | – | – | – | the event has a classification |\n| Kiosk displays | – | – | *Show lane status on the rankings* (with Lane assignment) | the event has a kiosk link |\n| Ranking by QR code | – | – | the address of the club's own ranking on its configuration page | – |\n| Helper links | – | – | – | the event has a helper link |\n"
 msgstr ""
 
 #. type: Bullet: '- '
@@ -4220,7 +4220,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/modules.md:80
 #, markdown-text, no-wrap
-msgid "| Module | What it adds | Cannot be switched off while |\n|---|---|---|\n| Print forms | forms for pre-printed sheets and the *Print form* section of every programme (see [Print forms](../user-guide/print-forms.md)); page **Print forms** and the permission *Print forms* | the club has a print form or an image |\n"
+msgid "| Module | What it adds | Cannot be switched off while |\n|---|---|---|\n| Print forms | forms for pre-printed sheets and the *Print form* section of every programme, page **Print forms** in the configuration of every event (see [Print forms](../user-guide/print-forms.md)); page **Print forms** and the permission *Print forms* | the club has a print form or an image |\n"
 msgstr ""
 
 #. type: Plain text
@@ -5112,25 +5112,25 @@ msgid "An event has two areas. The **operation** is what you work with on the da
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/events.md:18
+#: ../src/help/en/user-guide/events.md:19
 #, markdown-text, no-wrap
-msgid "| Page | What it holds |\n|---|---|\n| **General** | name, days, ranges, organizer and language (see below) |\n| **Modules** | the building blocks the event uses (see below) |\n| **Programmes** | what can be shot (see [Programmes](programmes.md)) |\n| Pages of modules | e.g. **Reservations** (with the online booking), **Classifications**, **Kiosk displays**, **Helper links**, only while the module is on |\n| **Copy & close** | copy for next year, close, reopen and delete |\n"
+msgid "| Page | What it holds |\n|---|---|\n| **General** | name, days, ranges, organizer and language (see below) |\n| **Modules** | the building blocks the event uses (see below) |\n| **Programmes** | what can be shot (see [Programmes](programmes.md)) |\n| **Print forms** | the form of the club or the built-in one for each document of the event (see [Choose the forms of an event](print-forms.md#event)), only while the club module *Print forms* is on |\n| Pages of modules | e.g. **Reservations** (with the online booking), **Classifications**, **Kiosk displays**, **Helper links**, only while the module is on |\n| **Copy & close** | copy for next year, close, reopen and delete |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/events.md:20
+#: ../src/help/en/user-guide/events.md:21
 #, markdown-text
 msgid "The configuration needs the permission *Configure events*, the operation *Run events* (see [Roles](users.md#roles)). Why the two are separate: [Configuration and operation](../explanation/modules.md#configuration)."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/events.md:21
+#: ../src/help/en/user-guide/events.md:22
 #, markdown-text, no-wrap
 msgid "Settings {#settings}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/events.md:24
+#: ../src/help/en/user-guide/events.md:25
 #, markdown-text, no-wrap
 msgid "**General** holds what every event has:\n"
 msgstr ""
@@ -5138,7 +5138,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/events.md:33
 #, markdown-text, no-wrap
-msgid "| Setting | Meaning |\n|---|---|\n| Name, Date, Ranges | the date is the main day; the age categories follow the year of the last shooting day (SSV: competition year minus year of birth, and an event over the turn of the year counts for the year it ends); tick every range the event is shot on, or none for an event without lanes (see below) |\n| Shooting days | single days with optional shooting times, for pre-shooting days and multi-day events (registrations count on the day they are made); the main day is always one and comes first, with its own shooting times |\n| Period (season) | for events over weeks or months, e.g. the Feldschiessen from the opening of the range until 31 August: first and last day, plus the weekdays with their shooting times; no weekday ticked means every day. Single days, e.g. the official weekend, add to the period or replace its times on that date |\n| Organizer | printed on documents |\n| Language of documents and kiosk | language of PDFs, CSV exports and kiosk screens, independent of each user's interface language |\n| Print form of the result sheets | a [print form](print-forms.md#builtin) of the club instead of the built-in result sheet; only shown when the club has one |\n"
+msgid "| Setting | Meaning |\n|---|---|\n| Name, Date, Ranges | the date is the main day; the age categories follow the year of the last shooting day (SSV: competition year minus year of birth, and an event over the turn of the year counts for the year it ends); tick every range the event is shot on, or none for an event without lanes (see below) |\n| Shooting days | single days with optional shooting times, for pre-shooting days and multi-day events (registrations count on the day they are made); the main day is always one and comes first, with its own shooting times |\n| Period (season) | for events over weeks or months, e.g. the Feldschiessen from the opening of the range until 31 August: first and last day, plus the weekdays with their shooting times; no weekday ticked means every day. Single days, e.g. the official weekend, add to the period or replace its times on that date |\n| Organizer | printed on documents |\n| Language of documents and kiosk | language of PDFs, CSV exports and kiosk screens, independent of each user's interface language |\n"
 msgstr ""
 
 #. type: Plain text
@@ -5846,7 +5846,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/print-forms.md:37
 #, markdown-text
-msgid "Standblatt prints the lane sheet, the control strip, the result sheet and the wreath card with **built-in forms**, listed below the forms of the club. **Copy** turns one into a form of the club that can be changed like any other, e.g. to move the fields onto another pre-printed wreath card or to add the club's logo. An event then chooses it under **Configuration** → **Modules**: *Print form of the wreath cards* in the module *Awards*, *Print form of the lane sheets* in the module *Lane sheet*, *Print form of the control strips* in the module *Control strip*. *Print form of the result sheets* is on the page **General**. The choices appear once the club has a form that fits. Without a choice, or when the chosen form is deleted, the built-in form prints."
+msgid "Standblatt prints the lane sheet, the control strip, the result sheet and the wreath card with **built-in forms**, listed below the forms of the club. **Copy** turns one into a form of the club that can be changed like any other, e.g. to move the fields onto another pre-printed wreath card or to add the club's logo. An event then chooses it (see below)."
 msgstr ""
 
 #. type: Plain text
@@ -5858,119 +5858,131 @@ msgstr ""
 #. type: Title ##
 #: ../src/help/en/user-guide/print-forms.md:40
 #, markdown-text, no-wrap
-msgid "Lists of programmes {#lists}"
+msgid "Choose the forms of an event {#event}"
 msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/user-guide/print-forms.md:43
+#, markdown-text, no-wrap
+msgid "**Configuration** → **Print forms** of an event lists its documents: the result sheet always, *Lane sheet*, *Control strip* and *Wreath card* while their module is on (the wreath card belongs to *Awards*). Each prints with the **Built-in** form or with a form of the club that prints the same data; the choice is saved at once. When the chosen form is deleted, the built-in form prints again. The form of a programme is chosen on its page (see [Use a form](#use)).\n"
+msgstr ""
+
+#. type: Title ##
+#: ../src/help/en/user-guide/print-forms.md:44
+#, markdown-text, no-wrap
+msgid "Lists of programmes {#lists}"
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/user-guide/print-forms.md:47
 #, markdown-text
 msgid "A registration can have any number of programmes. Two elements of forms that print **A registration** list all of them: **Programmes with barcodes** as on the lane sheet, with a box to tick, the shots and the barcode, and **Results of all programmes** as on the result sheet, with the series, the total and the award; programmes without results are left out there. The list fills the width and height of its element. Programmes that do not fit print on another page, which repeats everything else on the form."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:45
+#: ../src/help/en/user-guide/print-forms.md:49
 #, markdown-text
 msgid "![Print forms with the built-in forms and the image library](../images/screenshots/print-forms.png){ .screenshot }"
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:46
+#: ../src/help/en/user-guide/print-forms.md:50
 #, markdown-text, no-wrap
 msgid "Registration documents and certificates {#certificates}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:49
+#: ../src/help/en/user-guide/print-forms.md:53
 #, markdown-text
 msgid "A form that prints **A registration** besides the event's own lane sheet, control strip and result sheet, e.g. a participant card or a receipt, appears in the registration with a button of its own name; it prints on the printer of *Print forms (pre-printed)*."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:51
+#: ../src/help/en/user-guide/print-forms.md:55
 #, markdown-text
 msgid "A form that prints **A rank** makes certificates through **Certificates** on **Rankings**, printed on the printer of *Certificates* of the event's first range; see [Print certificates for the best ranks](../how-to/certificates.md)."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:54
+#: ../src/help/en/user-guide/print-forms.md:58
 #, markdown-text, no-wrap
 msgid "Arrange the elements {#arrange}"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/print-forms.md:60
+#: ../src/help/en/user-guide/print-forms.md:64
 #, markdown-text
 msgid "**Move** an element by dragging it, **resize** it by its corner. The pink dot on the last box of a repeated element drags the spacing."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/print-forms.md:60
+#: ../src/help/en/user-guide/print-forms.md:64
 #, markdown-text
 msgid "While moving, the element **snaps** to the edges and centres of the other elements and of the sheet, and a pink guide shows the line; elsewhere it snaps to whole millimetres. Hold Alt to place it freely."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/print-forms.md:60
+#: ../src/help/en/user-guide/print-forms.md:64
 #, markdown-text
 msgid "**Select several** with Shift or Ctrl and a click, or draw a frame around them on the empty sheet. Dragging moves them together; font size, bold and alignment then apply to all of them."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/print-forms.md:60
+#: ../src/help/en/user-guide/print-forms.md:64
 #, markdown-text
 msgid "A **right click** opens the menu: *Duplicate*, *Bring to front*, *Align* (edges, centres, distribute evenly), *Centre on the sheet* and *Delete*."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:62
+#: ../src/help/en/user-guide/print-forms.md:66
 #, markdown-text
 msgid "Keys: [Print form editor](../reference/shortcuts.md#print-forms)."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:63
+#: ../src/help/en/user-guide/print-forms.md:67
 #, markdown-text, no-wrap
 msgid "Images {#images}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:66
+#: ../src/help/en/user-guide/print-forms.md:70
 #, markdown-text
 msgid "Logos, letterheads and other pictures come from the club's image library below the list of **Print forms**: **Upload image** adds a PNG or JPEG of at most 2 MB, named after its file. In the editor, the group **Images** of the fields lists them; a click or a drag puts one onto the sheet, 30 mm wide with the image's own proportions. Its properties choose another **Image**, its position and size, and **Keep the aspect ratio** sets the height to match the width again. An image can be repeated like any other element."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:68
+#: ../src/help/en/user-guide/print-forms.md:72
 #, markdown-text
 msgid "An image can be deleted only while no form shows it. **Export** puts the images of a form into its file, and **Import** adds them to the library, reusing an image of the same name the club already has."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:69
+#: ../src/help/en/user-guide/print-forms.md:73
 #, markdown-text, no-wrap
 msgid "Calibrate the printer {#calibrate}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:72
+#: ../src/help/en/user-guide/print-forms.md:76
 #, markdown-text, no-wrap
 msgid "**Printer offset right (mm)** and **Printer offset down (mm)** under **Form** move every element (negative to move left or up). **Test print** opens the saved form with the offset and without the scan; the preview ignores the offset. Why: [Calibration in principle](../explanation/printing.md#calibration). Steps: [Print results onto the army's lane sheets](../how-to/army-sheet.md#calibrate).\n"
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:73
+#: ../src/help/en/user-guide/print-forms.md:77
 #, markdown-text, no-wrap
 msgid "Use a form {#use}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:76
+#: ../src/help/en/user-guide/print-forms.md:80
 #, markdown-text
 msgid "A programme chooses its form in the section **Print form** of its programme page, also while shooters are registered. Completed results then offer **Print onto form**: in the results at the desk, in *Entered now* on **Enter results** and on helper links of scorers and results clerks (see [Helpers](helpers.md)). It prints on the printer of *Print forms (pre-printed)* of the registration's range, otherwise the PDF opens (see [Printing](printing.md)). Steps: [Print results onto the army's lane sheets](../how-to/army-sheet.md)."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:77
+#: ../src/help/en/user-guide/print-forms.md:81
 #, markdown-text, no-wrap
 msgid "**Export** downloads a form as a file, with its images, and **Import** reads it again, e.g. to share a form with another club.\n"
 msgstr ""

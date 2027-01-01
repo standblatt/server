@@ -170,12 +170,14 @@ test.describe("print forms", () => {
     await expect(page.getByRole("application", { name: "Sheet" })).toContainText("Example");
     await expect(page.getByLabel("Prints")).toHaveValue("results");
 
-    await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/modules`);
-    await page.getByLabel("Print form of the wreath cards").selectOption({ label: "Wreath card" });
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/config`);
+    await page.locator("[data-sidebar=sidebar]").getByRole("link", { name: "Print forms" }).first().click();
+    await page.waitForURL(/\/config\/forms$/);
+    await page.getByLabel("Wreath card").selectOption({ label: "Wreath card" });
     await expect(c(page, "[data-sonner-toast]", "Event saved")).toBeVisible();
     const ev = await api(page, "GET", `/api/tenants/${ids.tenant}/events/${ids.event}`);
     expect(ev.settings.wreathCardFormId).toBe(card);
-    await expect(page.getByLabel("Print form of the control strips")).toHaveCount(0);
+    await expect(c(page, "main li", "Result sheet")).toContainText("Built-in; the club has no form for it yet.");
   });
 
   test("copies the built-in result sheet and chooses it for an event", async ({ page }) => {
@@ -188,11 +190,10 @@ test.describe("print forms", () => {
     const fields = page.getByRole("complementary", { name: "Fields" });
     expect(await fields.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
 
-    await page.goto(`/t/${ids.tenant}/events/${ids.event}/config`);
-    await page.getByLabel("Print form of the result sheets").selectOption({ label: "Result sheet" });
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/forms`);
+    await page.getByLabel("Result sheet").selectOption({ label: "Result sheet" });
     await expect(c(page, "[data-sonner-toast]", "Event saved")).toBeVisible();
-    await page.getByRole("button", { name: "Save", exact: true }).click();
-    await expect(page.locator("[data-sonner-toast]")).toHaveCount(2);
+    await expect(page.getByLabel("Wreath card")).not.toHaveValue("0");
     const ev = await api(page, "GET", `/api/tenants/${ids.tenant}/events/${ids.event}`);
     expect(ev.settings.resultSheetFormId).toBe(sheet);
   });

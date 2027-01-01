@@ -54,13 +54,13 @@ Unter **Konfiguration** → **Module** eines Anlasses.
 |---|---|---|---|---|
 | Scheibenzuteilung | – | ja | – | eine Anmeldung eine Scheibe hat |
 | Reservationen | Scheibenzuteilung | ja | die Online-Reservation auf ihrer Konfigurationsseite | der Link der Online-Reservation aktiv ist |
-| Standblatt | – | – | *Vorlage der Standblätter* | – |
-| Kontrollstreifen | – | – | *Vorlage der Kontrollstreifen* | – |
+| Standblatt | – | – | – | – |
+| Kontrollstreifen | – | – | – | – |
 | Munitionsausgabe | – | – | – | – |
 | Fernwettkampf | – | – | – | eine Anmeldung als fern vermerkt ist |
 | Durchgänge | – | – | – | ein Programm mehr als einen Durchgang erlaubt |
 | Multiplikator | – | – | – | ein Programm einen Multiplikator hat |
-| Auszeichnungen | – | – | *Wert der Auszeichnung auf Kranzkarten drucken* (bei einem neuen Anlass an), *Vorlage der Kranzkarten* | ein Programm Auszeichnungsstufen hat |
+| Auszeichnungen | – | – | *Wert der Auszeichnung auf Kranzkarten drucken* (bei einem neuen Anlass an) | ein Programm Auszeichnungsstufen hat |
 | Sonderpreise | Auszeichnungen | – | – | ein Programm Sonderpreise vergibt |
 | Vereinskonkurrenz | – | – | *Von der Vereinskonkurrenz ausgeschlossener Verein*, *Preisgeld pro Rang* | – |
 | Wertungen | – | – | – | der Anlass eine Wertung hat |
@@ -88,7 +88,7 @@ Verein*).
 
 | Modul | Was es bringt | Lässt sich nicht ausschalten, solange |
 |---|---|---|
-| Druckvorlagen | Vorlagen für vorgedruckte Blätter und der Abschnitt *Druckvorlage* jedes Programms (siehe [Druckvorlagen](../user-guide/print-forms.md)); Seite **Druckvorlagen** und das Recht *Druckvorlagen* | der Verein eine Druckvorlage oder ein Bild hat |
+| Druckvorlagen | Vorlagen für vorgedruckte Blätter und der Abschnitt *Druckvorlage* jedes Programms (siehe [Druckvorlagen](../user-guide/print-forms.md)); Seite **Druckvorlagen** in der Konfiguration jedes Anlasses (siehe [Die Vorlagen eines Anlasses wählen](../user-guide/print-forms.md#event)); Seite **Druckvorlagen** des Vereins und das Recht *Druckvorlagen* | der Verein eine Druckvorlage oder ein Bild hat |
 
 Ein neuer Verein startet mit eingeschalteten *Druckvorlagen*. Sind sie aus,
 drucken Anlässe das eingebaute Standblatt, den Kontrollstreifen, das

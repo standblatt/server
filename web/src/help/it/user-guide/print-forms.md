@@ -68,16 +68,14 @@ dei risultati e la carta corona con **modelli integrati**, elencati sotto i
 modelli della società. **Copia** ne fa un modello della società che si
 modifica come ogni altro, p. es. per spostare i campi su un’altra carta
 corona prestampata o per aggiungere il logo della società. Una
-manifestazione lo sceglie poi in **Configurazione** → **Moduli**: *Modello
-delle carte corona* nel modulo *Distinzioni*, *Modello dei fogli di stand*
-nel modulo *Foglio di stand*, *Modello delle strisce di controllo* nel
-modulo *Striscia di controllo*. *Modello dei fogli dei risultati* si trova
-nella pagina **Generale**. La scelta appare appena la società ha un modello
-adatto. Senza scelta, o se il modello scelto è eliminato, stampa il modello
-integrato.
+manifestazione lo sceglie poi (vedi sotto).
 
 Una copia riprende i testi fissi, come i titoli, nella tua lingua; i modelli
 integrati li stampano nella lingua della manifestazione.
+
+## Scegliere i modelli di una manifestazione {#event}
+
+**Configurazione** → **Modelli di stampa** di una manifestazione elenca i suoi documenti: il foglio dei risultati sempre, *Foglio di stand*, *Striscia di controllo* e *Carta corona* finché il loro modulo è attivo (la carta corona fa parte di *Distinzioni*). Ognuno si stampa con il modello **Integrato** o con un modello della società che stampa gli stessi dati; la scelta viene salvata subito. Se il modello scelto viene eliminato, stampa di nuovo quello integrato. Il modello di un programma si sceglie nella sua pagina (vedi [Usare un modello](#use)).
 
 ## Elenchi di programmi {#lists}
 

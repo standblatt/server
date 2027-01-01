@@ -54,13 +54,13 @@ In **Configurazione** → **Moduli** di una manifestazione.
 |---|---|---|---|---|
 | Assegnazione dei bersagli | – | sì | – | un’iscrizione ha un bersaglio |
 | Prenotazioni | Assegnazione dei bersagli | sì | la prenotazione online nella sua pagina di configurazione | il link della prenotazione online è attivo |
-| Foglio di stand | – | – | *Modello dei fogli di stand* | – |
-| Striscia di controllo | – | – | *Modello delle strisce di controllo* | – |
+| Foglio di stand | – | – | – | – |
+| Striscia di controllo | – | – | – | – |
 | Distribuzione munizioni | – | – | – | – |
 | Gara a distanza | – | – | – | un’iscrizione è segnata a distanza |
 | Tentativi | – | – | – | un programma permette più di un tentativo |
 | Moltiplicatore | – | – | – | un programma ha un moltiplicatore |
-| Distinzioni | – | – | *Stampa il valore della distinzione sulle carte corona* (attivo per una nuova manifestazione), *Modello delle carte corona* | un programma ha livelli di distinzione |
+| Distinzioni | – | – | *Stampa il valore della distinzione sulle carte corona* (attivo per una nuova manifestazione) | un programma ha livelli di distinzione |
 | Premi speciali | Distinzioni | – | – | un programma assegna premi speciali |
 | Concorso di sezione | – | – | *Società esclusa dal concorso di sezione*, *Premio in denaro per rango* | – |
 | Classifiche generali | – | – | – | la manifestazione ha una classifica generale |
@@ -88,7 +88,7 @@ In **Moduli della società** nella parte società della barra laterale
 
 | Modulo | Cosa aggiunge | Non si può disattivare finché |
 |---|---|---|
-| Modelli di stampa | modelli per fogli prestampati e la sezione *Modello di stampa* di ogni programma (vedi [Modelli di stampa](../user-guide/print-forms.md)); pagina **Modelli di stampa** e il permesso *Modelli di stampa* | la società ha un modello di stampa o un’immagine |
+| Modelli di stampa | modelli per fogli prestampati e la sezione *Modello di stampa* di ogni programma (vedi [Modelli di stampa](../user-guide/print-forms.md)); pagina **Modelli di stampa** nella configurazione di ogni manifestazione (vedi [Scegliere i modelli di una manifestazione](../user-guide/print-forms.md#event)); pagina **Modelli di stampa** della società e il permesso *Modelli di stampa* | la società ha un modello di stampa o un’immagine |
 
 Una nuova società parte con *Modelli di stampa* attivato. Se è disattivato,
 le manifestazioni stampano il foglio di stand, la striscia di controllo, il

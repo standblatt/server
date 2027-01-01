@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-01 22:31+0000\n"
+"POT-Creation-Date: 2027-01-01 22:43+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -2770,7 +2770,7 @@ msgstr "Clicca **Stampa i diplomi**, o **PDF** per aprirli."
 
 #. type: Plain text
 #: ../src/help/en/how-to/certificates.md:27
-#: ../src/help/en/user-guide/print-forms.md:53
+#: ../src/help/en/user-guide/print-forms.md:57
 msgid ""
 "![Certificates from a ranking](../images/screenshots/certificates.png)"
 "{ .screenshot }"
@@ -6798,13 +6798,13 @@ msgid ""
 "|---|---|---|---|---|\n"
 "| Lane assignment | – | yes | – | a registration has a lane |\n"
 "| Reservations | Lane assignment | yes | the online booking on its configuration page | the online booking link is active |\n"
-"| Lane sheet | – | – | *Print form of the lane sheets* | – |\n"
-"| Control strip | – | – | *Print form of the control strips* | – |\n"
+"| Lane sheet | – | – | – | – |\n"
+"| Control strip | – | – | – | – |\n"
 "| Ammunition desk | – | – | – | – |\n"
 "| Remote shooters | – | – | – | a registration is marked as remote |\n"
 "| Attempts | – | – | – | a programme allows more than one attempt |\n"
 "| Multiplier | – | – | – | a programme has a multiplier |\n"
-"| Awards | – | – | *Print the award value on wreath cards* (on for a new event), *Print form of the wreath cards* | a programme has award tiers |\n"
+"| Awards | – | – | *Print the award value on wreath cards* (on for a new event) | a programme has award tiers |\n"
 "| Special prizes | Awards | – | – | a programme awards special prizes |\n"
 "| Club competition | – | – | *Club excluded from the club competition*, *Prize money per rank* | – |\n"
 "| Classifications | – | – | – | the event has a classification |\n"
@@ -6816,13 +6816,13 @@ msgstr ""
 "|---|---|---|---|---|\n"
 "| Assegnazione dei bersagli | – | sì | – | un’iscrizione ha un bersaglio |\n"
 "| Prenotazioni | Assegnazione dei bersagli | sì | la prenotazione online nella sua pagina di configurazione | il link della prenotazione online è attivo |\n"
-"| Foglio di stand | – | – | *Modello dei fogli di stand* | – |\n"
-"| Striscia di controllo | – | – | *Modello delle strisce di controllo* | – |\n"
+"| Foglio di stand | – | – | – | – |\n"
+"| Striscia di controllo | – | – | – | – |\n"
 "| Distribuzione munizioni | – | – | – | – |\n"
 "| Gara a distanza | – | – | – | un’iscrizione è segnata a distanza |\n"
 "| Tentativi | – | – | – | un programma permette più di un tentativo |\n"
 "| Moltiplicatore | – | – | – | un programma ha un moltiplicatore |\n"
-"| Distinzioni | – | – | *Stampa il valore della distinzione sulle carte corona* (attivo per una nuova manifestazione), *Modello delle carte corona* | un programma ha livelli di distinzione |\n"
+"| Distinzioni | – | – | *Stampa il valore della distinzione sulle carte corona* (attivo per una nuova manifestazione) | un programma ha livelli di distinzione |\n"
 "| Premi speciali | Distinzioni | – | – | un programma assegna premi speciali |\n"
 "| Concorso di sezione | – | – | *Società esclusa dal concorso di sezione*, *Premio in denaro per rango* | – |\n"
 "| Classifiche generali | – | – | – | la manifestazione ha una classifica generale |\n"
@@ -6897,11 +6897,11 @@ msgstr ""
 msgid ""
 "| Module | What it adds | Cannot be switched off while |\n"
 "|---|---|---|\n"
-"| Print forms | forms for pre-printed sheets and the *Print form* section of every programme (see [Print forms](../user-guide/print-forms.md)); page **Print forms** and the permission *Print forms* | the club has a print form or an image |\n"
+"| Print forms | forms for pre-printed sheets and the *Print form* section of every programme, page **Print forms** in the configuration of every event (see [Print forms](../user-guide/print-forms.md)); page **Print forms** and the permission *Print forms* | the club has a print form or an image |\n"
 msgstr ""
 "| Modulo | Cosa aggiunge | Non si può disattivare finché |\n"
 "|---|---|---|\n"
-"| Modelli di stampa | modelli per fogli prestampati e la sezione *Modello di stampa* di ogni programma (vedi [Modelli di stampa](../user-guide/print-forms.md)); pagina **Modelli di stampa** e il permesso *Modelli di stampa* | la società ha un modello di stampa o un’immagine |\n"
+"| Modelli di stampa | modelli per fogli prestampati e la sezione *Modello di stampa* di ogni programma (vedi [Modelli di stampa](../user-guide/print-forms.md)); pagina **Modelli di stampa** nella configurazione di ogni manifestazione (vedi [Scegliere i modelli di una manifestazione](../user-guide/print-forms.md#event)); pagina **Modelli di stampa** della società e il permesso *Modelli di stampa* | la società ha un modello di stampa o un’immagine |\n"
 
 #. type: Plain text
 #: ../src/help/en/reference/modules.md:82
@@ -8375,7 +8375,7 @@ msgstr ""
 "pagine, e *Torna alla manifestazione* riporta allo svolgimento:"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/events.md:18
+#: ../src/help/en/user-guide/events.md:19
 #, no-wrap
 msgid ""
 "| Page | What it holds |\n"
@@ -8383,6 +8383,7 @@ msgid ""
 "| **General** | name, days, ranges, organizer and language (see below) |\n"
 "| **Modules** | the building blocks the event uses (see below) |\n"
 "| **Programmes** | what can be shot (see [Programmes](programmes.md)) |\n"
+"| **Print forms** | the form of the club or the built-in one for each document of the event (see [Choose the forms of an event](print-forms.md#event)), only while the club module *Print forms* is on |\n"
 "| Pages of modules | e.g. **Reservations** (with the online booking), **Classifications**, **Kiosk displays**, **Helper links**, only while the module is on |\n"
 "| **Copy & close** | copy for next year, close, reopen and delete |\n"
 msgstr ""
@@ -8391,11 +8392,12 @@ msgstr ""
 "| **Generale** | nome, giorni, stand, organizzatore e lingua (vedi sotto) |\n"
 "| **Moduli** | gli elementi che la manifestazione usa (vedi sotto) |\n"
 "| **Programmi** | cosa si può sparare (vedi [Programmi](programmes.md)) |\n"
+"| **Modelli di stampa** | il modello della società o quello integrato per ogni documento della manifestazione (vedi [Scegliere i modelli di una manifestazione](print-forms.md#event)), solo finché il modulo della società *Modelli di stampa* è attivo |\n"
 "| Pagine dei moduli | p. es. **Prenotazioni** (con la prenotazione online), **Classifiche generali**, **Display chiosco**, **Link aiutante**, solo finché il modulo è attivo |\n"
 "| **Copia e chiudi** | copiare per l’anno prossimo, chiudere, riaprire ed eliminare |\n"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/events.md:20
+#: ../src/help/en/user-guide/events.md:21
 msgid ""
 "The configuration needs the permission *Configure events*, the operation "
 "*Run events* (see [Roles](users.md#roles)). Why the two are separate: "
@@ -8407,13 +8409,13 @@ msgstr ""
 "explanation/modules.md#configuration)."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/events.md:21
+#: ../src/help/en/user-guide/events.md:22
 #, no-wrap
 msgid "Settings {#settings}"
 msgstr "Impostazioni {#settings}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/events.md:24
+#: ../src/help/en/user-guide/events.md:25
 #, no-wrap
 msgid "**General** holds what every event has:\n"
 msgstr "**Generale** contiene ciò che ogni manifestazione ha:\n"
@@ -8429,7 +8431,6 @@ msgid ""
 "| Period (season) | for events over weeks or months, e.g. the Feldschiessen from the opening of the range until 31 August: first and last day, plus the weekdays with their shooting times; no weekday ticked means every day. Single days, e.g. the official weekend, add to the period or replace its times on that date |\n"
 "| Organizer | printed on documents |\n"
 "| Language of documents and kiosk | language of PDFs, CSV exports and kiosk screens, independent of each user's interface language |\n"
-"| Print form of the result sheets | a [print form](print-forms.md#builtin) of the club instead of the built-in result sheet; only shown when the club has one |\n"
 msgstr ""
 "| Impostazione | Significato |\n"
 "|---|---|\n"
@@ -8438,7 +8439,6 @@ msgstr ""
 "| Periodo (stagione) | per manifestazioni di settimane o mesi, p. es. il Tiro in campagna dall’apertura dello stand fino al 31 agosto: primo e ultimo giorno, più i giorni della settimana con i loro orari di tiro; nessun giorno spuntato significa ogni giorno. I singoli giorni, p. es. il fine settimana ufficiale, si aggiungono al periodo o ne sostituiscono gli orari in quella data |\n"
 "| Organizzatore | stampato sui documenti |\n"
 "| Lingua dei documenti e del chiosco | lingua dei PDF, delle esportazioni CSV e degli schermi chiosco, indipendente dalla lingua d’interfaccia di ogni utente |\n"
-"| Modello dei fogli dei risultati | un [modello di stampa](print-forms.md#builtin) della società al posto del foglio dei risultati integrato; appare solo se la società ne ha uno |\n"
 
 #. type: Plain text
 #: ../src/help/en/user-guide/events.md:35
@@ -9636,26 +9636,14 @@ msgid ""
 "the wreath card with **built-in forms**, listed below the forms of the club. "
 "**Copy** turns one into a form of the club that can be changed like any "
 "other, e.g. to move the fields onto another pre-printed wreath card or to "
-"add the club's logo. An event then chooses it under **Configuration** → "
-"**Modules**: *Print form of the wreath cards* in the module *Awards*, *Print "
-"form of the lane sheets* in the module *Lane sheet*, *Print form of the "
-"control strips* in the module *Control strip*. *Print form of the result "
-"sheets* is on the page **General**. The choices appear once the club has a "
-"form that fits. Without a choice, or when the chosen form is deleted, the "
-"built-in form prints."
+"add the club's logo. An event then chooses it (see below)."
 msgstr ""
 "Standblatt stampa il foglio di stand, la striscia di controllo, il foglio "
 "dei risultati e la carta corona con **modelli integrati**, elencati sotto i "
 "modelli della società. **Copia** ne fa un modello della società che si "
 "modifica come ogni altro, p. es. per spostare i campi su un’altra carta "
 "corona prestampata o per aggiungere il logo della società. Una "
-"manifestazione lo sceglie poi in **Configurazione** → **Moduli**: *Modello "
-"delle carte corona* nel modulo *Distinzioni*, *Modello dei fogli di stand* "
-"nel modulo *Foglio di stand*, *Modello delle strisce di controllo* nel "
-"modulo *Striscia di controllo*. *Modello dei fogli dei risultati* si trova "
-"nella pagina **Generale**. La scelta appare appena la società ha un modello "
-"adatto. Senza scelta, o se il modello scelto è eliminato, stampa il modello "
-"integrato."
+"manifestazione lo sceglie poi (vedi sotto)."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/print-forms.md:39
@@ -9669,11 +9657,23 @@ msgstr ""
 #. type: Title ##
 #: ../src/help/en/user-guide/print-forms.md:40
 #, no-wrap
+msgid "Choose the forms of an event {#event}"
+msgstr "Scegliere i modelli di una manifestazione {#event}"
+
+#. type: Plain text
+#: ../src/help/en/user-guide/print-forms.md:43
+#, no-wrap
+msgid "**Configuration** → **Print forms** of an event lists its documents: the result sheet always, *Lane sheet*, *Control strip* and *Wreath card* while their module is on (the wreath card belongs to *Awards*). Each prints with the **Built-in** form or with a form of the club that prints the same data; the choice is saved at once. When the chosen form is deleted, the built-in form prints again. The form of a programme is chosen on its page (see [Use a form](#use)).\n"
+msgstr "**Configurazione** → **Modelli di stampa** di una manifestazione elenca i suoi documenti: il foglio dei risultati sempre, *Foglio di stand*, *Striscia di controllo* e *Carta corona* finché il loro modulo è attivo (la carta corona fa parte di *Distinzioni*). Ognuno si stampa con il modello **Integrato** o con un modello della società che stampa gli stessi dati; la scelta viene salvata subito. Se il modello scelto viene eliminato, stampa di nuovo quello integrato. Il modello di un programma si sceglie nella sua pagina (vedi [Usare un modello](#use)).\n"
+
+#. type: Title ##
+#: ../src/help/en/user-guide/print-forms.md:44
+#, no-wrap
 msgid "Lists of programmes {#lists}"
 msgstr "Elenchi di programmi {#lists}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:43
+#: ../src/help/en/user-guide/print-forms.md:47
 msgid ""
 "A registration can have any number of programmes. Two elements of forms that "
 "print **A registration** list all of them: **Programmes with barcodes** as "
@@ -9693,7 +9693,7 @@ msgstr ""
 "pagina, che ripete tutto il resto del modello."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:45
+#: ../src/help/en/user-guide/print-forms.md:49
 msgid ""
 "![Print forms with the built-in forms and the image library](../images/"
 "screenshots/print-forms.png){ .screenshot }"
@@ -9702,13 +9702,13 @@ msgstr ""
 "images/screenshots/print-forms.png){ .screenshot }"
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:46
+#: ../src/help/en/user-guide/print-forms.md:50
 #, no-wrap
 msgid "Registration documents and certificates {#certificates}"
 msgstr "Documenti d’iscrizione e diplomi {#certificates}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:49
+#: ../src/help/en/user-guide/print-forms.md:53
 msgid ""
 "A form that prints **A registration** besides the event's own lane sheet, "
 "control strip and result sheet, e.g. a participant card or a receipt, "
@@ -9722,7 +9722,7 @@ msgstr ""
 "stampa (prestampati)*."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:51
+#: ../src/help/en/user-guide/print-forms.md:55
 msgid ""
 "A form that prints **A rank** makes certificates through **Certificates** on "
 "**Rankings**, printed on the printer of *Certificates* of the event's first "
@@ -9735,13 +9735,13 @@ msgstr ""
 "to/certificates.md)."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:54
+#: ../src/help/en/user-guide/print-forms.md:58
 #, no-wrap
 msgid "Arrange the elements {#arrange}"
 msgstr "Disporre gli elementi {#arrange}"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/print-forms.md:60
+#: ../src/help/en/user-guide/print-forms.md:64
 msgid ""
 "**Move** an element by dragging it, **resize** it by its corner. The pink "
 "dot on the last box of a repeated element drags the spacing."
@@ -9751,7 +9751,7 @@ msgstr ""
 "spaziatura."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/print-forms.md:60
+#: ../src/help/en/user-guide/print-forms.md:64
 msgid ""
 "While moving, the element **snaps** to the edges and centres of the other "
 "elements and of the sheet, and a pink guide shows the line; elsewhere it "
@@ -9763,7 +9763,7 @@ msgstr ""
 "liberamente."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/print-forms.md:60
+#: ../src/help/en/user-guide/print-forms.md:64
 msgid ""
 "**Select several** with Shift or Ctrl and a click, or draw a frame around "
 "them on the empty sheet. Dragging moves them together; font size, bold and "
@@ -9774,7 +9774,7 @@ msgstr ""
 "dimensione carattere, grassetto e allineamento valgono allora per tutti."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/print-forms.md:60
+#: ../src/help/en/user-guide/print-forms.md:64
 msgid ""
 "A **right click** opens the menu: *Duplicate*, *Bring to front*, *Align* "
 "(edges, centres, distribute evenly), *Centre on the sheet* and *Delete*."
@@ -9784,19 +9784,19 @@ msgstr ""
 "foglio* ed *Elimina*."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:62
+#: ../src/help/en/user-guide/print-forms.md:66
 msgid "Keys: [Print form editor](../reference/shortcuts.md#print-forms)."
 msgstr ""
 "Tasti: [Editor dei modelli di stampa](../reference/shortcuts.md#print-forms)."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:63
+#: ../src/help/en/user-guide/print-forms.md:67
 #, no-wrap
 msgid "Images {#images}"
 msgstr "Immagini {#images}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:66
+#: ../src/help/en/user-guide/print-forms.md:70
 msgid ""
 "Logos, letterheads and other pictures come from the club's image library "
 "below the list of **Print forms**: **Upload image** adds a PNG or JPEG of at "
@@ -9816,7 +9816,7 @@ msgstr ""
 "larghezza. Un'immagine si può ripetere come ogni altro elemento."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:68
+#: ../src/help/en/user-guide/print-forms.md:72
 msgid ""
 "An image can be deleted only while no form shows it. **Export** puts the "
 "images of a form into its file, and **Import** adds them to the library, "
@@ -9828,25 +9828,25 @@ msgstr ""
 "società ha già."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:69
+#: ../src/help/en/user-guide/print-forms.md:73
 #, no-wrap
 msgid "Calibrate the printer {#calibrate}"
 msgstr "Calibrare la stampante {#calibrate}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:72
+#: ../src/help/en/user-guide/print-forms.md:76
 #, no-wrap
 msgid "**Printer offset right (mm)** and **Printer offset down (mm)** under **Form** move every element (negative to move left or up). **Test print** opens the saved form with the offset and without the scan; the preview ignores the offset. Why: [Calibration in principle](../explanation/printing.md#calibration). Steps: [Print results onto the army's lane sheets](../how-to/army-sheet.md#calibrate).\n"
 msgstr "**Spostamento della stampante a destra (mm)** e **Spostamento della stampante in basso (mm)** in **Modello** spostano ogni elemento (negativo per spostare a sinistra o in alto). **Stampa di prova** apre il modello salvato con lo spostamento e senza la scansione; l’anteprima ignora lo spostamento. Perché: [La calibrazione in linea di principio](../explanation/printing.md#calibration). Passi: [Stampare i risultati sui fogli di stand dell’esercito](../how-to/army-sheet.md#calibrate).\n"
 
 #. type: Title ##
-#: ../src/help/en/user-guide/print-forms.md:73
+#: ../src/help/en/user-guide/print-forms.md:77
 #, no-wrap
 msgid "Use a form {#use}"
 msgstr "Usare un modello {#use}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:76
+#: ../src/help/en/user-guide/print-forms.md:80
 msgid ""
 "A programme chooses its form in the section **Print form** of its programme "
 "page, also while shooters are registered. Completed results then offer "
@@ -9868,7 +9868,7 @@ msgstr ""
 "dell’esercito](../how-to/army-sheet.md)."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/print-forms.md:77
+#: ../src/help/en/user-guide/print-forms.md:81
 #, no-wrap
 msgid "**Export** downloads a form as a file, with its images, and **Import** reads it again, e.g. to share a form with another club.\n"
 msgstr "**Esporta** scarica un modello con le sue immagini come file e **Importa** lo rilegge, p. es. per condividere un modello con un’altra società.\n"

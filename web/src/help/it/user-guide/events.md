@@ -18,6 +18,7 @@ sue pagine, e *Torna alla manifestazione* riporta allo svolgimento:
 | **Generale** | nome, giorni, stand, organizzatore e lingua (vedi sotto) |
 | **Moduli** | gli elementi che la manifestazione usa (vedi sotto) |
 | **Programmi** | cosa si può sparare (vedi [Programmi](programmes.md)) |
+| **Modelli di stampa** | il modello della società o quello integrato per ogni documento della manifestazione (vedi [Scegliere i modelli di una manifestazione](print-forms.md#event)), solo finché il modulo della società *Modelli di stampa* è attivo |
 | Pagine dei moduli | p. es. **Prenotazioni** (con la prenotazione online), **Classifiche generali**, **Display chiosco**, **Link aiutante**, solo finché il modulo è attivo |
 | **Copia e chiudi** | copiare per l’anno prossimo, chiudere, riaprire ed eliminare |
 
@@ -37,7 +38,6 @@ e svolgimento](../explanation/modules.md#configuration).
 | Periodo (stagione) | per manifestazioni di settimane o mesi, p. es. il Tiro in campagna dall’apertura dello stand fino al 31 agosto: primo e ultimo giorno, più i giorni della settimana con i loro orari di tiro; nessun giorno spuntato significa ogni giorno. I singoli giorni, p. es. il fine settimana ufficiale, si aggiungono al periodo o ne sostituiscono gli orari in quella data |
 | Organizzatore | stampato sui documenti |
 | Lingua dei documenti e del chiosco | lingua dei PDF, delle esportazioni CSV e degli schermi chiosco, indipendente dalla lingua d’interfaccia di ogni utente |
-| Modello dei fogli dei risultati | un [modello di stampa](print-forms.md#builtin) della società al posto del foglio dei risultati integrato; appare solo se la società ne ha uno |
 
 Gli orari di tiro danno anche alla prenotazione online le sue fasce, a meno
 che la prenotazione fissi altri orari per un giorno (vedi [prenotazione

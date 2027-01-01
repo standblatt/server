@@ -18,6 +18,7 @@ in den Betrieb:
 | **Allgemein** | Name, Tage, Stände, Veranstalter und Sprache (siehe unten) |
 | **Module** | die Module, die der Anlass verwendet (siehe unten) |
 | **Programme** | was geschossen werden kann (siehe [Programme](programmes.md)) |
+| **Druckvorlagen** | die Vorlage des Vereins oder die eingebaute für jedes Dokument des Anlasses (siehe [Die Vorlagen eines Anlasses wählen](print-forms.md#event)), nur solange das Vereinsmodul *Druckvorlagen* an ist |
 | Seiten der Module | z. B. **Reservationen** (mit der Online-Reservation), **Wertungen**, **Kiosk-Anzeigen**, **Helferlinks**, nur solange das Modul an ist |
 | **Kopieren & abschliessen** | für nächstes Jahr kopieren, abschliessen, wiedereröffnen und löschen |
 
@@ -37,7 +38,6 @@ Betrieb](../explanation/modules.md#configuration).
 | Zeitraum (Saison) | für Anlässe über Wochen oder Monate, z. B. das Feldschiessen von der Öffnung des Schützenhauses bis 31. August: erster und letzter Tag, dazu die Wochentage mit ihren Schiesszeiten; kein Wochentag angekreuzt heisst jeder Tag. Einzelne Tage, z. B. das offizielle Wochenende, ergänzen den Zeitraum oder ersetzen an diesem Datum seine Zeiten |
 | Veranstalter | wird auf Dokumente gedruckt |
 | Sprache der Dokumente und des Kiosks | Sprache von PDFs, CSV-Exporten und Kiosk-Bildschirmen, unabhängig von der Oberflächensprache der einzelnen Benutzer |
-| Vorlage der Resultatblätter | eine [Druckvorlage](print-forms.md#builtin) des Vereins anstelle des eingebauten Resultatblatts; erscheint nur, wenn der Verein eine hat |
 
 Die Schiesszeiten geben auch der Online-Reservation ihre Zeitblöcke, ausser
 die Reservation legt für einen Tag andere Zeiten fest (siehe
