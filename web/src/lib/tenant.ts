@@ -1,4 +1,4 @@
-import { createQuery, type QueryClient } from '@tanstack/svelte-query';
+import { createQuery, keepPreviousData, type QueryClient } from '@tanstack/svelte-query';
 import { api, call, type Event, type EventInput } from './api';
 
 export const keys = {
@@ -14,6 +14,7 @@ export const keys = {
 	programmes: (t: number, e: number) => ['tenants', t, 'events', e, 'programmes'],
 	programme: (t: number, e: number, p: number) => ['tenants', t, 'events', e, 'programmes', p],
 	registrations: (t: number, e: number) => ['tenants', t, 'events', e, 'registrations'],
+	completed: (t: number, e: number) => [...keys.registrations(t, e), 'completed'] as const,
 	lanes: (t: number, e: number) => ['tenants', t, 'events', e, 'lanes'],
 	stats: (t: number, e: number) => ['tenants', t, 'events', e, 'stats'],
 	rankings: (t: number, e: number) => ['tenants', t, 'events', e, 'rankings'],
@@ -102,13 +103,32 @@ export function lanesQuery(tenantId: () => number, eventId: () => number) {
 	}));
 }
 
-/** Query of all registrations of an event. */
+/** Query of the waiting and shooting registrations of an event. */
 export function registrationsQuery(tenantId: () => number, eventId: () => number) {
 	return createQuery(() => ({
 		queryKey: keys.registrations(tenantId(), eventId()),
 		queryFn: () =>
-			call(api.GET('/api/tenants/{tenantId}/events/{eventId}/registrations', { params: { path: { tenantId: tenantId(), eventId: eventId() }, query: { all: true } } }))
+			call(api.GET('/api/tenants/{tenantId}/events/{eventId}/registrations', { params: { path: { tenantId: tenantId(), eventId: eventId() } } }))
 	}));
+}
+
+/** Query of a page of the completed registrations of an event, the latest first; with shooters, only theirs. */
+export function completedQuery(tenantId: () => number, eventId: () => number, options: () => { page?: number; size: number; shooters?: number[]; enabled: boolean }) {
+	return createQuery(() => {
+		const { page = 0, size, shooters = [], enabled } = options();
+		return {
+			queryKey: [...keys.completed(tenantId(), eventId()), page, size, shooters],
+			queryFn: async () => {
+				const res = api.GET('/api/tenants/{tenantId}/events/{eventId}/registrations', {
+					params: { path: { tenantId: tenantId(), eventId: eventId() }, query: { completed: true, shooters, limit: size, offset: page * size } }
+				});
+				const items = await call(res);
+				return { items, total: Number((await res).response.headers.get('X-Total-Count') ?? items.length) };
+			},
+			placeholderData: keepPreviousData,
+			enabled
+		};
+	});
 }
 
 /** Query of the booking requests of an event. */

@@ -13,6 +13,8 @@ zusammenhängen](../explanation/rankings.md).
 - Das Suchfeld über den Ranglisten filtert sie nach Name oder Verein: Tippe
   einen Namen ein, und jedes Programm und jede Klassierung zeigt nur noch
   die Zeile dieses Schützen mit dem Rang. Esc leert das Feld.
+- Lange Ranglisten zeigen 50 Schützen pro Seite; die Pfeile unter der Liste
+  blättern weiter. Das PDF und die CSV-Datei enthalten alle Ränge.
 - **PDF** öffnet die Rangliste (A4) zum Drucken oder Teilen, **CSV** lädt
   sie für Excel herunter. Ranglisten gehen nicht an den Drucker des
   Schiessstands.
@@ -39,11 +41,13 @@ Bildschirm in der Halle zeigen](../how-to/kiosk.md).
   Kiosk-Anzeigen zeigen* und, mit dem Modul *Scheibenzuteilung*, den
   Scheibenstatus, wenn *Scheibenstatus auf den Ranglisten zeigen* unter
   **Kiosk-Anzeigen** an ist.
+- Jede Rangliste zeigt ihre ersten 50 Zeilen; das Suchfeld des Kiosks findet
+  alle.
 - Der Link legt Design, Sprache und Schiessstand fest (siehe
   [URL-Parameter](../reference/links.md#parameters)).
 - Der Knopf **Vollbild** oben rechts schaltet den Bildschirm ins Vollbild.
-- Der Bildschirm aktualisiert sich live und verbindet sich nach einem
-  Netzunterbruch selbst wieder. Bei einer neuen Version von Standblatt lädt
-  er sich selbst neu.
+- Der Bildschirm aktualisiert sich live, höchstens alle zwei Sekunden, und
+  verbindet sich nach einem Netzunterbruch selbst wieder. Bei einer neuen
+  Version von Standblatt lädt er sich selbst neu.
 - **widerrufen** in der Liste stoppt einen Link sofort. *zuletzt gesehen*
   sagt, wann ein Bildschirm zuletzt Daten geholt hat.

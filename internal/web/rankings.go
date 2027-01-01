@@ -48,6 +48,8 @@ type ProgrammeRanking struct {
 	RangeName     string        `json:"rangeName,omitempty" doc:"Range the programme is shot on, when tied to one"`
 	Repeatable    bool          `json:"repeatable" doc:"Shooters may shoot several attempts; each line shows its counting one"`
 	Multiplier    bool          `json:"multiplier" doc:"The programme has a multiplier; each line shows its factor"`
+	Count         int           `json:"count" doc:"Ranked shooters"`
+	Matches       int           `json:"matches" doc:"Lines the search found, of which lines may be one page"`
 	Lines         []RankingLine `json:"lines"`
 }
 
@@ -125,6 +127,7 @@ func (s *Server) rankings(ctx context.Context, tenantID, eventID int64, show fun
 			}
 			pr.Lines = append(pr.Lines, line)
 		}
+		pr.Count, pr.Matches = len(pr.Lines), len(pr.Lines)
 		out = append(out, pr)
 	}
 	return out, nil
@@ -151,17 +154,31 @@ type KioskAuth struct {
 	Authorization string `header:"Authorization" doc:"Bearer <kiosk token>"`
 }
 
+// KioskRankings is a kiosk's request for rankings; it gets the first kioskRanks lines of each.
+type KioskRankings struct {
+	KioskAuth
+	Q string `query:"q" maxLength:"100" doc:"Only lines whose first name, last name or club contain every word"`
+}
+
+// view returns the lines the kiosk shows.
+func (k KioskRankings) view() RankingView { return RankingView{Q: k.Q, Limit: kioskRanks} }
+
 // registerRankings registers the ranking, kiosk token and kiosk endpoints.
 func (s *Server) registerRankings(api huma.API) {
 	type rankingsOut struct{ Body []ProgrammeRanking }
+	type rankingsIn struct {
+		EventPath
+		RankingView
+		Programme int64 `query:"programme" doc:"Only the ranking of this programme"`
+	}
 	huma.Register(api, huma.Operation{
 		OperationID: "get-rankings", Metadata: needs("", permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/rankings", Tags: []string{"rankings"},
-	}, func(ctx context.Context, in *EventPath) (*rankingsOut, error) {
+	}, func(ctx context.Context, in *rankingsIn) (*rankingsOut, error) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
-		list, err := s.rankings(ctx, in.TenantID, in.EventID, nil)
-		return &rankingsOut{Body: list}, err
+		list, err := s.rankings(ctx, in.TenantID, in.EventID, func(p store.Programme) bool { return in.Programme == 0 || p.ID == in.Programme })
+		return &rankingsOut{Body: in.programmes(list)}, err
 	})
 
 	type tokensOut struct{ Body []KioskTokenInfo }
@@ -256,13 +273,13 @@ func (s *Server) registerRankings(api huma.API) {
 
 	huma.Register(api, huma.Operation{
 		OperationID: "kiosk-rankings", Method: http.MethodGet, Path: "/api/kiosk/rankings", Tags: []string{"kiosk"},
-	}, func(ctx context.Context, in *KioskAuth) (*rankingsOut, error) {
+	}, func(ctx context.Context, in *KioskRankings) (*rankingsOut, error) {
 		tenantID, eventID, err := s.kioskAuth(ctx, in.Authorization, "")
 		if err != nil {
 			return nil, err
 		}
 		list, err := s.rankings(ctx, tenantID, eventID, onKiosk)
-		return &rankingsOut{Body: list}, err
+		return &rankingsOut{Body: in.view().programmes(list)}, err
 	})
 
 	type lanesOut struct{ Body []RangeLanes }

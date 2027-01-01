@@ -45,9 +45,26 @@
 			)
 		];
 	});
-	const rankings = $derived((ranking.data?.rankings ?? []).filter((r) => !filter || r.lines.some((l) => matchesLine(l, filter))));
+	/** The lines that match the search. */
+	const matching = <T extends Parameters<typeof matchesLine>[0]>(lines: T[]) => (filter ? lines.filter((l) => matchesLine(l, filter)) : lines);
+	const rankings = $derived(
+		(ranking.data?.rankings ?? [])
+			.map((r) => {
+				const lines = matching(r.lines);
+				return { ...r, lines, matches: lines.length };
+			})
+			.filter((r) => !filter || r.matches)
+	);
 	const classifications = $derived(
-		(ranking.data?.classifications ?? []).filter((c) => !filter || c.classes.some((cl) => [...cl.lines, ...cl.unranked].some((l) => matchesLine(l, filter))))
+		(ranking.data?.classifications ?? []).flatMap((c) =>
+			c.classes
+				.map((cl) => {
+					const lines = matching(cl.lines);
+					const unranked = matching(cl.unranked);
+					return { c, cl: { ...cl, lines, unranked, matches: lines.length + unranked.length } };
+				})
+				.filter(({ cl }) => !filter || cl.matches)
+		)
 	);
 </script>
 
@@ -94,7 +111,7 @@
 
 		<Input class="bg-card sm:max-w-sm" type="search" placeholder={$t`Name or club`} aria-label={$t`Filter rankings`} bind:value={search} />
 		{#each rankings as p (p.programmeId)}<RankingTable ranking={p} {filter} own={r.entryIds} />{/each}
-		{#each classifications as c (c.id)}<ClassificationTable ranking={c} {filter} own={r.shooterId} />{/each}
+		{#each classifications as { c, cl } (`${c.id}|${cl.name}`)}<ClassificationTable ranking={c} {cl} {filter} own={r.shooterId} />{/each}
 		{#if !rankings.length && !classifications.length}
 			<p class="text-muted-foreground">{filter ? $t`No shooter found.` : $t`No results yet.`}</p>
 		{/if}

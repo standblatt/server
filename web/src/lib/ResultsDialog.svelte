@@ -60,10 +60,17 @@
 		(inputs.find((i) => i.value === '') ?? inputs[0])?.focus();
 	});
 
+	/** Reloads the dashboard's lists, not the open result sheet. */
+	const refreshLists = () =>
+		Promise.all([
+			queryClient.invalidateQueries({ queryKey: keys.registrations(tenantId, eventId), exact: true }),
+			queryClient.invalidateQueries({ queryKey: keys.completed(tenantId, eventId) })
+		]);
+
 	/** Stores the returned result sheet in the cache and refreshes the registrations list. */
 	async function changed(s: NonNullable<typeof sheet.data>) {
 		queryClient.setQueryData(key, s);
-		await queryClient.invalidateQueries({ queryKey: keys.registrations(tenantId, eventId), refetchType: 'active', exact: true });
+		await refreshLists();
 	}
 
 	/** Saves the series results of an entry. */
@@ -75,7 +82,7 @@
 	async function issueAwards() {
 		await call(api.POST('/api/tenants/{tenantId}/registrations/{registrationId}/awards-issued', { params: { path: { tenantId, registrationId } } }));
 		await queryClient.invalidateQueries({ queryKey: key });
-		await queryClient.invalidateQueries({ queryKey: keys.registrations(tenantId, eventId), refetchType: 'active', exact: true });
+		await refreshLists();
 		toast.success($t`Awards handed out`);
 	}
 
@@ -84,7 +91,7 @@
 		if (!(await ask({ title: $t`Take the awards handout back?`, description: $t`The awards count as open again.`, action: $t`Take back` }))) return;
 		await call(api.DELETE('/api/tenants/{tenantId}/registrations/{registrationId}/awards-issued', { params: { path: { tenantId, registrationId } } }));
 		await queryClient.invalidateQueries({ queryKey: key });
-		await queryClient.invalidateQueries({ queryKey: keys.registrations(tenantId, eventId), refetchType: 'active', exact: true });
+		await refreshLists();
 	}
 
 	/** Sets the award tier of an entry (none when undefined). */

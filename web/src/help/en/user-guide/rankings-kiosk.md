@@ -9,6 +9,7 @@ How the programme rankings, classifications, club competition and special prizes
 ![Rankings](../images/screenshots/rankings.png){ .screenshot }
 
 - The search field above the rankings filters them by name or club: type a name and every programme and classification shows only that shooter's line, with the rank. Esc clears it.
+- Long rankings show 50 shooters per page; the arrows below the list turn the pages. The PDF and the CSV file hold every rank.
 - **PDF** opens the ranking (A4) for printing or sharing, **CSV** downloads it for Excel. Rankings do not go to the range's printer.
 - Programmes switched off for kiosk displays are still ranked here and marked *not on kiosk*.
 - [Classifications](classifications.md) follow the programmes, one table per class; their **PDF** and **CSV** are the report *Classifications*.
@@ -23,7 +24,8 @@ A kiosk link shows the rankings of one event on a screen in the hall, without lo
 ![Kiosk screen](../images/screenshots/kiosk.png){ .screenshot }
 
 - The kiosk shows only programmes and classifications with *Show on kiosk displays* switched on, and, with the module *Lane assignment*, the lane status if *Show lane status on the rankings* is on **Kiosk displays**.
+- Each ranking shows its first 50 lines; the search field of the kiosk finds everyone.
 - The link sets theme, language and range (see [URL parameters](../reference/links.md#parameters)).
 - The **Fullscreen** button at the top right switches the screen to full screen.
-- The screen updates live and reconnects by itself after a network interruption. When a new version of Standblatt is released, it reloads by itself.
+- The screen updates live, at most every two seconds, and reconnects by itself after a network interruption. When a new version of Standblatt is released, it reloads by itself.
 - **revoke** in the list stops a link immediately. *last seen* tells when a screen last fetched data.

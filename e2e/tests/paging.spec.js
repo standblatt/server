@@ -23,7 +23,7 @@ test.describe("long lists are paged", () => {
       const club = await api(page, "POST", `${base}/clubs`, { name: `Club ${n}` });
       const sh = await api(page, "POST", `${base}/shooters`, { firstname: "Pat", lastname: `Page${n}`, birthday: "1990-01-01", clubIds: [club.id] });
       const r = await api(page, "POST", `${base}/events/${ids.event}/registrations`, { shooterId: sh.id, programmes: [{ programmeId: p.id }] });
-      await page.request.post(`${base}/registrations/${r.id}/finish`);
+      await api(page, "PUT", `${base}/entries/${r.entries[0].id}/results`, { series: [{ points: 100 - i }] });
     }));
     await page.close();
   });
@@ -45,7 +45,7 @@ test.describe("long lists are paged", () => {
     await expect(page.getByRole("button", { name: "Next page" })).toHaveCount(0);
   });
 
-  test("clubs and the completed list of the dashboard page in the browser", async ({ page }) => {
+  test("clubs and the completed list of the dashboard", async ({ page }) => {
     await login(page, admin);
     await page.goto(`/t/${ids.tenant}/clubs`);
     await expect(page.getByText(`1–50 of ${N}`)).toBeVisible();
@@ -57,5 +57,32 @@ test.describe("long lists are paged", () => {
     await expect(page.locator("tr", { hasText: "Pat" })).toHaveCount(50);
     await page.getByRole("button", { name: "Next page" }).click();
     await expect(page.locator("tr", { hasText: "Pat" })).toHaveCount(5);
+  });
+
+  test("rankings page and search on the server, a kiosk shows the first 50", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/rankings`);
+    const ranking = page.getByRole("region", { name: "Ranking Main" });
+    await expect(ranking.getByText(`${N} shooters`)).toBeVisible();
+    await expect(ranking.locator("tbody tr")).toHaveCount(50);
+    await ranking.getByRole("button", { name: "Next page" }).click();
+    await expect(ranking.getByText(`51–${N} of ${N}`)).toBeVisible();
+    await expect(ranking.locator("tbody tr")).toHaveCount(5);
+    await expect(ranking.locator("tr", { hasText: "Page54" })).toContainText("55");
+    await page.getByLabel("Filter rankings").fill("page53");
+    await expect(ranking.locator("tbody tr")).toHaveCount(1);
+    await expect(ranking.locator("tbody tr")).toContainText("54");
+
+    const kiosk = await api(page, "POST", `/api/tenants/${ids.tenant}/events/${ids.event}/kiosk-tokens`, { name: "Hall" });
+    const requests = [];
+    page.on("request", (r) => r.url().includes("/api/kiosk/rankings") && requests.push(r.url()));
+    await page.goto(`/kiosk/${kiosk.secret}?search=on`);
+    await expect(ranking.locator("tbody tr")).toHaveCount(50);
+    await expect(ranking.getByText(`1–50 of ${N}`)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Next page" })).toHaveCount(0);
+    expect(requests).toHaveLength(1);
+    await page.getByLabel("Filter rankings").fill("page54");
+    await expect(ranking.locator("tbody tr")).toHaveCount(1);
+    await expect(ranking.locator("tbody tr")).toContainText("55");
   });
 });

@@ -13,6 +13,9 @@ s’articulent](../explanation/rankings.md).
 - Le champ de recherche au-dessus des classements les filtre par nom ou
   société : tape un nom et chaque programme et chaque classement ne montre
   plus que la ligne de ce tireur, avec son rang. Esc vide le champ.
+- Les longs classements affichent 50 tireurs par page ; les flèches sous la
+  liste tournent les pages. Le PDF et le fichier CSV contiennent tous les
+  rangs.
 - **PDF** ouvre le classement (A4) pour l’imprimer ou le partager, **CSV**
   le télécharge pour Excel. Les classements ne sont pas envoyés à
   l’imprimante du stand.
@@ -40,11 +43,13 @@ classements sur un écran dans la halle](../how-to/kiosk.md).
   *Afficher sur les écrans kiosque* activé et, avec le module *Attribution
   des cibles*, l’état des cibles si *Afficher l’état des cibles sur les
   classements* est activé sous **Affichages kiosque**.
+- Chaque classement affiche ses 50 premières lignes ; le champ de recherche
+  du kiosque trouve tout le monde.
 - Le lien fixe le thème, la langue et le stand (voir [Paramètres
   d’URL](../reference/links.md#parameters)).
 - Le bouton **Plein écran** en haut à droite passe l’écran en plein écran.
-- L’écran se met à jour en direct et se reconnecte tout seul après une
-  coupure du réseau. À une nouvelle version de Standblatt, il se recharge
-  tout seul.
+- L’écran se met à jour en direct, au plus toutes les deux secondes, et se
+  reconnecte tout seul après une coupure du réseau. À une nouvelle version
+  de Standblatt, il se recharge tout seul.
 - **révoquer** dans la liste arrête un lien immédiatement. *vu la dernière
   fois* indique quand un écran a récupéré des données pour la dernière fois.

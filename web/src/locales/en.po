@@ -155,7 +155,7 @@ msgid_plural "# shooters recognised"
 msgstr[0] "# shooter recognised"
 msgstr[1] "# shooters recognised"
 
-#. placeholder {0}: ranking.lines.length
+#. placeholder {0}: Number(ranking.count)
 #. placeholder {0}: results.data.total
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+shooter%7D+other+%7B%23+shooters%7D%7D&pluralize_on=0
 #: src/lib/RankingTable.svelte

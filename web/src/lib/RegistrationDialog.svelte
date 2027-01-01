@@ -19,7 +19,7 @@
 	import { printDocument } from './print';
 	import RegistrationForm from './RegistrationForm.svelte';
 	import RemoteBadge from './RemoteBadge.svelte';
-	import { eventQuery, keys, lanesQuery, layoutsQuery, programmesQuery, registrationsQuery } from './tenant';
+	import { completedQuery, eventQuery, keys, lanesQuery, layoutsQuery, programmesQuery, registrationsQuery } from './tenant';
 
 	let {
 		tenantId,
@@ -72,7 +72,12 @@
 		() => tenantId,
 		() => eventId
 	);
-	const previous = $derived(shooterId ? (eventRegistrations.data ?? []).filter((r) => r.shooter.id === shooterId) : []);
+	const completed = completedQuery(
+		() => tenantId,
+		() => eventId,
+		() => ({ size: 50, shooters: [shooterId ?? 0], enabled: !!shooterId })
+	);
+	const previous = $derived(shooterId ? [...(eventRegistrations.data ?? []), ...(completed.data?.items ?? [])].filter((r) => r.shooter.id === shooterId) : []);
 	const used = $derived(
 		previous.flatMap((r) => r.entries).reduce((m, e) => m.set(e.programmeId, (m.get(e.programmeId) ?? 0) + 1), new Map<number, number>())
 	);
@@ -99,7 +104,7 @@
 
 	const archived = $derived(!!event.data?.archivedAt);
 	const person = $derived(registration.data?.shooter ?? shooter.data);
-	const ready = $derived(!!person && !!event.data && !!programmes.data && !!lanes.data);
+	const ready = $derived(!!person && !!event.data && !!programmes.data && !!lanes.data && (!shooterId || !completed.isPending));
 
 	/** Invalidates the registrations of the event. */
 	async function refresh() {

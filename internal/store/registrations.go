@@ -189,6 +189,23 @@ func (s *Store) ListRegistrations(ctx context.Context, tenantID, eventID int64, 
 	return pgx.CollectRows(rows, scanRegistration)
 }
 
+// CompletedRegistrations lists a page of the completed registrations of an event, the latest first, and their total;
+// only those of the given shooters unless there are none.
+func (s *Store) CompletedRegistrations(ctx context.Context, tenantID, eventID int64, shooters []int64, limit, offset int) ([]Registration, int, error) {
+	const where = ` WHERE r.tenant_id = $1 AND r.event_id = $2 AND r.status = 'completed' AND (coalesce(cardinality($3::bigint[]), 0) = 0 OR r.shooter_id = ANY($3))`
+	var total int
+	if err := s.pool.QueryRow(ctx, `SELECT count(*) FROM registrations r`+where, tenantID, eventID, shooters).Scan(&total); err != nil {
+		return nil, 0, err
+	}
+	rows, err := s.pool.Query(ctx, `SELECT `+registrationCols+registrationFrom+where+` ORDER BY r.completed_at DESC, r.id DESC LIMIT $4 OFFSET $5`,
+		tenantID, eventID, shooters, limit, offset)
+	if err != nil {
+		return nil, 0, err
+	}
+	list, err := pgx.CollectRows(rows, scanRegistration)
+	return list, total, err
+}
+
 // GetRegistration returns one registration of a tenant.
 func (s *Store) GetRegistration(ctx context.Context, tenantID, registrationID int64) (Registration, error) {
 	rows, err := s.pool.Query(ctx, `SELECT `+registrationCols+registrationFrom+` WHERE r.tenant_id = $1 AND r.id = $2`,

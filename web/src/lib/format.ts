@@ -76,6 +76,9 @@ export function parseLanes(s: string): number[] {
 /** Last page index (0-based) of a list of total items in pages of size, at least 0. */
 export const lastPage = (total: number, size: number) => Math.max(0, Math.ceil(total / size) - 1);
 
+/** Lines per page of a ranking, also what a kiosk shows. */
+export const rankingPage = 50;
+
 /** The items of one page; a page past the end shows the last one. */
 export const pageOf = <T>(list: T[], page: number, size: number) => {
 	const p = Math.min(page, lastPage(list.length, size));

@@ -2665,6 +2665,11 @@ export interface components {
         };
         ClassificationClassView: {
             lines: components["schemas"]["ClassificationLine"][];
+            /**
+             * Format: int64
+             * @description Ranked and unranked shooters the search found, of which the lines may be one page
+             */
+            matches: number;
             name: string;
             /** @description Shooters without every counting part, when the classification requires it */
             unranked: components["schemas"]["ClassificationLine"][];
@@ -3803,7 +3808,17 @@ export interface components {
             version: 1;
         };
         ProgrammeRanking: {
+            /**
+             * Format: int64
+             * @description Ranked shooters
+             */
+            count: number;
             lines: components["schemas"]["RankingLine"][];
+            /**
+             * Format: int64
+             * @description Lines the search found, of which lines may be one page
+             */
+            matches: number;
             /** Format: int64 */
             maxPoints: number;
             /** @description The programme has a multiplier; each line shows its factor */
@@ -5212,7 +5227,10 @@ export interface operations {
     };
     "kiosk-classifications": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only lines whose first name, last name or club contain every word */
+                q?: string;
+            };
             header?: {
                 /** @description Bearer <kiosk token> */
                 Authorization?: string;
@@ -5308,7 +5326,10 @@ export interface operations {
     };
     "kiosk-rankings": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only lines whose first name, last name or club contain every word */
+                q?: string;
+            };
             header?: {
                 /** @description Bearer <kiosk token> */
                 Authorization?: string;
@@ -7284,7 +7305,16 @@ export interface operations {
     };
     "get-classification-rankings": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only lines whose first name, last name or club contain every word */
+                q?: string;
+                /** @description Lines per ranking, 0 for all */
+                limit?: number;
+                /** @description Lines to skip in each ranking; past the end, the last page is returned */
+                offset?: number;
+                /** @description Only the ranking of this classification */
+                classification?: number;
+            };
             header?: never;
             path: {
                 tenantId: number;
@@ -7928,7 +7958,16 @@ export interface operations {
     };
     "get-rankings": {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Only lines whose first name, last name or club contain every word */
+                q?: string;
+                /** @description Lines per ranking, 0 for all */
+                limit?: number;
+                /** @description Lines to skip in each ranking; past the end, the last page is returned */
+                offset?: number;
+                /** @description Only the ranking of this programme */
+                programme?: number;
+            };
             header?: never;
             path: {
                 tenantId: number;
@@ -7963,6 +8002,14 @@ export interface operations {
             query?: {
                 /** @description Include completed registrations */
                 all?: boolean;
+                /** @description Only completed registrations, the latest first, in pages */
+                completed?: boolean;
+                /** @description With completed: only registrations of these shooters */
+                shooters?: number[];
+                /** @description With completed: registrations per page */
+                limit?: number;
+                /** @description With completed: registrations to skip */
+                offset?: number;
             };
             header?: never;
             path: {
@@ -7976,6 +8023,7 @@ export interface operations {
             /** @description OK */
             200: {
                 headers: {
+                    "X-Total-Count"?: number;
                     [name: string]: unknown;
                 };
                 content: {

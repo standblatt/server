@@ -28,7 +28,7 @@
 	import HoursChart from '#lib/HoursChart.svelte';
 	import RemoteBadge from './RemoteBadge.svelte';
 	import ResultsDialog from './ResultsDialog.svelte';
-	import { eventQuery, keys, lanesQuery, programmesQuery, registrationsQuery } from './tenant';
+	import { completedQuery, eventQuery, keys, lanesQuery, programmesQuery, registrationsQuery } from './tenant';
 
 	let {
 		tenantId,
@@ -93,22 +93,21 @@
 	/** Remote registrations whose results are still to come. */
 	const remote = $derived((registrations.data ?? []).filter((r) => r.status === 'registered' && r.remote));
 	const shooting = $derived((registrations.data ?? []).filter((r) => r.status === 'shooting' && mine(r)));
-	const completed = $derived(
-		(registrations.data ?? [])
-			.filter((r) => r.status === 'completed')
-			.sort((a, b) => (b.completedAt ?? '').localeCompare(a.completedAt ?? ''))
-	);
 	const pageSize = 50;
 	let waitingPage = $state(0);
 	let completedPage = $state(0);
 	let remotePage = $state(0);
+	const completed = completedQuery(
+		() => tenantId,
+		() => eventId,
+		() => ({ page: completedPage, size: pageSize, enabled: can.completed })
+	);
 	const shownLanes = $derived(
 		(lanes.data ?? [])
 			.filter((rl) => !only || rl.rangeId === only.rangeId)
 			.map((rl) => (only ? { ...rl, lanes: rl.lanes.filter((l) => only.lanes.includes(l.lane)) } : rl))
 	);
-	const activeByShooter = $derived(new Map((registrations.data ?? []).filter((r) => r.status !== 'completed').map((r) => [r.shooter.id, r.id])));
-	const doneByShooter = $derived(new Map([...completed].reverse().map((r) => [r.shooter.id, r.id])));
+	const activeByShooter = $derived(new Map((registrations.data ?? []).map((r) => [r.shooter.id, r.id])));
 	/** Whether any entry of the registration still lacks results. */
 	const missingResults = (r: Registration) => r.entries.some((e) => e.status !== 'completed');
 	/** Whether any entry of the registration has an award. */
@@ -161,6 +160,14 @@
 		queryFn: () => call(api.GET('/api/tenants/{tenantId}/shooters', { params: { path: { tenantId }, query: { q, limit: 20 } } })),
 		enabled: can.search && q !== '' && !q.startsWith('REGCODE')
 	}));
+
+	/** The latest completed registration of the shooters found. */
+	const done = completedQuery(
+		() => tenantId,
+		() => eventId,
+		() => ({ size: 200, shooters: (results.data ?? []).map((s) => s.id), enabled: can.results && !!results.data?.length })
+	);
+	const doneByShooter = $derived(new Map([...(done.data?.items ?? [])].reverse().map((r) => [r.shooter.id, r.id])));
 
 	/** Debounces the search input into the shooter query. */
 	function onInput() {
@@ -500,7 +507,7 @@
 
 		{#if can.completed}
 			<section class="overflow-hidden rounded-lg border bg-card">
-				{@render panel($t`Completed`, completed.length)}
+				{@render panel($t`Completed`, completed.data?.total ?? 0)}
 				<Table.Root>
 					<Table.Header>
 						<Table.Row>
@@ -513,7 +520,7 @@
 						</Table.Row>
 					</Table.Header>
 					<Table.Body>
-						{#each pageOf(completed, completedPage, pageSize) as r (r.id)}
+						{#each completed.data?.items ?? [] as r (r.id)}
 							<Table.Row class={can.results ? 'cursor-pointer' : ''} onclick={() => can.results && openResults(r.id)}>
 								<Table.Cell class="whitespace-normal">{@render shooter(r)}</Table.Cell>
 								<Table.Cell class="hidden md:table-cell">{$t(ageCategoryLabel(r.ageCategory))}</Table.Cell>
@@ -529,7 +536,7 @@
 						{/each}
 					</Table.Body>
 				</Table.Root>
-				<Pager bind:page={completedPage} total={completed.length} size={pageSize} />
+				<Pager bind:page={completedPage} total={completed.data?.total ?? 0} size={pageSize} />
 			</section>
 		{/if}
 	</div>

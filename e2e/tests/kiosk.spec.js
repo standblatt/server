@@ -89,7 +89,9 @@ test.describe("rankings and kiosk", () => {
 
     const regs = await api(staff, "GET", `/api/tenants/${ids.tenant}/events/${ids.event}/registrations`);
     const carl = regs.find((r) => r.shooter.firstname === "Carl");
-    await api(staff, "PUT", `/api/tenants/${ids.tenant}/entries/${carl.entries[0].id}/results`, { series: [{ points: 100 }, { points: 100 }] });
+    // several changes within the pause of the live updates: the last one must show
+    for (const points of [80, 90, 100])
+      await api(staff, "PUT", `/api/tenants/${ids.tenant}/entries/${carl.entries[0].id}/results`, { series: [{ points }, { points }] });
     await staff.close();
     await expect(rows).toHaveCount(3);
     await expect(rows.first()).toContainText("Carlson");

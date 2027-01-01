@@ -2,11 +2,11 @@
 	import { t } from 'lingui-for-svelte/macro';
 	import { page } from '$app/state';
 	import createClient from 'openapi-fetch';
-	import { createQuery, useQueryClient } from '@tanstack/svelte-query';
+	import { createQuery, keepPreviousData, useQueryClient } from '@tanstack/svelte-query';
 	import { call } from '#lib/api';
 	import type { LaneState } from '#lib/api';
 	import type { paths } from '#lib/api.gen';
-	import { formatDays, matchesLine } from '#lib/format';
+	import { formatDays } from '#lib/format';
 	import { IsMobile } from '#lib/hooks/is-mobile.svelte';
 	import { Input } from '#lib/components/ui/input';
 	import Search from '@lucide/svelte/icons/search';
@@ -39,7 +39,13 @@
 	const small = new IsMobile(1024);
 	let search = $state('');
 	const searchOn = $derived(searchOption === 'on' || (searchOption === 'auto' && small.current));
-	const q = $derived(searchOn ? search.trim() : '');
+	let q = $state('');
+	let timer: ReturnType<typeof setTimeout>;
+	/** Debounces the search input. */
+	function onInput() {
+		clearTimeout(timer);
+		timer = setTimeout(() => (q = search.trim()), 250);
+	}
 
 	const event = createQuery(() => ({
 		queryKey: ['kiosk', token, 'event'],
@@ -51,31 +57,35 @@
 		retry: false
 	}));
 	const shownRanges = $derived((event.data?.ranges ?? []).filter((r) => !rangeFilter || r.id === rangeFilter));
+	/** The lists load once the live connection stands (or failed), so no change is missed in between. */
+	let live = $state<Live>();
 	const rankings = createQuery(() => ({
-		queryKey: ['kiosk', token, 'rankings'],
-		queryFn: () => call(kiosk.GET('/api/kiosk/rankings')),
-		enabled: !!event.data
+		queryKey: ['kiosk', token, 'rankings', q],
+		queryFn: () => call(kiosk.GET('/api/kiosk/rankings', { params: { query: { q } } })),
+		placeholderData: keepPreviousData,
+		enabled: !!live?.settled
 	}));
 	const classifications = createQuery(() => ({
-		queryKey: ['kiosk', token, 'classifications'],
-		queryFn: () => call(kiosk.GET('/api/kiosk/classifications')),
-		enabled: !!event.data
+		queryKey: ['kiosk', token, 'classifications', q],
+		queryFn: () => call(kiosk.GET('/api/kiosk/classifications', { params: { query: { q } } })),
+		placeholderData: keepPreviousData,
+		enabled: !!live?.settled
 	}));
 	const listCount = $derived((rankings.data?.length ?? 0) + (classifications.data ?? []).reduce((n, c) => n + c.classes.length, 0));
 	const collapsible = $derived(collapseOption === 'on' || (collapseOption === 'auto' && small.current && listCount > 2));
 	const shownClassifications = $derived(
-		(classifications.data ?? []).filter((c) => !q || c.classes.some((cl) => [...cl.lines, ...cl.unranked].some((l) => matchesLine(l, q))))
+		(classifications.data ?? []).flatMap((c) => c.classes.filter((cl) => !q || cl.matches).map((cl) => ({ c, cl })))
 	);
 	const lanes = createQuery(() => ({
 		queryKey: ['kiosk', token, 'lanes'],
 		queryFn: () => call(kiosk.GET('/api/kiosk/lanes')),
-		enabled: !!event.data?.showLaneStatus
+		enabled: !!event.data?.showLaneStatus && !!live?.settled
 	}));
 
-	let live = $state<Live>();
 	$effect(() => {
 		if (!event.data) return;
 		const l = new Live(`/api/kiosk/live?token=${encodeURIComponent(token)}`, (topic) => {
+			if (topic === 'resync' && !l.settled) return;
 			if (topic === 'lanes') refresh(queryClient, ['kiosk', token, 'lanes']);
 			else refresh(queryClient, ['kiosk', token]);
 		});
@@ -106,7 +116,7 @@
 
 	/** Rankings grouped by range when the event has several; programmes without a range come last. */
 	const rankingGroups = $derived.by(() => {
-		const list = (rankings.data ?? []).filter((r) => (!rangeFilter || !r.rangeId || r.rangeId === rangeFilter) && (!q || r.lines.some((l) => matchesLine(l, q))));
+		const list = (rankings.data ?? []).filter((r) => (!rangeFilter || !r.rangeId || r.rangeId === rangeFilter) && (!q || r.matches));
 		if (shownRanges.length < 2) return [{ name: '', items: list }];
 		const ids = [...shownRanges.map((r) => r.id), 0];
 		return ids
@@ -141,7 +151,7 @@
 			{#if searchOn}
 				<div class="relative w-full shrink-0 sm:max-w-sm">
 					<Search class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-					<Input class="bg-card pl-8" type="search" placeholder={$t`Name or club`} aria-label={$t`Filter rankings`} bind:value={search} onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && (search = '')} />
+					<Input class="bg-card pl-8" type="search" placeholder={$t`Name or club`} aria-label={$t`Filter rankings`} bind:value={search} oninput={onInput} onkeydown={(e: KeyboardEvent) => e.key === 'Escape' && (search = q = '')} />
 				</div>
 			{/if}
 			{#if event.data.showLaneStatus && lanes.data}
@@ -172,8 +182,8 @@
 			{/each}
 			{#if shownClassifications.length}
 				<div class="grid gap-4 *:min-w-0 sm:gap-6 lg:min-h-0 lg:flex-1 lg:auto-rows-[minmax(0,1fr)] lg:*:min-h-0 2xl:grid-cols-2">
-					{#each shownClassifications as c (c.id)}
-						<ClassificationTable ranking={c} large filter={q} {collapsible} />
+					{#each shownClassifications as { c, cl } (`${c.id}|${cl.name}`)}
+						<ClassificationTable ranking={c} {cl} large filter={q} {collapsible} />
 					{/each}
 				</div>
 			{/if}

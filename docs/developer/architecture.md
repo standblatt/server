@@ -37,7 +37,7 @@ Global users with bcrypt passwords; sessions in PostgreSQL keyed by the SHA-256 
 
 ## Realtime
 
-Handlers call `s.notify(ctx, tenant, event, topics…)` after a change, which runs `pg_notify`. Every replica holds one `LISTEN` connection and forwards the topics to the WebSocket clients of that tenant and event. The frontend (`web/src/lib/live.svelte.ts`) invalidates TanStack queries by topic; all event-scoped query keys start with `['tenants', t, 'events', e]`, so a reconnect simply invalidates that prefix.
+Handlers call `s.notify(ctx, tenant, event, topics…)` after a change, which runs `pg_notify`. Every replica holds one `LISTEN` connection and forwards the topics to the WebSocket clients of that tenant and event. The frontend (`web/src/lib/live.svelte.ts`) invalidates TanStack queries by topic; all event-scoped query keys start with `['tenants', t, 'events', e]`, so a reconnect simply invalidates that prefix. It reloads a list at once and then at most every two seconds (`refresh`). Rankings and statistics are computed from the database on every request on purpose: a cache could show an outdated ranking.
 
 ## Documents
 

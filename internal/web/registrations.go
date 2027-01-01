@@ -172,17 +172,28 @@ func registrationConflict(err error, lane *int) error {
 func (s *Server) registerRegistrations(api huma.API) {
 	type listIn struct {
 		EventPath
-		All bool `query:"all" doc:"Include completed registrations"`
+		All       bool    `query:"all" doc:"Include completed registrations"`
+		Completed bool    `query:"completed" doc:"Only completed registrations, the latest first, in pages"`
+		Shooters  []int64 `query:"shooters" maxItems:"100" doc:"With completed: only registrations of these shooters"`
+		Limit     int     `query:"limit" minimum:"1" maximum:"200" default:"50" doc:"With completed: registrations per page"`
+		Offset    int     `query:"offset" minimum:"0" doc:"With completed: registrations to skip"`
 	}
-	type listOut struct{ Body []store.Registration }
+	type listOut struct {
+		Total int `header:"X-Total-Count" doc:"Number of registrations found without limit"`
+		Body  []store.Registration
+	}
 	huma.Register(api, huma.Operation{
 		OperationID: "list-registrations", Metadata: needs("", permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/registrations", Tags: []string{"registrations"},
 	}, func(ctx context.Context, in *listIn) (*listOut, error) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
+		if in.Completed {
+			list, total, err := s.Store.CompletedRegistrations(ctx, in.TenantID, in.EventID, in.Shooters, in.Limit, in.Offset)
+			return &listOut{Total: total, Body: list}, err
+		}
 		list, err := s.Store.ListRegistrations(ctx, in.TenantID, in.EventID, !in.All)
-		return &listOut{Body: list}, err
+		return &listOut{Total: len(list), Body: list}, err
 	})
 
 	type regOut struct{ Body store.Registration }

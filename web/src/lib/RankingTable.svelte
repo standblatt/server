@@ -1,11 +1,12 @@
 <script lang="ts">
-	import { matchesLine, podium, points } from '#lib/format';
+	import { pageOf, podium, points, rankingPage } from '#lib/format';
 	import { plural, t } from 'lingui-for-svelte/macro';
 	import type { Snippet } from 'svelte';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import type { ProgrammeRanking } from './api';
 	import { ageCategoryShort } from './categories';
 	import * as Table from './components/ui/table';
+	import Pager from './Pager.svelte';
 	import RemoteBadge from './RemoteBadge.svelte';
 
 	let {
@@ -14,9 +15,20 @@
 		filter = '',
 		collapsible = false,
 		own = [],
+		page = $bindable(0),
 		actions
-	}: { ranking: ProgrammeRanking; large?: boolean; filter?: string; collapsible?: boolean; own?: number[]; actions?: Snippet } = $props();
-	const lines = $derived(filter ? ranking.lines.filter((l) => matchesLine(l, filter)) : ranking.lines);
+	}: {
+		/** All matching lines, which the table pages itself, or the page of them that the server returned. */
+		ranking: ProgrammeRanking;
+		large?: boolean;
+		/** The search the lines match already; opens a collapsed ranking. */
+		filter?: string;
+		collapsible?: boolean;
+		own?: number[];
+		page?: number;
+		actions?: Snippet;
+	} = $props();
+	const lines = $derived(ranking.lines.length === ranking.matches ? pageOf(ranking.lines, page, rankingPage) : ranking.lines);
 	const years = $derived(ranking.lines.some((l) => l.birthYear));
 	let open = $state(false);
 	const toggle = $derived(collapsible && !filter);
@@ -29,7 +41,7 @@
 		<h2 class="font-semibold {large ? 'text-lg' : 'text-sm'}">
 			{#if toggle}<button type="button" class="text-left after:absolute after:inset-0" aria-expanded={shown} onclick={() => (open = !open)}>{ranking.title}</button>{:else}{ranking.title}{/if}
 		</h2>
-		<span class="text-muted-foreground {large ? 'text-sm' : 'text-xs'}">{$t`${ranking.shots} shots`} · {$plural(ranking.lines.length, { one: '# shooter', other: '# shooters' })}{#if ranking.lines.some((l) => l.remote)}<RemoteBadge legend />{/if}</span>
+		<span class="text-muted-foreground {large ? 'text-sm' : 'text-xs'}">{$t`${ranking.shots} shots`} · {$plural(Number(ranking.count), { one: '# shooter', other: '# shooters' })}{#if ranking.lines.some((l) => l.remote)}<RemoteBadge legend />{/if}</span>
 		{#if toggle}<ChevronDown class="absolute top-1/2 right-4 size-5 -translate-y-1/2 text-muted-foreground transition-transform {shown ? 'rotate-180' : ''}" />{/if}
 		{#if actions}<div class="ml-auto">{@render actions()}</div>{/if}
 	</div>
@@ -73,5 +85,6 @@
 			{/each}
 		</Table.Body>
 	</Table.Root>
+	<Pager bind:page total={ranking.matches} size={rankingPage} controls={!large} />
 	{/if}
 </section>

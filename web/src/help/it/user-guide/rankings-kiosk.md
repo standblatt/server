@@ -13,6 +13,9 @@ classifiche](../explanation/rankings.md).
 - Il campo di ricerca sopra le classifiche le filtra per nome o società:
   digita un nome e ogni programma e ogni classificazione mostra solo la riga
   di quel tiratore, con il rango. Esc svuota il campo.
+- Le classifiche lunghe mostrano 50 tiratori per pagina; le frecce sotto
+  l’elenco sfogliano le pagine. Il PDF e il file CSV contengono tutti i
+  ranghi.
 - **PDF** apre la classifica (A4) per stamparla o condividerla, **CSV** la
   scarica per Excel. Le classifiche non vanno alla stampante dello stand.
 - I programmi disattivati per gli schermi chiosco sono comunque classificati
@@ -39,12 +42,14 @@ schermo nella sala](../how-to/kiosk.md).
   sugli schermi chiosco* attivo, e, con il modulo *Assegnazione dei
   bersagli*, lo stato dei bersagli se *Mostra lo stato dei bersagli sulle
   classifiche* è attivo in **Display chiosco**.
+- Ogni classifica mostra le sue prime 50 righe; il campo di ricerca del
+  chiosco trova tutti.
 - Il link imposta tema, lingua e stand (vedi [Parametri
   dell’URL](../reference/links.md#parameters)).
 - Il pulsante **Schermo intero** in alto a destra porta lo schermo a schermo
   intero.
-- Lo schermo si aggiorna in diretta e si ricollega da solo dopo
-  un’interruzione di rete. A una nuova versione di Standblatt si ricarica da
-  solo.
+- Lo schermo si aggiorna in diretta, al massimo ogni due secondi, e si
+  ricollega da solo dopo un’interruzione di rete. A una nuova versione di
+  Standblatt si ricarica da solo.
 - **revoca** nell’elenco ferma subito un link. *visto l’ultima volta* indica
   quando uno schermo ha preso dati l’ultima volta.

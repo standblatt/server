@@ -12,10 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The dashboard shows today's registrations per hour as a live curve (by @HB9HIL)
 
 ### Changed
+- Long rankings and classifications show 50 shooters per page, a kiosk display the first 50 of each; the search still finds everyone (by @HB9HIL)
+- The dashboard loads its completed registrations page by page (by @HB9HIL)
+- Live updates reload a list at most every two seconds, so many results in a row no longer slow the pages down (by @HB9HIL)
 - The server compresses its answers, which makes long lists about ten times smaller (by @HB9HIL)
 
 ### Fixed
 - The club competition in the statistics no longer scrolls sideways on phones (by @HB9HIL)
+
+### Chore
+- The tests check after every change of a club's data that no outdated ranking or statistics stay in memory (by @HB9HIL)
+- Replaced the deprecated `{@const}` tags of Svelte with declaration tags (by @HB9HIL)
 
 ## [0.35.0] - 2027-01-01
 

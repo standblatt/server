@@ -3,6 +3,7 @@ package web
 import (
 	"context"
 	"net/http"
+	"slices"
 
 	"github.com/danielgtaylor/huma/v2"
 
@@ -46,6 +47,7 @@ type ClassificationClassView struct {
 	Name     string               `json:"name"`
 	Lines    []ClassificationLine `json:"lines"`
 	Unranked []ClassificationLine `json:"unranked" doc:"Shooters without every counting part, when the classification requires it"`
+	Matches  int                  `json:"matches" doc:"Ranked and unranked shooters the search found, of which the lines may be one page"`
 }
 
 // ClassificationRanking is the ranking of a classification.
@@ -110,6 +112,7 @@ func (s *Server) classificationRankings(ctx context.Context, tenantID, eventID i
 			for _, st := range cl.Unranked {
 				v.Unranked = append(v.Unranked, line(st))
 			}
+			v.Matches = len(v.Lines) + len(v.Unranked)
 			cr.Classes = append(cr.Classes, v)
 		}
 		out = append(out, cr)
@@ -213,24 +216,32 @@ func (s *Server) registerClassifications(api huma.API) {
 	})
 
 	type rankingsOut struct{ Body []ClassificationRanking }
+	type rankingsIn struct {
+		EventPath
+		RankingView
+		Classification int64 `query:"classification" doc:"Only the ranking of this classification"`
+	}
 	huma.Register(api, huma.Operation{
 		OperationID: "get-classification-rankings", Metadata: needs(modules.Classifications, permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/classification-rankings", Tags: []string{"classifications"},
-	}, func(ctx context.Context, in *EventPath) (*rankingsOut, error) {
+	}, func(ctx context.Context, in *rankingsIn) (*rankingsOut, error) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
 		list, err := s.classificationRankings(ctx, in.TenantID, in.EventID, false)
-		return &rankingsOut{Body: list}, err
+		if in.Classification != 0 {
+			list = slices.DeleteFunc(list, func(c ClassificationRanking) bool { return c.ID != in.Classification })
+		}
+		return &rankingsOut{Body: in.classifications(list)}, err
 	})
 
 	huma.Register(api, huma.Operation{
 		OperationID: "kiosk-classifications", Method: http.MethodGet, Path: "/api/kiosk/classifications", Tags: []string{"kiosk"},
-	}, func(ctx context.Context, in *KioskAuth) (*rankingsOut, error) {
+	}, func(ctx context.Context, in *KioskRankings) (*rankingsOut, error) {
 		tenantID, eventID, err := s.kioskAuth(ctx, in.Authorization, "")
 		if err != nil {
 			return nil, err
 		}
 		list, err := s.classificationRankings(ctx, tenantID, eventID, true)
-		return &rankingsOut{Body: list}, err
+		return &rankingsOut{Body: in.view().classifications(list)}, err
 	})
 }
