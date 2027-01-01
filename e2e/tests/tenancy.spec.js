@@ -37,6 +37,7 @@ test.describe("admin panel and tenancy", () => {
     await c(page, "button", "Create user").click();
     await expect(c(page, "h1", admin)).toBeVisible();
     await page.locator("form[action$='/email'] input[name=email]").fill(`${admin}@example.org`);
+    await page.locator("form[action$='/email'] input[name=verified]").check();
     await c(page, "button", "Save").click();
     await expect(page.locator("form[action$='/email'] input[name=email]")).toHaveValue(`${admin}@example.org`);
     await page.goto(clubUrl);

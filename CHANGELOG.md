@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 ### Security
+- An account whose email address is not confirmed can no longer be added to a club by that address, so nobody gets a role by signing up with somebody else's address; an invitation still works (by @HB9HIL)
 - Five wrong passwords lock a user name only for the address they came from, so nobody can lock out somebody else; 50 from all addresses together lock it for everybody for 15 minutes (by @HB9HIL)
 - The ranking behind the QR code of a result sheet no longer shows the shooter's license number, and birthday and license number in *My training* can be changed only five times a day, so nobody can find out a birthday by trial (by @HB9HIL)
 - CSV files for spreadsheets no longer run text such as a club name starting with `=` as a formula (by @HB9HIL)

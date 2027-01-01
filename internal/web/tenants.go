@@ -392,8 +392,10 @@ func (s *Server) registerMembers(api huma.API) {
 			return nil, err
 		}
 		name := strings.ToLower(strings.TrimSpace(in.Body.Name))
-		target, err := s.Store.UserByName(ctx, name)
+		target, err := s.memberByName(ctx, name)
 		switch {
+		case errors.Is(err, errUnconfirmed):
+			return nil, conflict("No account has confirmed this email address; send an invitation instead")
 		case errors.Is(err, store.ErrNotFound):
 			if errs := append(ValidateUserName(name), ValidatePassword(in.Body.Password)...); len(errs) > 0 {
 				return nil, invalidList(errs)
@@ -630,4 +632,28 @@ func (s *Server) keepOneAdmin(ctx context.Context, tenantID, userID, newRoleID i
 		return conflict("A club needs at least one admin")
 	}
 	return nil
+}
+
+// errUnconfirmed means that no account has confirmed an email address.
+var errUnconfirmed = errors.New("email address not confirmed")
+
+// memberByName finds the account to give a role in a club. An email address only finds the account that confirmed it,
+// because anybody can sign up with somebody else's address; errUnconfirmed otherwise.
+func (s *Server) memberByName(ctx context.Context, name string) (store.User, error) {
+	if !strings.Contains(name, "@") {
+		return s.Store.UserByName(ctx, name)
+	}
+	u, err := s.Store.UserByEmail(ctx, name)
+	if errors.Is(err, store.ErrNotFound) {
+		return u, errUnconfirmed
+	}
+	if err != nil {
+		return u, err
+	}
+	if a, err := s.Store.GetAccount(ctx, u.ID); err != nil {
+		return u, err
+	} else if !a.EmailVerified {
+		return store.User{}, errUnconfirmed
+	}
+	return u, nil
 }

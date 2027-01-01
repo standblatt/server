@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 16:55+0100\n"
+"POT-Creation-Date: 2027-01-01 17:10+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -607,6 +607,10 @@ msgstr "La società esiste già"
 #: internal/web/admin.go
 msgid "Name is missing"
 msgstr "Manca il nome"
+
+#: internal/web/admin.go internal/web/tenants.go
+msgid "No account has confirmed this email address; send an invitation instead"
+msgstr "Nessun account ha confermato questo indirizzo e-mail; invia invece un invito"
 
 #: internal/web/admin.go
 msgid "No such user"

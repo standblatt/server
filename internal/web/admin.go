@@ -380,11 +380,11 @@ func (s *Server) adminSetMembership(w http.ResponseWriter, r *http.Request) {
 		s.adminFail(w, err)
 		return
 	}
-	u, err := s.Store.UserByName(r.Context(), name)
-	if errors.Is(err, store.ErrNotFound) {
-		u, err = s.Store.UserByEmail(r.Context(), name)
-	}
-	if errors.Is(err, store.ErrNotFound) {
+	u, err := s.memberByName(r.Context(), name)
+	if errors.Is(err, errUnconfirmed) {
+		s.adminInvalid(w, r, "club", domain.Problemf("No account has confirmed this email address; send an invitation instead"))
+		return
+	} else if errors.Is(err, store.ErrNotFound) {
 		s.adminInvalid(w, r, "club", domain.Problemf("No such user"))
 		return
 	} else if err != nil {

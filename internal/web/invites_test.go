@@ -130,3 +130,43 @@ func TestInviteUsers(t *testing.T) {
 	code, b = e.do(e.client(), "GET", "/api/invitations/inv_late", nil)
 	expect(t, "expired link", code, 410, b)
 }
+
+// TestUnconfirmedAddress checks that somebody who signed up with another person's address gets no role in a club by it.
+func TestUnconfirmedAddress(t *testing.T) {
+	t.Parallel()
+	e, box := personalEnv(t, nil)
+	ctx := context.Background()
+	tid := e.tenant("PS Example")
+	e.user("boss", tid, store.RoleAdmin)
+	boss, panel := e.login("boss"), e.admin()
+	e.signup("lea@example.org")
+	token := box.token(t)
+	users, members := fmt.Sprintf("/api/tenants/%d/users", tid), fmt.Sprintf("/admin/clubs/%d/members", tid)
+	add := map[string]any{"name": "Lea@example.org", "roleId": e.role(tid, "staff"), "password": "long-enough-1"}
+	refused := func(what string) {
+		t.Helper()
+		code, b := e.do(boss, "POST", users, add)
+		expect(t, what, code, 409, b)
+		if code, body := panel.post(members, "user", "lea@example.org", "role", "admin"); code != 422 || !strings.Contains(body, "No account has confirmed this email address") {
+			t.Fatalf("%s in the admin panel: %d", what, code)
+		}
+	}
+	refused("unconfirmed address")
+
+	u, err := e.st.UserByEmail(ctx, "lea@example.org")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := e.st.SetUserEmail(ctx, u.ID, "other@example.org", true); err != nil {
+		t.Fatal(err)
+	}
+	refused("name of an account that confirmed another address")
+	if err := e.st.SetUserEmail(ctx, u.ID, "lea@example.org", false); err != nil {
+		t.Fatal(err)
+	}
+
+	code, b := e.do(e.client(), "POST", "/api/auth/verify", map[string]string{"token": token})
+	expect(t, "verify", code, 204, b)
+	code, b = e.do(boss, "POST", users, add)
+	expect(t, "confirmed address", code, 204, b)
+}
