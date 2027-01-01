@@ -258,6 +258,34 @@ func TestLoginRateLimitAndMaintenance(t *testing.T) {
 	expect(t, "maintenance", code, 503, b)
 }
 
+// TestLoginLockout checks that wrong passwords from one address do not lock the user out elsewhere, but many from
+// everywhere do.
+func TestLoginLockout(t *testing.T) {
+	t.Parallel()
+	e := newEnvWith(t, func(s *web.Server) { s.TrustProxy = true })
+	e.user("bert", 0, "")
+	login := func(ip, password string) int {
+		t.Helper()
+		c := &http.Client{Transport: headerTransport{"X-Forwarded-For", ip}}
+		code, _ := e.do(c, "POST", "/api/auth/login", map[string]string{"name": "bert", "password": password})
+		return code
+	}
+	for range 5 {
+		login("192.0.2.1", "wrong-password")
+	}
+	if a, b := login("192.0.2.1", "password-bert"), login("192.0.2.2", "password-bert"); a != 429 || b != 200 {
+		t.Fatalf("same address %d, other address %d", a, b)
+	}
+	for i := range 45 {
+		if code := login(fmt.Sprintf("198.51.100.%d", i/5), "wrong-password"); code != 401 {
+			t.Fatalf("wrong password %d: %d", i, code)
+		}
+	}
+	if code := login("192.0.2.3", "password-bert"); code != 429 {
+		t.Fatalf("after 50 wrong passwords from everywhere: %d", code)
+	}
+}
+
 func TestTenantAccess(t *testing.T) {
 	t.Parallel()
 	e := newEnv(t)

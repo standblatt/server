@@ -30,6 +30,7 @@ const (
 	loginWindow  = 15 * time.Minute
 	loginIPMax   = 20
 	loginUserMax = 5
+	loginNameMax = 50
 
 	dummyHash = "$2a$12$invalidinvalidinvalidinvalidinvalidinvalidinvalidinval"
 )
@@ -290,11 +291,19 @@ func (s *Server) login(ctx context.Context, in *LoginInput) (*LoginOutput, error
 		return nil, &apiError{http.StatusServiceUnavailable, []domain.Problem{domain.Problemf("Maintenance: logging in is not possible right now.")}}
 	}
 
-	ipKey, nameKey := "login:ip:"+ip, "login:user:"+name
+	// few attempts per name and address, many per name from everywhere, so nobody can lock out somebody else alone
+	ipKey, nameIPKey, nameKey := "login:ip:"+ip, "login:user:"+name+":"+ip, "login:name:"+name
+	failed := func() {
+		for _, k := range []string{ipKey, nameIPKey, nameKey} {
+			if _, err := s.Store.RateHit(ctx, k, loginWindow); err != nil {
+				s.Log.Warn("rate limit", "err", err)
+			}
+		}
+	}
 	for _, l := range []struct {
 		key string
 		max int
-	}{{ipKey, loginIPMax}, {nameKey, loginUserMax}} {
+	}{{ipKey, loginIPMax}, {nameIPKey, loginUserMax}, {nameKey, loginNameMax}} {
 		n, err := s.Store.RateCount(ctx, l.key, loginWindow)
 		if err != nil {
 			return nil, err
@@ -314,21 +323,13 @@ func (s *Server) login(ctx context.Context, in *LoginInput) (*LoginOutput, error
 	}
 	// unknown users burn a real bcrypt compare so names cannot be probed by timing
 	if bcrypt.CompareHashAndPassword([]byte(hash), []byte(in.Body.Password)) != nil || u.ID == 0 {
-		for _, k := range []string{ipKey, nameKey} {
-			if _, err := s.Store.RateHit(ctx, k, loginWindow); err != nil {
-				s.Log.Warn("rate limit", "err", err)
-			}
-		}
+		failed()
 		s.Log.Warn("login failed", "user", name, "remote", ip)
 		return nil, unauthorized("Wrong user name or password.")
 	}
 	if required, err := s.checkTOTP(ctx, u.ID, in.Body.Code); err != nil {
 		if required && in.Body.Code != "" {
-			for _, k := range []string{ipKey, nameKey} {
-				if _, err := s.Store.RateHit(ctx, k, loginWindow); err != nil {
-					s.Log.Warn("rate limit", "err", err)
-				}
-			}
+			failed()
 			s.Log.Warn("login code failed", "user", name, "remote", ip)
 		}
 		return nil, err
