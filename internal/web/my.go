@@ -22,6 +22,13 @@ import (
 
 const defaultZone = "Europe/Zurich"
 
+// Changes of birthday or license number per user and day: the two find competition results, so without a limit
+// somebody else's birthday could be found by trial.
+const (
+	profileWindow = 24 * time.Hour
+	profileMax    = 5
+)
+
 // WeekSummary is the activity of the current week and the streak of weeks with training.
 type WeekSummary struct {
 	Sessions int `json:"sessions"`
@@ -217,6 +224,19 @@ func (s *Server) registerMy(api huma.API) {
 		if p.Birthday != "" {
 			if _, err := time.Parse("2006-01-02", p.Birthday); err != nil {
 				return nil, invalid("Birthday: use YYYY-MM-DD")
+			}
+		}
+		old, err := s.Store.GetProfile(ctx, u.ID)
+		if err != nil && !errors.Is(err, store.ErrNotFound) {
+			return nil, err
+		}
+		if p.Birthday != old.Birthday || p.LicenseNumber != old.LicenseNumber {
+			n, err := s.Store.RateHit(ctx, fmt.Sprintf("profile:user:%d", u.ID), profileWindow)
+			if err != nil {
+				return nil, err
+			}
+			if n > profileMax {
+				return nil, tooMany("Birthday and license number can be changed %d times a day. Try again tomorrow.", profileMax)
 			}
 		}
 		return nil, s.Store.SaveProfile(ctx, u.ID, p)

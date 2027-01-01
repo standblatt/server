@@ -39,7 +39,8 @@ manifestation, c’est-à-dire dès que le classement est définitif. Chaque
 résultat porte ton **rang** dans le programme (par exemple *Rang 12 sur
 87*). Choisis la discipline et touche **Ajouter** ou **Tout ajouter**. Les
 résultats ajoutés deviennent des séances de compétition avec leurs séries et
-gardent le rang.
+gardent le rang. La date de naissance et le numéro de licence peuvent être
+modifiés cinq fois par jour.
 
 Pourquoi seulement les manifestations clôturées et comment fonctionne
 l’appariement : [Le lien avec Mon

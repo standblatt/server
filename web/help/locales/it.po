@@ -3915,11 +3915,11 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/public-ranking.md:16
 msgid ""
-"The ranks of the shooter whose sheet it is, with their name, license number "
-"and age category, and the rankings with their lines highlighted."
+"The ranks of the shooter whose sheet it is, with their name and age "
+"category, and the rankings with their lines highlighted."
 msgstr ""
-"I ranghi del tiratore a cui appartiene il foglio, con nome, numero di "
-"licenza e categoria d’età, e le classifiche con le sue righe evidenziate."
+"I ranghi del tiratore a cui appartiene il foglio, con nome e categoria "
+"d’età, e le classifiche con le sue righe evidenziate."
 
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/public-ranking.md:16
@@ -4703,7 +4703,8 @@ msgid ""
 "event, that is, once the ranking is final. Each result carries your **rank** "
 "in the programme (for example *Rank 12 of 87*). Choose the discipline and "
 "tap **Add**, or **Add all**. Added results become competition sessions with "
-"their series and keep the rank."
+"their series and keep the rank. Birthday and license number can be changed "
+"five times a day."
 msgstr ""
 "In **Impostazioni → Profilo** puoi inserire la tua **data di nascita** e il "
 "tuo **numero di licenza**. Con entrambi Standblatt trova i tuoi risultati "
@@ -4713,7 +4714,8 @@ msgstr ""
 "classifica è definitiva. Ogni risultato riporta il tuo **rango** nel "
 "programma (per esempio *Rango 12 di 87*). Scegli la disciplina e tocca "
 "**Aggiungi** oppure **Aggiungi tutti**. I risultati aggiunti diventano "
-"sessioni di gara con le loro serie e mantengono il rango."
+"sessioni di gara con le loro serie e mantengono il rango. La data di nascita "
+"e il numero di licenza si possono modificare cinque volte al giorno."
 
 #. type: Plain text
 #: ../src/help/en/my-training/account.md:22

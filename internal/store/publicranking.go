@@ -16,7 +16,6 @@ type RankingTarget struct {
 	EntryIDs  []int64
 	Firstname string
 	Lastname  string
-	License   string
 	Category  domain.AgeCategory
 }
 
@@ -40,10 +39,10 @@ func (s *Store) RankingByCode(ctx context.Context, code string) (RankingTarget, 
 	var t RankingTarget
 	err := s.pool.QueryRow(ctx, `SELECT r.tenant_id, r.event_id, r.shooter_id,
 			ARRAY(SELECT en.id FROM entries en WHERE en.tenant_id = r.tenant_id AND en.event_id = r.event_id AND en.shooter_id = r.shooter_id ORDER BY en.id),
-			sh.firstname, sh.lastname, coalesce(sh.license_number, ''), r.age_category
+			sh.firstname, sh.lastname, r.age_category
 		FROM ranking_codes c JOIN registrations r ON r.id = c.registration_id AND r.tenant_id = c.tenant_id
 		JOIN shooters sh ON sh.id = r.shooter_id AND sh.tenant_id = r.tenant_id WHERE c.code = $1`, code).
-		Scan(&t.TenantID, &t.EventID, &t.ShooterID, &t.EntryIDs, &t.Firstname, &t.Lastname, &t.License, &t.Category)
+		Scan(&t.TenantID, &t.EventID, &t.ShooterID, &t.EntryIDs, &t.Firstname, &t.Lastname, &t.Category)
 	return t, mapErr(err)
 }
 

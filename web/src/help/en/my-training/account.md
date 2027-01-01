@@ -16,7 +16,7 @@ Accounts created by a club admin log in with their user name instead of an email
 
 ## Profile and competition results {#competitions}
 
-Under **Settings → Profile** you can enter your **birthday** and **license number**. With both, Standblatt finds your results from events run with Standblatt by any club, for example the club championship. They show up in the **Log** under *Your competition results* once the club has closed the event, that is, once the ranking is final. Each result carries your **rank** in the programme (for example *Rank 12 of 87*). Choose the discipline and tap **Add**, or **Add all**. Added results become competition sessions with their series and keep the rank.
+Under **Settings → Profile** you can enter your **birthday** and **license number**. With both, Standblatt finds your results from events run with Standblatt by any club, for example the club championship. They show up in the **Log** under *Your competition results* once the club has closed the event, that is, once the ranking is final. Each result carries your **rank** in the programme (for example *Rank 12 of 87*). Choose the discipline and tap **Add**, or **Add all**. Added results become competition sessions with their series and keep the rank. Birthday and license number can be changed five times a day.
 
 Why only closed events and how the match works: [The link to My training](../explanation/closing.md#my-training).
 

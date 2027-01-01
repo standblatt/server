@@ -3875,8 +3875,6 @@ export interface components {
             final: boolean;
             firstname: string;
             lastname: string;
-            /** @description The shooter's license number, empty without one */
-            licenseNumber: string;
             locale: string;
             organizer: string;
             rankings: components["schemas"]["ProgrammeRanking"][];

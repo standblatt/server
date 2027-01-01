@@ -427,3 +427,32 @@ func TestCompetitionImport(t *testing.T) {
 func o2discipline(t *testing.T, e *env, c *http.Client) int64 {
 	return overview(t, e, c).Disciplines[0].ID
 }
+
+// TestProfileLimit checks that birthday and license number change at most five times a day, while the names and an
+// unchanged profile can be saved as often as wanted.
+func TestProfileLimit(t *testing.T) {
+	t.Parallel()
+	e, _ := personalEnv(t, nil)
+	c := e.signup("guess@example.org")
+	p := store.Profile{Firstname: "Gus", Lastname: "Guess", LicenseNumber: "12345"}
+	save := func(what string, want int) {
+		t.Helper()
+		code, b := e.do(c, "PUT", "/api/my/profile", p)
+		expect(t, what, code, want, b)
+	}
+	for i := range 5 {
+		p.Birthday = fmt.Sprintf("1990-05-%02d", i+1)
+		save(p.Birthday, 204)
+	}
+	for range 3 {
+		p.Firstname += "s"
+		save("names only", 204)
+	}
+	p.Birthday = "1990-05-06"
+	save("sixth birthday", 429)
+	p.Birthday, p.LicenseNumber = "1990-05-05", "54321"
+	save("license after the limit", 429)
+	if o := overview(t, e, c); o.Profile.Birthday != "1990-05-05" || o.Profile.LicenseNumber != "12345" {
+		t.Fatalf("refused change was saved: %+v", o.Profile)
+	}
+}

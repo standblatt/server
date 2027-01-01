@@ -25,7 +25,6 @@ type PublicRanking struct {
 	ShooterID       int64                   `json:"shooterId" doc:"The shooter's lines in the classifications"`
 	Firstname       string                  `json:"firstname"`
 	Lastname        string                  `json:"lastname"`
-	LicenseNumber   string                  `json:"licenseNumber" doc:"The shooter's license number, empty without one"`
 	AgeCategory     domain.AgeCategory      `json:"ageCategory" enum:"u10,u13,u15,u17,u19,u21,elite,senior,veteran,senior_veteran"`
 	EntryIDs        []int64                 `json:"entryIds" doc:"The shooter's lines in the rankings"`
 	Rankings        []ProgrammeRanking      `json:"rankings"`
@@ -52,7 +51,7 @@ func (s *Server) publicRanking(ctx context.Context, code string) (PublicRanking,
 		return out, err
 	}
 	out = PublicRanking{Event: ev.Name, Organizer: ev.Organizer, Days: ev.Days, Locale: ev.Locale, Final: ev.ArchivedAt != nil, ShooterID: t.ShooterID, EntryIDs: t.EntryIDs,
-		Firstname: t.Firstname, Lastname: t.Lastname, LicenseNumber: t.License, AgeCategory: t.Category}
+		Firstname: t.Firstname, Lastname: t.Lastname, AgeCategory: t.Category}
 	if out.URL, err = s.Store.RankingURL(ctx, t.TenantID, t.EventID); err != nil {
 		return out, err
 	}

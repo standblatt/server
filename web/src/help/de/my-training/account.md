@@ -39,7 +39,8 @@ Wettkampfresultate*, sobald der Verein den Anlass abgeschlossen hat, also
 sobald die Rangliste endgültig ist. Jedes Resultat trägt deinen **Rang** im
 Programm (zum Beispiel *Rang 12 von 87*). Wähle die Disziplin und tippe auf
 **Hinzufügen** oder **Alle hinzufügen**. Hinzugefügte Resultate werden zu
-Wettkampf-Sessions mit ihren Serien und behalten den Rang.
+Wettkampf-Sessions mit ihren Serien und behalten den Rang. Geburtsdatum und
+Lizenznummer lassen sich fünfmal pro Tag ändern.
 
 Warum nur abgeschlossene Anlässe und wie der Abgleich funktioniert: [Die
 Verbindung zu Mein Training](../explanation/closing.md#my-training).

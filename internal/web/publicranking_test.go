@@ -101,6 +101,9 @@ func TestPublicRanking(t *testing.T) {
 		if strings.Contains(string(b), "1990") || strings.Contains(string(b), "2007") {
 			t.Fatalf("birth year in the public ranking: %s", b)
 		}
+		if strings.Contains(string(b), "100001") || strings.Contains(string(b), "icense") {
+			t.Fatalf("license number in the public ranking: %s", b)
+		}
 		json.Unmarshal(b, &r)
 		return r
 	}
@@ -108,7 +111,7 @@ func TestPublicRanking(t *testing.T) {
 	if r.Final || r.URL != "" || len(r.Rankings) != 1 || r.Rankings[0].Title != "Open" || len(r.Rankings[0].Lines) != 2 {
 		t.Fatalf("open event: %+v", r)
 	}
-	if r.Firstname != "Anna" || r.Lastname != "Adult" || r.LicenseNumber != "100001" || r.AgeCategory != domain.Elite {
+	if r.Firstname != "Anna" || r.Lastname != "Adult" || r.AgeCategory != domain.Elite {
 		t.Fatalf("whose sheet it is: %+v", r)
 	}
 	if top := r.Rankings[0].Lines[0]; top.EntryID != first.Entries[0].ID || !slices.Contains(r.EntryIDs, top.EntryID) || slices.Contains(r.EntryIDs, r.Rankings[0].Lines[1].EntryID) {

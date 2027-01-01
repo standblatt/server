@@ -43,7 +43,8 @@ test.describe("ranking by QR code", () => {
     const own = phone.getByRole("region", { name: "Your rank", exact: true });
     await expect(own.locator("li")).toContainText("of 2 shooters");
     await expect(own).toContainText("Bruno Beta");
-    await expect(own).toContainText("License 123456 · Elite");
+    await expect(own).toContainText("Elite");
+    await expect(phone.locator("body")).not.toContainText("123456");
     await expect(phone.locator("tr[aria-current=true]")).toHaveCount(1);
     await expect(phone.locator("tr[aria-current=true]")).toContainText("Beta");
     await expect(phone.locator("body")).not.toContainText("1990");

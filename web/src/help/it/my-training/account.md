@@ -37,7 +37,8 @@ gara* non appena la società ha chiuso la manifestazione, cioè quando la
 classifica è definitiva. Ogni risultato riporta il tuo **rango** nel
 programma (per esempio *Rango 12 di 87*). Scegli la disciplina e tocca
 **Aggiungi** oppure **Aggiungi tutti**. I risultati aggiunti diventano
-sessioni di gara con le loro serie e mantengono il rango.
+sessioni di gara con le loro serie e mantengono il rango. La data di nascita
+e il numero di licenza si possono modificare cinque volte al giorno.
 
 Perché solo manifestazioni chiuse e come funziona il confronto: [Il legame
 con Il mio allenamento](../explanation/closing.md#my-training).

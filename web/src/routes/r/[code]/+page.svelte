@@ -93,7 +93,7 @@
 				<div class="bg-brand-900 px-5 py-4 text-white">
 					<h2 id="own-ranks" class="text-sm font-semibold text-amber-400">{own.length === 1 ? $t`Your rank` : $t`Your ranks`}</h2>
 					<p class="text-2xl font-bold break-words">{r.firstname} {r.lastname}</p>
-					<p class="text-sm text-white/70">{[r.licenseNumber && $t`License ${r.licenseNumber}`, $t(ageCategoryLabel(r.ageCategory))].filter(Boolean).join(' · ')}</p>
+					<p class="text-sm text-white/70">{$t(ageCategoryLabel(r.ageCategory))}</p>
 				</div>
 				<ul class="divide-y">
 					{#each own as o (o.key)}

@@ -3033,10 +3033,8 @@ msgstr "Lizenz von Schütze {0}"
 msgid "License"
 msgstr "Lizenz"
 
-#. placeholder {0}: r.licenseNumber
 #. placeholder {0}: shooter.licenseNumber || '–'
 #: src/lib/RegistrationForm.svelte
-#: src/routes/r/[code]/+page.svelte
 msgid "License {0}"
 msgstr "Lizenz {0}"
 
