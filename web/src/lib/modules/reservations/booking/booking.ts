@@ -1,4 +1,4 @@
-import type { BookingShooter } from '#lib/api';
+import type { BookingRequest, BookingShooter } from '#lib/api';
 import { intlLocale } from '#lib/locale.svelte';
 
 /** Formats the time of an ISO timestamp as HH:MM in the event's time zone. */
@@ -48,4 +48,24 @@ export function parseShooters(text: string): BookingShooter[] {
 		out.push({ lastname: cells[0], firstname: cells[1], birthday, licenseNumber });
 	}
 	return out;
+}
+
+/** Lanes booked online for a club, over one or more slots in a row. */
+export type OwnBooking = { club: string; rangeId: number; start: string; end: string; lanes: number[] };
+
+/** The confirmed bookings of today that are not over yet and name the shooter or belong to one of their clubs. */
+export function ownBookings(requests: BookingRequest[], shooterId: number, clubIds: number[], now: number, timeZone: string): OwnBooking[] {
+	const today = slotDay(new Date(now).toISOString(), timeZone);
+	const items = requests
+		.filter((r) => r.status === 'confirmed' && ((r.clubId && clubIds.includes(r.clubId)) || r.shooters.some((s) => s.shooterId === shooterId)))
+		.flatMap((r) => r.items.map((it) => ({ club: r.club, rangeId: it.rangeId, start: it.start, end: it.end, lanes: it.assigned })))
+		.filter((it) => it.lanes.length > 0 && Date.parse(it.end) > now && (Date.parse(it.start) <= now || slotDay(it.start, timeZone) === today))
+		.sort((a, b) => a.rangeId - b.rangeId || Date.parse(a.start) - Date.parse(b.start));
+	const out: OwnBooking[] = [];
+	for (const it of items) {
+		const last = out.at(-1);
+		if (last && last.club === it.club && last.rangeId === it.rangeId && Date.parse(last.end) === Date.parse(it.start) && last.lanes.join() === it.lanes.join()) last.end = it.end;
+		else out.push(it);
+	}
+	return out.sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
 }

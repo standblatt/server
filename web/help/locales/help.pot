@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-01 15:08+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-01 15:13+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -5034,43 +5034,49 @@ msgid "![Search](../images/screenshots/search.png){ .screenshot }"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
 #, markdown-text
 msgid "Type a **license number** (digits only, leading zeros optional), a **name** (part of first or last name) or **first and last name** in either order."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
 #, markdown-text
 msgid "Each hit offers **Register for &lt;club&gt;** for every club of the shooter, or **Open registration** if the shooter is currently registered, or **Results** if the shooter has finished."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
+#, markdown-text
+msgid "**Reserved** below a name shows the lanes and the time booked online for the shooter or their club today. It disappears once the shooter is registered."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/dashboard.md:29
 #, markdown-text
 msgid "**New shooter** creates a shooter and opens the registration right away."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
 #, markdown-text
 msgid "A hand scanner reading the [registration code](../reference/codes.md) on a lane sheet or control strip types the code and Enter: the results of that registration open directly."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:30
+#: ../src/help/en/user-guide/dashboard.md:31
 #, markdown-text
 msgid "All keys: [Keyboard and scanner](../reference/shortcuts.md#dashboard)."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/dashboard.md:31
+#: ../src/help/en/user-guide/dashboard.md:32
 #, markdown-text, no-wrap
 msgid "Finish shooting"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:33
+#: ../src/help/en/user-guide/dashboard.md:34
 #, markdown-text, no-wrap
 msgid "**Finish** ends a registration before all results are in, for example when a shooter gives up or hands in the targets later. The registration moves to *Completed* and its lane becomes free; missing results can still be entered.\n"
 msgstr ""
@@ -5947,7 +5953,7 @@ msgstr ""
 
 #. type: Title ##
 #: ../src/help/en/user-guide/printing.md:1
-#: ../src/help/en/user-guide/registrations.md:30
+#: ../src/help/en/user-guide/registrations.md:31
 #, markdown-text, no-wrap
 msgid "Printing"
 msgstr ""
@@ -6062,7 +6068,7 @@ msgstr ""
 
 #. type: Title ##
 #: ../src/help/en/user-guide/programmes.md:1
-#: ../src/help/en/user-guide/registrations.md:18
+#: ../src/help/en/user-guide/registrations.md:19
 #, markdown-text, no-wrap
 msgid "Programmes"
 msgstr ""
@@ -6530,67 +6536,73 @@ msgid "Pick a free lane in the grid, or leave it empty: the shooter then waits u
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:17
+#: ../src/help/en/user-guide/registrations.md:18
 #, markdown-text
 msgid "Occupied and out-of-service lanes cannot be picked."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:17
+#: ../src/help/en/user-guide/registrations.md:18
 #, markdown-text
 msgid "A reserved lane asks for confirmation before it is used, except for shooters of the club that booked it online."
 msgstr ""
 
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/registrations.md:18
+#, markdown-text
+msgid "When the shooter or their club [booked lanes online](online-booking.md) for today, a line above the grid names the lanes and the time, and those lanes have a strong border while they are reserved."
+msgstr ""
+
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:21
+#: ../src/help/en/user-guide/registrations.md:22
 #, markdown-text
 msgid "The programmes of the event with their price for the shooter's age category. Programmes without a price for that category are greyed out (*not for this age category*)."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:25
+#: ../src/help/en/user-guide/registrations.md:26
 #, markdown-text
 msgid "**Variants** (same programme name) appear as a choice of one."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:25
+#: ../src/help/en/user-guide/registrations.md:26
 #, markdown-text
 msgid "A **combinable** programme offers *take N series from …*: tick it and pick exactly N series of the other programme. The other programme is added automatically if it is not chosen yet."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:25
+#: ../src/help/en/user-guide/registrations.md:26
 #, markdown-text
 msgid "The **total** at the bottom adds up the prices."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:26
+#: ../src/help/en/user-guide/registrations.md:27
 #, markdown-text, no-wrap
 msgid "Shooter already registered"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:29
+#: ../src/help/en/user-guide/registrations.md:30
 #, markdown-text
 msgid "If the shooter is or was registered at this event before, a notice lists those registrations with their programmes and a link to open them. Programmes already booked are locked (*already registered*, or *no attempts left* for programmes with several [attempts](programmes.md#attempts)); a shooter may still shoot another variant in a separate registration."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:33
+#: ../src/help/en/user-guide/registrations.md:34
 #, markdown-text, no-wrap
 msgid "*Print lane sheet* and *Print control strip* are ticked by default (they only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.\n"
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:34
+#: ../src/help/en/user-guide/registrations.md:35
 #, markdown-text, no-wrap
 msgid "Editing and deleting"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:36
+#: ../src/help/en/user-guide/registrations.md:37
 #, markdown-text
 msgid "Open a registration from the dashboard (**Edit**) or from the results (*Edit registration*) to change the lane or the programmes. Programmes that already have results cannot be removed; changing the picked series of a combination copies the new series. **Delete** removes the registration with its results after a confirmation."
 msgstr ""

@@ -89,6 +89,7 @@ export function eventLive(tenantId: number, eventId: number, qc: QueryClient, to
 			case 'lanes':
 				refresh(qc, keys.lanes(t, e));
 				refresh(qc, keys.reservations(t, e));
+				refresh(qc, keys.booking(t, e));
 				break;
 			case 'booking':
 				refresh(qc, keys.booking(t, e));

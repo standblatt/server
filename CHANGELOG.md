@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The shooter search and the registration dialog show the lanes the shooter's club booked online for today, and the lane grid of the dialog highlights them (by @HB9HIL)
+
 ### Changed
 - Club suggestions also find names with the words in another order (*Pistol Club Hilltown* for *Hilltown Pistol Club*) and clubs of the same place, e.g. when confirming a booking request (by @HB9HIL)
 - Registering a shooter on a lane their own club booked online no longer asks whether to use the reserved lane (by @HB9HIL)

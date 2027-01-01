@@ -29,6 +29,7 @@
 		remoteOn = false,
 		submitLabel,
 		onsubmit,
+		laneHint,
 		footer
 	}: {
 		shooter: Pick<Shooter, 'firstname' | 'lastname' | 'licenseNumber' | 'birthday'> & { clubs?: ClubRef[] };
@@ -48,6 +49,8 @@
 		remoteOn?: boolean;
 		submitLabel: string;
 		onsubmit: (r: { clubId?: number; clubName?: string; rangeId?: number; lane?: number; remote: boolean; programmes: ProgrammeChoice[] }) => Promise<void>;
+		/** Shown above the lanes. */
+		laneHint?: Snippet;
 		footer?: Snippet;
 	} = $props();
 
@@ -159,6 +162,7 @@
 		if (lane === l.lane && rangeId === r.rangeId) return 'border-amber-500 bg-amber-400 text-brand-950 ring-2 ring-amber-400/40';
 		if (l.state === 'disabled') return 'lane-disabled';
 		if (l.state === 'occupied' && l.registrationId !== initial?.id) return 'lane-occupied opacity-50';
+		if (l.state === 'reserved' && ownReservation(l)) return 'lane-reserved border-2 border-amber-500 dark:border-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900';
 		if (l.state === 'reserved') return 'lane-reserved hover:border-amber-400';
 		return 'lane-free hover:border-emerald-400';
 	}
@@ -235,6 +239,7 @@
 						<h3 class="text-sm font-medium">{$t`Lane`}</h3>
 						<span class="text-xs text-muted-foreground">{laneLabel}</span>
 					</div>
+					{#if laneHint}<div class="mb-2 grid gap-1">{@render laneHint()}</div>{/if}
 					{#each shownLanes as r (r.rangeId)}
 						{#if lanes.length > 1}<h4 class="mt-2 mb-1 text-xs font-medium text-muted-foreground">{r.rangeName}</h4>{/if}
 						<div class="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-1.5" role="group" aria-label={r.rangeName}>
@@ -243,7 +248,7 @@
 									type="button"
 									class="h-11 rounded-md border text-sm font-semibold transition-colors disabled:cursor-not-allowed {laneClass(r, l)}"
 									disabled={l.state === 'disabled' || (l.state === 'occupied' && l.registrationId !== initial?.id)}
-									title={l.state === 'occupied' ? l.shooterName : l.state === 'reserved' ? $t`reserved: ${l.reservation ?? ''}` : l.state === 'disabled' ? $t`out of service` : $t`free`}
+									title={l.state === 'occupied' ? l.shooterName : l.state === 'reserved' ? (ownReservation(l) ? $t`reserved for this shooter's club` : $t`reserved: ${l.reservation ?? ''}`) : l.state === 'disabled' ? $t`out of service` : $t`free`}
 									aria-pressed={lane === l.lane && rangeId === r.rangeId}
 									onclick={() => pickLane(r, l)}>{l.lane}</button
 								>

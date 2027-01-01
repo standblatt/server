@@ -21,6 +21,8 @@
 	import type { DeskRights } from './desk';
 	import { pad2, pageOf, programmeTitle, withRange } from './format';
 	import Pager from './Pager.svelte';
+	import { ownBookings } from './modules/reservations/booking/booking';
+	import BookingHint from './modules/reservations/booking/BookingHint.svelte';
 	import NewShooterDialog from './NewShooterDialog.svelte';
 	import PrintButton from './PrintButton.svelte';
 	import RegistrationDialog from './RegistrationDialog.svelte';
@@ -28,7 +30,7 @@
 	import HoursChart from '#lib/HoursChart.svelte';
 	import RemoteBadge from './RemoteBadge.svelte';
 	import ResultsDialog from './ResultsDialog.svelte';
-	import { completedQuery, eventQuery, keys, lanesQuery, programmesQuery, registrationsQuery } from './tenant';
+	import { bookingRequestsQuery, completedQuery, eventQuery, keys, lanesQuery, programmesQuery, registrationsQuery } from './tenant';
 
 	let {
 		tenantId,
@@ -168,6 +170,12 @@
 		() => ({ size: 200, shooters: (results.data ?? []).map((s) => s.id), enabled: can.results && !!results.data?.length })
 	);
 	const doneByShooter = $derived(new Map([...(done.data?.items ?? [])].reverse().map((r) => [r.shooter.id, r.id])));
+
+	const requests = bookingRequestsQuery(
+		() => tenantId,
+		() => eventId,
+		() => can.register && has(event.data, 'reservations')
+	);
 
 	/** Debounces the search input into the shooter query. */
 	function onInput() {
@@ -348,7 +356,12 @@
 									{#each results.data as sh (sh.id)}
 										<li class="flex flex-wrap items-center gap-3 px-4 py-2">
 											<span class="w-16 font-mono text-xs text-muted-foreground">{sh.licenseNumber || '–'}</span>
-											<span class="font-medium">{sh.lastname} {sh.firstname}</span>
+											<div>
+												<span class="font-medium">{sh.lastname} {sh.firstname}</span>
+												{#if can.register && event.data && !activeByShooter.has(sh.id) && !doneByShooter.has(sh.id)}
+													<BookingHint bookings={ownBookings(requests.data ?? [], sh.id, sh.clubs.map((c) => c.id), now, event.data.timezone)} event={event.data} />
+												{/if}
+											</div>
 											<span class="ml-auto flex flex-wrap gap-2">
 												{#if activeByShooter.has(sh.id)}
 													{#if can.assign}

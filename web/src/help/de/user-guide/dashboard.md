@@ -55,6 +55,9 @@ Drücke irgendwo im Dashboard ++f4++, um ins Suchfeld zu springen.
 - Jeder Treffer bietet **&lt;Verein&gt; anmelden** für jeden Verein des
   Schützen an, **Anmeldung öffnen**, wenn der Schütze gerade angemeldet ist,
   oder **Resultate**, wenn er fertig geschossen hat.
+- **Reserviert** unter einem Namen zeigt die Scheiben und die Zeit, die
+  heute online für den Schützen oder seinen Verein gebucht sind. Der Hinweis
+  verschwindet, sobald der Schütze angemeldet ist.
 - **Neuer Schütze** legt einen Schützen an und öffnet gleich die Anmeldung.
 - Ein Handscanner, der den [Anmeldecode](../reference/codes.md) auf einem
   Standblatt oder Kontrollstreifen liest, tippt den Code und Enter: Die

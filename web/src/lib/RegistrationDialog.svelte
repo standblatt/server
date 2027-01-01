@@ -19,7 +19,9 @@
 	import { printDocument } from './print';
 	import RegistrationForm from './RegistrationForm.svelte';
 	import RemoteBadge from './RemoteBadge.svelte';
-	import { completedQuery, eventQuery, keys, lanesQuery, layoutsQuery, programmesQuery, registrationsQuery } from './tenant';
+	import { ownBookings } from './modules/reservations/booking/booking';
+	import BookingHint from './modules/reservations/booking/BookingHint.svelte';
+	import { bookingRequestsQuery, completedQuery, eventQuery, keys, lanesQuery, layoutsQuery, programmesQuery, registrationsQuery } from './tenant';
 
 	let {
 		tenantId,
@@ -106,6 +108,18 @@
 	const person = $derived(registration.data?.shooter ?? shooter.data);
 	const ready = $derived(!!person && !!event.data && !!programmes.data && !!lanes.data && (!shooterId || !completed.isPending));
 
+	const requests = bookingRequestsQuery(
+		() => tenantId,
+		() => eventId,
+		() => !helperCode() && has(event.data, 'reservations')
+	);
+	/** Lanes booked for the shooter or their club today, until they have a lane. */
+	const bookings = $derived.by(() => {
+		if (!person || !event.data || registration.data?.lane || registration.data?.status === 'completed') return [];
+		const clubIds = [...(shooter.data?.clubs.map((c) => c.id) ?? []), registration.data?.clubId ?? clubId ?? 0];
+		return ownBookings(requests.data ?? [], person.id, clubIds, Date.now(), event.data.timezone);
+	});
+
 	/** Invalidates the registrations of the event. */
 	async function refresh() {
 		await queryClient.invalidateQueries({ queryKey: keys.registrations(tenantId, eventId) });
@@ -168,6 +182,8 @@
 	}
 </script>
 
+{#snippet laneHint()}<BookingHint {bookings} event={event.data!} club />{/snippet}
+
 <Dialog.Root open onOpenChange={(o) => !o && onclose()}>
 	<Dialog.Content class="flex max-h-[92svh] flex-col gap-0 p-0 sm:max-w-5xl">
 		<Dialog.Header class="border-b px-6 py-4 pr-12">
@@ -220,6 +236,7 @@
 					{lanesOnly}
 					submitLabel={$t`Save`}
 					onsubmit={save}
+					laneHint={bookings.length ? laneHint : undefined}
 				/>
 			{:else}
 				<RegistrationForm
@@ -233,6 +250,7 @@
 					{used}
 					submitLabel={$t`Register`}
 					onsubmit={register}
+					laneHint={bookings.length ? laneHint : undefined}
 				>
 					{#snippet footer()}
 						{#if laneSheet}<label class="flex items-center gap-2 text-sm"><Checkbox bind:checked={printLaneSheet} />{$t`Print lane sheet`}</label>{/if}

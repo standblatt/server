@@ -133,6 +133,53 @@ test.describe("online booking", () => {
     await expect(c(page, "tr", "Gast")).toContainText(`${guest} 1920`);
   });
 
+  test("the desk sees the lanes reserved for the shooter's club", async ({ page }) => {
+    const base = `/api/tenants/${ids.tenant}`;
+    await login(page, admin);
+    await api(page, "POST", `${base}/events/${ids.event}/programmes`, {
+      name: "Match", showOnRankings: true, series: [{ shots: 10, maxPoints: 100 }], prices: [{ ageCategory: "elite", price: 5 }], awards: [],
+    });
+    await api(page, "POST", `${base}/shooters`, { licenseNumber: "700301", firstname: "Otto", lastname: "Other", birthday: "1985-05-05" });
+    // The booked slot is weeks away: pretend it is running now and holds its lanes.
+    const now = Date.now();
+    let clubId;
+    await page.route(`**${base}/events/${ids.event}/booking-requests`, async (route) => {
+      const res = await route.fetch();
+      const list = await res.json();
+      clubId = list[0].clubId;
+      for (const it of list[0].items) Object.assign(it, { start: new Date(now - 600000).toISOString(), end: new Date(now + 600000).toISOString() });
+      await route.fulfill({ response: res, json: list });
+    });
+    await page.route(`**${base}/events/${ids.event}/lanes`, async (route) => {
+      const res = await route.fetch();
+      const ranges = await res.json();
+      await expect.poll(() => clubId).toBeTruthy();
+      for (const l of ranges[0].lanes.slice(2, 4)) Object.assign(l, { state: "reserved", reservation: guest, reservedClubId: clubId, reservedUntil: new Date(now + 600000).toISOString() });
+      await route.fulfill({ response: res, json: ranges });
+    });
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}`);
+    const search = page.getByLabel("Search shooter");
+    await search.fill("Gast Gino");
+    const hit = c(page, "li", "Gast Gino");
+    await expect(hit.getByTestId("booking-hint")).toContainText("Reserved: lanes 3, 4, ");
+    await c(hit, "button", `Register for ${guest} 1920`).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByTestId("booking-hint")).toContainText(`Reserved for ${guest}: lanes 3, 4, `);
+    const lane = dialog.getByRole("button", { name: "3", exact: true });
+    await lane.click();
+    await expect(lane).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("alertdialog")).toHaveCount(0);
+
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}`);
+    await search.fill("Other Otto");
+    const other = c(page, "li", "Other Otto");
+    await expect(other).toBeVisible();
+    await expect(other.getByTestId("booking-hint")).toHaveCount(0);
+    await c(other, "button", "Register").click();
+    await lane.click();
+    await expect(page.getByRole("alertdialog")).toContainText("Lane 3 is reserved");
+  });
+
   test("the club adds a shooter and cancels through its manage link", async ({ browser }) => {
     const page = await browser.newPage({ baseURL });
     await page.goto(await manageLink(page, email));

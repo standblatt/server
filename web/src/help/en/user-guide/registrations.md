@@ -14,6 +14,7 @@ Pick a free lane in the grid, or leave it empty: the shooter then waits until yo
 
 - Occupied and out-of-service lanes cannot be picked.
 - A reserved lane asks for confirmation before it is used, except for shooters of the club that booked it online.
+- When the shooter or their club [booked lanes online](online-booking.md) for today, a line above the grid names the lanes and the time, and those lanes have a strong border while they are reserved.
 
 ## Programmes
 

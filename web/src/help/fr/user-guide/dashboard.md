@@ -55,6 +55,9 @@ de recherche.
 - Chaque résultat propose **Inscrire &lt;société&gt;** pour chaque société
   du tireur, **Ouvrir l’inscription** si le tireur est actuellement inscrit,
   ou **Résultats** s’il a fini de tirer.
+- **Réservé** sous un nom indique les cibles et l’heure réservées en ligne
+  aujourd’hui pour le tireur ou sa société. L’indication disparaît dès que
+  le tireur est inscrit.
 - **Nouveau tireur** crée un tireur et ouvre directement l’inscription.
 - Un scanner manuel qui lit le [code d’inscription](../reference/codes.md)
   sur une feuille de stand ou une bande de contrôle tape le code et Entrée :

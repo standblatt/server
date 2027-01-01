@@ -22,6 +22,10 @@ dann, bis du ihm beim Bearbeiten der Anmeldung eine Scheibe zuweist.
 - Belegte Scheiben und Scheiben ausser Betrieb lassen sich nicht wählen.
 - Eine reservierte Scheibe fragt vor der Verwendung nach einer Bestätigung,
   ausser bei Schützen des Vereins, der sie online gebucht hat.
+- Hat der Schütze oder sein Verein für heute [online Scheiben
+  gebucht](online-booking.md), nennt eine Zeile über dem Raster die Scheiben
+  und die Zeit, und diese Scheiben haben einen kräftigen Rahmen, solange sie
+  reserviert sind.
 
 ## Programme
 

@@ -55,6 +55,9 @@ ricerca.
 - Ogni risultato offre **Iscrivi &lt;società&gt;** per ogni società del
   tiratore, **Apri iscrizione** se il tiratore è attualmente iscritto, o
   **Risultati** se ha finito di sparare.
+- **Prenotato** sotto un nome mostra i bersagli e l’orario prenotati online
+  oggi per il tiratore o la sua società. L’indicazione sparisce appena il
+  tiratore è iscritto.
 - **Nuovo tiratore** crea un tiratore e apre subito l’iscrizione.
 - Uno scanner manuale che legge il [codice
   d’iscrizione](../reference/codes.md) su un foglio di stand o una striscia

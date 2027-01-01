@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-01 10:16+0000\n"
+"POT-Creation-Date: 2027-01-01 15:13+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -8230,7 +8230,7 @@ msgid "![Search](../images/screenshots/search.png){ .screenshot }"
 msgstr "![Ricerca](../images/screenshots/search.png){ .screenshot }"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
 msgid ""
 "Type a **license number** (digits only, leading zeros optional), a **name** "
 "(part of first or last name) or **first and last name** in either order."
@@ -8240,7 +8240,7 @@ msgstr ""
 "ordine."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
 msgid ""
 "Each hit offers **Register for &lt;club&gt;** for every club of the shooter, "
 "or **Open registration** if the shooter is currently registered, or "
@@ -8251,13 +8251,23 @@ msgstr ""
 "**Risultati** se ha finito di sparare."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
+msgid ""
+"**Reserved** below a name shows the lanes and the time booked online for the "
+"shooter or their club today. It disappears once the shooter is registered."
+msgstr ""
+"**Prenotato** sotto un nome mostra i bersagli e l’orario prenotati online "
+"oggi per il tiratore o la sua società. L’indicazione sparisce appena il "
+"tiratore è iscritto."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/dashboard.md:29
 msgid ""
 "**New shooter** creates a shooter and opens the registration right away."
 msgstr "**Nuovo tiratore** crea un tiratore e apre subito l’iscrizione."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:28
+#: ../src/help/en/user-guide/dashboard.md:29
 msgid ""
 "A hand scanner reading the [registration code](../reference/codes.md) on a "
 "lane sheet or control strip types the code and Enter: the results of that "
@@ -8268,19 +8278,19 @@ msgstr ""
 "e Invio: i risultati di quell’iscrizione si aprono direttamente."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:30
+#: ../src/help/en/user-guide/dashboard.md:31
 msgid "All keys: [Keyboard and scanner](../reference/shortcuts.md#dashboard)."
 msgstr ""
 "Tutti i tasti: [Tastiera e scanner](../reference/shortcuts.md#dashboard)."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/dashboard.md:31
+#: ../src/help/en/user-guide/dashboard.md:32
 #, no-wrap
 msgid "Finish shooting"
 msgstr "Terminare il tiro"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:33
+#: ../src/help/en/user-guide/dashboard.md:34
 #, no-wrap
 msgid "**Finish** ends a registration before all results are in, for example when a shooter gives up or hands in the targets later. The registration moves to *Completed* and its lane becomes free; missing results can still be entered.\n"
 msgstr "**Termina** chiude un’iscrizione prima che tutti i risultati siano presenti, per esempio quando un tiratore rinuncia o consegna i bersagli più tardi. L’iscrizione passa a *Concluso* e il suo bersaglio si libera; i risultati mancanti si possono ancora registrare.\n"
@@ -9771,7 +9781,7 @@ msgstr "**Esporta** scarica un modello con le sue immagini come file e **Importa
 
 #. type: Title ##
 #: ../src/help/en/user-guide/printing.md:1
-#: ../src/help/en/user-guide/registrations.md:30
+#: ../src/help/en/user-guide/registrations.md:31
 #, no-wrap
 msgid "Printing"
 msgstr "Stampa"
@@ -9956,7 +9966,7 @@ msgstr "**Collegare un agente di stampa** (aperto dall’app con un codice come 
 
 #. type: Title ##
 #: ../src/help/en/user-guide/programmes.md:1
-#: ../src/help/en/user-guide/registrations.md:18
+#: ../src/help/en/user-guide/registrations.md:19
 #, no-wrap
 msgid "Programmes"
 msgstr "Programmi"
@@ -10699,12 +10709,12 @@ msgstr ""
 "allora che tu gli assegni un bersaglio modificando l’iscrizione."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:17
+#: ../src/help/en/user-guide/registrations.md:18
 msgid "Occupied and out-of-service lanes cannot be picked."
 msgstr "I bersagli occupati e quelli fuori servizio non si possono scegliere."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:17
+#: ../src/help/en/user-guide/registrations.md:18
 msgid ""
 "A reserved lane asks for confirmation before it is used, except for shooters "
 "of the club that booked it online."
@@ -10712,8 +10722,19 @@ msgstr ""
 "Un bersaglio prenotato chiede una conferma prima di essere usato, tranne per "
 "i tiratori della società che lo ha prenotato online."
 
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/registrations.md:18
+msgid ""
+"When the shooter or their club [booked lanes online](online-booking.md) for "
+"today, a line above the grid names the lanes and the time, and those lanes "
+"have a strong border while they are reserved."
+msgstr ""
+"Se il tiratore o la sua società ha [prenotato bersagli online](online-"
+"booking.md) per oggi, una riga sopra la griglia indica i bersagli e "
+"l’orario, e questi bersagli hanno un bordo marcato finché sono prenotati."
+
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:21
+#: ../src/help/en/user-guide/registrations.md:22
 msgid ""
 "The programmes of the event with their price for the shooter's age category. "
 "Programmes without a price for that category are greyed out (*not for this "
@@ -10724,13 +10745,13 @@ msgstr ""
 "(*non per questa categoria d’età*)."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:25
+#: ../src/help/en/user-guide/registrations.md:26
 msgid "**Variants** (same programme name) appear as a choice of one."
 msgstr ""
 "Le **varianti** (stesso nome di programma) compaiono come scelta singola."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:25
+#: ../src/help/en/user-guide/registrations.md:26
 msgid ""
 "A **combinable** programme offers *take N series from …*: tick it and pick "
 "exactly N series of the other programme. The other programme is added "
@@ -10741,18 +10762,18 @@ msgstr ""
 "automaticamente se non è ancora scelto."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:25
+#: ../src/help/en/user-guide/registrations.md:26
 msgid "The **total** at the bottom adds up the prices."
 msgstr "Il **totale** in basso somma i prezzi."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:26
+#: ../src/help/en/user-guide/registrations.md:27
 #, no-wrap
 msgid "Shooter already registered"
 msgstr "Tiratore già iscritto"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:29
+#: ../src/help/en/user-guide/registrations.md:30
 msgid ""
 "If the shooter is or was registered at this event before, a notice lists "
 "those registrations with their programmes and a link to open them. "
@@ -10767,19 +10788,19 @@ msgstr ""
 "tiratore può comunque tirare un’altra variante in un’iscrizione separata."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:33
+#: ../src/help/en/user-guide/registrations.md:34
 #, no-wrap
 msgid "*Print lane sheet* and *Print control strip* are ticked by default (they only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.\n"
 msgstr "*Stampa foglio di stand* e *Stampa striscia di controllo* sono spuntati per default (compaiono solo finché i moduli *Foglio di stand* e *Striscia di controllo* sono attivi, vedi [Moduli](events.md#modules)): i documenti vengono stampati sulle stampanti dello stand subito dopo l’iscrizione, o si aprono come PDF se non è configurata alcuna stampante (vedi [Stampa](printing.md)). I [modelli di stampa](print-forms.md#certificates) della società che stampano un’iscrizione, p. es. una carta di partecipazione, aggiungono ciascuno un pulsante.\n"
 
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:34
+#: ../src/help/en/user-guide/registrations.md:35
 #, no-wrap
 msgid "Editing and deleting"
 msgstr "Modificare ed eliminare"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:36
+#: ../src/help/en/user-guide/registrations.md:37
 msgid ""
 "Open a registration from the dashboard (**Edit**) or from the results (*Edit "
 "registration*) to change the lane or the programmes. Programmes that already "

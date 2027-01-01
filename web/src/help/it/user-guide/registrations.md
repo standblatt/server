@@ -23,6 +23,10 @@ allora che tu gli assegni un bersaglio modificando l’iscrizione.
 - I bersagli occupati e quelli fuori servizio non si possono scegliere.
 - Un bersaglio prenotato chiede una conferma prima di essere usato, tranne
   per i tiratori della società che lo ha prenotato online.
+- Se il tiratore o la sua società ha [prenotato bersagli
+  online](online-booking.md) per oggi, una riga sopra la griglia indica i
+  bersagli e l’orario, e questi bersagli hanno un bordo marcato finché sono
+  prenotati.
 
 ## Programmi
 

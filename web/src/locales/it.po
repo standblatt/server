@@ -2838,9 +2838,11 @@ msgstr "Bersaglio"
 msgid "lane {0}"
 msgstr "bersaglio {0}"
 
+#. placeholder {0}: b.lanes[0]
 #. placeholder {0}: r.lane
 #. placeholder {0}: reg.lane
 #: src/lib/EventDesk.svelte
+#: src/lib/modules/reservations/booking/BookingHint.svelte
 #: src/lib/RegistrationDialog.svelte
 msgid "Lane {0}"
 msgstr "Bersaglio {0}"
@@ -2909,8 +2911,10 @@ msgstr "Stato dei bersagli"
 msgid "Lanes"
 msgstr "Bersagli"
 
+#. placeholder {0}: formatLanes(b.lanes)
 #. placeholder {0}: formatLanes(it.assigned)
 #. placeholder {0}: r.lanesText
+#: src/lib/modules/reservations/booking/BookingHint.svelte
 #: src/lib/modules/reservations/booking/RequestSheet.svelte
 #: src/lib/modules/reservations/Page.svelte
 msgid "lanes {0}"
@@ -4780,6 +4784,17 @@ msgstr "Prenotazioni"
 msgid "Reserved for \"{0}\". Use it anyway?"
 msgstr "Prenotato per «{0}». Usarlo comunque?"
 
+#. placeholder {0}: b.club
+#. placeholder {1}: lanes(b)
+#. placeholder {2}: time(b)
+#: src/lib/modules/reservations/booking/BookingHint.svelte
+msgid "Reserved for {0}: {1}, {2}"
+msgstr "Prenotato per {0}: {1}, {2}"
+
+#: src/lib/RegistrationForm.svelte
+msgid "reserved for this shooter's club"
+msgstr "prenotato per la società di questo tiratore"
+
 #: src/routes/b/manage/[token]/+page.svelte
 msgid "Reserved lanes are released. This cannot be undone."
 msgstr "I bersagli riservati vengono liberati. L’operazione è definitiva."
@@ -4788,6 +4803,12 @@ msgstr "I bersagli riservati vengono liberati. L’operazione è definitiva."
 #: src/lib/RegistrationForm.svelte
 msgid "reserved: {0}"
 msgstr "prenotato: {0}"
+
+#. placeholder {0}: lanes(b)
+#. placeholder {1}: time(b)
+#: src/lib/modules/reservations/booking/BookingHint.svelte
+msgid "Reserved: {0}, {1}"
+msgstr "Prenotato: {0}, {1}"
 
 #: src/lib/forms/Palette.svelte
 #: src/lib/modules/club_competition/StatisticsSection.svelte

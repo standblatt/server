@@ -23,6 +23,10 @@ alors que tu lui attribues une cible en modifiant l’inscription.
 - Les cibles occupées ou hors service ne peuvent pas être choisies.
 - Une cible réservée demande une confirmation avant d’être utilisée, sauf
   pour les tireurs de la société qui l’a réservée en ligne.
+- Si le tireur ou sa société a [réservé des cibles en
+  ligne](online-booking.md) pour aujourd’hui, une ligne au-dessus de la
+  grille indique les cibles et l’heure, et ces cibles ont un cadre épais
+  tant qu’elles sont réservées.
 
 ## Programmes
 
