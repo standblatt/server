@@ -10822,8 +10822,12 @@ msgstr "Les cibles occupées ou hors service ne peuvent pas être choisies."
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/registrations.md:17
-msgid "A reserved lane asks for confirmation before it is used."
-msgstr "Une cible réservée demande une confirmation avant d’être utilisée."
+msgid ""
+"A reserved lane asks for confirmation before it is used, except for shooters "
+"of the club that booked it online."
+msgstr ""
+"Une cible réservée demande une confirmation avant d’être utilisée, sauf pour "
+"les tireurs de la société qui l’a réservée en ligne."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/registrations.md:21

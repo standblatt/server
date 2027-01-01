@@ -133,13 +133,16 @@
 		for (const p of group.items) selected[p.id] = p.id === id;
 	}
 
-	/** Selects a lane (asking first when it is reserved) or clears it when clicked again. */
+	/** Whether the lane is reserved for the chosen club or one of the shooter's clubs. */
+	const ownReservation = (l: LaneState) => !!l.reservedClubId && (l.reservedClubId === clubId || !!shooter.clubs?.some((c) => c.id === l.reservedClubId));
+
+	/** Selects a lane (asking first when it is reserved for others) or clears it when clicked again. */
 	async function pickLane(r: RangeLanes, l: LaneState) {
 		if (lane === l.lane && rangeId === r.rangeId) {
 			lane = 0;
 			return;
 		}
-		if (l.state === 'reserved' && !(await ask({ title: $t`Lane ${l.lane} is reserved`, description: $t`Reserved for "${l.reservation ?? ''}". Use it anyway?`, action: $t`Use lane` }))) return;
+		if (l.state === 'reserved' && !ownReservation(l) && !(await ask({ title: $t`Lane ${l.lane} is reserved`, description: $t`Reserved for "${l.reservation ?? ''}". Use it anyway?`, action: $t`Use lane` }))) return;
 		rangeId = r.rangeId;
 		lane = l.lane;
 	}

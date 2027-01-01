@@ -13,7 +13,7 @@ The registration counts for one of the shooter's clubs, or for none. For a club 
 Pick a free lane in the grid, or leave it empty: the shooter then waits until you assign a lane by editing the registration.
 
 - Occupied and out-of-service lanes cannot be picked.
-- A reserved lane asks for confirmation before it is used.
+- A reserved lane asks for confirmation before it is used, except for shooters of the club that booked it online.
 
 ## Programmes
 

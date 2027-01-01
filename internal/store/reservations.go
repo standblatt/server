@@ -22,10 +22,13 @@ type Reservation struct {
 	Description string    `json:"description"`
 	// BookingRequestID is the online booking request the reservation was made for.
 	BookingRequestID *int64 `json:"bookingRequestId,omitempty" required:"false"`
+	// ClubID is the club of the master data that booking request was matched to.
+	ClubID *int64 `json:"clubId,omitempty" required:"false"`
 }
 
 const reservationCols = `id, range_id, lanes, starts_at, ends_at, lead_minutes, description,
-	(SELECT request_id FROM booking_items WHERE id = booking_item_id)`
+	(SELECT request_id FROM booking_items WHERE id = booking_item_id),
+	(SELECT q.club_id FROM booking_items i JOIN booking_requests q ON q.id = i.request_id WHERE i.id = booking_item_id)`
 
 // ListReservations lists the reservations of a range ordered by start; past ones only with all.
 func (s *Store) ListReservations(ctx context.Context, tenantID, rangeID int64, all bool) ([]Reservation, error) {

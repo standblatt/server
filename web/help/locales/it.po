@@ -10705,8 +10705,12 @@ msgstr "I bersagli occupati e quelli fuori servizio non si possono scegliere."
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/registrations.md:17
-msgid "A reserved lane asks for confirmation before it is used."
-msgstr "Un bersaglio prenotato chiede una conferma prima di essere usato."
+msgid ""
+"A reserved lane asks for confirmation before it is used, except for shooters "
+"of the club that booked it online."
+msgstr ""
+"Un bersaglio prenotato chiede una conferma prima di essere usato, tranne per "
+"i tiratori della società che lo ha prenotato online."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/registrations.md:21

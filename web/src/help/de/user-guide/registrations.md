@@ -20,7 +20,8 @@ Wähle eine freie Scheibe im Raster oder lass sie leer: Der Schütze wartet
 dann, bis du ihm beim Bearbeiten der Anmeldung eine Scheibe zuweist.
 
 - Belegte Scheiben und Scheiben ausser Betrieb lassen sich nicht wählen.
-- Eine reservierte Scheibe fragt vor der Verwendung nach einer Bestätigung.
+- Eine reservierte Scheibe fragt vor der Verwendung nach einer Bestätigung,
+  ausser bei Schützen des Vereins, der sie online gebucht hat.
 
 ## Programme
 

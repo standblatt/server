@@ -21,7 +21,8 @@ Choisis une cible libre dans la grille ou laisse vide : le tireur attend
 alors que tu lui attribues une cible en modifiant l’inscription.
 
 - Les cibles occupées ou hors service ne peuvent pas être choisies.
-- Une cible réservée demande une confirmation avant d’être utilisée.
+- Une cible réservée demande une confirmation avant d’être utilisée, sauf
+  pour les tireurs de la société qui l’a réservée en ligne.
 
 ## Programmes
 

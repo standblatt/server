@@ -3394,6 +3394,11 @@ export interface components {
             registrationId?: number;
             /** @description Description of the reservation that holds the lane now */
             reservation?: string;
+            /**
+             * Format: int64
+             * @description Club of the master data the lane is reserved for, when it was booked online
+             */
+            reservedClubId?: number;
             /** Format: date-time */
             reservedUntil?: string;
             shooterName?: string;
@@ -4044,6 +4049,8 @@ export interface components {
         ReservationView: {
             /** Format: int64 */
             bookingRequestId?: number;
+            /** Format: int64 */
+            clubId?: number;
             description: string;
             /** Format: date-time */
             endsAt: string;

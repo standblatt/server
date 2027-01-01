@@ -21,7 +21,8 @@ Scegli un bersaglio libero nella griglia o lascia vuoto: il tiratore aspetta
 allora che tu gli assegni un bersaglio modificando l’iscrizione.
 
 - I bersagli occupati e quelli fuori servizio non si possono scegliere.
-- Un bersaglio prenotato chiede una conferma prima di essere usato.
+- Un bersaglio prenotato chiede una conferma prima di essere usato, tranne
+  per i tiratori della società che lo ha prenotato online.
 
 ## Programmi
 

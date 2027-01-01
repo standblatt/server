@@ -60,6 +60,7 @@ type LaneState struct {
 	ShooterName    string     `json:"shooterName,omitempty"`
 	Since          *time.Time `json:"since,omitempty"`
 	Reservation    string     `json:"reservation,omitempty" doc:"Description of the reservation that holds the lane now"`
+	ReservedClubID *int64     `json:"reservedClubId,omitempty" doc:"Club of the master data the lane is reserved for, when it was booked online"`
 	ReservedUntil  *time.Time `json:"reservedUntil,omitempty"`
 }
 
@@ -361,6 +362,7 @@ func (s *Server) laneStates(ctx context.Context, tenantID, eventID int64) ([]Ran
 				if slices.Contains(res.Lanes, i+1) && lanes[i].Reservation == "" {
 					until := res.EndsAt
 					lanes[i].State, lanes[i].Reservation, lanes[i].ReservedUntil = "reserved", res.Description, &until
+					lanes[i].ReservedClubID = res.ClubID
 				}
 			}
 			if slices.Contains(rr.DisabledLanes, int32(i+1)) {
