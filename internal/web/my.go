@@ -15,6 +15,7 @@ import (
 	"github.com/danielgtaylor/huma/v2"
 	"golang.org/x/crypto/bcrypt"
 
+	"github.com/standblatt/server/internal/docs"
 	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/store"
 )
@@ -669,8 +670,8 @@ func (s *Server) exportTrainings(ctx context.Context, userID int64) ([]byte, err
 			for j, v := range x.Values {
 				values[j] = num(v)
 			}
-			w.Write([]string{t.StartedAt.Format(time.RFC3339), names[t.DisciplineID], weapon, t.Kind, t.Title, t.Place, rating,
-				strings.Join(t.Tags, ", "), t.Notes, strconv.Itoa(i + 1), strconv.Itoa(x.Shots), num(x.Total), strings.Join(values, " ")})
+			w.Write(docs.CSVRow([]string{t.StartedAt.Format(time.RFC3339), names[t.DisciplineID], weapon, t.Kind, t.Title, t.Place, rating,
+				strings.Join(t.Tags, ", "), t.Notes, strconv.Itoa(i + 1), strconv.Itoa(x.Shots), num(x.Total), strings.Join(values, " ")}))
 		}
 	}
 	w.Flush()

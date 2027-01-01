@@ -3,6 +3,8 @@ package docs
 import (
 	"bytes"
 	"encoding/csv"
+	"slices"
+	"strings"
 	"time"
 
 	"github.com/standblatt/server/internal/i18n"
@@ -131,6 +133,19 @@ func RenderReport(r Report) ([]byte, error) {
 	return d.bytes()
 }
 
+// CSVRow returns a row whose text cells cannot run as a formula in a spreadsheet: a leading =, +, - or @ gets an
+// apostrophe in front. Numbers, amounts, phone numbers and a lone dash stay as they are.
+func CSVRow(row []string) []string {
+	out := slices.Clone(row)
+	for i, c := range out {
+		s := strings.TrimSpace(c)
+		if s != "" && strings.ContainsRune("=+-@", rune(s[0])) && strings.Trim(s, "0123456789 +-.,'/()") != "" {
+			out[i] = "'" + c
+		}
+	}
+	return out
+}
+
 // ReportCSV writes a report as CSV for spreadsheets: UTF-8 with BOM, semicolon separated, sections divided by
 // an empty line.
 func ReportCSV(r Report) ([]byte, error) {
@@ -138,28 +153,28 @@ func ReportCSV(r Report) ([]byte, error) {
 	buf.WriteString("\xef\xbb\xbf")
 	w := csv.NewWriter(&buf)
 	w.Comma = ';'
-	w.Write([]string{r.Title})
+	w.Write(CSVRow([]string{r.Title}))
 	if r.Subtitle != "" {
-		w.Write([]string{r.Subtitle})
+		w.Write(CSVRow([]string{r.Subtitle}))
 	}
 	for _, s := range r.Summary {
-		w.Write([]string{s[0], s[1]})
+		w.Write(CSVRow([]string{s[0], s[1]}))
 	}
 	for _, sec := range r.Sections {
 		w.Write(nil)
 		if sec.Heading != "" {
-			w.Write([]string{sec.Heading})
+			w.Write(CSVRow([]string{sec.Heading}))
 		}
 		titles := make([]string, len(sec.Columns))
 		for i, c := range sec.Columns {
 			titles[i] = c.Title
 		}
-		w.Write(titles)
+		w.Write(CSVRow(titles))
 		for _, row := range sec.Rows {
-			w.Write(row)
+			w.Write(CSVRow(row))
 		}
 		if sec.Total != nil {
-			w.Write(sec.Total)
+			w.Write(CSVRow(sec.Total))
 		}
 	}
 	w.Flush()

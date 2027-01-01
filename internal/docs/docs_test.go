@@ -208,3 +208,20 @@ func TestReport(t *testing.T) {
 		t.Fatalf("csv:\n%s", s)
 	}
 }
+
+// TestCSVRow checks that text from outside cannot run as a formula while numbers stay numbers.
+func TestCSVRow(t *testing.T) {
+	for in, want := range map[string]string{
+		`=HYPERLINK("http://x","y")`: `'=HYPERLINK("http://x","y")`, "=1+2": "'=1+2", "@SUM(A1)": "'@SUM(A1)", "+cmd|' /C calc'!A0": "'+cmd|' /C calc'!A0",
+		"-A1": "'-A1", " =A1": "' =A1", "\t=A1": "'\t=A1",
+		"": "", "-": "-", "-5.50": "-5.50", "+41 71 000 00 00": "+41 71 000 00 00", "Hilltown": "Hilltown", "a=b": "a=b", "CHF -5.00": "CHF -5.00",
+	} {
+		if got := CSVRow([]string{in})[0]; got != want {
+			t.Errorf("%q: got %q, want %q", in, got, want)
+		}
+	}
+	out, err := ReportCSV(Report{Title: "R", Sections: []Section{{Columns: []Column{{"Club", 1, "L"}}, Rows: [][]string{{"=A1"}}}}})
+	if err != nil || !strings.Contains(string(out), "\n'=A1\n") {
+		t.Errorf("report: %q %v", out, err)
+	}
+}
