@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.36.0] - 2027-01-01
+
 ### Added
 - Charts in the statistics: shooters per day, registrations by time of day, distribution of the results with the average and the wreath limit, and revenue by programme (by @HB9HIL)
 - The dashboard shows today's registrations per hour as a live curve (by @HB9HIL)
@@ -22,8 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The club competition in the statistics no longer scrolls sideways on phones (by @HB9HIL)
 
 ### Chore
-- The tests check after every change of a club's data that no outdated ranking or statistics stay in memory (by @HB9HIL)
 - Replaced the deprecated `{@const}` tags of Svelte with declaration tags (by @HB9HIL)
+- Updated dependencies (by @dependabot)
 
 ## [0.35.0] - 2027-01-01
 
