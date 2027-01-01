@@ -369,7 +369,7 @@
 							{/each}
 						</svg>
 						{#each editor.items as it (it.id)}
-							{@const sel = editor.selected.includes(it.id)}
+							{const sel = $derived(editor.selected.includes(it.id))}
 							{#each copies(it) as c (c.k)}
 								{#if it.type === 'line'}
 									<div

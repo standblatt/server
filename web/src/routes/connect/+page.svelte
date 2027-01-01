@@ -65,7 +65,7 @@
 		<p class="mt-2 mb-6 text-sm text-muted-foreground">{$t`Log in to connect the computer with the code to a range of your club.`}</p>
 		<Button href="/login?next={encodeURIComponent(page.url.pathname + page.url.search)}">{$t`Log in`}</Button>
 	{:else if connected}
-		{@const range = ranges.data?.find((r) => r.id === rangeId)}
+		{const range = $derived(ranges.data?.find((r) => r.id === rangeId))}
 		<p class="mt-2 mb-6 text-sm" role="status">{$t`Connected. ${connected.name} now prints for ${range?.name ?? ''}; the app shows it in a moment.`}</p>
 		<Button href="/t/{tenantId}/ranges/{rangeId}/printing">{$t`Set up the printers`}</Button>
 	{:else if clubs.length === 0}

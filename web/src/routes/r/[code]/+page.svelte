@@ -55,7 +55,7 @@
 
 <PublicShell wide>
 	{#if ranking.data}
-		{@const r = ranking.data}
+		{const r = $derived(ranking.data)}
 		<header class="grid gap-1">
 			<p class="text-sm text-muted-foreground">{r.organizer}</p>
 			<h1 class="text-2xl font-semibold">{r.event}</h1>

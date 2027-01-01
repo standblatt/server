@@ -28,8 +28,8 @@
 </script>
 
 {#each classes as cl (cl.name)}
-	{@const title = cl.name ? `${ranking.name} – ${cl.name}` : ranking.name}
-	{@const shown = !toggle || !!open[cl.name]}
+	{const title = $derived(cl.name ? `${ranking.name} – ${cl.name}` : ranking.name)}
+	{const shown = $derived(!toggle || !!open[cl.name])}
 	<section class="overflow-hidden rounded-lg border bg-card" aria-label={$t`Classification ${title}`}>
 		<div class="relative flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 pl-4 {toggle ? 'pr-11' : 'pr-4'} {shown ? 'border-b' : ''}">
 			<h2 class="font-semibold {large ? 'text-lg' : 'text-sm'}">

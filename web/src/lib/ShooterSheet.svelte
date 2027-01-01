@@ -81,7 +81,7 @@
 <Sheet.Root open onOpenChange={(o) => !o && onclose()}>
 	<Sheet.Content class="gap-0 p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
 		{#if shooter.data}
-			{@const sh = shooter.data}
+			{const sh = $derived(shooter.data)}
 			<Sheet.Header class="border-b px-6 py-4">
 				<Sheet.Title class="text-lg">{sh.lastname} {sh.firstname}</Sheet.Title>
 				<Sheet.Description>{$t`License ${sh.licenseNumber || '–'} · born ${sh.birthday ? formatDate(sh.birthday) : '–'}`}</Sheet.Description>

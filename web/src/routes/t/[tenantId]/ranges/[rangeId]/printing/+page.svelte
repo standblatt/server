@@ -245,7 +245,7 @@
 				<Table.Body>
 					{#each documents as d (d.id)}
 						{#if drafts[d.id]}
-							{@const pr = printers.find((x) => x.name === drafts[d.id].printer)}
+							{const pr = $derived(printers.find((x) => x.name === drafts[d.id].printer))}
 							<Table.Row class="max-sm:flex max-sm:flex-col max-sm:gap-1 max-sm:py-2">
 								<Table.Cell class="font-medium">{d.label}</Table.Cell>
 								<Table.Cell>

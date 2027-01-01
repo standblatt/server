@@ -124,7 +124,7 @@
 
 	{#if s.rating || s.tags.length || s.notes || s.place}
 		<section class="grid gap-3 rounded-xl border bg-card p-4 text-sm shadow-sm">
-			{#if s.rating}{@const Face = faces[s.rating - 1]}<Face class="size-7 text-primary" />{/if}
+			{#if s.rating}{const Face = $derived(faces[s.rating - 1])}<Face class="size-7 text-primary" />{/if}
 			{#if s.tags.length}
 				<div class="flex flex-wrap gap-1.5">{#each s.tags as tag (tag)}<span class="rounded-full bg-muted px-2.5 py-1 text-xs">{tag}</span>{/each}</div>
 			{/if}

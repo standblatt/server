@@ -28,7 +28,7 @@
 <PageHeader help="user-guide/events#settings" title={$t`General`} description={$t`Name, days, ranges and language of the event.`} />
 
 {#if event.data && ranges.data}
-	{@const ev = event.data}
+	{const ev = $derived(event.data)}
 	{#if ev.archivedAt}
 		<p class="text-sm text-muted-foreground">
 			{$t`A closed event cannot be changed.`} <a class="underline" href="/t/{tenantId}/events/{eventId}/config/close">{$t`Reopen it`}</a>

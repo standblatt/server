@@ -45,10 +45,10 @@
 <PageHeader help="user-guide/events#modules" title={$t`Modules`} description={$t`Switch on what this event needs; everything else stays out of the way.`} />
 
 {#if event.data}
-	{@const ev = event.data}
+	{const ev = $derived(event.data)}
 	<ModuleCards cards={list.map((m) => ({ key: m.key, ui: moduleUI[m.key], on: has(ev, m.key), ...state(m.key, m.requires, m.needsRange) }))} ontoggle={(k, on) => toggle(k as ModuleKey, on)}>
 		{#snippet settings(key)}
-			{@const ui = moduleUI[key as ModuleKey]}
+			{const ui = $derived(moduleUI[key as ModuleKey])}
 			{#if ui.settings && !ev.archivedAt}<div class="border-t pt-3 empty:hidden"><ModuleSlot load={ui.settings} props={{ tenantId, event: ev }} /></div>{/if}
 		{/snippet}
 	</ModuleCards>

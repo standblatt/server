@@ -50,7 +50,7 @@
 	<circle r={outer} fill={paper} stroke={ink} stroke-width={line} />
 	<circle r={target.black} fill={ink} />
 	{#each rings as n (n)}
-		{@const r = ringRadius(target, n)}
+		{const r = $derived(ringRadius(target, n))}
 		<circle r={r} fill={n === 10 && r < target.black ? '#e9e4d6' : 'none'} stroke={r < target.black ? paper : ink} stroke-width={line} />
 		{#if n < 9 && (!zoom || r <= view)}
 			<text

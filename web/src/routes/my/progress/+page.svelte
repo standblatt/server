@@ -218,7 +218,7 @@
 				</div>
 			</form>
 		{:else if goal}
-			{@const now = projected(recent, discipline)}
+			{const now = $derived(projected(recent, discipline))}
 			<p class="mt-1 text-sm text-muted-foreground">
 				{$t`${fmtTotal(goal.targetTotal)} over ${standard} shots`}{#if goal.dueOn} · {$t`by ${formatDate(goal.dueOn)}`}{/if}
 			</p>

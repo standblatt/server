@@ -283,7 +283,7 @@
 {#snippet awards(r: Registration)}
 	{#if hasAwards(r)}
 		{#if r.awardsIssuedAt}
-			{@const at = new Date(r.awardsIssuedAt).toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit' })}
+			{const at = $derived(new Date(r.awardsIssuedAt).toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit' }))}
 			{#if can.revoke && !archived}
 				<button type="button" class="cursor-pointer" title={$t`${at} · click to take back`} onclick={() => revoke(r, 'awards')}>
 					<Badge variant="outline" class="border-emerald-500/50 text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400">{$t`awards handed out`}</Badge>
@@ -303,7 +303,7 @@
 
 {#snippet ammo(r: Registration)}
 	{#if r.ammoIssuedAt}
-		{@const at = new Date(r.ammoIssuedAt).toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit' })}
+		{const at = $derived(new Date(r.ammoIssuedAt).toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit' }))}
 		{#if can.revoke && !archived}
 			<button type="button" class="cursor-pointer" title={$t`${at} · click to take back`} onclick={() => revoke(r, 'ammo')}>
 				<Badge variant="outline" class="border-emerald-500/50 text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400">{$t`ammo`}</Badge>

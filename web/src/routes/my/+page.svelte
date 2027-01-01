@@ -75,7 +75,7 @@
 {/if}
 
 {#if main && stats.data && stats.data.stats.sessions > 0}
-	{@const st = stats.data.stats}
+	{const st = $derived(stats.data.stats)}
 	<a href="/my/progress?d={main.id}" class="block rounded-xl border bg-card p-4 shadow-sm hover:border-primary/40">
 		<div class="flex flex-wrap items-end justify-between gap-3">
 			<div>
@@ -97,7 +97,7 @@
 			<div class="mt-3"><TrendChart points={st.points.slice(-20)} goal={goal ? goal.targetTotal / standard : null} label={$t`Trend`} /></div>
 		{/if}
 		{#if goal}
-			{@const now = projected(recent ?? st.perShot, main)}
+			{const now = $derived(projected(recent ?? st.perShot, main))}
 			<div class="mt-2">
 				<div class="flex justify-between text-xs text-muted-foreground">
 					<span>{$t`Goal ${fmtTotal(goal.targetTotal)}`}</span>

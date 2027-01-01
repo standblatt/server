@@ -109,7 +109,7 @@
 
 <div class="space-y-4">
 	{#if stats.data}
-		{@const s = stats.data}
+		{const s = $derived(stats.data)}
 		<section class="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-3 sm:divide-y-0 xl:grid-cols-6" aria-label={$t`Key figures`}>
 			{#each figures(s) as [value, label] (label)}
 				<div class="px-4 py-3"><div class="text-xl font-semibold tabular-nums">{value}</div><div class="text-xs text-muted-foreground">{label}</div>{#if label === $t`completed`}<ShareBar value={s.completionRate} max={100} class="mt-2" />{/if}</div>
@@ -119,7 +119,7 @@
 
 	<div class="grid gap-4 *:min-w-0 xl:grid-cols-2">
 		{#if stats.data}
-			{@const s = stats.data}
+			{const s = $derived(stats.data)}
 			{#if s.days.length > 1}
 				<section class="overflow-hidden rounded-lg border bg-card">
 					<PanelHead title={$t`Shooters per day`} hint={$t`Shooters on the day they finish shooting.`} />

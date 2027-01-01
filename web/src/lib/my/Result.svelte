@@ -19,8 +19,8 @@
 			<p class="mt-1 text-sm text-muted-foreground">{$t`You are offline. The session is uploaded automatically as soon as you are back online.`}</p>
 		</div>
 	{:else}
-		{@const s = result.session}
-		{@const f = result.feedback}
+		{const s = $derived(result.session)}
+		{const f = $derived(result.feedback)}
 		{#if f.personalBest}
 			<div class="flex size-20 items-center justify-center rounded-full bg-amber-500/15"><Trophy class="size-10 text-amber-500" /></div>
 		{:else}

@@ -180,16 +180,16 @@
 			<div class="border-b px-4 py-2.5"><h2 class="text-sm font-semibold">{day}</h2></div>
 			<ul class="divide-y">
 				{#each list as l (l.key)}
-					{@const range = rangeOf(l.rangeId)}
+					{const range = $derived(rangeOf(l.rangeId))}
 					{#if l.reservation}
-						{@const r = l.reservation}
-						{@const st = status(r)}
-						{@const name = nameOf(r)}
+						{const r = $derived(l.reservation)}
+						{const st = $derived(status(r))}
+						{const name = $derived(nameOf(r))}
 						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-sm" class:opacity-50={st === 'finished'} aria-label={$t`Reservation ${nameOf(r)}`}>
 							<span class="w-28 font-medium tabular-nums">{time(r.startsAt)}–{time(r.endsAt)}</span>
 							<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
 								{#if r.bookingRequestId}
-									{@const qid = r.bookingRequestId}
+									{const qid = $derived(r.bookingRequestId)}
 									<button type="button" class="truncate font-semibold hover:underline" onclick={() => (requestId = qid)}>{name}</button>
 									<span class="shrink-0 text-muted-foreground" title={$t`online booking`}><Globe class="size-3.5" /><span class="sr-only">{$t`online booking`}</span></span>
 								{:else}
@@ -209,7 +209,7 @@
 									</DropdownMenu.Trigger>
 									<DropdownMenu.Content align="end">
 										{#if r.bookingRequestId}
-											{@const qid = r.bookingRequestId}
+											{const qid = $derived(r.bookingRequestId)}
 											<DropdownMenu.Item onSelect={() => (requestId = qid)}><Info />{$t`Request details`}</DropdownMenu.Item>
 											<DropdownMenu.Separator />
 										{/if}
@@ -222,9 +222,9 @@
 							{/if}
 						</li>
 					{:else if l.request && l.item}
-						{@const q = l.request}
-						{@const it = l.item}
-						{@const name = clubOf(q)}
+						{const q = $derived(l.request)}
+						{const it = $derived(l.item)}
+						{const name = $derived(clubOf(q))}
 						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 bg-amber-500/5 px-4 py-2.5 text-sm" aria-label={$t`Request of ${clubOf(q)}`}>
 							<span class="w-28 font-medium tabular-nums">{time(it.start)}–{time(it.end)}</span>
 							<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">

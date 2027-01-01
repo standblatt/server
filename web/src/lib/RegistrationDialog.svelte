@@ -177,7 +177,7 @@
 				{registrationId ? $t`Edit registration` : $t`New registration`}{registration.data ? ` · ${registration.data.clubName || $t`no club`} · ${$t(ageCategoryLabel(registration.data.ageCategory))}` : ''}
 			</Dialog.Description>
 			{#if registration.data}
-				{@const r = registration.data}
+				{const r = $derived(registration.data)}
 				<div class="mt-2 flex flex-wrap items-center gap-2">
 					{#if !lanesOnly}<Button size="sm" onclick={() => onresults(r.id)}><ListChecks />{$t`Results`}</Button>{/if}
 					{#if r.status !== 'completed' && !archived && !lanesOnly}

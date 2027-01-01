@@ -376,7 +376,7 @@
 			{:else}
 				<div class="flex flex-wrap justify-center gap-1" aria-label={$t`Shots of this series`}>
 					{#each Array.from({ length: cur.shots }) as _, i (i)}
-						{@const v = cur.values?.[i]}
+						{const v = $derived(cur.values?.[i])}
 						<span class="flex h-8 min-w-8 items-center justify-center rounded-md border px-1 text-sm font-semibold tabular-nums {v ? 'bg-muted' : i === (cur.values?.length ?? 0) ? 'border-primary' : 'text-muted-foreground'}">
 							{v ? (decimal ? fmt(v.v, 1) : v.v) : i === (cur.values?.length ?? 0) && buf ? buf : ''}
 						</span>

@@ -71,7 +71,7 @@
 </script>
 
 {#if config.data}
-	{@const c = config.data}
+	{const c = $derived(config.data)}
 	<div class="grid gap-4">
 		{#if !c.enabled}
 			<section class="flex flex-wrap items-center gap-3 rounded-lg border bg-card p-4">
@@ -82,7 +82,7 @@
 				<Button onclick={() => newCode(false)}><Power />{$t`Switch on`}</Button>
 			</section>
 		{:else}
-			{@const win = windowState(c)}
+			{const win = $derived(windowState(c))}
 			<section class="grid gap-3 rounded-lg border bg-card p-4">
 				<div class="flex flex-wrap items-center gap-2 text-sm font-medium">{$t`Link for the invitation`}<Badge variant="outline" class={win.tone}>{win.text}</Badge></div>
 				<div class="flex flex-wrap items-start gap-4">

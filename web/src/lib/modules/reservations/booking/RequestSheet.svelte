@@ -139,8 +139,8 @@
 <Sheet.Root open={!!r} onOpenChange={(o) => !o && ((requestId = null), (draft = null))}>
 	<Sheet.Content class="gap-0 overflow-y-auto p-0 data-[side=right]:w-full data-[side=right]:sm:max-w-xl">
 		{#if r}
-			{@const waiting = r.shooters.filter((s) => !s.shooterId).length}
-			{@const editable = isAdmin && (r.status === 'pending' || r.status === 'confirmed')}
+			{const waiting = $derived(r.shooters.filter((s) => !s.shooterId).length)}
+			{const editable = $derived(isAdmin && (r.status === 'pending' || r.status === 'confirmed'))}
 			<Sheet.Header class="border-b px-6 py-4">
 				<Sheet.Title class="text-lg">{r.club}</Sheet.Title>
 				<Sheet.Description>{r.contact} · <a class="underline" href="mailto:{r.email}">{r.email}</a>{r.phone ? ` · ${r.phone}` : ''}</Sheet.Description>

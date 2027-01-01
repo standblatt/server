@@ -87,7 +87,7 @@
 	<FormField label={$t`Shooting times`} class="sm:col-span-2" hint={$t`Weekdays of the period that are shot on. None ticked: every day of the period.`}>
 		<div class="grid gap-2 rounded-md border p-3" role="group" aria-label={$t`Shooting times`}>
 			{#each [1, 2, 3, 4, 5, 6, 7] as wd (wd)}
-				{@const w = weekly.find((x) => x.weekday === wd)}
+				{const w = $derived(weekly.find((x) => x.weekday === wd))}
 				<div class="flex flex-wrap items-center gap-2 text-sm">
 					<label class="flex w-32 items-center gap-2">
 						<Checkbox checked={!!w} onCheckedChange={(v) => toggleWeekday(wd, v)} />

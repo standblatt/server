@@ -97,7 +97,7 @@
 	<Dialog.Content class="flex max-h-[92svh] flex-col gap-0 p-0 sm:max-w-4xl" onOpenAutoFocus={(e) => e.preventDefault()}>
 		<Dialog.Header class="border-b px-6 py-4 pr-12">
 			{#if sheet.data}
-				{@const r = sheet.data.registration}
+				{const r = $derived(sheet.data.registration)}
 				<Dialog.Title class="text-base">{$t`Results: ${r.shooter.lastname} ${r.shooter.firstname}`}</Dialog.Title>
 				<Dialog.Description>{r.clubName || $t`no club`} · {$t(ageCategoryLabel(r.ageCategory))} · {r.lane ? $t`lane ${r.lane}` : $t(registrationStatus(r.status))}</Dialog.Description>
 				<div class="mt-2 flex flex-wrap items-center gap-2">

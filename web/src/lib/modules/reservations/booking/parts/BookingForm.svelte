@@ -144,7 +144,7 @@
 			<span class="flex items-center gap-1.5"><span class={['size-4 rounded border', laneClass('chosen')]}></span>{$t`your choice`}</span>
 		</div>
 		{#each days as [day, slots] (day)}
-			{@const n = chosenIn(slots)}
+			{const n = $derived(chosenIn(slots))}
 			<details class="group overflow-hidden rounded-lg border bg-card" open={opened.has(day)}>
 				<summary class="cursor-pointer px-4 py-2 text-sm font-semibold group-open:border-b">
 					{day}
@@ -152,22 +152,22 @@
 				</summary>
 				<div class="divide-y text-sm">
 					{#each slots as sl (sl.start)}
-						{@const time = slotTime(sl.start, info.timezone)}
-						{@const picked = info.ranges.some((r) => lanesAt(r.id, sl.start).length > 0)}
+						{const time = $derived(slotTime(sl.start, info.timezone))}
+						{const picked = $derived(info.ranges.some((r) => lanesAt(r.id, sl.start).length > 0))}
 						<div class={['grid gap-2 px-4 py-2 sm:grid-cols-[8rem_1fr]', picked && 'bg-primary/5']}>
 							<span class={['pt-1 tabular-nums', picked ? 'font-semibold' : 'font-medium']}>{time}–{slotTime(sl.end, info.timezone)}</span>
 							<div class="grid gap-2">
 								{#each info.ranges as r (r.id)}
-									{@const f = freeAt(sl, r.id)}
-									{@const key = slotKey(r.id, sl.start)}
-									{@const mine = lanesAt(r.id, sl.start)}
-									{@const atMost = info.maxLanes > 0 && mine.length >= info.maxLanes}
+									{const f = $derived(freeAt(sl, r.id))}
+									{const key = $derived(slotKey(r.id, sl.start))}
+									{const mine = $derived(lanesAt(r.id, sl.start))}
+									{const atMost = $derived(info.maxLanes > 0 && mine.length >= info.maxLanes)}
 									<div class="grid gap-1">
 										{#if multi}<span class="text-xs text-muted-foreground">{r.name}</span>{/if}
 										<div class="flex flex-wrap gap-1">
 											{#each r.lanes as lane (lane)}
-												{@const on = mine.includes(lane)}
-												{@const state = on ? 'chosen' : !f.lanes.includes(lane) ? 'taken' : f.requested.includes(lane) ? 'requested' : 'free'}
+												{const on = $derived(mine.includes(lane))}
+												{const state = $derived(on ? 'chosen' : !f.lanes.includes(lane) ? 'taken' : f.requested.includes(lane) ? 'requested' : 'free')}
 												<Button
 													variant="outline"
 													size="sm"

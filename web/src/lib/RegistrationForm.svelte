@@ -281,7 +281,7 @@
 									{/each}
 								</div>
 							{:else}
-								{@const p = g.items[0]}
+								{const p = $derived(g.items[0])}
 								<label class="flex items-center gap-2.5 text-sm" class:opacity-50={!allowed(p)}>
 									<Checkbox checked={!!selected[p.id]} onCheckedChange={(v) => (selected[p.id] = v)} disabled={!allowed(p)} />
 									<span class="font-medium">{programmeTitle(p)}</span>
@@ -297,7 +297,7 @@
 								</div>
 							{/each}
 							{#each g.items.filter((p) => selected[p.id] && p.combinableWithId) as p (p.id)}
-								{@const target = byId(p.combinableWithId!)}
+								{const target = $derived(byId(p.combinableWithId!))}
 								{#if target}
 									<div class="mt-2 ml-6 space-y-2 rounded-md bg-muted/50 p-2">
 										<label class="flex items-center gap-2 text-sm">
@@ -307,7 +307,7 @@
 										{#if combine[p.id]}
 											<div class="flex flex-wrap gap-1.5" role="group" aria-label={$t`Series of ${programmeTitle(target)}`}>
 												{#each target.series as _, i (i)}
-													{@const picked = (series[p.id] ?? []).includes(i + 1)}
+													{const picked = $derived((series[p.id] ?? []).includes(i + 1))}
 													<button
 														type="button"
 														class="size-8 rounded-md border text-sm font-medium {picked ? 'border-primary bg-primary text-primary-foreground' : 'bg-background hover:bg-muted'}"

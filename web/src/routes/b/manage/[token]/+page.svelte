@@ -70,7 +70,7 @@
 	{#if data.isError}
 		<p class="rounded-lg border border-dashed p-6 text-center text-muted-foreground">{$t`This link is not valid.`}</p>
 	{:else if data.data}
-		{@const { request: r, info } = data.data}
+		{const { request: r, info } = $derived(data.data)}
 		<header class="grid gap-1">
 			<p class="text-sm text-muted-foreground">{info.organizer}</p>
 			<h1 class="text-2xl font-semibold">{info.event}</h1>

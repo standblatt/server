@@ -46,7 +46,7 @@
 		<p class="mt-2 mb-6 text-sm text-muted-foreground">{invitation.error.message}</p>
 		<Button href="/login">{$t`Log in`}</Button>
 	{:else if invitation.data && !me.isPending}
-		{@const inv = invitation.data}
+		{const inv = $derived(invitation.data)}
 		<p class="mt-2 mb-6 text-sm text-muted-foreground">{$t`${inv.club} invites you to Standblatt as ${role}.`}</p>
 		{#if me.data}
 			<form class="grid gap-4" onsubmit={accept}>

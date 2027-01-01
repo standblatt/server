@@ -31,7 +31,7 @@
 	{#if info.isError}
 		<p class="rounded-lg border border-dashed p-6 text-center text-muted-foreground">{$t`This booking link is not valid. Ask the organizer for a new one.`}</p>
 	{:else if info.data}
-		{@const ev = info.data}
+		{const ev = $derived(info.data)}
 		<header class="grid gap-1">
 			<p class="text-sm text-muted-foreground">{ev.organizer}</p>
 			<h1 class="text-2xl font-semibold">{ev.event}</h1>

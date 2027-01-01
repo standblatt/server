@@ -35,7 +35,7 @@
 	</label>
 	{#await pages then all}
 		{#if query.trim().length >= 2}
-			{@const hits = search(all, query)}
+			{const hits = $derived(search(all, query))}
 			<ul class="grid gap-3" aria-label={$t`Search results`}>
 				{#each hits as h (h.href)}
 					<li>
@@ -47,7 +47,7 @@
 				{/each}
 			</ul>
 		{:else}
-			{@const titles = new Map(all.map((p) => [p.slug, p.title]))}
+			{const titles = $derived(new Map(all.map((p) => [p.slug, p.title])))}
 			<nav class="grid gap-4" aria-label={$t`Help pages`}>
 				{#each nav as group (group.label.id)}
 					<div class="grid gap-1">
