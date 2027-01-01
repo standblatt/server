@@ -90,6 +90,14 @@ msgid_plural "# printers"
 msgstr[0] "# Drucker"
 msgstr[1] "# Drucker"
 
+#. placeholder {0}: d.registrations
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+registration%7D+other+%7B%23+registrations%7D%7D&pluralize_on=0
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "# registration"
+msgid_plural "# registrations"
+msgstr[0] "# Anmeldung"
+msgstr[1] "# Anmeldungen"
+
 #. placeholder {0}: outbox.count
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+session+is+saved+on+this+device+and+will+be+uploaded+when+you+are+online.%7D+other+%7B%23+sessions+are+saved+on+this+device+and+will+be+uploaded+when+you+are+online.%7D%7D&pluralize_on=0
 #: src/lib/my/Notices.svelte
@@ -4542,6 +4550,10 @@ msgstr "Anmeldungen"
 msgid "Registrations"
 msgstr "Anmeldungen"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Registrations and revenue count on the day of registration, shooters on the day they finish shooting."
+msgstr "Anmeldungen und Einnahmen zählen am Tag der Anmeldung, Schützen am Tag, an dem sie fertig geschossen haben."
+
 #: src/lib/AuthShell.svelte
 msgid "Registrations, results and rankings live at the range; your own sessions and progress on the phone."
 msgstr "Anmeldungen, Resultate und Ranglisten live im Stand; die eigenen Trainings und der Fortschritt auf dem Handy."
@@ -5192,6 +5204,7 @@ msgstr "Schütze gespeichert"
 #: src/lib/SetupChecklist.svelte
 #: src/routes/t/[tenantId]/+layout.svelte
 #: src/routes/t/[tenantId]/clubs/+page.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 #: src/routes/t/[tenantId]/shooters/+page.svelte
 msgid "Shooters"
 msgstr "Schützen"

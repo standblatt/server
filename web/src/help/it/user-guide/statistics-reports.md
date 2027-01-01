@@ -8,6 +8,10 @@
   distinzioni e il loro valore.
 - Partecipazione ed entrate per programma, iscrizioni per categoria d’età,
   distinzioni assegnate.
+- Per gli eventi con più **giorni di tiro**, iscrizioni, tiratori e incassi
+  per giorno. Iscrizioni e incassi contano nel giorno dell'iscrizione, i
+  tiratori nel giorno in cui terminano il tiro; i risultati inseriti più
+  tardi contano nel giorno dell'inserimento.
 - Il **concorso di sezione** con le società classificate, fuori concorso e
   non classificate (regole: [Concorso di
   sezione](../reference/rules.md#club-competition)).

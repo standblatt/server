@@ -8,6 +8,10 @@
   et leur valeur.
 - Participation et recettes par programme, inscriptions par catégorie d’âge,
   distinctions remises.
+- Pour les manifestations sur plusieurs **jours de tir**, les inscriptions,
+  les tireurs et les recettes par jour. Les inscriptions et les recettes
+  comptent le jour de l'inscription, les tireurs le jour où ils terminent
+  leur tir ; les résultats saisis plus tard comptent le jour de la saisie.
 - Le **concours de sections** avec les sociétés classées, hors concours et
   non classées (règles : [Concours de
   sections](../reference/rules.md#club-competition)).

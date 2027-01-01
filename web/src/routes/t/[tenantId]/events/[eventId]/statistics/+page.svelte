@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { pdfClick } from '#lib/print';
-	import { t } from 'lingui-for-svelte/macro';
+	import { plural, t } from 'lingui-for-svelte/macro';
 	import { page } from '$app/state';
 	import { createQuery } from '@tanstack/svelte-query';
 	import { api, call } from '#lib/api';
@@ -97,14 +97,14 @@
 
 			{#if s.days.length > 1}
 				<section class="overflow-hidden rounded-lg border bg-card">
-					<PanelHead title={$t`Shooting days`} />
+					<PanelHead title={$t`Shooting days`} hint={$t`Registrations and revenue count on the day of registration, shooters on the day they finish shooting.`} />
 					<Table.Root>
 						<Table.Header>
-							<Table.Row><Table.Head>{$t`Day`}</Table.Head><Table.Head class="text-right">{$t`Registrations`}</Table.Head><Table.Head class="text-right">{$t`Revenue`}</Table.Head></Table.Row>
+							<Table.Row><Table.Head>{$t`Day`}</Table.Head><Table.Head class="hidden sm:table-cell text-right">{$t`Registrations`}</Table.Head><Table.Head class="text-right">{$t`Shooters`}</Table.Head><Table.Head class="text-right">{$t`Revenue`}</Table.Head></Table.Row>
 						</Table.Header>
 						<Table.Body>
 							{#each s.days as d (d.date)}
-								<Table.Row><Table.Cell>{formatDate(d.date)}</Table.Cell><Table.Cell class="text-right tabular-nums">{d.registrations}</Table.Cell><Table.Cell class="text-right tabular-nums">{chf(d.revenue)}</Table.Cell></Table.Row>
+								<Table.Row><Table.Cell class="whitespace-normal">{formatDate(d.date)}<div class="text-xs text-muted-foreground sm:hidden">{$plural(d.registrations, { one: '# registration', other: '# registrations' })}</div></Table.Cell><Table.Cell class="hidden sm:table-cell text-right tabular-nums">{d.registrations}</Table.Cell><Table.Cell class="text-right tabular-nums">{d.shooters}</Table.Cell><Table.Cell class="text-right tabular-nums">{chf(d.revenue)}</Table.Cell></Table.Row>
 							{/each}
 						</Table.Body>
 					</Table.Root>

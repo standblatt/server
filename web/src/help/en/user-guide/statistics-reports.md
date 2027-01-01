@@ -6,6 +6,7 @@
 
 - Registrations, completion rate, programmes sold, revenue, awards and their value.
 - Participation and revenue per programme, registrations per age category, awards given.
+- On events with several **shooting days**, the registrations, shooters and revenue per day. Registrations and revenue count on the day of registration, shooters on the day they finish shooting; results entered later count on the day they are entered.
 - The **club competition** with ranked, out-of-competition and not ranked clubs (rules: [Club competition](../reference/rules.md#club-competition)).
 
 ## Reports

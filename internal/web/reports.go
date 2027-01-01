@@ -31,7 +31,7 @@ type Statistics struct {
 	Revenue        float64         `json:"revenue"`
 	Programmes     []ProgrammeStat `json:"programmes"`
 	Categories     []CategoryStat  `json:"categories"`
-	Days           []DayStat       `json:"days" doc:"Registrations per shooting day, from the time of registration"`
+	Days           []DayStat       `json:"days" doc:"Participation per day in the time zone of the event"`
 	Awards         []AwardStat     `json:"awards"`
 	AwardsValue    float64         `json:"awardsValue"`
 }
@@ -39,8 +39,9 @@ type Statistics struct {
 // DayStat is the participation and revenue of one day.
 type DayStat struct {
 	Date          string  `json:"date" format:"date"`
-	Registrations int     `json:"registrations"`
-	Revenue       float64 `json:"revenue"`
+	Registrations int     `json:"registrations" doc:"Registrations made on this day"`
+	Shooters      int     `json:"shooters" doc:"Different shooters who finished shooting on this day"`
+	Revenue       float64 `json:"revenue" doc:"Revenue of the registrations made on this day"`
 }
 
 // ProgrammeStat is the participation and revenue of one programme.
@@ -146,7 +147,18 @@ func (d eventData) statistics() Statistics {
 	st := Statistics{Programmes: []ProgrammeStat{}, Categories: []CategoryStat{}, Days: []DayStat{}, Awards: []AwardStat{}}
 	loc := eventLoc(d.event.Timezone)
 	days := map[string]*DayStat{}
-	seenDay := map[int64]bool{}
+	dayOf := func(t time.Time) *DayStat {
+		date := t.In(loc).Format(time.DateOnly)
+		if days[date] == nil {
+			days[date] = &DayStat{Date: date}
+		}
+		return days[date]
+	}
+	type shooterDay struct {
+		shooter int64
+		date    string
+	}
+	shot := map[shooterDay]bool{}
 	regs := map[int64]store.EntryFact{}
 	perProgramme := map[int64]*ProgrammeStat{}
 	for _, p := range d.order {
@@ -159,18 +171,21 @@ func (d eventData) statistics() Statistics {
 	awards := map[awardKey]*AwardStat{}
 	var awardOrder []awardKey
 	for _, f := range d.facts {
+		day := dayOf(f.RegisteredAt)
+		if _, seen := regs[f.RegistrationID]; !seen {
+			day.Registrations++
+		}
+		day.Revenue += f.Price
+		if f.CompletedAt != nil {
+			done := dayOf(*f.CompletedAt)
+			if k := (shooterDay{f.ShooterID, done.Date}); !shot[k] {
+				shot[k] = true
+				done.Shooters++
+			}
+		}
 		regs[f.RegistrationID] = f
 		st.Entries++
 		st.Revenue += f.Price
-		day := f.RegisteredAt.In(loc).Format(time.DateOnly)
-		if days[day] == nil {
-			days[day] = &DayStat{Date: day}
-		}
-		days[day].Revenue += f.Price
-		if !seenDay[f.RegistrationID] {
-			seenDay[f.RegistrationID] = true
-			days[day].Registrations++
-		}
 		ps := perProgramme[f.ProgrammeID]
 		ps.Entries++
 		ps.Revenue += f.Price

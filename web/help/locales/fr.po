@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2026-12-31 21:41+0000\n"
+"POT-Creation-Date: 2027-01-01 09:12+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -11384,7 +11384,7 @@ msgid "![Statistics](../images/screenshots/statistics.png){ .screenshot }"
 msgstr "![Statistiques](../images/screenshots/statistics.png){ .screenshot }"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:10
+#: ../src/help/en/user-guide/statistics-reports.md:11
 msgid ""
 "Registrations, completion rate, programmes sold, revenue, awards and their "
 "value."
@@ -11393,7 +11393,7 @@ msgstr ""
 "et leur valeur."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:10
+#: ../src/help/en/user-guide/statistics-reports.md:11
 msgid ""
 "Participation and revenue per programme, registrations per age category, "
 "awards given."
@@ -11402,7 +11402,20 @@ msgstr ""
 "distinctions remises."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:10
+#: ../src/help/en/user-guide/statistics-reports.md:11
+msgid ""
+"On events with several **shooting days**, the registrations, shooters and "
+"revenue per day. Registrations and revenue count on the day of registration, "
+"shooters on the day they finish shooting; results entered later count on the "
+"day they are entered."
+msgstr ""
+"Pour les manifestations sur plusieurs **jours de tir**, les inscriptions, "
+"les tireurs et les recettes par jour. Les inscriptions et les recettes "
+"comptent le jour de l'inscription, les tireurs le jour où ils terminent "
+"leur tir ; les résultats saisis plus tard comptent le jour de la saisie."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/statistics-reports.md:11
 msgid ""
 "The **club competition** with ranked, out-of-competition and not ranked "
 "clubs (rules: [Club competition](../reference/rules.md#club-competition))."
@@ -11412,13 +11425,13 @@ msgstr ""
 "competition))."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/statistics-reports.md:11
+#: ../src/help/en/user-guide/statistics-reports.md:12
 #, no-wrap
 msgid "Reports"
 msgstr "Rapports"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:14
+#: ../src/help/en/user-guide/statistics-reports.md:15
 msgid ""
 "Every report is available as **PDF** and **CSV**; which reports there are "
 "and what they contain: [Reports](../reference/documents.md#reports). Awards "
@@ -11431,7 +11444,7 @@ msgstr ""
 "ouvert](../how-to/hand-out-awards.md#open)."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:15
+#: ../src/help/en/user-guide/statistics-reports.md:16
 msgid ""
 "Below the reports, the ranking of every programme can be downloaded as PDF "
 "or CSV."

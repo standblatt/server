@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The statistics show the number of shooters per shooting day, next to the registrations and the revenue (by @HB9HIL)
+
 ## [0.34.1] - 2026-12-31
 
 ### Changed

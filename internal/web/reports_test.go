@@ -77,6 +77,13 @@ func TestReports(t *testing.T) {
 	if len(st.Awards) != 1 || st.Awards[0].Count != 7 || st.AwardsValue != 105 || len(st.Categories) != 2 || st.Categories[0].Category != domain.U21 {
 		t.Fatalf("awards and categories: %+v", st)
 	}
+	registrations, shooters := 0, 0
+	for _, d := range st.Days {
+		registrations, shooters = registrations+d.Registrations, shooters+d.Shooters
+	}
+	if registrations != 8 || shooters != 7 {
+		t.Fatalf("days: %+v", st.Days)
+	}
 
 	code, b = e.do(staff, "GET", base+"/club-competition", nil)
 	expect(t, "club competition", code, 200, b)

@@ -2889,10 +2889,21 @@ export interface components {
         DayStat: {
             /** Format: date */
             date: string;
-            /** Format: int64 */
+            /**
+             * Format: int64
+             * @description Registrations made on this day
+             */
             registrations: number;
-            /** Format: double */
+            /**
+             * Format: double
+             * @description Revenue of the registrations made on this day
+             */
             revenue: number;
+            /**
+             * Format: int64
+             * @description Different shooters who finished shooting on this day
+             */
+            shooters: number;
         };
         Decision: {
             /**
@@ -4243,7 +4254,7 @@ export interface components {
              * @description Completed registrations in percent
              */
             completionRate: number;
-            /** @description Registrations per shooting day, from the time of registration */
+            /** @description Participation per day in the time zone of the event */
             days: components["schemas"]["DayStat"][];
             /**
              * Format: int64

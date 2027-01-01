@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2026-12-31 21:41+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-01 09:12+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -6920,37 +6920,43 @@ msgid "![Statistics](../images/screenshots/statistics.png){ .screenshot }"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:10
+#: ../src/help/en/user-guide/statistics-reports.md:11
 #, markdown-text
 msgid "Registrations, completion rate, programmes sold, revenue, awards and their value."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:10
+#: ../src/help/en/user-guide/statistics-reports.md:11
 #, markdown-text
 msgid "Participation and revenue per programme, registrations per age category, awards given."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:10
+#: ../src/help/en/user-guide/statistics-reports.md:11
+#, markdown-text
+msgid "On events with several **shooting days**, the registrations, shooters and revenue per day. Registrations and revenue count on the day of registration, shooters on the day they finish shooting; results entered later count on the day they are entered."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/statistics-reports.md:11
 #, markdown-text
 msgid "The **club competition** with ranked, out-of-competition and not ranked clubs (rules: [Club competition](../reference/rules.md#club-competition))."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/user-guide/statistics-reports.md:11
+#: ../src/help/en/user-guide/statistics-reports.md:12
 #, markdown-text, no-wrap
 msgid "Reports"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:14
+#: ../src/help/en/user-guide/statistics-reports.md:15
 #, markdown-text
 msgid "Every report is available as **PDF** and **CSV**; which reports there are and what they contain: [Reports](../reference/documents.md#reports). Awards still to collect: [See what is still open](../how-to/hand-out-awards.md#open)."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:15
+#: ../src/help/en/user-guide/statistics-reports.md:16
 #, markdown-text
 msgid "Below the reports, the ranking of every programme can be downloaded as PDF or CSV."
 msgstr ""

@@ -8,6 +8,10 @@
   Auszeichnungen und ihr Wert.
 - Beteiligung und Einnahmen pro Programm, Anmeldungen pro Alterskategorie,
   vergebene Auszeichnungen.
+- An Anlässen mit mehreren **Schiesstagen** die Anmeldungen, Schützen und
+  Einnahmen pro Tag. Anmeldungen und Einnahmen zählen am Tag der Anmeldung,
+  Schützen am Tag, an dem sie fertig geschossen haben; später erfasste
+  Resultate zählen am Tag der Erfassung.
 - Die **Vereinskonkurrenz** mit rangierten, ausser Konkurrenz stehenden und
   nicht rangierten Vereinen (Regeln:
   [Vereinskonkurrenz](../reference/rules.md#club-competition)).
