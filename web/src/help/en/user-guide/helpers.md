@@ -14,7 +14,7 @@ Everything else stays with the club's users: registering shooters, editing progr
 
 1. Enter a name (who gets the link, e.g. *Scorer range A*), choose the role and, for a scorer, the range and the lanes (`1-5, 8`). One scorer usually looks after several lanes; scorers exist only while the event assigns lanes (module *Lane assignment*).
 2. **Create helper link**; copy the link and send it to the helper (e.g. by messenger). It is shown only once.
-3. The helper opens the link; it stays valid until it is revoked or the event is deleted. Its language can be changed in the link (see [URL parameters](../reference/links.md#parameters)).
+3. The helper opens the link; it stays valid until it is revoked, the event is closed, or seven days have passed since the last shooting day (for a link created later: since its creation). Its language can be changed in the link (see [URL parameters](../reference/links.md#parameters)).
 
 **revoke** in the list stops a link immediately; *last seen* tells when it was last used. A scorer who opens a shooter on another lane gets *This lane is not yours*.
 

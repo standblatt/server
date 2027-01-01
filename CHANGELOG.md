@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Helper links stop working when the event is closed and seven days after the last shooting day, or after their creation if that is later (by @HB9HIL)
+
 ### Security
 - The link to manage a booking request no longer tells whether its shooters and club are in the organizer's master data, which allowed finding out birthdays and licence numbers by trial; changes of a request are limited to 20 per hour (by @HB9HIL)
+- Helper links can no longer read out the master data: scorers cannot search shooters, the other helpers need at least two characters, get at most 20 shooters and see no birthday or address in the search (by @HB9HIL)
 
 ## [0.37.0] - 2027-01-01
 

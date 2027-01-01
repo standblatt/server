@@ -10,6 +10,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/store"
 	"github.com/standblatt/server/internal/web"
@@ -230,4 +232,99 @@ func TestHelperLinks(t *testing.T) {
 	expect(t, "revoked link", code, 401, b)
 	code, b = e.helper("GET", fmt.Sprintf("%s/registrations/%d/results", tenants, anna.ID), scorer, nil)
 	expect(t, "revoked link on the API", code, 401, b)
+}
+
+// TestHelperSearch keeps helper links from reading out the master data: no search for scorers, nothing below two
+// characters, no birthday or address and no paging.
+func TestHelperSearch(t *testing.T) {
+	t.Parallel()
+	e := newEnv(t)
+	ctx := context.Background()
+	tid := e.tenant("Club")
+	e.user("boss", tid, store.RoleAdmin)
+	admin := e.login("boss")
+	ev := e.event(tid, "Match")
+	got, _ := e.st.GetEvent(ctx, tid, ev)
+	var anna int64
+	for i := range 25 {
+		id, err := e.st.CreateShooter(ctx, tid, store.ShooterInput{Firstname: fmt.Sprintf("Anna%d", i), Lastname: "Tester", LicenseNumber: fmt.Sprint(700100 + i),
+			Birthday: "1990-01-01", Postalcode: "9050", City: "Hilltown"}, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		anna = id
+	}
+	shooters := fmt.Sprintf("/api/tenants/%d/shooters", tid)
+	for _, role := range []store.HelperRole{store.HelperScorer, store.HelperResults, store.HelperAmmunition} {
+		code, b := e.do(admin, "POST", fmt.Sprintf("/api/tenants/%d/events/%d/helper-codes", tid, ev),
+			map[string]any{"name": "Link", "role": role, "rangeId": got.Ranges[0].ID, "lanes": "1"})
+		expect(t, "create link", code, 201, b)
+		var link struct{ Secret string }
+		json.Unmarshal(b, &link)
+		code, b = e.helper("GET", fmt.Sprintf("%s/%d", shooters, anna), link.Secret, nil)
+		expect(t, "single shooter", code, 403, b)
+		code, b = e.helper("GET", shooters+"?q=tester&limit=200&offset=20", link.Secret, nil)
+		if role == store.HelperScorer {
+			expect(t, "scorer searches", code, 403, b)
+			continue
+		}
+		expect(t, "search", code, 200, b)
+		var list []store.Shooter
+		json.Unmarshal(b, &list)
+		if len(list) != 20 || list[0].LicenseNumber == "" || strings.Contains(string(b), "1990") || strings.Contains(string(b), "9050") || strings.Contains(string(b), "Hilltown") {
+			t.Errorf("%s search: %s", role, b)
+		}
+		for _, q := range []string{"", "?q=t", "?q=%20t%20"} {
+			if code, b = e.helper("GET", shooters+q, link.Secret, nil); code != 200 || strings.TrimSpace(string(b)) != "[]" {
+				t.Errorf("%s search %q: %d %s", role, q, code, b)
+			}
+		}
+	}
+}
+
+// TestHelperLinkExpiry checks that a helper link stops when the event is closed and HelperDays after the last
+// shooting day, counted from its creation when that is later.
+func TestHelperLinkExpiry(t *testing.T) {
+	t.Parallel()
+	e := newEnv(t)
+	ctx := context.Background()
+	tid := e.tenant("Club")
+	e.user("boss", tid, store.RoleAdmin)
+	ev := e.event(tid, "Match")
+	code, b := e.do(e.login("boss"), "POST", fmt.Sprintf("/api/tenants/%d/events/%d/helper-codes", tid, ev), map[string]any{"name": "Office", "role": "results"})
+	expect(t, "create link", code, 201, b)
+	var link struct{ Secret string }
+	json.Unmarshal(b, &link)
+	db, err := pgx.Connect(ctx, e.st.ConnString())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close(ctx)
+	today := `(now() AT TIME ZONE 'Europe/Zurich')::date`
+	for _, c := range []struct {
+		name         string
+		day, created int
+		want         int
+	}{
+		{"old event, new link", 60, 0, 200},
+		{"old event, link a week old", 60, store.HelperDays, 200},
+		{"old event, link expired", 60, store.HelperDays + 1, 401},
+		{"old link, last day a week ago", store.HelperDays, 60, 200},
+		{"old link, event over for longer", store.HelperDays + 1, 60, 401},
+		{"old link, event to come", -30, 60, 200},
+	} {
+		if _, err := db.Exec(ctx, `UPDATE events SET days = ARRAY[`+today+` - 90, `+today+` - $2::int] WHERE id = $1`, ev, c.day); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := db.Exec(ctx, `UPDATE helper_codes SET created_at = now() - make_interval(days => $2::int) WHERE event_id = $1`, ev, c.created); err != nil {
+			t.Fatal(err)
+		}
+		code, b := e.helper("GET", "/api/helper", link.Secret, nil)
+		expect(t, c.name, code, c.want, b)
+	}
+	if err := e.st.SetEventArchived(ctx, tid, ev, true); err != nil {
+		t.Fatal(err)
+	}
+	code, b = e.helper("GET", "/api/helper", link.Secret, nil)
+	expect(t, "closed event", code, 401, b)
 }

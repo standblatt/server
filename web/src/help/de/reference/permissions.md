@@ -54,7 +54,9 @@ Helferlinks sind keine Rollen des Vereins; jeder Link hat eine dieser Rollen
 
 Warner und Resultaterfassung dürfen auch
 [Druckvorlagen](../user-guide/print-forms.md#use) ihrer Scheiben drucken;
-die Resultaterfassung darf Auszeichnungen als abgegeben markieren.
+die Resultaterfassung darf Auszeichnungen als abgegeben markieren. Das
+Suchfeld braucht mindestens zwei Zeichen und zeigt Helfern nur Name,
+Lizenznummer und Vereine, nie Geburtsdatum oder Adresse.
 
 ## Berechtigungen von API-Tokens {#scopes}
 

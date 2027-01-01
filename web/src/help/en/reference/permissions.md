@@ -45,7 +45,7 @@ Helper links are not roles of the club; each link has one of these roles (see [C
 | **Ammunition desk** | the search box, the waiting list, the shooters on all lanes | mark the ammunition as issued (**Ammo**), assign a lane to a waiting shooter, print the lane sheet |
 | **Results clerk** | the search box, the shooters on all lanes, the completed list | enter results and awards on every lane |
 
-Scorers and results clerks may also print [print forms](../user-guide/print-forms.md#use) of their lanes; a results clerk may mark awards as handed out.
+Scorers and results clerks may also print [print forms](../user-guide/print-forms.md#use) of their lanes; a results clerk may mark awards as handed out. The search box needs at least two characters and shows helpers only name, licence number and clubs, never birthday or address.
 
 ## API token scopes {#scopes}
 

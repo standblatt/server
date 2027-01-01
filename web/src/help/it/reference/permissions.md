@@ -55,7 +55,9 @@ ruoli (vedi [Creare un link](../user-guide/helpers.md#create)):
 
 Marcatori e registrazione risultati possono anche stampare i [modelli di
 stampa](../user-guide/print-forms.md#use) dei loro bersagli; la
-registrazione risultati può segnare le distinzioni come consegnate.
+registrazione risultati può segnare le distinzioni come consegnate. Il campo
+di ricerca richiede almeno due caratteri e mostra agli aiutanti solo nome,
+numero di licenza e società, mai la data di nascita o l’indirizzo.
 
 ## Ambiti dei token API {#scopes}
 

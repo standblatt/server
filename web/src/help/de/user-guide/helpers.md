@@ -29,7 +29,9 @@ Programme bearbeiten, Ranglisten, Statistik, Löschen.
 2. **Helferlink erstellen**; kopiere den Link und schicke ihn dem Helfer
    (z. B. per Messenger). Er wird nur einmal angezeigt.
 3. Der Helfer öffnet den Link; er gilt, bis er widerrufen oder der Anlass
-   gelöscht wird. Seine Sprache lässt sich im Link ändern (siehe
+   abgeschlossen wird, längstens aber sieben Tage über den letzten
+   Schiesstag hinaus (bei einem später erstellten Link: ab dem
+   Erstellen). Seine Sprache lässt sich im Link ändern (siehe
    [URL-Parameter](../reference/links.md#parameters)).
 
 **widerrufen** in der Liste stoppt einen Link sofort; *zuletzt gesehen* sagt, wann er zuletzt benutzt wurde. Ein Warner, der einen Schützen auf einer anderen Scheibe öffnet, bekommt *Diese Scheibe gehört nicht zu dir*.

@@ -30,8 +30,10 @@ modifier des programmes, classements, statistiques, supprimer.
 2. **Créer un lien d’aide** ; copie le lien et envoie-le à l’aide
    (p. ex. par messagerie). Il n’est affiché qu’une fois.
 3. L’aide ouvre le lien ; il reste valable jusqu’à sa révocation ou la
-   suppression de la manifestation. Sa langue peut être changée dans le lien
-   (voir [Paramètres d’URL](../reference/links.md#parameters)).
+   clôture de la manifestation, mais au plus sept jours après le dernier
+   jour de tir (pour un lien créé plus tard : après sa création). Sa langue
+   peut être changée dans le lien (voir [Paramètres
+   d’URL](../reference/links.md#parameters)).
 
 **révoquer** dans la liste arrête un lien immédiatement ; *vu la dernière fois* indique quand il a été utilisé pour la dernière fois. Un cibarre qui ouvre un tireur sur une autre cible obtient *Cette cible n’est pas la tienne*.
 

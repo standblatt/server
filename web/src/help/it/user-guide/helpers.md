@@ -30,8 +30,10 @@ modificare programmi, classifiche, statistiche, eliminare.
 2. **Crea link aiutante**; copia il link e mandalo all’aiutante (ad es. via
    messaggistica). Viene mostrato una sola volta.
 3. L’aiutante apre il link; resta valido finché non viene revocato o la
-   manifestazione eliminata. La sua lingua si può cambiare nel link (vedi
-   [Parametri dell’URL](../reference/links.md#parameters)).
+   manifestazione chiusa, ma al massimo sette giorni dopo l’ultimo giorno di
+   tiro (per un link creato più tardi: dopo la sua creazione). La sua lingua
+   si può cambiare nel link (vedi [Parametri
+   dell’URL](../reference/links.md#parameters)).
 
 **revoca** nell’elenco ferma subito un link; *visto l’ultima volta* indica quando è stato usato l’ultima volta. Un marcatore che apre un tiratore su un altro bersaglio riceve *Questo bersaglio non è il tuo*.
 

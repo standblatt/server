@@ -56,7 +56,10 @@ ces rôles (voir [Créer un lien](../user-guide/helpers.md#create)) :
 
 Les cibarres et le bureau des résultats peuvent aussi imprimer les [modèles
 d’impression](../user-guide/print-forms.md#use) de leurs cibles ; le bureau
-des résultats peut marquer les distinctions comme remises.
+des résultats peut marquer les distinctions comme remises. Le champ de
+recherche demande au moins deux caractères et ne montre aux aides que le
+nom, le numéro de licence et les sociétés, jamais la date de naissance ni
+l’adresse.
 
 ## Portées des jetons API {#scopes}
 

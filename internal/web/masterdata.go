@@ -249,6 +249,10 @@ func (s *Server) registerMasterData(api huma.API) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
+		if helperOf(ctx) != nil {
+			list, err := s.helperSearch(ctx, in.TenantID, in.Q, in.ClubID, in.Limit)
+			return &shootersOut{Total: len(list), Body: list}, err
+		}
 		list, err := s.Store.SearchShooters(ctx, in.TenantID, in.Q, in.ClubID, in.Limit, in.Offset)
 		if err != nil {
 			return nil, err

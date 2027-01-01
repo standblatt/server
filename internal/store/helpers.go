@@ -80,11 +80,19 @@ func (s *Store) DeleteHelperCode(ctx context.Context, tenantID, id int64) (event
 	return eventID, mapErr(err)
 }
 
-// HelperByHash resolves a helper link hash to its principal and records the use.
+// HelperDays is how many days a helper link works after the last shooting day of its event, or after its creation
+// when that is later.
+const HelperDays = 7
+
+// HelperByHash resolves a helper link hash to its principal and records the use; ErrNotFound when the link is
+// unknown or expired (HelperDays) or its event is closed.
 func (s *Store) HelperByHash(ctx context.Context, tokenHash string) (Helper, error) {
 	var h Helper
-	err := s.pool.QueryRow(ctx, `UPDATE helper_codes SET last_used_at = now() WHERE token_hash = $1
-		RETURNING id, tenant_id, event_id, name, role, range_id, lanes`, tokenHash).
+	err := s.pool.QueryRow(ctx, `UPDATE helper_codes h SET last_used_at = now() FROM events e
+		WHERE h.token_hash = $1 AND e.id = h.event_id AND e.tenant_id = h.tenant_id AND e.archived_at IS NULL
+			AND (now() AT TIME ZONE e.timezone)::date
+				<= greatest((SELECT max(d) FROM unnest(e.days) d), (h.created_at AT TIME ZONE e.timezone)::date) + $2::int
+		RETURNING h.id, h.tenant_id, h.event_id, h.name, h.role, h.range_id, h.lanes`, tokenHash, HelperDays).
 		Scan(&h.ID, &h.TenantID, &h.EventID, &h.Name, &h.Role, &h.RangeID, &h.Lanes)
 	return h, mapErr(err)
 }

@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/danielgtaylor/huma/v2"
 
@@ -26,17 +27,33 @@ const helperKey ctxKey = 10
 var helperOps = func() map[store.HelperRole]map[string]bool {
 	set := func(ops ...string) map[string]bool {
 		m := map[string]bool{}
-		for _, o := range append(ops, "get-event", "get-registration", "search-shooters", "get-shooter", "list-lanes", "list-programmes", "get-event-stats", "get-results", "live", "helper") {
+		for _, o := range append(ops, "get-event", "get-registration", "list-lanes", "list-programmes", "get-event-stats", "get-results", "live", "helper") {
 			m[o] = true
 		}
 		return m
 	}
 	return map[store.HelperRole]map[string]bool{
 		store.HelperScorer:     set("save-results", "set-award", "finish-registration", "list-registrations", "print", "entry-form", "registration-form"),
-		store.HelperResults:    set("save-results", "set-award", "list-registrations", "issue-awards", "print", "entry-form", "registration-form"),
-		store.HelperAmmunition: set("list-registrations", "update-registration", "issue-ammo", "print", "registration-document"),
+		store.HelperResults:    set("search-shooters", "save-results", "set-award", "list-registrations", "issue-awards", "print", "entry-form", "registration-form"),
+		store.HelperAmmunition: set("search-shooters", "list-registrations", "update-registration", "issue-ammo", "print", "registration-document"),
 	}
 }()
+
+// helperSearchMax is how many shooters a helper link's search returns at most.
+const helperSearchMax = 20
+
+// helperSearch searches shooters for a helper link: at least two characters, only the first matches, and without
+// birthday and address, so a link cannot read out the master data.
+func (s *Server) helperSearch(ctx context.Context, tenantID int64, q string, clubID int64, limit int) ([]store.Shooter, error) {
+	if utf8.RuneCountInString(strings.TrimSpace(q)) < 2 {
+		return []store.Shooter{}, nil
+	}
+	list, err := s.Store.SearchShooters(ctx, tenantID, q, clubID, min(limit, helperSearchMax), 0)
+	for i := range list {
+		list[i].Birthday, list[i].Postalcode, list[i].City = "", "", ""
+	}
+	return list, err
+}
 
 // authorize is the huma middleware that keeps helper links in their place before any handler runs: the
 // operation must be in helperOps for the role, the tenant and event in the path must be the link's, and a
