@@ -545,7 +545,7 @@
 		{#if stats.data}
 			<section class="grid {tiles.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-px overflow-hidden rounded-lg border bg-border" aria-label={$t`Statistics`}>
 				{#each tiles as [n, label] (label)}
-					<div class="bg-card px-3 py-3 text-center"><div class="text-2xl font-semibold tabular-nums">{n}</div><div class="text-xs text-muted-foreground">{label}</div></div>
+					<div class="bg-card px-3 py-3 text-center"><div class="text-2xl font-semibold tabular-nums">{n}</div><div class="text-xs text-muted-foreground first-letter:uppercase">{label}</div></div>
 				{/each}
 			</section>
 		{/if}

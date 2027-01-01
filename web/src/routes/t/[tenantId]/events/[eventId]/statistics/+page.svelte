@@ -112,7 +112,7 @@
 		{const s = $derived(stats.data)}
 		<section class="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-3 sm:divide-y-0 xl:grid-cols-6" aria-label={$t`Key figures`}>
 			{#each figures(s) as [value, label] (label)}
-				<div class="px-4 py-3"><div class="text-xl font-semibold tabular-nums">{value}</div><div class="text-xs text-muted-foreground">{label}</div>{#if label === $t`completed`}<ShareBar value={s.completionRate} max={100} class="mt-2" />{/if}</div>
+				<div class="px-4 py-3"><div class="text-xl font-semibold tabular-nums">{value}</div><div class="text-xs text-muted-foreground first-letter:uppercase">{label}</div>{#if label === $t`completed`}<ShareBar value={s.completionRate} max={100} class="mt-2" />{/if}</div>
 			{/each}
 		</section>
 	{/if}

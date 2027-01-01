@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The server compresses its answers, which makes long lists about ten times smaller (by @HB9HIL)
 
 ### Fixed
-- German spelling of *Einnahmen* and *Wert der Auszeichnungen* in the statistics (by @HB9HIL)
+- The labels of the key figures in the statistics and on the dashboard all start with a capital letter (by @HB9HIL)
 - The club competition in the statistics no longer scrolls sideways on phones (by @HB9HIL)
 
 ### Chore
