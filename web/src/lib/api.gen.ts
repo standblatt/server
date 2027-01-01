@@ -2889,6 +2889,8 @@ export interface components {
         DayStat: {
             /** Format: date */
             date: string;
+            /** @description Registrations made at the range on this day, per hour of the day */
+            hours: number[];
             /**
              * Format: int64
              * @description Registrations made on this day
@@ -3178,6 +3180,8 @@ export interface components {
         EventStats: {
             /** Format: int64 */
             completed: number;
+            /** @description Registrations made at the range today, per hour of the day in the time zone of the event */
+            hours: number[];
             /**
              * Format: int64
              * @description Without a lane yet; remote registrations are counted in remote
@@ -3831,6 +3835,8 @@ export interface components {
             /** Format: double */
             revenue: number;
             title: string;
+            /** @description Totals of the completed entries in ascending order */
+            totals: number[];
         };
         ProgrammeTemplate: {
             definition: components["schemas"]["ProgrammeDefinition"];

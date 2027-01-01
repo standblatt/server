@@ -82,6 +82,14 @@ msgid_plural "# members"
 msgstr[0] "# membre"
 msgstr[1] "# membres"
 
+#. placeholder {0}: c.participants
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+participant%7D+other+%7B%23+participants%7D%7D&pluralize_on=0
+#: src/lib/modules/club_competition/StatisticsSection.svelte
+msgid "# participant"
+msgid_plural "# participants"
+msgstr[0] "# participant"
+msgstr[1] "# participants"
+
 #. placeholder {0}: a.printers.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+printer%7D+other+%7B%23+printers%7D%7D&pluralize_on=0
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
@@ -90,13 +98,23 @@ msgid_plural "# printers"
 msgstr[0] "# imprimante"
 msgstr[1] "# imprimantes"
 
+#. placeholder {0}: Number(n)
 #. placeholder {0}: d.registrations
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+registration%7D+other+%7B%23+registrations%7D%7D&pluralize_on=0
+#: src/lib/HoursChart.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "# registration"
 msgid_plural "# registrations"
 msgstr[0] "# inscription"
 msgstr[1] "# inscriptions"
+
+#. placeholder {0}: Number(n)
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=0
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] "# résultat"
+msgstr[1] "# résultats"
 
 #. placeholder {0}: outbox.count
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+session+is+saved+on+this+device+and+will+be+uploaded+when+you+are+online.%7D+other+%7B%23+sessions+are+saved+on+this+device+and+will+be+uploaded+when+you+are+online.%7D%7D&pluralize_on=0
@@ -980,6 +998,11 @@ msgstr "Tentatives par tireur"
 #: src/routes/my/progress/+page.svelte
 msgid "Average"
 msgstr "Moyenne"
+
+#. placeholder {0}: average.toFixed(1)
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Average {0}"
+msgstr "Moyenne {0}"
 
 #: src/routes/my/progress/+page.svelte
 msgid "Average of 5"
@@ -2005,6 +2028,10 @@ msgstr "Répartir horizontalement"
 msgid "Distribute vertically"
 msgstr "Répartir verticalement"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Distribution of the results"
+msgstr "Répartition des résultats"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Document"
 msgstr "Document"
@@ -2603,6 +2630,10 @@ msgstr "Impacts de cette séance"
 #: src/lib/my/Finish.svelte
 msgid "How did it feel?"
 msgstr "Comment ça s’est passé ?"
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "How many results reached which total."
+msgstr "Combien de résultats ont atteint quel total."
 
 #: src/lib/modules/attempts/ProgrammeSection.svelte
 msgid "How often a shooter may shoot the programme at this event, e.g. further attempts at a shooting festival or an annual programme."
@@ -3879,6 +3910,10 @@ msgstr "Autre société…"
 msgid "Other clubs"
 msgstr "Autres sociétés"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Other programmes"
+msgstr "Autres programmes"
+
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "Other shooter"
 msgstr "Autre tireur"
@@ -4554,6 +4589,14 @@ msgstr "Inscriptions"
 msgid "Registrations and revenue count on the day of registration, shooters on the day they finish shooting."
 msgstr "Les inscriptions et les recettes comptent le jour de l'inscription, les tireurs le jour où ils terminent leur tir."
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Registrations by time of day"
+msgstr "Inscriptions selon l'heure"
+
+#: src/lib/EventDesk.svelte
+msgid "Registrations today"
+msgstr "Inscriptions aujourd'hui"
+
 #: src/lib/AuthShell.svelte
 msgid "Registrations, results and rankings live at the range; your own sessions and progress on the phone."
 msgstr "Inscriptions, résultats et classements en direct au stand ; vos propres entraînements et vos progrès sur le téléphone."
@@ -4798,6 +4841,10 @@ msgstr "recettes"
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Revenue"
 msgstr "Recettes"
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Revenue by programme"
+msgstr "Recettes par programme"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Revenue by programme and age category"
@@ -5225,6 +5272,14 @@ msgstr "Tireurs trouvés"
 msgid "Shooters of other clubs shoot at home and send their results in: registered without a lane, their results marked as remote in the rankings."
 msgstr "Des tireurs d’autres sociétés tirent chez eux et envoient leurs résultats : inscrits sans cible, leurs résultats sont signalés « à distance » dans le classement."
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Shooters on the day they finish shooting."
+msgstr "Tireurs le jour où ils terminent leur tir."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Shooters per day"
+msgstr "Tireurs par jour"
+
 #: src/lib/modules/reservations/booking/RequestSheet.svelte
 msgid "Shooters saved"
 msgstr "Tireurs enregistrés"
@@ -5613,6 +5668,10 @@ msgstr "Les meilleurs rangs de chaque catégorie d’âge reçoivent un prix sp�
 #: src/lib/my/GroupInfo.svelte
 msgid "The centre of your {0} hits sits {1}."
 msgstr "Le centre de tes {0} impacts se situe {1}."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "The chosen day in front, the other days behind it."
+msgstr "Le jour choisi au premier plan, les autres jours derrière."
 
 #. placeholder {0}: rangeTitle(requiredRange ?? 0)
 #: src/lib/RegistrationForm.svelte
@@ -6218,6 +6277,10 @@ msgstr "Carte-couronne envoyée à l’imprimante"
 #: src/lib/modules/awards/index.ts
 msgid "Wreath cards, prizes in kind and cash prizes by points per age category."
 msgstr "Cartes-couronnes, prix en nature et prix en espèces selon les points par catégorie d'âge."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Wreath limit Elite {limit}"
+msgstr "Limite de couronne Élite {limit}"
 
 #: src/routes/t/[tenantId]/ranges/+page.svelte
 msgid "Write lanes like 1-10, 12"

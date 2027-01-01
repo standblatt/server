@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-01 09:12+0000\n"
+"POT-Creation-Date: 2027-01-01 09:50+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -8197,7 +8197,7 @@ msgstr ""
 "sur quelle cible, qui attend, qui a terminé."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:14
+#: ../src/help/en/user-guide/dashboard.md:15
 msgid ""
 "**Shooting**: registrations on a lane, with the time since they started, the "
 "buttons **Results**, **Edit** and **Finish**. When the module *Ammunition "
@@ -8211,7 +8211,7 @@ msgstr ""
 "(helpers.md))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:14
+#: ../src/help/en/user-guide/dashboard.md:15
 msgid ""
 "**Waiting**: registrations without a lane (for example when all lanes are "
 "taken). Without [lane assignment](events.md#modules) (or without a range) "
@@ -8226,7 +8226,7 @@ msgstr ""
 "inscription la quitte dès que ses résultats sont complets."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:14
+#: ../src/help/en/user-guide/dashboard.md:15
 msgid ""
 "**Remote**: shooters who shoot elsewhere and whose results are still to "
 "come, when the module *Remote shooters* is on (see [Let clubs take part "
@@ -8237,7 +8237,7 @@ msgstr ""
 "[Faire participer des sociétés à distance](../how-to/remote-shooters.md))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:14
+#: ../src/help/en/user-guide/dashboard.md:15
 msgid ""
 "**Completed**: registrations whose programmes all have results, with an "
 "*awards to hand out* badge that opens the results dialog for the handout, or "
@@ -8249,7 +8249,7 @@ msgstr ""
 "(results.md#handout))."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:14
+#: ../src/help/en/user-guide/dashboard.md:15
 msgid ""
 "**Lanes**: every lane is *free*, *occupied* (with the shooter), *reserved* "
 "(with the reservation and its end) or *out of service*. A reservation shows "
@@ -8265,7 +8265,7 @@ msgstr ""
 "inscrit à nouveau là-bas."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:14
+#: ../src/help/en/user-guide/dashboard.md:15
 msgid ""
 "The figures at the top count waiting, shooting, remote and completed "
 "registrations."
@@ -8274,7 +8274,17 @@ msgstr ""
 "distance et terminées."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:14
+#: ../src/help/en/user-guide/dashboard.md:15
+msgid ""
+"**Registrations today** shows how many shooters registered in each hour of "
+"the day, up to the current one. Remote shooters are not counted."
+msgstr ""
+"**Inscriptions aujourd'hui** montre combien de tireurs se sont inscrits à "
+"chaque heure de la journée, jusqu'à l'heure actuelle. Les tireurs à "
+"distance ne sont pas comptés."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/dashboard.md:15
 msgid ""
 "*Waiting* and *Completed* show 50 registrations per page; the arrows below "
 "the list turn the pages."
@@ -8283,7 +8293,7 @@ msgstr ""
 "sous la liste tournent les pages."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:16
+#: ../src/help/en/user-guide/dashboard.md:17
 msgid ""
 "Everything updates live; the dot next to **live** in the header shows the "
 "connection (see [Live updates](../explanation/data.md#live)). Without a "
@@ -8296,25 +8306,25 @@ msgstr ""
 "être enregistré (voir [Hors ligne](../explanation/data.md#offline))."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/dashboard.md:17
+#: ../src/help/en/user-guide/dashboard.md:18
 #, no-wrap
 msgid "Search and scan"
 msgstr "Rechercher et scanner"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:20
+#: ../src/help/en/user-guide/dashboard.md:21
 msgid "Press ++f4++ anywhere on the dashboard to jump into the search field."
 msgstr ""
 "Appuie sur ++f4++ n’importe où dans le tableau de bord pour aller au champ "
 "de recherche."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:22
+#: ../src/help/en/user-guide/dashboard.md:23
 msgid "![Search](../images/screenshots/search.png){ .screenshot }"
 msgstr "![Recherche](../images/screenshots/search.png){ .screenshot }"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:27
+#: ../src/help/en/user-guide/dashboard.md:28
 msgid ""
 "Type a **license number** (digits only, leading zeros optional), a **name** "
 "(part of first or last name) or **first and last name** in either order."
@@ -8324,7 +8334,7 @@ msgstr ""
 "dans n’importe quel ordre."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:27
+#: ../src/help/en/user-guide/dashboard.md:28
 msgid ""
 "Each hit offers **Register for &lt;club&gt;** for every club of the shooter, "
 "or **Open registration** if the shooter is currently registered, or "
@@ -8335,13 +8345,13 @@ msgstr ""
 "**Résultats** s’il a fini de tirer."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:27
+#: ../src/help/en/user-guide/dashboard.md:28
 msgid ""
 "**New shooter** creates a shooter and opens the registration right away."
 msgstr "**Nouveau tireur** crée un tireur et ouvre directement l’inscription."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/dashboard.md:27
+#: ../src/help/en/user-guide/dashboard.md:28
 msgid ""
 "A hand scanner reading the [registration code](../reference/codes.md) on a "
 "lane sheet or control strip types the code and Enter: the results of that "
@@ -8352,20 +8362,20 @@ msgstr ""
 "résultats de cette inscription s’ouvrent directement."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:29
+#: ../src/help/en/user-guide/dashboard.md:30
 msgid "All keys: [Keyboard and scanner](../reference/shortcuts.md#dashboard)."
 msgstr ""
 "Toutes les touches : [Clavier et scanner](../reference/"
 "shortcuts.md#dashboard)."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/dashboard.md:30
+#: ../src/help/en/user-guide/dashboard.md:31
 #, no-wrap
 msgid "Finish shooting"
 msgstr "Terminer le tir"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/dashboard.md:32
+#: ../src/help/en/user-guide/dashboard.md:33
 #, no-wrap
 msgid "**Finish** ends a registration before all results are in, for example when a shooter gives up or hands in the targets later. The registration moves to *Completed* and its lane becomes free; missing results can still be entered.\n"
 msgstr "**Terminer** clôt une inscription avant que tous les résultats soient là, par exemple quand un tireur abandonne ou rend ses cibles plus tard. L’inscription passe à *Terminé* et sa cible se libère ; les résultats manquants peuvent toujours être saisis.\n"
@@ -11384,7 +11394,7 @@ msgid "![Statistics](../images/screenshots/statistics.png){ .screenshot }"
 msgstr "![Statistiques](../images/screenshots/statistics.png){ .screenshot }"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:11
+#: ../src/help/en/user-guide/statistics-reports.md:12
 msgid ""
 "Registrations, completion rate, programmes sold, revenue, awards and their "
 "value."
@@ -11393,7 +11403,22 @@ msgstr ""
 "et leur valeur."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:11
+#: ../src/help/en/user-guide/statistics-reports.md:12
+msgid ""
+"Charts: **Shooters per day** (from two days on), **Registrations by time of "
+"day** with the chosen day in front of the others, **Distribution of the "
+"results** per programme with the average and the lowest wreath card limit of "
+"the Elite, and **Revenue by programme**. Point at a chart to read the exact "
+"numbers."
+msgstr ""
+"Graphiques : **Tireurs par jour** (dès deux jours), **Inscriptions selon "
+"l'heure** avec le jour choisi devant les autres, **Répartition des "
+"résultats** par programme avec la moyenne et la limite de carte-couronne la"
+" plus basse de l'Élite, et **Recettes par programme**. Pointez un graphique"
+" pour lire les chiffres exacts."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/statistics-reports.md:12
 msgid ""
 "Participation and revenue per programme, registrations per age category, "
 "awards given."
@@ -11402,7 +11427,7 @@ msgstr ""
 "distinctions remises."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:11
+#: ../src/help/en/user-guide/statistics-reports.md:12
 msgid ""
 "On events with several **shooting days**, the registrations, shooters and "
 "revenue per day. Registrations and revenue count on the day of registration, "
@@ -11411,11 +11436,11 @@ msgid ""
 msgstr ""
 "Pour les manifestations sur plusieurs **jours de tir**, les inscriptions, "
 "les tireurs et les recettes par jour. Les inscriptions et les recettes "
-"comptent le jour de l'inscription, les tireurs le jour où ils terminent "
-"leur tir ; les résultats saisis plus tard comptent le jour de la saisie."
+"comptent le jour de l'inscription, les tireurs le jour où ils terminent leur "
+"tir ; les résultats saisis plus tard comptent le jour de la saisie."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:11
+#: ../src/help/en/user-guide/statistics-reports.md:12
 msgid ""
 "The **club competition** with ranked, out-of-competition and not ranked "
 "clubs (rules: [Club competition](../reference/rules.md#club-competition))."
@@ -11425,13 +11450,13 @@ msgstr ""
 "competition))."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/statistics-reports.md:12
+#: ../src/help/en/user-guide/statistics-reports.md:13
 #, no-wrap
 msgid "Reports"
 msgstr "Rapports"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:15
+#: ../src/help/en/user-guide/statistics-reports.md:16
 msgid ""
 "Every report is available as **PDF** and **CSV**; which reports there are "
 "and what they contain: [Reports](../reference/documents.md#reports). Awards "
@@ -11444,7 +11469,7 @@ msgstr ""
 "ouvert](../how-to/hand-out-awards.md#open)."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:16
+#: ../src/help/en/user-guide/statistics-reports.md:17
 msgid ""
 "Below the reports, the ranking of every programme can be downloaded as PDF "
 "or CSV."

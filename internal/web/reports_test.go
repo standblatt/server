@@ -81,6 +81,9 @@ func TestReports(t *testing.T) {
 	for _, d := range st.Days {
 		registrations, shooters = registrations+d.Registrations, shooters+d.Shooters
 	}
+	if totals := st.Programmes[0].Totals; len(totals) != 7 || totals[0] != 264 || totals[6] != 285 {
+		t.Fatalf("totals: %+v", totals)
+	}
 	if registrations != 8 || shooters != 7 {
 		t.Fatalf("days: %+v", st.Days)
 	}

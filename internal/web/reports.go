@@ -42,15 +42,17 @@ type DayStat struct {
 	Registrations int     `json:"registrations" doc:"Registrations made on this day"`
 	Shooters      int     `json:"shooters" doc:"Different shooters who finished shooting on this day"`
 	Revenue       float64 `json:"revenue" doc:"Revenue of the registrations made on this day"`
+	Hours         [24]int `json:"hours" doc:"Registrations made at the range on this day, per hour of the day"`
 }
 
 // ProgrammeStat is the participation and revenue of one programme.
 type ProgrammeStat struct {
-	ProgrammeID int64   `json:"programmeId"`
-	Title       string  `json:"title"`
-	Entries     int     `json:"entries"`
-	Completed   int     `json:"completed"`
-	Revenue     float64 `json:"revenue"`
+	ProgrammeID int64     `json:"programmeId"`
+	Title       string    `json:"title"`
+	Entries     int       `json:"entries"`
+	Completed   int       `json:"completed"`
+	Revenue     float64   `json:"revenue"`
+	Totals      []float64 `json:"totals" doc:"Totals of the completed entries in ascending order"`
 }
 
 // CategoryStat counts registrations of an age category.
@@ -162,7 +164,7 @@ func (d eventData) statistics() Statistics {
 	regs := map[int64]store.EntryFact{}
 	perProgramme := map[int64]*ProgrammeStat{}
 	for _, p := range d.order {
-		perProgramme[p.ID] = &ProgrammeStat{ProgrammeID: p.ID, Title: programmeTitle(p.Name, p.Variant)}
+		perProgramme[p.ID] = &ProgrammeStat{ProgrammeID: p.ID, Title: programmeTitle(p.Name, p.Variant), Totals: []float64{}}
 	}
 	type awardKey struct {
 		programme int64
@@ -174,6 +176,9 @@ func (d eventData) statistics() Statistics {
 		day := dayOf(f.RegisteredAt)
 		if _, seen := regs[f.RegistrationID]; !seen {
 			day.Registrations++
+			if !f.Remote {
+				day.Hours[f.RegisteredAt.In(loc).Hour()]++
+			}
 		}
 		day.Revenue += f.Price
 		if f.CompletedAt != nil {
@@ -191,6 +196,7 @@ func (d eventData) statistics() Statistics {
 		ps.Revenue += f.Price
 		if f.EntryStatus == "completed" {
 			ps.Completed++
+			ps.Totals = append(ps.Totals, f.Total)
 		}
 		if f.AwardTierID != nil {
 			k := awardKey{f.ProgrammeID, *f.AwardTierID}
@@ -226,6 +232,7 @@ func (d eventData) statistics() Statistics {
 	for _, p := range d.order {
 		ps := perProgramme[p.ID]
 		ps.Revenue = domain.Round2(ps.Revenue)
+		slices.Sort(ps.Totals)
 		st.Programmes = append(st.Programmes, *ps)
 	}
 	for _, day := range slices.Sorted(maps.Keys(days)) {

@@ -6,6 +6,11 @@
 
 - Anmeldungen, Abschlussquote, verkaufte Programme, Einnahmen,
   Auszeichnungen und ihr Wert.
+- Diagramme: **Schützen pro Tag** (ab zwei Tagen), **Anmeldungen nach
+  Uhrzeit** mit dem gewählten Tag vor den anderen, **Verteilung der
+  Resultate** pro Programm mit dem Durchschnitt und der tiefsten
+  Kranzkartenlimite der Elite, und **Einnahmen nach Programm**. Zeige auf
+  ein Diagramm, um die genauen Zahlen zu lesen.
 - Beteiligung und Einnahmen pro Programm, Anmeldungen pro Alterskategorie,
   vergebene Auszeichnungen.
 - An Anlässen mit mehreren **Schiesstagen** die Anmeldungen, Schützen und

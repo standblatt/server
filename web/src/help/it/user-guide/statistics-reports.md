@@ -6,6 +6,11 @@
 
 - Iscrizioni, tasso di completamento, programmi venduti, entrate,
   distinzioni e il loro valore.
+- Grafici: **Tiratori al giorno** (da due giorni), **Iscrizioni per ora del
+  giorno** con il giorno scelto davanti agli altri, **Distribuzione dei
+  risultati** per programma con la media e il limite più basso della carta
+  corona dell'Élite, e **Incassi per programma**. Indica un grafico per
+  leggere i numeri esatti.
 - Partecipazione ed entrate per programma, iscrizioni per categoria d’età,
   distinzioni assegnate.
 - Per gli eventi con più **giorni di tiro**, iscrizioni, tiratori e incassi

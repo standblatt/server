@@ -32,6 +32,9 @@ Scheibe schiesst, wer wartet, wer fertig ist.
   Stand wechselt, wird abgeschlossen und dort neu angemeldet.
 - Die Zahlen oben zählen wartende, schiessende, ferne und abgeschlossene
   Anmeldungen.
+- **Anmeldungen heute** zeigt, wie viele Schützen sich in jeder Stunde des
+  Tages angemeldet haben, bis zur aktuellen. Auswärtige Schützen zählen
+  nicht mit.
 - *Wartend* und *Abgeschlossen* zeigen 50 Anmeldungen pro Seite; die Pfeile
   unter der Liste blättern weiter.
 

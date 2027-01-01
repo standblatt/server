@@ -31,6 +31,8 @@ quale bersaglio, chi aspetta, chi ha finito.
   e iscritto di nuovo lì.
 - Le cifre in alto contano le iscrizioni in attesa, al tiro, a distanza e
   concluse.
+- **Iscrizioni oggi** mostra quanti tiratori si sono iscritti in ogni ora
+  del giorno, fino a quella attuale. I tiratori a distanza non sono contati.
 - *In attesa* e *Concluso* mostrano 50 iscrizioni per pagina; le frecce
   sotto l’elenco sfogliano le pagine.
 

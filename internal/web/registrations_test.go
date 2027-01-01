@@ -165,7 +165,11 @@ func TestRegistrations(t *testing.T) {
 	expect(t, "stats", code, 200, b)
 	var st store.EventStats
 	json.Unmarshal(b, &st)
-	if st != (store.EventStats{Registered: 1, Completed: 1}) {
+	today := 0
+	for _, n := range st.Hours {
+		today += n
+	}
+	if st.Hours = [24]int{}; today != 2 || st != (store.EventStats{Registered: 1, Completed: 1}) {
 		t.Fatalf("stats: %+v", st)
 	}
 	code, b = e.do(staff, "POST", evPath+"/registrations", web.RegistrationInput{ShooterID: f.youth + 0, Lane: lane(3), Programmes: []domain.ProgrammeChoice{{ProgrammeID: f.main}}})

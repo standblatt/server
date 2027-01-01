@@ -201,9 +201,10 @@ test.describe("documentation screenshots", () => {
       const response = await route.fetch();
       const body = await response.json();
       const { registrations, shooters, revenue } = body.days[0];
+      const hours = (counts) => Array.from({ length: 24 }, (_, h) => counts[h] ?? 0);
       body.days = [
-        { date: `${year}-01-08`, registrations: registrations - 3, shooters: shooters - 2, revenue: revenue - 60 },
-        { date: `${year}-01-09`, registrations: 3, shooters: 2, revenue: 60 },
+        { date: `${year}-01-08`, registrations: registrations - 3, shooters: shooters - 2, revenue: revenue - 60, hours: hours({ 9: 2, 10: 1, 13: 2, 14: 1 }) },
+        { date: `${year}-01-09`, registrations: 3, shooters: 2, revenue: 60, hours: hours({ 10: 2, 11: 1 }) },
       ];
       await route.fulfill({ response, json: body });
     });

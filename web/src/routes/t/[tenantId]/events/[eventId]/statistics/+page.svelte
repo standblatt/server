@@ -12,6 +12,12 @@
 	import * as Table from '#lib/components/ui/table';
 	import PageHeader from '#lib/PageHeader.svelte';
 	import PanelHead from '#lib/PanelHead.svelte';
+	import DayColumns from '#lib/DayColumns.svelte';
+	import ShareBar from '#lib/ShareBar.svelte';
+	import CurveChart from '#lib/CurveChart.svelte';
+	import HoursChart from '#lib/HoursChart.svelte';
+	import Ring from '#lib/Ring.svelte';
+	import * as NativeSelect from '#lib/components/ui/native-select';
 	import ModuleSlot from '#lib/modules/ModuleSlot.svelte';
 	import { enabled, has } from '#lib/modules';
 	import { eventQuery, keys, programmesQuery } from '#lib/tenant';
@@ -53,6 +59,50 @@
 				]
 			: [])
 	];
+
+	let chosenDay = $state('');
+	let chosenProgramme = $state(0);
+	const busyDays = $derived((stats.data?.days ?? []).filter((d) => d.hours.some((n) => n > 0)));
+	const day = $derived(busyDays.find((d) => d.date === chosenDay) ?? busyDays.at(-1));
+	const scored = $derived((stats.data?.programmes ?? []).filter((p) => new Set(p.totals).size > 1));
+	const programme = $derived(scored.find((p) => p.programmeId === chosenProgramme) ?? scored.toSorted((a, b) => b.totals.length - a.totals.length)[0]);
+
+	/** How many results fall into each range of points, with the average and the lowest wreath limit of the Elite. */
+	const distribution = $derived.by(() => {
+		if (!programme) return undefined;
+		const totals = programme.totals;
+		const spread = totals[totals.length - 1] - totals[0];
+		const most = Math.min(16, Math.max(4, 2 * Math.sqrt(totals.length)));
+		const width = [1, 2, 5, 10, 20, 50, 100].find((w) => spread / w <= most) ?? 200;
+		const from = Math.max(0, Math.floor(totals[0] / width) - 1);
+		const bins = Array<number>(Math.floor(totals[totals.length - 1] / width) - from + 2).fill(0);
+		for (const v of totals) bins[Math.floor(v / width) - from]++;
+		/** Position of a total on the axis; a range is drawn at its middle. */
+		const at = (v: number) => v / width - from - (width > 1 ? 0.5 : 0);
+		const average = totals.reduce((n, v) => n + v, 0) / totals.length;
+		const marks = [{ at: at(average), label: $t`Average ${average.toFixed(1)}` }];
+		const definition = programmes.data?.find((p) => p.id === programme.programmeId);
+		const limits = (definition?.awards ?? [])
+			.filter((a) => a.kind === 'card')
+			.flatMap((a) => a.limits.filter((l) => l.ageCategory === 'elite').map((l) => l.points));
+		const limit = Math.min(...limits);
+		if (at(limit) >= 0 && at(limit) <= bins.length - 1) marks.push({ at: at(limit), label: $t`Wreath limit Elite ${limit}` });
+		return {
+			bins,
+			marks,
+			names: bins.map((_, i) => (width > 1 ? `${(from + i) * width}–${(from + i + 1) * width - 1}` : `${from + i}`)),
+			ticks: bins.map((_, i) => `${(from + i) * width}`),
+			tickShift: width > 1 ? -0.5 : 0
+		};
+	});
+
+	/** Revenue per programme, the largest first; from the sixth on they are put together. */
+	const revenue = $derived.by(() => {
+		const paid = (stats.data?.programmes ?? []).filter((p) => p.revenue > 0).toSorted((a, b) => b.revenue - a.revenue);
+		const shown = paid.length > 6 ? paid.slice(0, 5) : paid;
+		const rest = paid.slice(shown.length).reduce((n, p) => n + p.revenue, 0);
+		return [...shown.map((p) => ({ name: p.title, value: p.revenue })), ...(rest ? [{ name: $t`Other programmes`, value: rest }] : [])].map((p) => ({ ...p, text: chf(p.value) }));
+	});
 </script>
 
 <PageHeader help="user-guide/statistics-reports" title={$t`Statistics`} description={$t`Key figures, club competition and exports of this event.`} />
@@ -62,7 +112,7 @@
 		{@const s = stats.data}
 		<section class="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-3 sm:divide-y-0 xl:grid-cols-6" aria-label={$t`Key figures`}>
 			{#each figures(s) as [value, label] (label)}
-				<div class="px-4 py-3"><div class="text-xl font-semibold tabular-nums">{value}</div><div class="text-xs text-muted-foreground">{label}</div></div>
+				<div class="px-4 py-3"><div class="text-xl font-semibold tabular-nums">{value}</div><div class="text-xs text-muted-foreground">{label}</div>{#if label === $t`completed`}<ShareBar value={s.completionRate} max={100} class="mt-2" />{/if}</div>
 			{/each}
 		</section>
 	{/if}
@@ -70,13 +120,55 @@
 	<div class="grid gap-4 *:min-w-0 xl:grid-cols-2">
 		{#if stats.data}
 			{@const s = stats.data}
+			{#if s.days.length > 1}
+				<section class="overflow-hidden rounded-lg border bg-card">
+					<PanelHead title={$t`Shooters per day`} hint={$t`Shooters on the day they finish shooting.`} />
+					<div class="p-4"><DayColumns days={s.days.map((d) => ({ date: d.date, value: d.shooters }))} label={$t`Shooters per day`} /></div>
+				</section>
+			{/if}
+
+			{#if day}
+				<section class="overflow-hidden rounded-lg border bg-card">
+					<PanelHead title={$t`Registrations by time of day`} hint={busyDays.length > 1 ? $t`The chosen day in front, the other days behind it.` : undefined} />
+					<div class="space-y-3 p-4">
+						{#if busyDays.length > 1}
+							<NativeSelect.Root size="sm" aria-label={$t`Day`} value={day.date} onchange={(e) => (chosenDay = e.currentTarget.value)}>
+								{#each busyDays as d (d.date)}<NativeSelect.Option value={d.date}>{formatDate(d.date)}</NativeSelect.Option>{/each}
+							</NativeSelect.Root>
+						{/if}
+						<HoursChart hours={day.hours} others={busyDays.filter((d) => d !== day).map((d) => d.hours)} label={$t`Registrations by time of day`} />
+					</div>
+				</section>
+			{/if}
+
+			{#if programme && distribution}
+				<section class="overflow-hidden rounded-lg border bg-card">
+					<PanelHead title={$t`Distribution of the results`} hint={$t`How many results reached which total.`} />
+					<div class="space-y-3 p-4">
+						{#if scored.length > 1}
+							<NativeSelect.Root size="sm" aria-label={$t`Programme`} value={String(programme.programmeId)} onchange={(e) => (chosenProgramme = Number(e.currentTarget.value))}>
+								{#each scored as p (p.programmeId)}<NativeSelect.Option value={String(p.programmeId)}>{p.title}</NativeSelect.Option>{/each}
+							</NativeSelect.Root>
+						{/if}
+						<CurveChart values={distribution.bins} names={distribution.names} ticks={distribution.ticks} tickShift={distribution.tickShift} marks={distribution.marks} unit={(n) => $plural(Number(n), { one: '# result', other: '# results' })} label={$t`Distribution of the results`} />
+					</div>
+				</section>
+			{/if}
+
+			{#if revenue.length > 1}
+				<section class="overflow-hidden rounded-lg border bg-card">
+					<PanelHead title={$t`Revenue by programme`} />
+					<div class="p-4"><Ring parts={revenue} total={chf(s.revenue)} caption={$t`Revenue`} label={$t`Revenue by programme`} /></div>
+				</section>
+			{/if}
+
 			<section class="overflow-hidden rounded-lg border bg-card">
 				<PanelHead title={$t`Programmes`} />
 				<Table.Root>
 					<Table.Header><Table.Row><Table.Head>{$t`Programme`}</Table.Head><Table.Head class="text-right">{$t({ message: "Entries", comment: "Number of programmes shot" })}</Table.Head><Table.Head class="hidden sm:table-cell text-right">{$t`Completed`}</Table.Head><Table.Head class="text-right">{$t`Revenue`}</Table.Head></Table.Row></Table.Header>
 					<Table.Body>
 						{#each s.programmes as p (p.programmeId)}
-							<Table.Row><Table.Cell class="font-medium whitespace-normal">{p.title}</Table.Cell><Table.Cell class="text-right tabular-nums">{p.entries}</Table.Cell><Table.Cell class="hidden sm:table-cell text-right tabular-nums">{p.completed}</Table.Cell><Table.Cell class="text-right tabular-nums">{chf(p.revenue)}</Table.Cell></Table.Row>
+							<Table.Row><Table.Cell class="w-1/2 font-medium whitespace-normal">{p.title}<ShareBar value={p.entries} max={Math.max(...s.programmes.map((x) => x.entries))} class="mt-1.5" /></Table.Cell><Table.Cell class="text-right tabular-nums">{p.entries}</Table.Cell><Table.Cell class="hidden sm:table-cell text-right tabular-nums">{p.completed}</Table.Cell><Table.Cell class="text-right tabular-nums">{chf(p.revenue)}</Table.Cell></Table.Row>
 						{/each}
 					</Table.Body>
 				</Table.Root>
@@ -87,9 +179,9 @@
 				<Table.Root>
 					<Table.Body>
 						{#each s.categories as c (c.category)}
-							<Table.Row><Table.Cell>{$t(ageCategoryLabel(c.category))}</Table.Cell><Table.Cell class="text-right tabular-nums">{c.count}</Table.Cell></Table.Row>
+							<Table.Row><Table.Cell>{$t(ageCategoryLabel(c.category))}</Table.Cell><Table.Cell class="w-1/2"><ShareBar value={c.count} max={Math.max(...s.categories.map((x) => x.count))} /></Table.Cell><Table.Cell class="w-12 text-right tabular-nums">{c.count}</Table.Cell></Table.Row>
 						{:else}
-							<Table.Row><Table.Cell class="py-6 text-center text-muted-foreground">{$t`No registrations yet.`}</Table.Cell></Table.Row>
+							<Table.Row><Table.Cell colspan={3} class="py-6 text-center text-muted-foreground">{$t`No registrations yet.`}</Table.Cell></Table.Row>
 						{/each}
 					</Table.Body>
 				</Table.Root>

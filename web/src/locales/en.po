@@ -81,6 +81,14 @@ msgid_plural "# members"
 msgstr[0] "# member"
 msgstr[1] "# members"
 
+#. placeholder {0}: c.participants
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+participant%7D+other+%7B%23+participants%7D%7D&pluralize_on=0
+#: src/lib/modules/club_competition/StatisticsSection.svelte
+msgid "# participant"
+msgid_plural "# participants"
+msgstr[0] "# participant"
+msgstr[1] "# participants"
+
 #. placeholder {0}: a.printers.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+printer%7D+other+%7B%23+printers%7D%7D&pluralize_on=0
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
@@ -89,13 +97,23 @@ msgid_plural "# printers"
 msgstr[0] "# printer"
 msgstr[1] "# printers"
 
+#. placeholder {0}: Number(n)
 #. placeholder {0}: d.registrations
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+registration%7D+other+%7B%23+registrations%7D%7D&pluralize_on=0
+#: src/lib/HoursChart.svelte
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "# registration"
 msgid_plural "# registrations"
 msgstr[0] "# registration"
 msgstr[1] "# registrations"
+
+#. placeholder {0}: Number(n)
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+result%7D+other+%7B%23+results%7D%7D&pluralize_on=0
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "# result"
+msgid_plural "# results"
+msgstr[0] "# result"
+msgstr[1] "# results"
 
 #. placeholder {0}: outbox.count
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+session+is+saved+on+this+device+and+will+be+uploaded+when+you+are+online.%7D+other+%7B%23+sessions+are+saved+on+this+device+and+will+be+uploaded+when+you+are+online.%7D%7D&pluralize_on=0
@@ -979,6 +997,11 @@ msgstr "Attempts per shooter"
 #: src/routes/my/progress/+page.svelte
 msgid "Average"
 msgstr "Average"
+
+#. placeholder {0}: average.toFixed(1)
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Average {0}"
+msgstr "Average {0}"
 
 #: src/routes/my/progress/+page.svelte
 msgid "Average of 5"
@@ -2004,6 +2027,10 @@ msgstr "Distribute horizontally"
 msgid "Distribute vertically"
 msgstr "Distribute vertically"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Distribution of the results"
+msgstr "Distribution of the results"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Document"
 msgstr "Document"
@@ -2602,6 +2629,10 @@ msgstr "Hits of this session"
 #: src/lib/my/Finish.svelte
 msgid "How did it feel?"
 msgstr "How did it feel?"
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "How many results reached which total."
+msgstr "How many results reached which total."
 
 #: src/lib/modules/attempts/ProgrammeSection.svelte
 msgid "How often a shooter may shoot the programme at this event, e.g. further attempts at a shooting festival or an annual programme."
@@ -3878,6 +3909,10 @@ msgstr "Other club…"
 msgid "Other clubs"
 msgstr "Other clubs"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Other programmes"
+msgstr "Other programmes"
+
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "Other shooter"
 msgstr "Other shooter"
@@ -4553,6 +4588,14 @@ msgstr "Registrations"
 msgid "Registrations and revenue count on the day of registration, shooters on the day they finish shooting."
 msgstr "Registrations and revenue count on the day of registration, shooters on the day they finish shooting."
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Registrations by time of day"
+msgstr "Registrations by time of day"
+
+#: src/lib/EventDesk.svelte
+msgid "Registrations today"
+msgstr "Registrations today"
+
 #: src/lib/AuthShell.svelte
 msgid "Registrations, results and rankings live at the range; your own sessions and progress on the phone."
 msgstr "Registrations, results and rankings live at the range; your own sessions and progress on the phone."
@@ -4797,6 +4840,10 @@ msgstr "revenue"
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Revenue"
 msgstr "Revenue"
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Revenue by programme"
+msgstr "Revenue by programme"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Revenue by programme and age category"
@@ -5224,6 +5271,14 @@ msgstr "Shooters found"
 msgid "Shooters of other clubs shoot at home and send their results in: registered without a lane, their results marked as remote in the rankings."
 msgstr "Shooters of other clubs shoot at home and send their results in: registered without a lane, their results marked as remote in the rankings."
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Shooters on the day they finish shooting."
+msgstr "Shooters on the day they finish shooting."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Shooters per day"
+msgstr "Shooters per day"
+
 #: src/lib/modules/reservations/booking/RequestSheet.svelte
 msgid "Shooters saved"
 msgstr "Shooters saved"
@@ -5612,6 +5667,10 @@ msgstr "The best ranks of every age category get a special prize. Shooters whose
 #: src/lib/my/GroupInfo.svelte
 msgid "The centre of your {0} hits sits {1}."
 msgstr "The centre of your {0} hits sits {1}."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "The chosen day in front, the other days behind it."
+msgstr "The chosen day in front, the other days behind it."
 
 #. placeholder {0}: rangeTitle(requiredRange ?? 0)
 #: src/lib/RegistrationForm.svelte
@@ -6217,6 +6276,10 @@ msgstr "Wreath card sent to printer"
 #: src/lib/modules/awards/index.ts
 msgid "Wreath cards, prizes in kind and cash prizes by points per age category."
 msgstr "Wreath cards, prizes in kind and cash prizes by points per age category."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Wreath limit Elite {limit}"
+msgstr "Wreath limit Elite {limit}"
 
 #: src/routes/t/[tenantId]/ranges/+page.svelte
 msgid "Write lanes like 1-10, 12"

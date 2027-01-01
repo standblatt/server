@@ -62,6 +62,32 @@ test.describe("statistics and exports", () => {
     await expect(figures).toContainText("CHF 120.00");
   });
 
+  test("draws the charts", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/statistics`);
+    await expect(page.getByRole("img", { name: "Registrations by time of day" })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Distribution of the results" })).toBeVisible();
+    await expect(page.getByText("Average 186.0")).toBeVisible();
+    await expect(page.getByRole("img", { name: "Shooters per day" })).toHaveCount(0);
+  });
+
+  test("shows a new registration live in today's curve on the dashboard", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}`);
+    const today = page.locator("[aria-label='Registrations today']").first();
+    const chart = today.getByRole("img");
+    await expect(chart).toBeVisible();
+    /** Registrations of the current hour, read from the tooltip at the end of the curve. */
+    const last = async () => {
+      const box = await chart.boundingBox();
+      await chart.hover({ position: { x: box.width - 2, y: box.height / 2 } });
+      return parseInt(await today.getByText(/\d+ registrations?$/).innerText());
+    };
+    const before = await last();
+    await shoot(page, "Live", null);
+    await expect.poll(last).toBe(before + 1);
+  });
+
   test("pays prize money per rank of the club competition", async ({ page }) => {
     await login(page, admin);
     await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/modules`);

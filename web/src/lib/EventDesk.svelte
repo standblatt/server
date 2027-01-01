@@ -25,6 +25,7 @@
 	import PrintButton from './PrintButton.svelte';
 	import RegistrationDialog from './RegistrationDialog.svelte';
 	import { has } from './modules';
+	import HoursChart from '#lib/HoursChart.svelte';
 	import RemoteBadge from './RemoteBadge.svelte';
 	import ResultsDialog from './ResultsDialog.svelte';
 	import { eventQuery, keys, lanesQuery, programmesQuery, registrationsQuery } from './tenant';
@@ -115,6 +116,8 @@
 	const shootingColumns = $derived(2 + (can.results || can.assign || can.finish || can.ammo ? 1 : 0) + 2);
 
 	let now = $state(Date.now());
+	/** The current hour at the event, where the curve of today ends. */
+	const hourNow = $derived(Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', timeZone: event.data?.timezone }).format(now)));
 	$effect(() => {
 		const t = setInterval(() => (now = Date.now()), 1000);
 		return () => clearInterval(t);
@@ -566,6 +569,12 @@
 				</div>
 			</section>
 		{/each}
+		{#if stats.data?.hours.some((n) => n > 0)}
+			<section class="overflow-hidden rounded-lg border bg-card" aria-label={$t`Registrations today`}>
+				<div class="border-b px-4 py-2.5"><h2 class="text-sm font-semibold">{$t`Registrations today`}</h2></div>
+				<div class="p-3"><HoursChart hours={stats.data.hours} until={hourNow} label={$t`Registrations today`} /></div>
+			</section>
+		{/if}
 	</aside>
 </div>
 

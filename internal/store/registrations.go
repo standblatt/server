@@ -394,9 +394,11 @@ type EventStats struct {
 	Remote     int `json:"remote" doc:"Remote registrations without all results"`
 	Shooting   int `json:"shooting"`
 	Completed  int `json:"completed"`
+	// Hours is indexed by the hour of the day.
+	Hours [24]int `json:"hours" doc:"Registrations made at the range today, per hour of the day in the time zone of the event"`
 }
 
-// GetEventStats counts the registrations of an event by status.
+// GetEventStats counts the registrations of an event by status and those of today by hour.
 func (s *Store) GetEventStats(ctx context.Context, tenantID, eventID int64) (EventStats, error) {
 	var st EventStats
 	err := s.pool.QueryRow(ctx, `SELECT
@@ -406,6 +408,22 @@ func (s *Store) GetEventStats(ctx context.Context, tenantID, eventID int64) (Eve
 			count(*) FILTER (WHERE status = 'completed')
 		FROM registrations WHERE tenant_id = $1 AND event_id = $2`, tenantID, eventID).
 		Scan(&st.Registered, &st.Remote, &st.Shooting, &st.Completed)
+	if err != nil {
+		return st, err
+	}
+	rows, err := s.pool.Query(ctx, `SELECT extract(hour FROM r.registered_at AT TIME ZONE e.timezone)::int, count(*)
+		FROM registrations r JOIN events e ON e.id = r.event_id
+		WHERE r.tenant_id = $1 AND r.event_id = $2 AND NOT r.remote
+			AND (r.registered_at AT TIME ZONE e.timezone)::date = (now() AT TIME ZONE e.timezone)::date
+		GROUP BY 1`, tenantID, eventID)
+	if err != nil {
+		return st, err
+	}
+	var hour, count int
+	_, err = pgx.ForEachRow(rows, []any{&hour, &count}, func() error {
+		st.Hours[hour] = count
+		return nil
+	})
 	return st, err
 }
 

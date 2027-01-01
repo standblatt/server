@@ -39,8 +39,8 @@ func TestStatisticsDays(t *testing.T) {
 		},
 	}
 	want := []DayStat{
-		{Date: "2026-01-02", Registrations: 3, Shooters: 1, Revenue: 40},
-		{Date: "2026-01-03", Registrations: 3, Shooters: 1, Revenue: 30},
+		{Date: "2026-01-02", Registrations: 3, Shooters: 1, Revenue: 40, Hours: [24]int{16: 2, 18: 1}},
+		{Date: "2026-01-03", Registrations: 3, Shooters: 1, Revenue: 30, Hours: [24]int{11: 2, 23: 1}},
 		{Date: "2026-01-04", Shooters: 1},
 		{Date: "2026-01-09", Shooters: 1},
 	}

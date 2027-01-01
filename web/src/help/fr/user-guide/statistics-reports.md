@@ -6,6 +6,11 @@
 
 - Inscriptions, taux d’achèvement, programmes vendus, recettes, distinctions
   et leur valeur.
+- Graphiques : **Tireurs par jour** (dès deux jours), **Inscriptions selon
+  l'heure** avec le jour choisi devant les autres, **Répartition des
+  résultats** par programme avec la moyenne et la limite de carte-couronne
+  la plus basse de l'Élite, et **Recettes par programme**. Pointez un
+  graphique pour lire les chiffres exacts.
 - Participation et recettes par programme, inscriptions par catégorie d’âge,
   distinctions remises.
 - Pour les manifestations sur plusieurs **jours de tir**, les inscriptions,

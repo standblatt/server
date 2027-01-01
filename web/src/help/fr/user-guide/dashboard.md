@@ -30,6 +30,9 @@ sur quelle cible, qui attend, qui a terminé.
   terminé puis inscrit à nouveau là-bas.
 - Les chiffres en haut comptent les inscriptions en attente, en tir, à
   distance et terminées.
+- **Inscriptions aujourd'hui** montre combien de tireurs se sont inscrits à
+  chaque heure de la journée, jusqu'à l'heure actuelle. Les tireurs à
+  distance ne sont pas comptés.
 - *En attente* et *Terminé* affichent 50 inscriptions par page ; les flèches
   sous la liste tournent les pages.
 

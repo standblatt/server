@@ -18,6 +18,7 @@ type EntryFact struct {
 	RegistrationStatus string
 	RegisteredAt       time.Time
 	CompletedAt        *time.Time
+	Remote             bool
 	EntryStatus        string
 	ShooterID          int64
 	Firstname          string
@@ -39,7 +40,7 @@ type EntryFact struct {
 
 // ListEntryFacts returns every entry of an event with price, award and result totals.
 func (s *Store) ListEntryFacts(ctx context.Context, tenantID, eventID int64) ([]EntryFact, error) {
-	rows, err := s.pool.Query(ctx, `SELECT en.id, en.programme_id, en.attempt, r.id, r.status::text, r.registered_at, r.completed_at, en.status::text, sh.id, sh.firstname, sh.lastname,
+	rows, err := s.pool.Query(ctx, `SELECT en.id, en.programme_id, en.attempt, r.id, r.status::text, r.registered_at, r.completed_at, r.remote, en.status::text, sh.id, sh.firstname, sh.lastname,
 			r.age_category, r.club_id, coalesce(c.name, ''), coalesce(c.ssv_number, ''),
 			coalesce(CASE WHEN en.attempt > 1 THEN coalesce(pp.repeat_price, pp.price) ELSE pp.price END, 0)::float8, en.award_tier_id, coalesce(t.name, ''), coalesce(t.kind::text, ''), coalesce(t.value, 0)::float8,
 			(coalesce(sum(re.points), 0) * coalesce(en.multiplier, 1))::float8, coalesce(sum(re.mouches), 0),

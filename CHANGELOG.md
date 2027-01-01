@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Charts in the statistics: shooters per day, registrations by time of day, distribution of the results with the average and the wreath limit, and revenue by programme (by @HB9HIL)
+- The dashboard shows today's registrations per hour as a live curve (by @HB9HIL)
+
+### Fixed
+- The club competition in the statistics no longer scrolls sideways on phones (by @HB9HIL)
+
 ## [0.35.0] - 2027-01-01
 
 ### Added
