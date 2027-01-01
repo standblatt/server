@@ -51,7 +51,7 @@
 		[String(s.registered + s.shooting + s.completed), $t`registrations`],
 		[`${s.completionRate}%`, $t`completed`],
 		[String(s.entries), $t`programmes sold`],
-		[chf(s.revenue), $t`revenue`],
+		[chf(s.revenue), $t`Revenue`],
 		...(has(event.data, 'awards')
 			? [
 					[String(s.awards.reduce((n, a) => n + a.count, 0)), $t`awards`],

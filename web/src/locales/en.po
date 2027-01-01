@@ -4834,10 +4834,6 @@ msgid "Results: {0} {1}"
 msgstr "Results: {0} {1}"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
-msgid "revenue"
-msgstr "revenue"
-
-#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Revenue"
 msgstr "Revenue"
 

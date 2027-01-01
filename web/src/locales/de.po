@@ -1024,7 +1024,7 @@ msgstr "Auszeichnung {0}"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "award value"
-msgstr "wert der Auszeichnungen"
+msgstr "Wert der Auszeichnungen"
 
 #. placeholder {0}: entry.award.name
 #: src/lib/EntryCard.svelte
@@ -4833,10 +4833,6 @@ msgstr "Resultate auf vorgedruckte Blätter drucken, etwa die Standblätter der 
 #: src/lib/ResultsDialog.svelte
 msgid "Results: {0} {1}"
 msgstr "Resultate: {0} {1}"
-
-#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
-msgid "revenue"
-msgstr "einnahmen"
 
 #: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 msgid "Revenue"
