@@ -28,6 +28,9 @@ alors que tu lui attribues une cible en modifiant l’inscription.
   grille indique les cibles et l’heure, et ces cibles ont un cadre épais
   tant qu’elles sont réservées.
 
+![Fenêtre d’inscription avec des cibles réservées en
+ligne](../images/screenshots/registration-booked.png){ .screenshot }
+
 ## Programmes
 
 Les programmes de la manifestation avec leur prix pour la catégorie d’âge du

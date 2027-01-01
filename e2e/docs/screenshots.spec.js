@@ -304,6 +304,26 @@ test.describe("documentation screenshots", () => {
     await visit(page, `/t/${ids.tenant}/events/${ids.event}/reservations`);
     await expect(page.locator("[aria-label='Request of CP Valley']")).toBeVisible();
     await shot(page, "booking-requests");
+    // The booked hour is days away: show it as running now.
+    const today = new Date().toISOString().slice(0, 10);
+    const { clubId } = (await api(page, "GET", `${evBase}/booking-requests`)).find((r) => r.club === "SG Hilltown");
+    await page.clock.setFixedTime(`${today}T09:20:00+01:00`);
+    await page.route("**/booking-requests", async (route) => {
+      const response = await route.fetch();
+      const list = await response.json();
+      for (const it of list.flatMap((r) => r.items)) Object.assign(it, { start: `${today}T09:00:00+01:00`, end: `${today}T10:00:00+01:00`, assigned: [3, 4, 5, 6] });
+      await route.fulfill({ response, json: list });
+    });
+    await page.route(`**/events/${ids.event}/lanes`, async (route) => {
+      const response = await route.fetch();
+      const ranges = await response.json();
+      for (const l of ranges[0].lanes.slice(2, 6)) Object.assign(l, { state: "reserved", reservation: "SG Hilltown", reservedClubId: clubId });
+      await route.fulfill({ response, json: ranges });
+    });
+    const ben = (await api(page, "GET", `/api/tenants/${ids.tenant}/shooters?q=Hilltown%20Ben`))[0];
+    await visit(page, `/t/${ids.tenant}/events/${ids.event}?register=${ben.id}&club=${clubId}`);
+    await expect(page.getByTestId("booking-hint")).toContainText("Reserved for SG Hilltown");
+    await shot(page, "registration-booked");
     await page.context().clearCookies();
     await visit(page, `/b/${code}`);
     for (const lane of [5, 6]) await page.getByLabel(`Lane ${lane} on Air pistol 10m at 09:00`, { exact: true }).click();

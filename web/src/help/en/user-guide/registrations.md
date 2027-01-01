@@ -16,6 +16,8 @@ Pick a free lane in the grid, or leave it empty: the shooter then waits until yo
 - A reserved lane asks for confirmation before it is used, except for shooters of the club that booked it online.
 - When the shooter or their club [booked lanes online](online-booking.md) for today, a line above the grid names the lanes and the time, and those lanes have a strong border while they are reserved.
 
+![Registration dialog with lanes booked online](../images/screenshots/registration-booked.png){ .screenshot }
+
 ## Programmes
 
 The programmes of the event with their price for the shooter's age category. Programmes without a price for that category are greyed out (*not for this age category*).

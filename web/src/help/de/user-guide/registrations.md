@@ -27,6 +27,9 @@ dann, bis du ihm beim Bearbeiten der Anmeldung eine Scheibe zuweist.
   und die Zeit, und diese Scheiben haben einen kräftigen Rahmen, solange sie
   reserviert sind.
 
+![Anmeldedialog mit online gebuchten
+Scheiben](../images/screenshots/registration-booked.png){ .screenshot }
+
 ## Programme
 
 Die Programme des Anlasses mit ihrem Preis für die Alterskategorie des

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-01 15:13+0000\n"
+"POT-Creation-Date: 2027-01-01 15:19+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -9888,7 +9888,7 @@ msgstr "**Exporter** télécharge un modèle avec ses images sous forme de fichi
 
 #. type: Title ##
 #: ../src/help/en/user-guide/printing.md:1
-#: ../src/help/en/user-guide/registrations.md:31
+#: ../src/help/en/user-guide/registrations.md:33
 #, no-wrap
 msgid "Printing"
 msgstr "Impression"
@@ -10077,7 +10077,7 @@ msgstr "**Connecter un agent d’impression** (ouvert par l’application avec u
 
 #. type: Title ##
 #: ../src/help/en/user-guide/programmes.md:1
-#: ../src/help/en/user-guide/registrations.md:19
+#: ../src/help/en/user-guide/registrations.md:21
 #, no-wrap
 msgid "Programmes"
 msgstr "Programmes"
@@ -10852,7 +10852,16 @@ msgstr ""
 "réservées."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:22
+#: ../src/help/en/user-guide/registrations.md:20
+msgid ""
+"![Registration dialog with lanes booked online](../images/screenshots/"
+"registration-booked.png){ .screenshot }"
+msgstr ""
+"![Fenêtre d’inscription avec des cibles réservées en ligne](../"
+"images/screenshots/registration-booked.png){ .screenshot }"
+
+#. type: Plain text
+#: ../src/help/en/user-guide/registrations.md:24
 msgid ""
 "The programmes of the event with their price for the shooter's age category. "
 "Programmes without a price for that category are greyed out (*not for this "
@@ -10863,13 +10872,13 @@ msgstr ""
 "cette catégorie d’âge*)."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:26
+#: ../src/help/en/user-guide/registrations.md:28
 msgid "**Variants** (same programme name) appear as a choice of one."
 msgstr ""
 "Les **variantes** (même nom de programme) apparaissent comme un choix unique."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:26
+#: ../src/help/en/user-guide/registrations.md:28
 msgid ""
 "A **combinable** programme offers *take N series from …*: tick it and pick "
 "exactly N series of the other programme. The other programme is added "
@@ -10880,18 +10889,18 @@ msgstr ""
 "ajouté automatiquement s’il n’est pas encore choisi."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/registrations.md:26
+#: ../src/help/en/user-guide/registrations.md:28
 msgid "The **total** at the bottom adds up the prices."
 msgstr "Le **total** en bas additionne les prix."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:27
+#: ../src/help/en/user-guide/registrations.md:29
 #, no-wrap
 msgid "Shooter already registered"
 msgstr "Tireur déjà inscrit"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:30
+#: ../src/help/en/user-guide/registrations.md:32
 msgid ""
 "If the shooter is or was registered at this event before, a notice lists "
 "those registrations with their programmes and a link to open them. "
@@ -10907,19 +10916,19 @@ msgstr ""
 "variante dans une inscription séparée."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:34
+#: ../src/help/en/user-guide/registrations.md:36
 #, no-wrap
 msgid "*Print lane sheet* and *Print control strip* are ticked by default (they only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.\n"
 msgstr "*Imprimer la feuille de stand* et *Imprimer la bande de contrôle* sont cochés par défaut (ils n’apparaissent que tant que les modules *Feuille de stand* et *Bande de contrôle* sont activés, voir [Modules](events.md#modules)) : les documents s’impriment sur les imprimantes du stand juste après l’inscription, ou s’ouvrent en PDF si aucune imprimante n’est configurée (voir [Impression](printing.md)). Les [modèles d’impression](print-forms.md#certificates) de la société qui impriment une inscription, p. ex. une carte de participant, ajoutent chacun un bouton.\n"
 
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:35
+#: ../src/help/en/user-guide/registrations.md:37
 #, no-wrap
 msgid "Editing and deleting"
 msgstr "Modifier et supprimer"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:37
+#: ../src/help/en/user-guide/registrations.md:39
 msgid ""
 "Open a registration from the dashboard (**Edit**) or from the results (*Edit "
 "registration*) to change the lane or the programmes. Programmes that already "

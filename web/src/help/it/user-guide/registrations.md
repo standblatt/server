@@ -28,6 +28,9 @@ allora che tu gli assegni un bersaglio modificando l’iscrizione.
   bersagli e l’orario, e questi bersagli hanno un bordo marcato finché sono
   prenotati.
 
+![Finestra d’iscrizione con bersagli prenotati
+online](../images/screenshots/registration-booked.png){ .screenshot }
+
 ## Programmi
 
 I programmi della manifestazione con il loro prezzo per la categoria d’età
