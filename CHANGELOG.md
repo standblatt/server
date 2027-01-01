@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.37.0] - 2027-01-01
+
 ### Added
 - The shooter search and the registration dialog show the lanes the shooter's club booked online for today, and the lane grid of the dialog highlights them (by @HB9HIL)
 
