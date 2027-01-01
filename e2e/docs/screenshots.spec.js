@@ -196,8 +196,20 @@ test.describe("documentation screenshots", () => {
     await visit(page, `${event}/rankings`);
     await expect(c(page, "section", "Championship (Sport)").locator("tbody tr")).toHaveCount(7);
     await shot(page, "rankings");
+    // All registrations are made today; spread them over two days so that the table of the shooting days shows.
+    await page.route("**/api/**/statistics", async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      const { registrations, shooters, revenue } = body.days[0];
+      body.days = [
+        { date: `${year}-01-08`, registrations: registrations - 3, shooters: shooters - 2, revenue: revenue - 60 },
+        { date: `${year}-01-09`, registrations: 3, shooters: 2, revenue: 60 },
+      ];
+      await route.fulfill({ response, json: body });
+    });
     await visit(page, `${event}/statistics`);
     await expect(c(page, "h1", "Statistics")).toBeVisible();
+    await expect(page.getByText("Shooting days").first()).toBeVisible();
     await expect(page.getByText("Special prizes").first()).toBeVisible();
     await shot(page, "statistics");
     await visit(page, `${event}/reservations`);
