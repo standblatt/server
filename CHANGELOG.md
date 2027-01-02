@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.38.1] - 2027-01-02
+
 ### Fixed
 - The lane sheet and the result sheet print long event names in full again (by @HB9HIL)
 - The lane sheet has a line to write the lane on again when none is assigned, and both sheets a dash for a missing license (by @HB9HIL)
