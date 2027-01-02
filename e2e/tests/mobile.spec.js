@@ -114,6 +114,26 @@ test.describe("phone", () => {
     expect(await top(page.locator("main").locator("h1, h2").first())).toBeGreaterThanOrEqual(statusBar);
   });
 
+  test("the shooter search stays below the header while scrolling", async ({ page }) => {
+    await login(page, user);
+    for (const [name, url] of Object.entries({ staff: `/t/${ids.tenant}/events/${ids.event}`, helper: `/h/${ids.helper}` })) {
+      for (const size of [{ width: 390, height: 500 }, { width: 1280, height: 400 }]) {
+        await page.setViewportSize(size);
+        await page.goto(url);
+        const search = page.getByTestId("desk-search");
+        await expect(search).toBeVisible();
+        await page.waitForLoadState("networkidle");
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(50);
+        const header = await page.locator("header").first().boundingBox();
+        const box = await search.boundingBox();
+        expect(Math.abs(box.y - header.y - header.height), `${name} ${size.width}`).toBeLessThanOrEqual(2);
+        await page.getByLabel("Search shooter").fill("Maximiliane");
+        await expect(search.getByText("Example-Longername0 Maximiliane0")).toBeInViewport();
+      }
+    }
+  });
+
   test("nothing scrolls sideways", async ({ page }) => {
     test.setTimeout(90000);
     await login(page, user);

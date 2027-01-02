@@ -44,8 +44,8 @@ segnala e non si può salvare nulla (vedi
 
 ## Cercare e scansionare
 
-Premi ++f4++ in un punto qualsiasi della dashboard per saltare al campo di
-ricerca.
+Il campo di ricerca resta in alto durante lo scorrimento. ++f4++ porta al
+campo da qualsiasi punto della dashboard.
 
 ![Ricerca](../images/screenshots/search.png){ .screenshot }
 

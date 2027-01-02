@@ -45,7 +45,8 @@ Verbindung sagt das ein roter Balken, und nichts lässt sich speichern (siehe
 
 ## Suchen und scannen
 
-Drücke irgendwo im Dashboard ++f4++, um ins Suchfeld zu springen.
+Das Suchfeld bleibt beim Scrollen oben stehen. Mit ++f4++ springst du
+überall auf dem Dashboard hinein.
 
 ![Suche](../images/screenshots/search.png){ .screenshot }
 

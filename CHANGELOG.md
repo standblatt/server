@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The shooter search of the dashboard stays visible at the top while scrolling, also for helpers (by @HB9HIL)
+
 ## [0.40.0] - 2027-01-02
 
 ### Added

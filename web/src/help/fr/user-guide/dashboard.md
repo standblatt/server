@@ -44,8 +44,8 @@ ligne](../explanation/data.md#offline)).
 
 ## Rechercher et scanner
 
-Appuie sur ++f4++ n’importe où dans le tableau de bord pour aller au champ
-de recherche.
+Le champ de recherche reste en haut pendant le défilement. ++f4++ y mène
+depuis n’importe où dans le tableau de bord.
 
 ![Recherche](../images/screenshots/search.png){ .screenshot }
 

@@ -17,7 +17,7 @@ Everything updates live; the dot next to **live** in the header shows the connec
 
 ## Search and scan
 
-Press ++f4++ anywhere on the dashboard to jump into the search field.
+The search field stays at the top while you scroll. Press ++f4++ anywhere on the dashboard to jump into it.
 
 ![Search](../images/screenshots/search.png){ .screenshot }
 

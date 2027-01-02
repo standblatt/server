@@ -331,71 +331,71 @@
 	{/if}
 {/snippet}
 
-<div class="grid flex-1 gap-4 *:min-w-0 xl:grid-cols-[minmax(0,1fr)_20rem]">
-	<div class="space-y-4">
-		{#if can.search}
-			<div class="relative flex flex-wrap items-center gap-2">
-				<div class="relative min-w-64 flex-1">
-					<ScanLine class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-					<input
-						bind:this={searchInput}
-						class="h-11 w-full rounded-md border border-input bg-card pr-12 pl-9 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 dark:bg-input/30"
-						type="search"
-						placeholder={$t`Name or license number, or scan the code`}
-						aria-label={$t`Search shooter`}
-						bind:value={input}
-						oninput={onInput}
-						onkeydown={onKeydown}
-					/>
-					<Kbd class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">F4</Kbd>
-					{#if (results.data && q) || scanError}
-						<div class="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-md border bg-popover shadow-lg">
-							{#if scanError}<p class="px-4 py-3 text-sm text-destructive" role="alert">{scanError}</p>{/if}
-							{#if results.data && q}
-								<ul class="max-h-96 divide-y overflow-y-auto">
-									{#each results.data as sh (sh.id)}
-										<li class="flex flex-wrap items-center gap-3 px-4 py-2">
-											<span class="w-16 font-mono text-xs text-muted-foreground">{sh.licenseNumber || '–'}</span>
-											<div>
-												<span class="font-medium">{sh.lastname} {sh.firstname}</span>
-												{#if can.register && event.data && !activeByShooter.has(sh.id) && !doneByShooter.has(sh.id)}
-													<BookingHint bookings={ownBookings(requests.data ?? [], sh.id, sh.clubs.map((c) => c.id), now, event.data.timezone)} event={event.data} />
-												{/if}
-											</div>
-											<span class="ml-auto flex flex-wrap gap-2">
-												{#if activeByShooter.has(sh.id)}
-													{#if can.assign}
-														<Button size="sm" variant="outline" onclick={() => openRegistration(activeByShooter.get(sh.id)!)}>{$t`Open registration`}</Button>
-													{:else if can.results}
-														<Button size="sm" variant="outline" onclick={() => openResults(activeByShooter.get(sh.id)!)}>{$t`Results`}</Button>
-													{/if}
-												{:else if doneByShooter.has(sh.id) && can.results}
-													<Button size="sm" variant="outline" onclick={() => openResults(doneByShooter.get(sh.id)!)}>{$t`Results`}</Button>
-												{/if}
-												{#if can.register && !archived}
-													{#each sh.clubs as c (c.id)}
-														<Button size="sm" onclick={() => register(sh.id, c.id)}>{$t`Register for ${c.name}`}</Button>
-													{:else}
-														<Button size="sm" onclick={() => register(sh.id)}>{$t`Register`}</Button>
-													{/each}
-												{/if}
-											</span>
-										</li>
-									{:else}
-										<li class="flex items-center gap-3 px-4 py-3 text-sm text-muted-foreground">
-											{$t`No shooter found.`}
-											{#if can.register && !archived}<Button size="sm" variant="outline" class="ml-auto" onclick={() => (newShooter = true)}><UserPlus />{$t`New shooter`}</Button>{/if}
-										</li>
-									{/each}
-								</ul>
-							{/if}
-						</div>
+{#if can.search}
+	<div class="sticky top-[calc(var(--header,3rem)+env(safe-area-inset-top))] z-10 -mt-2 mb-2 flex items-center gap-2 bg-background py-2" data-testid="desk-search">
+		<div class="relative min-w-0 flex-1">
+			<ScanLine class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+			<input
+				bind:this={searchInput}
+				class="h-11 w-full rounded-md border border-input bg-card pr-12 pl-9 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40 dark:bg-input/30"
+				type="search"
+				placeholder={$t`Name or license number, or scan the code`}
+				aria-label={$t`Search shooter`}
+				bind:value={input}
+				oninput={onInput}
+				onkeydown={onKeydown}
+			/>
+			<Kbd class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">F4</Kbd>
+			{#if (results.data && q) || scanError}
+				<div class="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-md border bg-popover shadow-lg">
+					{#if scanError}<p class="px-4 py-3 text-sm text-destructive" role="alert">{scanError}</p>{/if}
+					{#if results.data && q}
+						<ul class="max-h-[min(24rem,50svh)] divide-y overflow-y-auto">
+							{#each results.data as sh (sh.id)}
+								<li class="flex flex-wrap items-center gap-3 px-4 py-2">
+									<span class="w-16 font-mono text-xs text-muted-foreground">{sh.licenseNumber || '–'}</span>
+									<div>
+										<span class="font-medium">{sh.lastname} {sh.firstname}</span>
+										{#if can.register && event.data && !activeByShooter.has(sh.id) && !doneByShooter.has(sh.id)}
+											<BookingHint bookings={ownBookings(requests.data ?? [], sh.id, sh.clubs.map((c) => c.id), now, event.data.timezone)} event={event.data} />
+										{/if}
+									</div>
+									<span class="ml-auto flex flex-wrap gap-2">
+										{#if activeByShooter.has(sh.id)}
+											{#if can.assign}
+												<Button size="sm" variant="outline" onclick={() => openRegistration(activeByShooter.get(sh.id)!)}>{$t`Open registration`}</Button>
+											{:else if can.results}
+												<Button size="sm" variant="outline" onclick={() => openResults(activeByShooter.get(sh.id)!)}>{$t`Results`}</Button>
+											{/if}
+										{:else if doneByShooter.has(sh.id) && can.results}
+											<Button size="sm" variant="outline" onclick={() => openResults(doneByShooter.get(sh.id)!)}>{$t`Results`}</Button>
+										{/if}
+										{#if can.register && !archived}
+											{#each sh.clubs as c (c.id)}
+												<Button size="sm" onclick={() => register(sh.id, c.id)}>{$t`Register for ${c.name}`}</Button>
+											{:else}
+												<Button size="sm" onclick={() => register(sh.id)}>{$t`Register`}</Button>
+											{/each}
+										{/if}
+									</span>
+								</li>
+							{:else}
+								<li class="flex items-center gap-3 px-4 py-3 text-sm text-muted-foreground">
+									{$t`No shooter found.`}
+									{#if can.register && !archived}<Button size="sm" variant="outline" class="ml-auto" onclick={() => (newShooter = true)}><UserPlus />{$t`New shooter`}</Button>{/if}
+								</li>
+							{/each}
+						</ul>
 					{/if}
 				</div>
-				{#if can.register && !archived}<Button variant="outline" class="h-11" onclick={() => (newShooter = true)}><UserPlus />{$t`New shooter`}</Button>{/if}
-			</div>
-		{/if}
+			{/if}
+		</div>
+		{#if can.register && !archived}<Button variant="outline" class="h-11" onclick={() => (newShooter = true)}><UserPlus /><span class="max-sm:sr-only">{$t`New shooter`}</span></Button>{/if}
+	</div>
+{/if}
 
+<div class="grid flex-1 gap-4 *:min-w-0 xl:grid-cols-[minmax(0,1fr)_20rem]">
+	<div class="space-y-4">
 		{#if lanesOn}
 		<section class="overflow-hidden rounded-lg border bg-card">
 			{@render panel($t`Shooting`, shooting.length)}

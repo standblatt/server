@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 12:06+0000\n"
+"POT-Creation-Date: 2027-01-02 13:39+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -8282,8 +8282,12 @@ msgstr "Suchen und scannen"
 
 #. type: Plain text
 #: ../src/help/en/user-guide/dashboard.md:21
-msgid "Press ++f4++ anywhere on the dashboard to jump into the search field."
-msgstr "Drücke irgendwo im Dashboard ++f4++, um ins Suchfeld zu springen."
+msgid ""
+"The search field stays at the top while you scroll. Press ++f4++ anywhere on "
+"the dashboard to jump into it."
+msgstr ""
+"Das Suchfeld bleibt beim Scrollen oben stehen. Mit ++f4++ springst du "
+"überall auf dem Dashboard hinein."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/dashboard.md:23

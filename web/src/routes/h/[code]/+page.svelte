@@ -72,7 +72,7 @@
 			</div>
 		</header>
 		<OfflineBanner />
-		<div class="flex flex-1 flex-col p-3 md:p-6">
+		<div class="flex flex-1 flex-col p-3 [--header:3.75rem] md:p-6">
 			<EventDesk {tenantId} {eventId} {base} can={helperRights(helper.data.role)} {only} />
 		</div>
 	{:else}
