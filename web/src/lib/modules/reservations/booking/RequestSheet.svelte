@@ -156,13 +156,14 @@
 				{#if r.note}<p class="rounded-md bg-muted px-3 py-2">{r.note}</p>{/if}
 				{#if r.status === 'declined' && r.declineReason}<p class="text-muted-foreground">{$t`Reason: ${r.declineReason}`}</p>{/if}
 				<ul class="grid gap-1">
-					{#each joinSlots(r.items, (x) => `${x.rangeId}|${x.lanes}|${x.assigned.join()}|${x.wanted?.join()}`) as it (`${it.rangeId}-${it.start}`)}
+					{#each joinSlots(r.items, (x) => `${x.rangeId}|${x.lanes}|${[...x.assigned, ...x.released]}|${x.wanted?.join()}`) as it (`${it.rangeId}-${it.start}`)}
 						<li class="flex flex-wrap gap-x-3">
 							<span>{slotDay(it.start, tz)}</span>
 							<span class="tabular-nums">{slotTime(it.start, tz)}–{slotTime(it.end, tz)}</span>
 							{#if event.ranges.length > 1}<span>{rangeName(it.rangeId)}</span>{/if}
 							<span class="font-medium">{$plural(it.lanes, { one: '# lane', other: '# lanes' })}</span>
-							{#if it.assigned.length > 0}<span class="text-muted-foreground">{$t`lanes ${formatLanes(it.assigned)}`}</span>{:else if it.wanted?.length}<span class="text-muted-foreground">{$t`wanted ${formatLanes(it.wanted)}`}</span>{/if}
+							{const given = $derived([...it.assigned, ...it.released].sort((a, b) => a - b))}
+							{#if given.length > 0}<span class="text-muted-foreground">{$t`lanes ${formatLanes(given)}`}</span>{:else if it.wanted?.length}<span class="text-muted-foreground">{$t`wanted ${formatLanes(it.wanted)}`}</span>{/if}
 						</li>
 					{/each}
 				</ul>

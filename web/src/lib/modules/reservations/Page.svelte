@@ -26,6 +26,7 @@
 	import Globe from '@lucide/svelte/icons/globe';
 	import Info from '@lucide/svelte/icons/info';
 	import Check from '@lucide/svelte/icons/check';
+	import Unlock from '@lucide/svelte/icons/lock-open';
 	import X from '@lucide/svelte/icons/x';
 	import BookingStatus from './booking/parts/BookingStatus.svelte';
 	import RequestSheet from './booking/RequestSheet.svelte';
@@ -78,7 +79,7 @@
 	function open(r?: ReservationView, copy = false) {
 		error = '';
 		if (r) {
-			form = { id: copy ? 0 : r.id, rangeId: r.rangeId, lanes: r.lanesText, start: zonedInput(new Date(r.startsAt), tz), end: zonedInput(new Date(r.endsAt), tz), lead: r.leadMinutes, description: r.description };
+			form = { id: copy ? 0 : r.id, rangeId: r.rangeId, lanes: r.lanesText || r.releasedText, start: zonedInput(new Date(r.startsAt), tz), end: zonedInput(new Date(r.endsAt), tz), lead: r.leadMinutes, description: r.description };
 		} else {
 			const start = defaultStart();
 			form = { id: 0, rangeId: ranges[0]?.id ?? 0, lanes: '', start: zonedInput(start, tz), end: zonedInput(new Date(start.getTime() + 3600000), tz), lead: 30, description: '' };
@@ -122,15 +123,28 @@
 		await queryClient.invalidateQueries({ queryKey: keys.lanes(tenantId, eventId) });
 	}
 
-	/** Whether a reservation is planned, active (lead time reached) or finished. */
+	/** Gives the lanes of a reservation (all slots of a joined one) free; the reservation stays in the list. */
+	async function release(parts: ReservationView[]) {
+		try {
+			for (const p of parts) await call(api.POST('/api/tenants/{tenantId}/reservations/{reservationId}/release', { params: { path: { tenantId, reservationId: p.id } } }));
+			toast.success($t`Lanes released`);
+		} catch (err) {
+			toast.error((err as Error).message);
+		}
+		await queryClient.invalidateQueries({ queryKey: keys.reservations(tenantId, eventId) });
+		await queryClient.invalidateQueries({ queryKey: keys.lanes(tenantId, eventId) });
+	}
+
+	/** Whether a reservation is planned, active (lead time reached), released or finished. */
 	function status(r: ReservationView) {
 		const now = Date.now();
+		if (r.lanes.length === 0) return 'released';
 		if (new Date(r.endsAt).getTime() <= now) return 'finished';
 		if (new Date(r.startsAt).getTime() - r.leadMinutes * 60000 <= now) return 'active';
 		return 'planned';
 	}
-	/** Translated label of an active or finished reservation; planned ones carry none. */
-	const statusLabel = (st: string) => (st === 'finished' ? $t`finished` : $t`active`);
+	/** Translated label of an active, released or finished reservation; planned ones carry none. */
+	const statusLabel = (st: string, r: ReservationView) => (st === 'released' && r.releasedAt ? $t`released at ${time(r.releasedAt)}` : st === 'finished' ? $t`finished` : $t`active`);
 	/** Formats a timestamp as hours and minutes in the event's time zone. */
 	const time = (iso: string) => new Date(iso).toLocaleTimeString(intlLocale(), { hour: '2-digit', minute: '2-digit', timeZone: tz });
 	const requests = bookingRequestsQuery(
@@ -152,7 +166,7 @@
 		byDay(
 			joinSlots<Line>(
 				[
-					...(reservations.data ?? []).filter(inPeriod).map((r) => ({ key: `r${r.id}`, start: r.startsAt, end: r.endsAt, rangeId: r.rangeId, join: r.bookingRequestId ? `r${r.bookingRequestId}|${r.rangeId}|${r.lanesText}` : `r${r.id}`, reservation: r })),
+					...(reservations.data ?? []).filter(inPeriod).map((r) => ({ key: `r${r.id}`, start: r.startsAt, end: r.endsAt, rangeId: r.rangeId, join: r.bookingRequestId ? `r${r.bookingRequestId}|${r.rangeId}|${[...r.lanes, ...r.releasedLanes].sort((a, b) => a - b)}` : `r${r.id}`, reservation: r })),
 					...(requests.data ?? [])
 						.filter((q) => q.status === 'pending')
 						.flatMap((q) => q.items.map((it, i) => ({ key: `q${q.id}-${i}`, start: it.start, end: it.end, rangeId: it.rangeId, join: `q${q.id}|${it.rangeId}|${it.lanes}|${it.wanted?.join()}`, request: q, item: it })))
@@ -175,7 +189,7 @@
 	{const range = $derived(rangeOf(r.rangeId))}
 	{const st = $derived(status(r))}
 	{const name = $derived(nameOf(r))}
-	<li class={['flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-sm', !key && 'bg-muted/40 pl-8', st === 'finished' && 'opacity-50']} aria-label={key ? $t`Reservation ${nameOf(r)}` : $t`Slot ${time(r.startsAt)}–${time(r.endsAt)}`}>
+	<li class={['flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-sm', !key && 'bg-muted/40 pl-8', (st === 'finished' || st === 'released') && 'opacity-50']} aria-label={key ? $t`Reservation ${nameOf(r)}` : $t`Slot ${time(r.startsAt)}–${time(r.endsAt)}`}>
 		<span class="w-28 font-medium tabular-nums">{time(r.startsAt)}–{time(r.endsAt)}</span>
 		<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
 			{#if r.bookingRequestId}
@@ -187,7 +201,7 @@
 				{#if r.leadMinutes}<span class="hidden shrink-0 text-xs text-muted-foreground sm:inline">{$t`shown ${r.leadMinutes} min before`}</span>{/if}
 			{/if}
 			{#if st !== 'planned'}
-				<Badge variant="outline" class="shrink-0 {st === 'active' ? 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400' : ''}">{statusLabel(st)}</Badge>
+				<Badge variant="outline" class="shrink-0 {st === 'active' ? 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400' : ''}">{statusLabel(st, r)}</Badge>
 			{/if}
 			{#if key && parts.length > 1}
 				<Button variant="ghost" size="xs" class="shrink-0" aria-expanded={!!opened[key]} onclick={() => (opened[key] = !opened[key])}>
@@ -196,7 +210,7 @@
 			{/if}
 		</span>
 		{#if range}<LaneStrip count={range.laneCount} lanes={r.lanes} disabled={range.disabledLanes} />{/if}
-		<span class="text-muted-foreground sm:w-48">{ranges.length > 1 ? `${r.rangeName} · ` : ''}{$t`lanes ${r.lanesText}`}</span>
+		<span class="text-muted-foreground sm:w-48">{ranges.length > 1 ? `${r.rangeName} · ` : ''}{r.lanesText ? $t`lanes ${r.lanesText}` : $t`lanes ${r.releasedText}`}{r.lanesText && r.releasedText ? ` · ${$t`released: ${r.releasedText}`}` : ''}</span>
 		{#if !closed}
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger>
@@ -208,7 +222,8 @@
 						<DropdownMenu.Item onSelect={() => (requestId = qid)}><Info />{$t`Request details`}</DropdownMenu.Item>
 						<DropdownMenu.Separator />
 					{/if}
-					{#if parts.length === 1}<DropdownMenu.Item onSelect={() => open(r)}><Pencil />{$t`Edit`}</DropdownMenu.Item>{/if}
+					{#if st === 'active' || st === 'planned'}<DropdownMenu.Item onSelect={() => release(parts)}><Unlock />{$t`Release lanes`}</DropdownMenu.Item>{/if}
+					{#if parts.length === 1 && st !== 'released'}<DropdownMenu.Item onSelect={() => open(r)}><Pencil />{$t`Edit`}</DropdownMenu.Item>{/if}
 					<DropdownMenu.Item onSelect={() => open(r, true)}><Copy />{$t`Copy`}</DropdownMenu.Item>
 					<DropdownMenu.Separator />
 					<DropdownMenu.Item variant="destructive" onSelect={() => remove(r, parts)}><Trash />{$t`Delete`}</DropdownMenu.Item>
@@ -235,7 +250,7 @@
 				{#each list as l (l.key)}
 					{const range = $derived(rangeOf(l.rangeId))}
 					{#if l.reservation}
-						{@render line({ ...l.reservation, endsAt: l.end }, l.parts.map((p) => p.reservation!), l.key)}
+						{@render line({ ...l.parts.at(-1)!.reservation!, startsAt: l.start }, l.parts.map((p) => p.reservation!), l.key)}
 						{#if opened[l.key]}
 							{#each l.parts as p (p.key)}{@render line(p.reservation!, [p.reservation!])}{/each}
 						{/if}

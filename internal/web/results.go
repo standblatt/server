@@ -253,6 +253,7 @@ func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryR
 	topics := []string{realtime.TopicResults, realtime.TopicRegistrations}
 	if completed {
 		topics = append(topics, realtime.TopicLanes)
+		s.releaseFinished(ctx, tenantID, e.RegistrationID)
 	}
 	s.notify(ctx, tenantID, e.EventID, topics...)
 	sheet, err := s.resultSheet(ctx, tenantID, e.RegistrationID)

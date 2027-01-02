@@ -121,6 +121,7 @@ I bersagli riservati sono normali [prenotazioni](reservations.md) segnate
 *prenotazione online*: modifica lì i numeri dei bersagli se serve e riapri
 la richiesta dal loro nome o con **Dettagli della richiesta** nel loro
 menu. Durante la manifestazione l’iscrizione trova i tiratori con la ricerca
-normale. Il rapporto *Prenotazioni di bersagli* in [Statistiche e
-rapporti](statistics-reports.md) elenca ogni società con le sue fasce
+normale, e i loro bersagli vengono [liberati](reservations.md#release)
+appena hanno finito. Il rapporto *Prenotazioni di bersagli* in [Statistiche
+e rapporti](statistics-reports.md) elenca ogni società con le sue fasce
 orarie, i bersagli e i tiratori.

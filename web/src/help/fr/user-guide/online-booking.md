@@ -121,6 +121,7 @@ Les cibles réservées sont des [réservations](reservations.md) ordinaires
 marquées *réservation en ligne* : modifie-y les numéros de cible au besoin
 et rouvre la demande par leur nom ou par **Détails de la demande** dans leur
 menu. Pendant la manifestation, l’inscription trouve les tireurs avec la
-recherche habituelle. Le rapport *Réservations de cibles* sous
-[Statistiques](statistics-reports.md) liste chaque société avec ses
-créneaux, cibles et tireurs.
+recherche habituelle, et leurs cibles sont
+[libérées](reservations.md#release) dès qu’ils ont terminé. Le rapport
+*Réservations de cibles* sous [Statistiques](statistics-reports.md) liste
+chaque société avec ses créneaux, cibles et tireurs.

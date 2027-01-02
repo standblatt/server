@@ -17,8 +17,8 @@ La liste affiche un bloc par jour dans l’ordre chronologique. Elle marque
 une réservation comme *actif* dès son délai d’affichage et comme *terminée*
 ensuite, et une bande de petites cases montre quelles cibles du stand elle
 occupe (à partir de la largeur d’une tablette) ; **afficher les passées**
-ajoute celles qui sont terminées. Son menu propose **Modifier**, **copier**
-et **Supprimer**.
+ajoute celles qui sont terminées. Son menu propose **Libérer les cibles**,
+**Modifier**, **copier** et **Supprimer**.
 
 Les réservations appartiennent au stand. Une manifestation affiche celles
 situées entre son premier et son dernier jour de tir, même si elles ont été
@@ -29,6 +29,27 @@ les affiche toutes et rien ne peut plus être modifié.
 Les cibles réservées peuvent quand même être attribuées à un tireur après
 confirmation. Le serveur annonce lui-même le début et la fin des
 réservations, les écrans changent donc sans recharger.
+
+## Libérer des cibles avant la fin {#release}
+
+Les cibles dont on n’a plus besoin avant la fin sont aussitôt libres, pour
+des tireurs et pour de nouvelles réservations. La réservation reste dans la
+liste avec l’heure, *libérée à 10:41*.
+
+- **Réservé en ligne avec des tireurs annoncés** : quand tous ont terminé,
+  parce que tous les résultats sont saisis ou par *Terminer le tir*, toutes
+  les cibles sont libérées.
+- **Réservé en ligne sans tireurs annoncés** : quand un tireur inscrit pour
+  la société de la réservation termine sur une cible réservée, cette cible
+  est libérée ; les autres restent réservées.
+- **Tout le reste**, par exemple en cas d’absence ou pour les réservations
+  créées à la main : **Libérer les cibles** dans le menu.
+
+Les créneaux de la même réservation après une pause restent réservés. Pour
+réserver à nouveau des cibles, choisir **copier**, ou **Modifier** si seule
+une partie des cibles a été libérée.
+
+## Réservations en ligne {#online}
 
 Les demandes ouvertes que les sociétés externes envoient par la [réservation
 en ligne](online-booking.md) figurent dans la même liste, marquées

@@ -120,6 +120,7 @@ Die reservierten Scheiben sind gewöhnliche [Reservationen](reservations.md)
 mit der Markierung *Online-Reservation*: ändere dort bei Bedarf die
 Scheibennummern und öffne die Anfrage wieder über ihren Namen oder **Details
 der Anfrage** in ihrem Menü. Am Anlass findet die Anmeldung die Schützen mit
-der normalen Suche. Der Bericht *Scheibenreservationen* unter
-[Statistik](statistics-reports.md) listet jeden Verein mit seinen
-Zeitblöcken, Scheiben und Schützen.
+der normalen Suche, und ihre Scheiben werden
+[freigegeben](reservations.md#release), sobald sie fertig sind. Der Bericht
+*Scheibenreservationen* unter [Statistik](statistics-reports.md) listet
+jeden Verein mit seinen Zeitblöcken, Scheiben und Schützen.

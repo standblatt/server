@@ -25,11 +25,15 @@ type Reservation struct {
 	BookingRequestID *int64 `json:"bookingRequestId,omitempty" required:"false"`
 	// ClubID is the club of the master data that booking request was matched to.
 	ClubID *int64 `json:"clubId,omitempty" required:"false"`
+	// ReleasedLanes were given free before the end; they are no longer in Lanes.
+	ReleasedLanes []int      `json:"releasedLanes" doc:"Lanes given free before the end; no longer in lanes"`
+	ReleasedAt    *time.Time `json:"releasedAt,omitempty" required:"false" doc:"When the last of them was released"`
 }
 
 const reservationCols = `id, range_id, lanes, starts_at, ends_at, lead_minutes, description,
 	(SELECT request_id FROM booking_items WHERE id = booking_item_id),
-	(SELECT q.club_id FROM booking_items i JOIN booking_requests q ON q.id = i.request_id WHERE i.id = booking_item_id)`
+	(SELECT q.club_id FROM booking_items i JOIN booking_requests q ON q.id = i.request_id WHERE i.id = booking_item_id),
+	released_lanes, released_at`
 
 // ListReservations lists the reservations of a range ordered by start; past ones only with all.
 func (s *Store) ListReservations(ctx context.Context, tenantID, rangeID int64, all bool) ([]Reservation, error) {
@@ -108,7 +112,10 @@ func (s *Store) SaveReservation(ctx context.Context, tenantID int64, r Reservati
 				VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
 				tenantID, r.RangeID, r.Lanes, r.StartsAt, r.EndsAt, r.LeadMinutes, r.Description).Scan(&id)
 		}
-		tag, err := tx.Exec(ctx, `UPDATE reservations SET lanes = $3, starts_at = $4, ends_at = $5, lead_minutes = $6, description = $7
+		// Lanes that are reserved again are no longer released.
+		tag, err := tx.Exec(ctx, `UPDATE reservations SET lanes = $3, starts_at = $4, ends_at = $5, lead_minutes = $6, description = $7,
+				released_lanes = ARRAY(SELECT l FROM unnest(released_lanes) l WHERE l <> ALL($3) ORDER BY l),
+				released_at = CASE WHEN released_lanes <@ $3 THEN NULL ELSE released_at END
 			WHERE tenant_id = $1 AND id = $2`, tenantID, r.ID, r.Lanes, r.StartsAt, r.EndsAt, r.LeadMinutes, r.Description)
 		if err == nil && tag.RowsAffected() == 0 {
 			return ErrNotFound
@@ -137,6 +144,96 @@ func (s *Store) DeleteReservation(ctx context.Context, tenantID, id int64) (int6
 	var rangeID int64
 	err := s.pool.QueryRow(ctx, `DELETE FROM reservations WHERE tenant_id = $1 AND id = $2 RETURNING range_id`, tenantID, id).Scan(&rangeID)
 	return rangeID, mapErr(err)
+}
+
+const releaseLanes = `UPDATE reservations SET released_at = now(),
+	released_lanes = ARRAY(SELECT l FROM unnest(released_lanes || lanes) l WHERE l = ANY(released_lanes) OR $3::int IS NULL OR l = $3::int ORDER BY l),
+	lanes = ARRAY(SELECT l FROM unnest(lanes) l WHERE l <> $3::int ORDER BY l)
+	WHERE tenant_id = $1 AND id = ANY($2) AND ends_at > now() AND cardinality(lanes) > 0 AND ($3::int IS NULL OR $3::int = ANY(lanes))
+	RETURNING range_id`
+
+// ReleaseReservation gives the lanes of a reservation free before its end; a past or released one stays as it is.
+func (s *Store) ReleaseReservation(ctx context.Context, tenantID, id int64) (Reservation, error) {
+	if _, err := s.pool.Exec(ctx, releaseLanes, tenantID, []int64{id}, nil); err != nil {
+		return Reservation{}, err
+	}
+	return s.GetReservation(ctx, tenantID, id)
+}
+
+// ReleaseFinished gives lanes booked online free once a registration is completed, and returns the ranges whose lanes
+// changed. With announced shooters, all lanes are released when every one of them is done; without, the lane the
+// shooter of the same club shot on. Only slots without a break around the shooting are released, later ones stay.
+func (s *Store) ReleaseFinished(ctx context.Context, tenantID, registrationID int64) ([]int64, error) {
+	rows, err := s.pool.Query(ctx, `SELECT rv.id, q.id, rv.starts_at, rv.ends_at, rv.lead_minutes, NOT a.any, r.lane, r.event_id,
+			coalesce(r.started_at, r.registered_at), r.completed_at
+		FROM registrations r
+		JOIN booking_requests q ON q.tenant_id = r.tenant_id AND q.event_id = r.event_id AND q.status = 'confirmed'
+		CROSS JOIN LATERAL (SELECT EXISTS (SELECT 1 FROM booking_shooters b WHERE b.request_id = q.id) AS any) a
+		JOIN booking_items i ON i.request_id = q.id
+		JOIN reservations rv ON rv.booking_item_id = i.id
+		WHERE r.tenant_id = $1 AND r.id = $2 AND r.status = 'completed' AND CASE WHEN a.any
+			THEN EXISTS (SELECT 1 FROM booking_shooters b WHERE b.request_id = q.id AND b.shooter_id = r.shooter_id)
+			ELSE q.club_id = r.club_id AND rv.range_id = r.range_id AND r.lane = ANY(rv.lanes || rv.released_lanes) END
+		ORDER BY q.id, rv.starts_at`, tenantID, registrationID)
+	if err != nil {
+		return nil, err
+	}
+	type slot struct {
+		ID, Request int64
+		Start, End  time.Time
+		Lead        int
+		ByLane      bool
+		Lane        *int
+		Event       int64
+		From, To    time.Time
+	}
+	slots, err := pgx.CollectRows(rows, pgx.RowToStructByPos[slot])
+	if err != nil {
+		return nil, err
+	}
+	var ranges []int64
+	for len(slots) > 0 {
+		first, end, n := slots[0], slots[0].End, 1
+		ids := []int64{first.ID}
+		for n < len(slots) && slots[n].Request == first.Request && !slots[n].Start.After(end) {
+			if slots[n].End.After(end) {
+				end = slots[n].End
+			}
+			ids = append(ids, slots[n].ID)
+			n++
+		}
+		slots = slots[n:]
+		shown := first.Start.Add(-time.Duration(first.Lead) * time.Minute)
+		if first.From.Before(shown) && first.To.Before(first.Start) {
+			continue
+		}
+		var lane *int
+		if first.ByLane {
+			lane = first.Lane
+		} else {
+			var done bool
+			if err := s.pool.QueryRow(ctx, `SELECT bool_and(EXISTS (SELECT 1 FROM registrations r WHERE r.tenant_id = $1 AND r.event_id = $2 AND r.shooter_id = b.shooter_id
+						AND r.status = 'completed' AND (coalesce(r.started_at, r.registered_at) >= $4 OR r.completed_at >= $5))
+					AND NOT EXISTS (SELECT 1 FROM registrations r WHERE r.tenant_id = $1 AND r.event_id = $2 AND r.shooter_id = b.shooter_id AND r.status <> 'completed'))
+				FROM booking_shooters b WHERE b.request_id = $3`, tenantID, first.Event, first.Request, shown, first.Start).Scan(&done); err != nil {
+				return nil, err
+			}
+			if !done {
+				continue
+			}
+		}
+		rows, err := s.pool.Query(ctx, releaseLanes, tenantID, ids, lane)
+		if err != nil {
+			return nil, err
+		}
+		changed, err := pgx.CollectRows(rows, pgx.RowTo[int64])
+		if err != nil {
+			return nil, err
+		}
+		ranges = append(ranges, changed...)
+	}
+	slices.Sort(ranges)
+	return slices.Compact(ranges), nil
 }
 
 // EventRef is an event to notify.

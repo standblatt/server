@@ -28,7 +28,8 @@ type ReservationInput struct {
 // ReservationView is a reservation with its lanes written compactly.
 type ReservationView struct {
 	store.Reservation
-	LanesText string `json:"lanesText"`
+	LanesText    string `json:"lanesText"`
+	ReleasedText string `json:"releasedText"`
 }
 
 // ReservationPath identifies a reservation of a tenant in the URL.
@@ -39,7 +40,7 @@ type ReservationPath struct {
 
 // reservationView returns a reservation with its lanes as text.
 func reservationView(r store.Reservation) ReservationView {
-	return ReservationView{Reservation: r, LanesText: domain.FormatLanes(r.Lanes)}
+	return ReservationView{Reservation: r, LanesText: domain.FormatLanes(r.Lanes), ReleasedText: domain.FormatLanes(r.ReleasedLanes)}
 }
 
 // notifyRange announces a lane change to every event of the range.
@@ -51,6 +52,18 @@ func (s *Server) notifyRange(ctx context.Context, rangeID int64) {
 	}
 	for _, ev := range events {
 		s.notify(ctx, ev.TenantID, ev.EventID, realtime.TopicLanes)
+	}
+}
+
+// releaseFinished gives the booked lanes free that a completed registration no longer needs; a failure is only logged,
+// because the results are saved already.
+func (s *Server) releaseFinished(ctx context.Context, tenantID, registrationID int64) {
+	ranges, err := s.Store.ReleaseFinished(ctx, tenantID, registrationID)
+	if err != nil {
+		s.Log.Warn("release finished reservations", "err", err)
+	}
+	for _, id := range ranges {
+		s.notifyRange(ctx, id)
 	}
 }
 
@@ -99,9 +112,8 @@ func (s *Server) saveReservation(ctx context.Context, tenantID int64, r store.Re
 	if err != nil {
 		return r, notFound(err, "Reservation not found")
 	}
-	r.ID = id
 	s.notifyRange(ctx, r.RangeID)
-	return r, nil
+	return s.Store.GetReservation(ctx, tenantID, id)
 }
 
 // registerReservations registers the lane reservation endpoints.
@@ -160,6 +172,21 @@ func (s *Server) registerReservations(api huma.API) {
 			s.notifyRange(ctx, current.RangeID)
 		}
 		return &viewOut{Body: reservationView(r)}, err
+	})
+
+	huma.Register(api, huma.Operation{
+		OperationID: "release-reservation", Metadata: needs("", permissions.EventsOperate), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/reservations/{reservationId}/release", Tags: []string{"reservations"},
+		Summary: "Give the lanes free before the end; the reservation stays in the list",
+	}, func(ctx context.Context, in *ReservationPath) (*viewOut, error) {
+		if _, _, err := s.access(ctx, in.TenantID); err != nil {
+			return nil, err
+		}
+		r, err := s.Store.ReleaseReservation(ctx, in.TenantID, in.ReservationID)
+		if err != nil {
+			return nil, notFound(err, "Reservation not found")
+		}
+		s.notifyRange(ctx, r.RangeID)
+		return &viewOut{Body: reservationView(r)}, nil
 	})
 
 	huma.Register(api, huma.Operation{

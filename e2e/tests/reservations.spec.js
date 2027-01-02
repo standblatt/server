@@ -55,6 +55,18 @@ test.describe("lane reservations", () => {
     await expect(page.locator("[aria-label='Lane 5: reserved']")).toContainText("Visitors");
   });
 
+  test("releases lanes before the end", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}/reservations`);
+    const visitors = page.locator("[aria-label='Reservation Visitors']");
+    await visitors.getByLabel("Actions for Visitors").click();
+    await page.getByRole("menuitem", { name: "Release lanes" }).click();
+    await expect(visitors).toContainText(/released at \d\d:\d\d/);
+    await expect(visitors).toContainText("lanes 5");
+    await c(page, "a", "Dashboard").click();
+    await expect(page.locator("[aria-label='Lane 5: free']")).toBeVisible();
+  });
+
   test("asks before registering on a reserved lane", async ({ page }) => {
     await login(page, admin);
     await page.goto(`/t/${ids.tenant}/events/${ids.event}?register=${ids.anna}`);

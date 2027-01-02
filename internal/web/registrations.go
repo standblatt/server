@@ -305,7 +305,13 @@ func (s *Server) registerRegistrations(api huma.API) {
 			return nil, nil
 		})
 	}
-	change("finish-registration", http.MethodPost, "/finish", "", s.Store.FinishRegistration)
+	change("finish-registration", http.MethodPost, "/finish", "", func(ctx context.Context, tenantID, id int64) error {
+		err := s.Store.FinishRegistration(ctx, tenantID, id)
+		if err == nil {
+			s.releaseFinished(ctx, tenantID, id)
+		}
+		return err
+	})
 	change("delete-registration", http.MethodDelete, "", "", s.Store.DeleteRegistration)
 	change("issue-ammo", http.MethodPost, "/ammo", modules.Ammo, s.Store.IssueAmmo)
 	change("issue-awards", http.MethodPost, "/awards-issued", modules.Awards, s.Store.IssueAwards)

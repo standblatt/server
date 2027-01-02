@@ -17,7 +17,8 @@ L’elenco mostra un blocco per giorno in ordine di tempo. Segna una
 prenotazione come *attivo* dal suo tempo di preavviso e come *conclusa* in
 seguito, e una striscia di piccole caselle mostra quali bersagli del
 poligono occupa (dalla larghezza di un tablet); **mostra passate** aggiunge
-quelle concluse. Il suo menu offre **Modifica**, **copia** ed **Elimina**.
+quelle concluse. Il suo menu offre **Libera i bersagli**, **Modifica**,
+**copia** ed **Elimina**.
 
 Le prenotazioni appartengono allo stand. Una manifestazione mostra quelle
 comprese tra il suo primo e il suo ultimo giorno di tiro, anche se inserite
@@ -28,6 +29,27 @@ non si può più modificare nulla.
 I bersagli prenotati si possono comunque assegnare a un tiratore dopo una
 conferma. Il server annuncia da sé inizio e fine delle prenotazioni, così
 gli schermi cambiano senza ricaricare.
+
+## Liberare i bersagli in anticipo {#release}
+
+I bersagli che non servono più prima della fine sono subito liberi, per i
+tiratori e per nuove prenotazioni. La prenotazione resta nell’elenco con
+l’ora, *liberata alle 10:41*.
+
+- **Prenotato online con tiratori annunciati**: quando tutti hanno finito,
+  perché tutti i risultati sono inseriti o con *Termina il tiro*, tutti i
+  bersagli vengono liberati.
+- **Prenotato online senza tiratori annunciati**: quando un tiratore
+  iscritto per la società della prenotazione finisce su un bersaglio
+  riservato, questo bersaglio viene liberato; gli altri restano riservati.
+- **Tutto il resto**, per esempio se qualcuno non si presenta o per le
+  prenotazioni create a mano: **Libera i bersagli** nel menu.
+
+Le fasce orarie della stessa prenotazione dopo una pausa restano
+riservate. Per riservare di nuovo dei bersagli, scegliere **copia**, oppure
+**Modifica** se solo una parte dei bersagli è stata liberata.
+
+## Prenotazioni online {#online}
 
 Le richieste aperte che le società esterne inviano tramite la [prenotazione
 online](online-booking.md) compaiono nello stesso elenco, segnate

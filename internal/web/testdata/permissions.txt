@@ -112,6 +112,7 @@ GET    /api/tenants/{tenantId}/registrations/{registrationId}/forms/{layoutId}  
 GET    /api/tenants/{tenantId}/registrations/{registrationId}/results                 events.operate
 DELETE /api/tenants/{tenantId}/reservations/{reservationId}                           events.operate
 PUT    /api/tenants/{tenantId}/reservations/{reservationId}                           events.operate
+POST   /api/tenants/{tenantId}/reservations/{reservationId}/release                   events.operate
 GET    /api/tenants/{tenantId}/roles                                                  club.manage
 POST   /api/tenants/{tenantId}/roles                                                  club.manage
 DELETE /api/tenants/{tenantId}/roles/{roleId}                                         club.manage

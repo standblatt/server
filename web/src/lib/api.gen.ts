@@ -2170,6 +2170,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/tenants/{tenantId}/reservations/{reservationId}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Give the lanes free before the end; the reservation stays in the list */
+        post: operations["release-reservation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/tenants/{tenantId}/roles": {
         parameters: {
             query?: never;
@@ -2511,6 +2528,8 @@ export interface components {
             lanes: number;
             /** Format: int64 */
             rangeId: number;
+            /** @description Lanes that were reserved for it and given free before the end */
+            released: number[];
             /** Format: date-time */
             start: string;
             /** @description Lane numbers the club picked, as many as lanes; empty = any */
@@ -4077,6 +4096,14 @@ export interface components {
             leadMinutes: number;
             /** Format: int64 */
             rangeId: number;
+            /**
+             * Format: date-time
+             * @description When the last of them was released
+             */
+            releasedAt?: string;
+            /** @description Lanes given free before the end; no longer in lanes */
+            releasedLanes: number[];
+            releasedText: string;
             /** Format: date-time */
             startsAt: string;
         };
@@ -10274,6 +10301,38 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "release-reservation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tenantId: number;
+                reservationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReservationView"];
+                };
             };
             /** @description Error */
             default: {

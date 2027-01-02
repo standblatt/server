@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Reservations booked online are released once all announced shooters are finished; without announced shooters, each lane is released when a shooter of the club finishes on it. *Release lanes* in the menu of a reservation does it by hand, and the list shows when it happened (by @HB9HIL)
+
 ### Changed
 - Online booked slots in a row on the same lanes show as one reservation or request, and the lane grid names the end of the last one; the line unfolds to the single slots (by @HB9HIL)
 

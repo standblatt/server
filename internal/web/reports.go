@@ -594,7 +594,7 @@ func (d eventData) report(kind string, now time.Time) (docs.Report, string, erro
 				Columns: []docs.Column{col(i18n.T(l, "Time"), 3, "L"), col(i18n.T(l, "Range"), 3, "L"), col(i18n.T(l, "Lanes"), 1, "C"), col(i18n.T(l, "Lane numbers"), 3, "L")},
 			}
 			for _, it := range b.Items {
-				slots.Rows = append(slots.Rows, []string{slotText(it.Start, it.End, loc), names[it.RangeID], strconv.Itoa(it.Lanes), domain.FormatLanes(it.Assigned)})
+				slots.Rows = append(slots.Rows, []string{slotText(it.Start, it.End, loc), names[it.RangeID], strconv.Itoa(it.Lanes), domain.FormatLanes(slices.Sorted(slices.Values(slices.Concat(it.Assigned, it.Released))))})
 			}
 			r.Sections = append(r.Sections, slots)
 			if len(b.Shooters) > 0 {

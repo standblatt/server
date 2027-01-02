@@ -46,6 +46,7 @@ type BookingRequest struct {
 type BookingItemView struct {
 	domain.BookingItem
 	Assigned []int `json:"assigned" doc:"Lanes reserved for it; empty until confirmed"`
+	Released []int `json:"released" doc:"Lanes that were reserved for it and given free before the end"`
 }
 
 // BookingShooterView is an announced shooter with its link to the master data.
@@ -230,7 +231,8 @@ func syncBookingShooters(ctx context.Context, tx pgx.Tx, tenantID, requestID int
 const bookingRequestCols = `r.id, r.event_id, r.club, r.club_id, r.contact, r.email, r.phone, r.note, r.status, r.decline_reason,
 	r.created_at, r.updated_at, r.decided_at,
 	coalesce((SELECT json_agg(json_build_object('rangeId', i.range_id, 'start', i.starts_at, 'end', i.ends_at, 'lanes', i.lanes, 'wanted', i.wanted,
-		'assigned', coalesce((SELECT array_agg(l ORDER BY l) FROM reservations rv, unnest(rv.lanes) l WHERE rv.booking_item_id = i.id), '{}'))
+		'assigned', coalesce((SELECT array_agg(l ORDER BY l) FROM reservations rv, unnest(rv.lanes) l WHERE rv.booking_item_id = i.id), '{}'),
+		'released', coalesce((SELECT rv.released_lanes FROM reservations rv WHERE rv.booking_item_id = i.id LIMIT 1), '{}'))
 		ORDER BY i.starts_at, i.range_id) FROM booking_items i WHERE i.request_id = r.id), '[]'),
 	coalesce((SELECT json_agg(json_build_object('firstname', b.firstname, 'lastname', b.lastname, 'birthday', coalesce(b.birthday::text, ''),
 		'licenseNumber', b.license_number, 'shooterId', b.shooter_id,

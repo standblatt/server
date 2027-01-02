@@ -2929,7 +2929,7 @@ msgid "Lanes"
 msgstr "Cibles"
 
 #. placeholder {0}: formatLanes(b.lanes)
-#. placeholder {0}: formatLanes(it.assigned)
+#. placeholder {0}: formatLanes(given)
 #. placeholder {0}: r.lanesText
 #: src/lib/modules/reservations/booking/BookingHint.svelte
 #: src/lib/modules/reservations/booking/RequestSheet.svelte
@@ -2940,6 +2940,10 @@ msgstr "cibles {0}"
 #: src/lib/modules/reservations/booking/parts/BookingHoursForm.svelte
 msgid "Lanes per slot and club"
 msgstr "Cibles par créneau et société"
+
+#: src/lib/modules/reservations/Page.svelte
+msgid "Lanes released"
+msgstr "Cibles libérées"
 
 #: src/lib/modules/reservations/index.ts
 msgid "Lanes reserved for groups and clubs, shown on the dashboard; clubs can ask for lanes online."
@@ -4643,6 +4647,20 @@ msgstr "Les inscriptions, résultats et paramètres peuvent à nouveau être mod
 #: src/lib/permissions.ts
 msgid "Registrations, results, awards, reservations, documents and printing."
 msgstr "Inscriptions, résultats, distinctions, réservations, documents et impression."
+
+#: src/lib/modules/reservations/Page.svelte
+msgid "Release lanes"
+msgstr "Libérer les cibles"
+
+#. placeholder {0}: time(r.releasedAt)
+#: src/lib/modules/reservations/Page.svelte
+msgid "released at {0}"
+msgstr "libérée à {0}"
+
+#. placeholder {0}: r.releasedText
+#: src/lib/modules/reservations/Page.svelte
+msgid "released: {0}"
+msgstr "libérées : {0}"
 
 #: src/lib/UpdateNotice.svelte
 msgid "Reload"
