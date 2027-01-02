@@ -53,7 +53,7 @@ tiratore può comunque tirare un’altra variante in un’iscrizione separata.
 
 ## Stampa
 
-*Stampa foglio di stand* e *Stampa striscia di controllo* sono spuntati per default (compaiono solo finché i moduli *Foglio di stand* e *Striscia di controllo* sono attivi, vedi [Moduli](events.md#modules)): i documenti vengono stampati sulle stampanti dello stand subito dopo l’iscrizione, o si aprono come PDF se non è configurata alcuna stampante (vedi [Stampa](printing.md)). I [modelli di stampa](print-forms.md#certificates) della società che stampano un’iscrizione, p. es. una carta di partecipazione, aggiungono ciascuno un pulsante.
+*Stampa striscia di controllo* è spuntato per default, *Stampa foglio di stand* non appena è scelto un bersaglio, o fin dall’inizio per una manifestazione senza bersagli (entrambi compaiono solo finché i moduli *Foglio di stand* e *Striscia di controllo* sono attivi, vedi [Moduli](events.md#modules)): i documenti vengono stampati sulle stampanti dello stand subito dopo l’iscrizione, o si aprono come PDF se non è configurata alcuna stampante (vedi [Stampa](printing.md)). I [modelli di stampa](print-forms.md#certificates) della società che stampano un’iscrizione, p. es. una carta di partecipazione, aggiungono ciascuno un pulsante.
 
 Quando si assegna un bersaglio a un tiratore in attesa, *Stampa foglio di
 stand* appare accanto a **Salva**, anch’esso spuntato: salvando si stampa il

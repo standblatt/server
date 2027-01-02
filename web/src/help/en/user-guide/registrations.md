@@ -32,7 +32,7 @@ If the shooter is or was registered at this event before, a notice lists those r
 
 ## Printing
 
-*Print lane sheet* and *Print control strip* are ticked by default (they only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.
+*Print control strip* is ticked by default, *Print lane sheet* once a lane is chosen, or from the start at an event without lanes (both only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.
 
 When you give a waiting shooter a lane, *Print lane sheet* appears next to **Save**, also ticked: saving prints the sheet with the lane.
 

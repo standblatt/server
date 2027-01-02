@@ -50,7 +50,10 @@ test.describe("registration and dashboard", () => {
 
     await expect(page.locator("[data-testid=category]")).toHaveText("Elite");
     await expect(c(page, "button", /^6$/)).toBeDisabled();
+    const sheet = c(page, "label", "Print lane sheet").locator("[role=checkbox]");
+    await expect(sheet).not.toBeChecked();
     await c(page, "button", /^2$/).click();
+    await expect(sheet).toBeChecked();
     await c(page, "label", "Main").locator("[role=checkbox]").click();
     await c(page, "label", "Section").locator("[role=checkbox]").click();
     await c(page, "label", "take 2 series from Main").locator("[role=checkbox]").click();

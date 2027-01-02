@@ -89,8 +89,10 @@
 		return p ? programmeTitle(p) : `#${id}`;
 	};
 
-	let printLaneSheet = $state(true);
+	let laneSheetChoice = $state<boolean>();
 	let printControlStrip = $state(true);
+	/** Whether to print the lane sheet: as ticked by the user, else once a lane is chosen or when the event has no lanes. */
+	const printsLaneSheet = (lane?: number) => laneSheetChoice ?? (!!lane || !lanes.data?.length);
 	const me = meQuery(() => !helperCode());
 	const forms = $derived(!helperCode() && hasClub(membershipOf(me.data, tenantId), 'forms'));
 	const layouts = layoutsQuery(
@@ -138,7 +140,7 @@
 			await queryClient.invalidateQueries({ queryKey: keys.clubs(tenantId) });
 			await queryClient.invalidateQueries({ queryKey: keys.shooters(tenantId) });
 		}
-		if (laneSheet && printLaneSheet) await printDocument(tenantId, { document: 'lane_sheet', registrationId: reg.id });
+		if (laneSheet && printsLaneSheet(r.lane)) await printDocument(tenantId, { document: 'lane_sheet', registrationId: reg.id });
 		if (controlStrip && printControlStrip) await printDocument(tenantId, { document: 'control_strip', registrationId: reg.id });
 		await refresh();
 		toast.success(
@@ -153,7 +155,7 @@
 
 	/** Saves lane and programmes of the open registration, prints the lane sheet when a waiting shooter gets a lane, and closes the dialog. */
 	async function save(r: { rangeId?: number; lane?: number; remote: boolean; programmes: ProgrammeChoice[] }) {
-		const sheet = laneSheet && printLaneSheet && !registration.data!.lane && !!r.lane;
+		const sheet = laneSheet && printsLaneSheet(r.lane) && !registration.data!.lane && !!r.lane;
 		await call(api.PUT('/api/tenants/{tenantId}/registrations/{registrationId}', { params: { path: { tenantId, registrationId: registrationId! } }, body: { rangeId: r.rangeId, lane: r.lane, remote: r.remote, programmes: r.programmes } }));
 		if (sheet) await printDocument(tenantId, { document: 'lane_sheet', registrationId: registrationId! });
 		await refresh();
@@ -242,7 +244,7 @@
 					laneHint={bookings.length ? laneHint : undefined}
 				>
 					{#snippet footer(lane)}
-						{#if laneSheet && lane && !registration.data?.lane}<label class="flex items-center gap-2 text-sm"><Checkbox bind:checked={printLaneSheet} />{$t`Print lane sheet`}</label>{/if}
+						{#if laneSheet && lane && !registration.data?.lane}<label class="flex items-center gap-2 text-sm"><Checkbox checked={printsLaneSheet(lane)} onCheckedChange={(v) => (laneSheetChoice = v)} />{$t`Print lane sheet`}</label>{/if}
 					{/snippet}
 				</RegistrationForm>
 			{:else}
@@ -259,8 +261,8 @@
 					onsubmit={register}
 					laneHint={bookings.length ? laneHint : undefined}
 				>
-					{#snippet footer()}
-						{#if laneSheet}<label class="flex items-center gap-2 text-sm"><Checkbox bind:checked={printLaneSheet} />{$t`Print lane sheet`}</label>{/if}
+					{#snippet footer(lane)}
+						{#if laneSheet}<label class="flex items-center gap-2 text-sm"><Checkbox checked={printsLaneSheet(lane)} onCheckedChange={(v) => (laneSheetChoice = v)} />{$t`Print lane sheet`}</label>{/if}
 						{#if controlStrip}<label class="flex items-center gap-2 text-sm"><Checkbox bind:checked={printControlStrip} />{$t`Print control strip`}</label>{/if}
 					{/snippet}
 				</RegistrationForm>

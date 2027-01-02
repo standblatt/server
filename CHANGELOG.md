@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Giving a waiting shooter a lane prints the lane sheet on save: *Print lane sheet* is offered next to *Save* and ticked by default (by @HB9HIL)
+- *Print lane sheet* in a new registration is ticked once a lane is chosen; without a lane no sheet prints unless it is ticked by hand. Events without lanes keep it ticked from the start (by @HB9HIL)
 
 ## [0.38.1] - 2027-01-02
 
