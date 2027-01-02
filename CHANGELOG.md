@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.41.2] - 2027-01-02
+
 ### Fixed
 - Security keys such as a YubiKey work on iPhones, whose login was refused because iOS sends an unrequested extra field (by @HB9HIL)
 - The login page sends a user who is still logged in on to the app, e.g. when the app on the home screen of an iPhone starts there (by @HB9HIL)
