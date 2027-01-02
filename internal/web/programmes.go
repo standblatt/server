@@ -18,9 +18,6 @@ import (
 // ProgrammeFormat identifies programme export files.
 const ProgrammeFormat = "standblatt.programme"
 
-// legacyProgrammeFormat is the id files exported before the rename carry; import still accepts it.
-const legacyProgrammeFormat = "targetlog.programme"
-
 // ProgrammeExport is the file format for exporting and importing a programme, also used for the library.
 type ProgrammeExport struct {
 	Format    string                     `json:"format" enum:"standblatt.programme"`

@@ -638,7 +638,7 @@ func (s *Server) adminUploadTemplate(w http.ResponseWriter, r *http.Request) {
 	}
 	defer f.Close()
 	var doc ProgrammeExport
-	if err := json.NewDecoder(f).Decode(&doc); err != nil || doc.Format != ProgrammeFormat && doc.Format != legacyProgrammeFormat {
+	if err := json.NewDecoder(f).Decode(&doc); err != nil || doc.Format != ProgrammeFormat {
 		s.adminInvalid(w, r, "library", domain.Problemf("Not a programme export file"))
 		return
 	}

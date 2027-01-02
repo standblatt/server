@@ -92,7 +92,7 @@ type Queued = { userId: number; input: TrainingInput; error?: string };
 /** Sessions in the offline outbox, empty when storage fails; entries of the old format (no user) belong to userId. */
 function readOutbox(userId = 0): Queued[] {
 	try {
-		const list: (Queued | TrainingInput)[] = JSON.parse(localStorage.getItem(outboxKey) ?? localStorage.getItem('targetlog-outbox') ?? '[]');
+		const list: (Queued | TrainingInput)[] = JSON.parse(localStorage.getItem(outboxKey) ?? '[]');
 		return list.map((x) => ('input' in x ? x : { userId, input: x }));
 	} catch {
 		return [];
@@ -103,7 +103,6 @@ function readOutbox(userId = 0): Queued[] {
 function writeOutbox(list: Queued[], userId: number): boolean {
 	try {
 		localStorage.setItem(outboxKey, JSON.stringify(list));
-		localStorage.removeItem('targetlog-outbox');
 	} catch {
 		return false;
 	}

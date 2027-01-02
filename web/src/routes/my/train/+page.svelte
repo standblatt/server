@@ -58,7 +58,7 @@
 			return;
 		}
 		try {
-			const stored = JSON.parse(localStorage.getItem(draftKey) ?? localStorage.getItem('targetlog-draft') ?? 'null') as Draft | null;
+			const stored = JSON.parse(localStorage.getItem(draftKey) ?? 'null') as Draft | null;
 			if (stored && !stored.editId && stored.series.some(filled)) {
 				draft = stored;
 				toast.info($t`Your unfinished session is back.`);
