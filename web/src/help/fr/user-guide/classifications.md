@@ -34,10 +34,11 @@ dans la configuration (admins) ouvre l’éditeur :
   de neuf …), *Âge* suit la [règle FST](../reference/rules.md#ranking). Par
   défaut, l’ordre FST.
 - **Classes** : classements séparés, chacun pour certaines catégories d’âge,
-  p. ex. *Juniors* avec U17 à U21 et *Élite* avec les autres. Une catégorie
-  d’âge appartient au plus à une classe ; les tireurs dont la catégorie
-  n’est dans aucune classe ne sont pas listés. Sans classes, tout le monde
-  est dans un seul classement.
+  p. ex. *Juniors* avec U17 à U21 et *Élite* avec les autres. Chaque classe
+  a besoin d’au moins une catégorie d’âge, et une catégorie d’âge appartient
+  au plus à une classe : si tu la coches dans une classe, elle disparaît de
+  l’autre ; les tireurs dont la catégorie n’est dans aucune classe ne sont
+  pas listés. Sans classes, tout le monde est dans un seul classement.
 - **Afficher sur les écrans kiosque**.
 
 ## Exemples {#examples}

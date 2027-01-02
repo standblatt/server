@@ -86,6 +86,8 @@ func (c ClassificationDefinition) Validate(programmes map[int64]bool) []Problem 
 	for i, cl := range c.Classes {
 		if cl.Name == "" {
 			errs = append(errs, Problemf("Class %d: name is required", i+1))
+		} else if len(cl.Categories) == 0 {
+			errs = append(errs, Problemf("Class %q: choose at least one age category", cl.Name))
 		}
 		for _, cat := range cl.Categories {
 			switch {

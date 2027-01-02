@@ -34,10 +34,11 @@ Editor:
   [SSV-Regel](../reference/rules.md#ranking). Standard ist die
   SSV-Reihenfolge.
 - **Klassen**: getrennte Ranglisten, je für einige Alterskategorien,
-  z. B. *Junioren* mit U17 bis U21 und *Elite* mit den übrigen. Eine
-  Alterskategorie gehört höchstens zu einer Klasse; Schützen, deren
-  Kategorie in keiner Klasse ist, erscheinen nicht. Ohne Klassen sind alle
-  in einer Rangliste.
+  z. B. *Junioren* mit U17 bis U21 und *Elite* mit den übrigen. Jede Klasse
+  braucht mindestens eine Alterskategorie, und eine Alterskategorie gehört
+  höchstens zu einer Klasse: Kreuzt du sie in einer Klasse an, verschwindet
+  sie aus der anderen; Schützen, deren Kategorie in keiner Klasse ist,
+  erscheinen nicht. Ohne Klassen sind alle in einer Rangliste.
 - **Auf Kiosk-Anzeigen zeigen**.
 
 ## Beispiele {#examples}

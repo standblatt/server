@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 19:58+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 20:34+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -5108,7 +5108,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/classifications.md:15
 #, markdown-text
-msgid "**Classes**: separate rankings, each for some age categories, e.g. *Juniors* with U17 to U21 and *Elite* with the others. An age category belongs to one class at most; shooters whose category is in no class are not listed. Without classes everybody is in one ranking."
+msgid "**Classes**: separate rankings, each for some age categories, e.g. *Juniors* with U17 to U21 and *Elite* with the others. Every class needs at least one age category, and an age category belongs to one class at most: ticking it in a class takes it out of the other; shooters whose category is in no class are not listed. Without classes everybody is in one ranking."
 msgstr ""
 
 #. type: Bullet: '- '

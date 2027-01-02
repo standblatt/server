@@ -94,9 +94,9 @@ func TestClassifyTieBreaksAndClasses(t *testing.T) {
 
 func TestClassificationValidate(t *testing.T) {
 	c := ClassificationDefinition{Parts: []ClassificationPart{{ProgrammeID: 1, Count: 1}, {ProgrammeID: 1, Count: 0}, {ProgrammeID: 9, Count: 1}}, Best: 4,
-		TieBreak: []TieBreak{TieAge, TieAge, "luck"}, Classes: []ClassificationClass{{Name: "A", Categories: []AgeCategory{Elite}}, {Categories: []AgeCategory{Elite}}}}
+		TieBreak: []TieBreak{TieAge, TieAge, "luck"}, Classes: []ClassificationClass{{Name: "A", Categories: []AgeCategory{Elite}}, {Categories: []AgeCategory{Elite}}, {Name: "Seniors"}}}
 	got := Join(c.Validate(map[int64]bool{1: true}), "; ")
-	for _, want := range []string{"Name is required", "chosen twice", "Programme 9", "between 0 and 3", `"age"`, `"luck"`, "Class 2: name", "more than one class"} {
+	for _, want := range []string{"Name is required", "chosen twice", "Programme 9", "between 0 and 3", `"age"`, `"luck"`, "Class 2: name", "more than one class", `Class "Seniors": choose at least one age category`} {
 		if !strings.Contains(got, want) {
 			t.Errorf("missing %q in %q", want, got)
 		}
@@ -105,7 +105,7 @@ func TestClassificationValidate(t *testing.T) {
 	if got := Join(empty.Validate(nil), "; "); got != "Choose at least one programme" {
 		t.Errorf("without programmes: %q", got)
 	}
-	good := ClassificationDefinition{Name: "Good", Parts: []ClassificationPart{{ProgrammeID: 1, Count: 1}}, Best: 1, TieBreak: SSVTieBreak}
+	good := ClassificationDefinition{Name: "Good", Parts: []ClassificationPart{{ProgrammeID: 1, Count: 1}}, Best: 1, TieBreak: SSVTieBreak, Classes: []ClassificationClass{{Name: "A", Categories: []AgeCategory{Elite}}}}
 	if got := good.Validate(map[int64]bool{1: true}); len(got) != 0 {
 		t.Errorf("a valid classification is refused: %v", got)
 	}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 19:25+0100\n"
+"POT-Creation-Date: 2027-01-02 21:34+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -231,6 +231,11 @@ msgstr "Klasse %d: Name ist erforderlich"
 #, go-format
 msgid "Class %d: unknown age category %q"
 msgstr "Klasse %d: unbekannte Alterskategorie %q"
+
+#: internal/domain/classification.go
+#, go-format
+msgid "Class %q: choose at least one age category"
+msgstr "Klasse %q: Wähle mindestens eine Alterskategorie"
 
 #: internal/domain/classification.go internal/domain/programme.go
 #: internal/web/passkeys.go internal/web/tenants.go

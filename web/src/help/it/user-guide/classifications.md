@@ -32,10 +32,11 @@ configurazione (admin) apre l’editor:
   singoli](programmes.md) (più dieci, poi più nove …), *Età* segue la
   [regola FST](../reference/rules.md#ranking). Di default l’ordine FST.
 - **Classi**: classifiche separate, ognuna per alcune categorie d’età,
-  p. es. *Juniori* con U17–U21 e *Élite* con le altre. Una categoria d’età
-  appartiene al massimo a una classe; i tiratori la cui categoria non è in
-  nessuna classe non sono elencati. Senza classi tutti sono in un’unica
-  classifica.
+  p. es. *Juniori* con U17–U21 e *Élite* con le altre. Ogni classe ha
+  bisogno di almeno una categoria d’età, e una categoria d’età appartiene al
+  massimo a una classe: se la selezioni in una classe, sparisce dall’altra;
+  i tiratori la cui categoria non è in nessuna classe non sono
+  elencati. Senza classi tutti sono in un’unica classifica.
 - **Mostra sugli schermi chiosco**.
 
 ## Esempi {#examples}

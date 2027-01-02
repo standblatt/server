@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- A class of a classification without an age category, whose ranking stays empty, is refused when the classification is saved (by @HB9HIL)
+
 ## [0.41.0] - 2027-01-02
 
 ### Added

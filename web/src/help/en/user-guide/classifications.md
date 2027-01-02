@@ -10,7 +10,7 @@ With the module *Classifications* switched on (**Configuration** → **Modules**
 - **Count only the best programmes**: with several programmes, only that many with the highest points count, e.g. the best two of three; 0 counts all.
 - **Rank only shooters with all counting results**: shooters who are still missing a programme or an attempt are listed below the ranking without a rank. Without it everybody is ranked by what they have.
 - **Tie-break**: equal totals are decided by the ticked criteria in their order; the arrows change it. *Series from the last one backwards* compares all counted series, *More of the highest single shots* needs [single shots](programmes.md) (more tens, then more nines …), *Age* follows the [SSV rule](../reference/rules.md#ranking). The default is the SSV order.
-- **Classes**: separate rankings, each for some age categories, e.g. *Juniors* with U17 to U21 and *Elite* with the others. An age category belongs to one class at most; shooters whose category is in no class are not listed. Without classes everybody is in one ranking.
+- **Classes**: separate rankings, each for some age categories, e.g. *Juniors* with U17 to U21 and *Elite* with the others. Every class needs at least one age category, and an age category belongs to one class at most: ticking it in a class takes it out of the other; shooters whose category is in no class are not listed. Without classes everybody is in one ranking.
 - **Show on kiosk displays**.
 
 ## Examples {#examples}
