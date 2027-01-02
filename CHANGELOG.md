@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.39.1] - 2027-01-02
+
 ### Fixed
 - Wreath cards printed before the update to 0.39.0 ask before they print again too (by @HB9HIL)
 - The server no longer logs `context deadline exceeded` on a restart while a print agent waits for a job, and stops without waiting for it (by @HB9HIL)
