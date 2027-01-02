@@ -53,11 +53,10 @@ auch abgemeldet. Ohne Schlüssel reicht wieder dein Passwort allein.
 Hast du einen zweiten Schlüssel, melde dich damit an und entferne den
 verlorenen sofort.
 
-Sonst klicke auf der Anmeldeseite auf **Passwort vergessen?**: Setzt du ein
-neues Passwort, werden alle deine Schlüssel entfernt. Ohne bestätigte
-E-Mail-Adresse bittest du den Betreiber, den zweiten Faktor im Admin-Panel
-zurückzusetzen. Melde dich danach mit dem Passwort an und füge einen neuen
-Schlüssel hinzu.
+Sonst bittest du den Betreiber, den zweiten Faktor im Admin-Panel
+zurückzusetzen. Melde dich danach mit deinem Passwort an und füge einen
+neuen Schlüssel hinzu. Ein neues Passwort über **Passwort vergessen?**
+ersetzt den Schlüssel nicht.
 
 ## Der Knopf fehlt {#missing}
 

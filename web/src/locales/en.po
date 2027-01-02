@@ -710,6 +710,10 @@ msgstr "Add a passkey or security key"
 msgid "Add a range"
 msgstr "Add a range"
 
+#: src/lib/Passkeys.svelte
+msgid "Add a second key as a spare. If you lose your only one, just the operator of the platform can let you in again."
+msgstr "Add a second key as a spare. If you lose your only one, just the operator of the platform can let you in again."
+
 #: src/routes/my/log/+page.svelte
 msgid "Add all"
 msgstr "Add all"
@@ -2031,6 +2035,10 @@ msgstr "Desk with lanes, online booking, awards, special prizes, club competitio
 #: src/lib/my/Result.svelte
 msgid "Details"
 msgstr "Details"
+
+#: src/routes/reset-password/+page.svelte
+msgid "Did somebody else know the old one? Then check the passkeys in your account."
+msgstr "Did somebody else know the old one? Then check the passkeys in your account."
 
 #: src/lib/ClubPicker.svelte
 msgid "Did you mean"

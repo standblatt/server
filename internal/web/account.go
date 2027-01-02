@@ -201,16 +201,14 @@ func (s *Server) registerAccount(api huma.API) {
 	})
 }
 
-// replacePassword sets a user's password hash without the old password, ends all sessions, revokes the API tokens and removes the passkeys,
-// so nobody who knew the old password stays in.
+// replacePassword sets a user's password hash without the old password, ends all sessions and revokes the API tokens,
+// so nobody who knew the old password stays in. Passkeys and the authenticator stay: a mailbox alone must not get
+// around them; the operator resets them for a user who lost theirs.
 func (s *Server) replacePassword(ctx context.Context, userID int64, hash string) error {
 	if err := s.Store.SetPassword(ctx, userID, hash); err != nil {
 		return err
 	}
 	if _, err := s.Store.DeleteUserSessions(ctx, userID); err != nil {
-		return err
-	}
-	if err := s.Store.DeleteUserPasskeys(ctx, userID); err != nil {
 		return err
 	}
 	return s.Store.DeleteUserAPITokens(ctx, userID)

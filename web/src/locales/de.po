@@ -711,6 +711,10 @@ msgstr "Passkey oder Sicherheitsschlüssel hinzufügen"
 msgid "Add a range"
 msgstr "Schiessstand erfassen"
 
+#: src/lib/Passkeys.svelte
+msgid "Add a second key as a spare. If you lose your only one, just the operator of the platform can let you in again."
+msgstr "Füge einen zweiten Schlüssel als Reserve hinzu. Verlierst du deinen einzigen, kann dich nur noch der Betreiber der Plattform wieder hineinlassen."
+
 #: src/routes/my/log/+page.svelte
 msgid "Add all"
 msgstr "Alle hinzufügen"
@@ -2032,6 +2036,10 @@ msgstr "Desk mit Scheiben, Online-Reservation, Auszeichnungen, Sonderpreise, Ver
 #: src/lib/my/Result.svelte
 msgid "Details"
 msgstr "Details"
+
+#: src/routes/reset-password/+page.svelte
+msgid "Did somebody else know the old one? Then check the passkeys in your account."
+msgstr "Kannte jemand anderes das alte? Dann prüfe die Passkeys in deinem Konto."
 
 #: src/lib/ClubPicker.svelte
 msgid "Did you mean"

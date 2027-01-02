@@ -53,11 +53,10 @@ déconnectés. Sans aucune clé, ton mot de passe seul suffit de nouveau.
 Si tu as une deuxième clé, connecte-toi avec elle et supprime tout de suite
 celle que tu as perdue.
 
-Sinon, utilise **Mot de passe oublié ?** sur la page de connexion : définir
-un nouveau mot de passe supprime toutes tes clés. Sans adresse e-mail
-confirmée, demande à l’exploitant de réinitialiser le deuxième facteur dans
-le panneau d’administration. Connecte-toi ensuite avec le mot de passe et
-ajoute une nouvelle clé.
+Sinon, demande à l’exploitant de réinitialiser le deuxième facteur dans le
+panneau d’administration. Connecte-toi ensuite avec ton mot de passe et
+ajoute une nouvelle clé. Un nouveau mot de passe via **Mot de passe oublié
+?** ne remplace pas la clé.
 
 ## Le bouton manque {#missing}
 

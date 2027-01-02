@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 18:20+0100\n"
+"POT-Creation-Date: 2027-01-02 18:41+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1297,8 +1297,8 @@ msgid "This took too long. Start again."
 msgstr "Cela a pris trop de temps. Recommence."
 
 #: internal/web/passkeys.go
-msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
-msgstr "Ce n’était pas toi ? Définis un nouveau mot de passe avec ce lien ; cela supprime aussi toutes les clés d’accès et déconnecte tous les appareils :"
+msgid "Was it not you? Set a new password with this link, which logs out every device, and remove the passkey in your account. If you cannot log in any more, ask the operator to reset your second factor."
+msgstr "Ce n’était pas toi ? Définis un nouveau mot de passe avec ce lien, ce qui déconnecte tous les appareils, et supprime la clé d’accès dans ton compte. Si tu ne peux plus te connecter, demande à l’exploitant de réinitialiser ton deuxième facteur."
 
 #: internal/web/passkeys.go
 #, go-format
@@ -2281,6 +2281,9 @@ msgstr "Code erroné."
 #: internal/web/totp.go
 msgid "Your passkeys already protect the login; remove them first"
 msgstr "Tes clés d’accès protègent déjà la connexion ; supprime-les d’abord"
+
+#~ msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
+#~ msgstr "Ce n’était pas toi ? Définis un nouveau mot de passe avec ce lien ; cela supprime aussi toutes les clés d’accès et déconnecte tous les appareils :"
 
 #~ msgid "The passkey was not accepted. Try again or log in with your password."
 #~ msgstr "La clé d’accès n’a pas été acceptée. Réessaie ou connecte-toi avec ton mot de passe."

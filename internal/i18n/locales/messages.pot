@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 18:20+0100\n"
+"POT-Creation-Date: 2027-01-02 18:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1297,7 +1297,7 @@ msgid "This took too long. Start again."
 msgstr ""
 
 #: internal/web/passkeys.go
-msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
+msgid "Was it not you? Set a new password with this link, which logs out every device, and remove the passkey in your account. If you cannot log in any more, ask the operator to reset your second factor."
 msgstr ""
 
 #: internal/web/passkeys.go

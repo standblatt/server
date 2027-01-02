@@ -30,7 +30,8 @@
 <AuthShell>
 	<h1 class="text-2xl font-semibold tracking-tight">{$t`New password`}</h1>
 	{#if done}
-		<p class="mt-2 mb-6 text-sm text-muted-foreground">{$t`Your password is changed. Log in with the new one.`}</p>
+		<p class="mt-2 mb-2 text-sm text-muted-foreground">{$t`Your password is changed. Log in with the new one.`}</p>
+		<p class="mb-6 text-sm text-muted-foreground">{$t`Did somebody else know the old one? Then check the passkeys in your account.`}</p>
 		<Button href="/login">{$t`Log in`}</Button>
 	{:else}
 		<form class="mt-6 grid gap-4" onsubmit={submit}>

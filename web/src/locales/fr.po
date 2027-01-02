@@ -711,6 +711,10 @@ msgstr "Ajouter une clé d’accès ou de sécurité"
 msgid "Add a range"
 msgstr "Ajouter un stand de tir"
 
+#: src/lib/Passkeys.svelte
+msgid "Add a second key as a spare. If you lose your only one, just the operator of the platform can let you in again."
+msgstr "Ajoute une deuxième clé de réserve. Si tu perds ta seule clé, seul l’exploitant de la plateforme peut te redonner accès."
+
 #: src/routes/my/log/+page.svelte
 msgid "Add all"
 msgstr "Tout ajouter"
@@ -2032,6 +2036,10 @@ msgstr "Desk avec cibles, réservation en ligne, distinctions, prix spéciaux, c
 #: src/lib/my/Result.svelte
 msgid "Details"
 msgstr "Détails"
+
+#: src/routes/reset-password/+page.svelte
+msgid "Did somebody else know the old one? Then check the passkeys in your account."
+msgstr "Quelqu’un d’autre connaissait l’ancien ? Vérifie alors les clés d’accès de ton compte."
 
 #: src/lib/ClubPicker.svelte
 msgid "Did you mean"

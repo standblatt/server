@@ -1,6 +1,7 @@
 package web_test
 
 import (
+	"context"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
@@ -17,6 +18,7 @@ import (
 
 	"github.com/go-webauthn/webauthn/protocol/webauthncbor"
 
+	"github.com/standblatt/server/internal/mail"
 	"github.com/standblatt/server/internal/web"
 )
 
@@ -274,9 +276,13 @@ func (e passkeyEnv) second(name string) (o keyOptions) {
 // finishes the login. A user has an authenticator app or passkeys, never both.
 func TestPasskeySecondStep(t *testing.T) {
 	t.Parallel()
-	e := passkeyEnv{newEnvWith(t, func(s *web.Server) { s.PublicURL = passkeyOrigin })}
+	box := make(mailbox, 10)
+	e := passkeyEnv{newEnvWith(t, func(s *web.Server) {
+		s.PublicURL = passkeyOrigin
+		s.SendMail = func(_ context.Context, m mail.Message) error { box <- m; return nil }
+	})}
 	tid := e.tenant("Club")
-	e.user("anna", tid, "admin")
+	annaID := e.user("anna", tid, "admin")
 	e.user("eve", tid, "admin")
 	e.user("otto", tid, "admin")
 	anna, eve, otto := e.login("anna"), e.login("eve"), e.login("otto")
@@ -336,5 +342,19 @@ func TestPasskeySecondStep(t *testing.T) {
 
 	code, b = e.do(anna, "DELETE", "/api/me/passkeys/"+strconv.FormatInt(id, 10), map[string]string{"password": "password-anna"})
 	expect(t, "remove the last key", code, 204, b)
-	e.login("anna")
+	anna = e.login("anna")
+
+	if err := e.st.SetUserEmail(t.Context(), annaID, "anna@example.org", true); err != nil {
+		t.Fatal(err)
+	}
+	key, _ = e.added(anna, "anna")
+	box.next(t)
+	code, b = e.do(e.client(), "POST", "/api/auth/forgot", map[string]string{"email": "anna@example.org"})
+	expect(t, "forgot password", code, 204, b)
+	code, b = e.do(e.client(), "POST", "/api/auth/reset", map[string]string{"token": box.token(t), "password": "password-by-mail"})
+	expect(t, "reset by mail", code, 204, b)
+	code, b = e.do(e.client(), "POST", "/api/auth/login", map[string]string{"name": "anna", "password": "password-by-mail"})
+	expect(t, "the mailbox alone does not get around the key", code, 428, b)
+	_, code, b = e.answer(key.get(e.loginOptions()))
+	expect(t, "the key still works after the reset", code, 200, b)
 }

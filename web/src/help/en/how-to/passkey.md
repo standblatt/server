@@ -32,7 +32,7 @@ Under **Passkeys and security keys**, click the bin next to the key and enter yo
 
 If you have a second key, log in with it and remove the lost one at once.
 
-If not, use **Forgot your password?** on the login page: setting a new password removes all your keys. Without a confirmed email address, ask the platform operator to reset the second factor in the admin panel. Then log in with the password and add a new key.
+If not, ask the platform operator to reset the second factor in the admin panel. Then log in with your password and add a new key. A new password through **Forgot your password?** does not replace the key.
 
 ## The button is missing {#missing}
 

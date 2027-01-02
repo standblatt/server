@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 17:22+0000\n"
+"POT-Creation-Date: 2027-01-02 17:41+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4511,20 +4511,17 @@ msgstr ""
 "Si tu as une deuxième clé, connecte-toi avec elle et supprime tout de suite "
 "celle que tu as perdue."
 
-#
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:36
 msgid ""
-"If not, use **Forgot your password?** on the login page: setting a new "
-"password removes all your keys. Without a confirmed email address, ask the "
-"platform operator to reset the second factor in the admin panel. Then log in "
-"with the password and add a new key."
+"If not, ask the platform operator to reset the second factor in the admin "
+"panel. Then log in with your password and add a new key. A new password "
+"through **Forgot your password?** does not replace the key."
 msgstr ""
-"Sinon, utilise **Mot de passe oublié ?** sur la page de connexion : définir "
-"un nouveau mot de passe supprime toutes tes clés. Sans adresse e-mail "
-"confirmée, demande à l’exploitant de réinitialiser le deuxième facteur dans "
-"le panneau d’administration. Connecte-toi ensuite avec le mot de passe et "
-"ajoute une nouvelle clé."
+"Sinon, demande à l’exploitant de réinitialiser le deuxième facteur dans le "
+"panneau d’administration. Connecte-toi ensuite avec ton mot de passe et "
+"ajoute une nouvelle clé. Un nouveau mot de passe via **Mot de passe oublié ?"
+"** ne remplace pas la clé."
 
 #. type: Title ##
 #: ../src/help/en/how-to/passkey.md:37
@@ -12199,6 +12196,19 @@ msgstr ""
 "explanation/data.md#accounts)) : un compte est supprimé par l’exploitant de "
 "la plateforme dans le panneau d’administration. Pour un mot de passe oublié, "
 "voir [Mot de passe oublié](login-language.md#password)."
+
+#
+#~ msgid ""
+#~ "If not, use **Forgot your password?** on the login page: setting a new "
+#~ "password removes all your keys. Without a confirmed email address, ask "
+#~ "the platform operator to reset the second factor in the admin panel. Then "
+#~ "log in with the password and add a new key."
+#~ msgstr ""
+#~ "Sinon, utilise **Mot de passe oublié ?** sur la page de connexion : "
+#~ "définir un nouveau mot de passe supprime toutes tes clés. Sans adresse e-"
+#~ "mail confirmée, demande à l’exploitant de réinitialiser le deuxième "
+#~ "facteur dans le panneau d’administration. Connecte-toi ensuite avec le "
+#~ "mot de passe et ajoute une nouvelle clé."
 
 #~ msgid ""
 #~ "Your password still works, and with a second factor the login with the "

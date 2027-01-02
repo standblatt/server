@@ -47,7 +47,7 @@ Master data of a club (names, birthdays, addresses, license numbers of its shoot
 | copied a key or recorded an answer | challenges work once and for 5 minutes, the signature counter must rise, both checked atomically in PostgreSQL | `store/passkeys.go` |
 | has a stolen session | adding or removing a passkey, changing the password or email and switching off the second factor need the password; a new passkey is announced by mail | `web/my.go` `checkPassword` |
 | knows the password | needs the passkey or authenticator code as well, if the user has one; a club cannot require it yet | `askPasskey`, `checkTOTP` |
-| reads the mailbox of the user | the reset link replaces the password and removes the passkeys, so a lost key does not lock anybody out; an authenticator app stays | `replacePassword` |
+| reads the mailbox of the user | the reset link replaces only the password; passkeys and the authenticator app stay, the operator resets them for a user who lost theirs | `replacePassword`, `adminResetTOTP` |
 | is a member of another club | every operation declares its permissions, every query filters by club, foreign IDs answer 404 | `permissionGate`, `TestClubIsolation` |
 | has a helper link, kiosk link or API token | lists of allowed operations and scopes; none of them reaches the account | `helperOps`, `tokenRefusal` |
 | runs another website | `SameSite=Lax` cookies, `http.CrossOriginProtection`, `frame-ancestors 'none'` | `web/server.go` |

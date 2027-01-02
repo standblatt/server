@@ -49,11 +49,10 @@ disconnessi. Senza nessuna chiave basta di nuovo la sola password.
 
 Se hai una seconda chiave, accedi con quella e rimuovi subito quella persa.
 
-Altrimenti usa **Password dimenticata?** nella pagina di accesso: impostando
-una nuova password vengono rimosse tutte le tue chiavi. Senza un indirizzo
-e-mail confermato, chiedi al gestore di reimpostare il secondo fattore nel
-pannello di amministrazione. Poi accedi con la password e aggiungi una nuova
-chiave.
+Altrimenti chiedi al gestore di reimpostare il secondo fattore nel pannello
+di amministrazione. Poi accedi con la password e aggiungi una nuova
+chiave. Una nuova password tramite **Password dimenticata?** non sostituisce
+la chiave.
 
 ## Il pulsante manca {#missing}
 

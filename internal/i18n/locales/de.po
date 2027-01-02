@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 18:20+0100\n"
+"POT-Creation-Date: 2027-01-02 18:41+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1297,8 +1297,8 @@ msgid "This took too long. Start again."
 msgstr "Das hat zu lange gedauert. Fang nochmals an."
 
 #: internal/web/passkeys.go
-msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
-msgstr "Warst das nicht du? Setze über diesen Link ein neues Passwort; damit werden auch alle Passkeys entfernt und alle Geräte abgemeldet:"
+msgid "Was it not you? Set a new password with this link, which logs out every device, and remove the passkey in your account. If you cannot log in any more, ask the operator to reset your second factor."
+msgstr "Warst das nicht du? Setze über diesen Link ein neues Passwort, das meldet alle Geräte ab, und entferne den Passkey in deinem Konto. Kannst du dich nicht mehr anmelden, bitte den Betreiber, deinen zweiten Faktor zurückzusetzen."
 
 #: internal/web/passkeys.go
 #, go-format
@@ -2281,6 +2281,9 @@ msgstr "Falscher Code."
 #: internal/web/totp.go
 msgid "Your passkeys already protect the login; remove them first"
 msgstr "Deine Passkeys schützen die Anmeldung bereits; entferne sie zuerst"
+
+#~ msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
+#~ msgstr "Warst das nicht du? Setze über diesen Link ein neues Passwort; damit werden auch alle Passkeys entfernt und alle Geräte abgemeldet:"
 
 #~ msgid "The passkey was not accepted. Try again or log in with your password."
 #~ msgstr "Der Passkey wurde nicht akzeptiert. Versuch es nochmals oder melde dich mit deinem Passwort an."

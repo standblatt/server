@@ -46,7 +46,7 @@ func (s *Store) DeletePasskey(ctx context.Context, userID, id int64) error {
 	return affected(s.pool.Exec(ctx, `DELETE FROM passkeys WHERE user_id = $1 AND id = $2`, userID, id))
 }
 
-// DeleteUserPasskeys removes every passkey of the user (after a password was reset or set by the operator).
+// DeleteUserPasskeys removes every passkey of the user (the operator resets the second factor).
 func (s *Store) DeleteUserPasskeys(ctx context.Context, userID int64) error {
 	_, err := s.pool.Exec(ctx, `DELETE FROM passkeys WHERE user_id = $1`, userID)
 	return err

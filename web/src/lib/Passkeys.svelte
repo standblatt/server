@@ -101,6 +101,9 @@
 					</li>
 				{/each}
 			</ul>
+			{#if passkeys.data.length === 1}
+				<p class="text-sm text-muted-foreground">{$t`Add a second key as a spare. If you lose your only one, just the operator of the platform can let you in again.`}</p>
+			{/if}
 		{/if}
 	</section>
 {/if}
