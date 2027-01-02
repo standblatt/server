@@ -31,8 +31,13 @@ confirmation. Le serveur annonce lui-même le début et la fin des
 réservations, les écrans changent donc sans recharger.
 
 Les demandes ouvertes que les sociétés externes envoient par la [réservation
-en ligne](online-booking.md) figurent dans la même liste, une ligne par
-créneau marquée *demandée*, avec les cibles souhaitées en ambre. Une fois
-confirmées, elles deviennent des réservations ordinaires au nom de la
-société à laquelle elles ont été attribuées, marquées d’un globe ; les
-demandes refusées et annulées sont repliées sous la liste.
+en ligne](online-booking.md) figurent dans la même liste, marquées
+*demandée*, avec les cibles souhaitées en ambre. Une fois confirmées, elles
+deviennent des réservations ordinaires au nom de la société à laquelle elles
+ont été attribuées, marquées d’un globe ; les demandes refusées et annulées
+sont repliées sous la liste.
+
+Les créneaux d’une réservation qui se suivent sur les mêmes cibles forment
+une seule ligne avec la durée entière. *2 créneaux* sur la ligne les déplie,
+pour modifier ou supprimer un seul créneau ; **Supprimer** sur la ligne
+elle-même les enlève tous.

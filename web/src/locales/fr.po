@@ -178,8 +178,10 @@ msgstr[0] "# coup"
 msgstr[1] "# coups"
 
 #. placeholder {0}: p.count
+#. placeholder {0}: parts.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+slot%7D+other+%7B%23+slots%7D%7D&pluralize_on=0
 #: src/lib/modules/reservations/booking/BookingSettings.svelte
+#: src/lib/modules/reservations/Page.svelte
 msgid "# slot"
 msgid_plural "# slots"
 msgstr[0] "# créneau"
@@ -5476,6 +5478,12 @@ msgstr "Coups individuels"
 #: src/routes/t/[tenantId]/forms/+page.svelte
 msgid "Size"
 msgstr "Taille"
+
+#. placeholder {0}: time(r.startsAt)
+#. placeholder {1}: time(r.endsAt)
+#: src/lib/modules/reservations/Page.svelte
+msgid "Slot {0}–{1}"
+msgstr "Créneau {0}–{1}"
 
 #: src/lib/modules/reservations/booking/parts/BookingHoursForm.svelte
 msgid "Slot length (minutes)"

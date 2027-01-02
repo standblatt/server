@@ -72,15 +72,16 @@ auf eine neue Bestätigung; neue Schützen lassen sie bestätigt.
 ## Anfragen bestätigen {#confirm}
 
 Jeder Admin mit E-Mail erhält zu jeder neuen, geänderten oder stornierten
-Anfrage eine Mail. Auf **Reservationen** steht jeder Zeitblock einer offenen
-Anfrage als Zeile mit der Markierung *angefragt* zwischen den Reservationen
-seines Tages, mit den Scheiben, die der Verein wünscht; die Seitenleiste
-zeigt mit einem roten Zähler, wie viele Anfragen warten. Ein Klick auf den
-Namen des Vereins öffnet die Anfrage mit Kontakt, Zeitblöcken und
-Schützen. Sie zeigt auf die Sekunde, wann sie eingegangen ist, eine offene
-auch, wann der Verein sie zuletzt geändert hat. Wollen zwei Vereine
-dieselben Scheiben, kann so der erste sie bekommen. Abgelehnte und
-stornierte Anfragen sind unter der Liste eingeklappt.
+Anfrage eine Mail. Auf **Reservationen** steht eine offene Anfrage mit der
+Markierung *angefragt* zwischen den Reservationen ihres Tages, mit den
+Scheiben, die der Verein wünscht (aufeinanderfolgende Zeitblöcke auf
+denselben Scheiben sind eine Zeile); die Seitenleiste zeigt mit einem roten
+Zähler, wie viele Anfragen warten. Ein Klick auf den Namen des Vereins
+öffnet die Anfrage mit Kontakt, Zeitblöcken und Schützen. Sie zeigt auf die
+Sekunde, wann sie eingegangen ist, eine offene auch, wann der Verein sie
+zuletzt geändert hat. Wollen zwei Vereine dieselben Scheiben, kann so der
+erste sie bekommen. Abgelehnte und stornierte Anfragen sind unter der Liste
+eingeklappt.
 
 ![Reservationsanfragen auf der Seite
 Reservationen](../images/screenshots/booking-requests.png){ .screenshot }

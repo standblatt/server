@@ -73,7 +73,7 @@ test.describe("online booking", () => {
     const page = await browser.newPage({ baseURL });
     await page.goto(ids.link);
     await expect(c(page, "h1", "Lupi Cup")).toBeVisible();
-    for (const lane of [3, 4]) await page.getByLabel(`Lane ${lane} on 10m at 08:00`, { exact: true }).click();
+    for (const time of ["08:00", "08:30"]) for (const lane of [3, 4]) await page.getByLabel(`Lane ${lane} on 10m at ${time}`, { exact: true }).click();
     await expect(page.getByLabel("Lane 3 on 10m at 08:00", { exact: true })).toHaveAttribute("aria-pressed", "true");
     await c(page, "label", "Club").locator("input").fill(guest);
     await c(page, "label", "Contact person").locator("input").fill("Gina Gast");
@@ -102,6 +102,7 @@ test.describe("online booking", () => {
     const request = page.locator(`[aria-label='Request of ${guest}']`);
     await expect(request).toContainText("requested");
     await expect(request).toContainText("wanted 3, 4");
+    await expect(request).toContainText("08:00–09:00");
     await c(request, "button", guest).click();
     const sheet = page.getByRole("dialog");
     await expect(sheet).toContainText("waiting for confirmation");
@@ -118,6 +119,9 @@ test.describe("online booking", () => {
     const reservation = page.locator(`[aria-label='Reservation ${guest} 1920']`);
     await expect(reservation).toContainText("lanes 3, 4");
     await expect(reservation).toContainText("online booking");
+    await expect(reservation).toContainText("08:00–09:00");
+    await c(reservation, "button", "2 slots").click();
+    await expect(page.locator("[aria-label='Slot 08:30–09:00']")).toBeVisible();
     await c(reservation, "button", `${guest} 1920`).click();
     await expect(sheet).toContainText("confirmed");
     await expect(sheet).toContainText(`Club in the master data: ${guest} 1920`);
@@ -147,6 +151,7 @@ test.describe("online booking", () => {
       const res = await route.fetch();
       const list = await res.json();
       clubId = list[0].clubId;
+      list[0].items.length = 1;
       for (const it of list[0].items) Object.assign(it, { start: new Date(now - 600000).toISOString(), end: new Date(now + 600000).toISOString() });
       await route.fulfill({ response: res, json: list });
     });

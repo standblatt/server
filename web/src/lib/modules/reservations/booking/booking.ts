@@ -23,6 +23,25 @@ export function byDay<T extends { start: string }>(items: T[], timeZone: string)
 	return [...days.entries()];
 }
 
+/** Joins slots that follow each other without a gap and share the key into one from the first start to the last end; parts are the joined ones. */
+export function joinSlots<T extends { start: string; end: string }>(items: T[], key: (it: T) => string): (T & { parts: T[] })[] {
+	const out: (T & { parts: T[] })[] = [];
+	const open = new Map<string, T & { parts: T[] }>();
+	for (const it of [...items].sort((a, b) => Date.parse(a.start) - Date.parse(b.start))) {
+		const k = key(it);
+		const last = open.get(k);
+		if (last && Date.parse(last.end) === Date.parse(it.start)) {
+			last.end = it.end;
+			last.parts.push(it);
+			continue;
+		}
+		const run = { ...it, parts: [it] };
+		open.set(k, run);
+		out.push(run);
+	}
+	return out;
+}
+
 /** Key of a slot on a range, for the chosen lanes. */
 export const slotKey = (rangeId: number, start: string) => `${rangeId}|${new Date(start).toISOString()}`;
 
@@ -59,13 +78,6 @@ export function ownBookings(requests: BookingRequest[], shooterId: number, clubI
 	const items = requests
 		.filter((r) => r.status === 'confirmed' && ((r.clubId && clubIds.includes(r.clubId)) || r.shooters.some((s) => s.shooterId === shooterId)))
 		.flatMap((r) => r.items.map((it) => ({ club: r.club, rangeId: it.rangeId, start: it.start, end: it.end, lanes: it.assigned })))
-		.filter((it) => it.lanes.length > 0 && Date.parse(it.end) > now && (Date.parse(it.start) <= now || slotDay(it.start, timeZone) === today))
-		.sort((a, b) => a.rangeId - b.rangeId || Date.parse(a.start) - Date.parse(b.start));
-	const out: OwnBooking[] = [];
-	for (const it of items) {
-		const last = out.at(-1);
-		if (last && last.club === it.club && last.rangeId === it.rangeId && Date.parse(last.end) === Date.parse(it.start) && last.lanes.join() === it.lanes.join()) last.end = it.end;
-		else out.push(it);
-	}
-	return out.sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+		.filter((it) => it.lanes.length > 0 && Date.parse(it.end) > now && (Date.parse(it.start) <= now || slotDay(it.start, timeZone) === today));
+	return joinSlots(items, (it) => `${it.club}|${it.rangeId}|${it.lanes.join()}`);
 }

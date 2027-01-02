@@ -17,4 +17,6 @@ Reservations belong to the range. An event shows those between its first and its
 
 Reserved lanes can still be assigned to a shooter after a confirmation. The server announces the start and end of reservations by itself, so screens change without reloading.
 
-Open requests that external clubs send through [online booking](online-booking.md) appear in the same list, one line per slot marked *requested*, with the wanted lanes in amber. Once confirmed, they become ordinary reservations named after the club they were assigned to and marked with a globe; declined and cancelled requests are folded away below the list.
+Open requests that external clubs send through [online booking](online-booking.md) appear in the same list, marked *requested*, with the wanted lanes in amber. Once confirmed, they become ordinary reservations named after the club they were assigned to and marked with a globe; declined and cancelled requests are folded away below the list.
+
+Slots of one booking that follow each other on the same lanes are one line with the whole time. *2 slots* on the line unfolds them, to edit or delete a single slot; **Delete** on the line itself removes all of them.

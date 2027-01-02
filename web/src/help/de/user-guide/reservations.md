@@ -31,8 +31,12 @@ selbst an, so wechseln die Bildschirme ohne Neuladen.
 
 Offene Anfragen, die externe Vereine über die
 [Online-Reservation](online-booking.md) schicken, stehen in derselben Liste,
-eine Zeile pro Zeitblock mit der Markierung *angefragt* und den gewünschten
-Scheiben in Amber. Nach der Bestätigung werden sie zu gewöhnlichen
-Reservationen mit dem Namen des zugeordneten Vereins und einem Globus als
-Markierung; abgelehnte und stornierte Anfragen sind unter der Liste
-eingeklappt.
+mit der Markierung *angefragt* und den gewünschten Scheiben in Amber. Nach
+der Bestätigung werden sie zu gewöhnlichen Reservationen mit dem Namen des
+zugeordneten Vereins und einem Globus als Markierung; abgelehnte und
+stornierte Anfragen sind unter der Liste eingeklappt.
+
+Aufeinanderfolgende Zeitblöcke einer Buchung auf denselben Scheiben sind
+eine Zeile mit der ganzen Zeit. *2 Zeitblöcke* auf der Zeile klappt sie auf,
+um einen einzelnen Zeitblock zu bearbeiten oder zu löschen; **Löschen** auf
+der Zeile selbst entfernt alle.

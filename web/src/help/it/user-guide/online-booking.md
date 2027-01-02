@@ -75,15 +75,15 @@ aggiungere tiratori la lascia confermata.
 ## Confermare le richieste {#confirm}
 
 Ogni admin con un’e-mail riceve un messaggio per ogni richiesta nuova,
-modificata o annullata. In **Prenotazioni** ogni fascia oraria di una
-richiesta aperta è una riga segnata *richiesta* tra le prenotazioni del suo
-giorno, con i bersagli desiderati dalla società; la barra laterale mostra
-con un contatore rosso quante richieste sono in attesa. Un clic sul nome
-della società apre la richiesta con il contatto, le fasce orarie e i
-tiratori. Mostra al secondo quando è stata ricevuta, una aperta anche quando
-la società l’ha modificata l’ultima volta; così, quando due società vogliono
-gli stessi bersagli, la prima può ottenerli. Le richieste rifiutate e
-annullate sono raccolte sotto l’elenco.
+modificata o annullata. In **Prenotazioni** una richiesta aperta è segnata
+*richiesta* tra le prenotazioni del suo giorno, con i bersagli desiderati
+dalla società (le fasce orarie consecutive sugli stessi bersagli formano una
+riga); la barra laterale mostra con un contatore rosso quante richieste sono
+in attesa. Un clic sul nome della società apre la richiesta con il contatto,
+le fasce orarie e i tiratori. Mostra al secondo quando è stata ricevuta, una
+aperta anche quando la società l’ha modificata l’ultima volta; così, quando
+due società vogliono gli stessi bersagli, la prima può ottenerli. Le
+richieste rifiutate e annullate sono raccolte sotto l’elenco.
 
 ![Richieste di prenotazione sulla pagina delle
 prenotazioni](../images/screenshots/booking-requests.png){ .screenshot }

@@ -3,6 +3,7 @@
 	import { intlLocale } from '#lib/locale.svelte';
 	import { createQuery, useQueryClient } from '@tanstack/svelte-query';
 	import Copy from '@lucide/svelte/icons/copy';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import MoreHorizontal from '@lucide/svelte/icons/ellipsis';
 	import Pencil from '@lucide/svelte/icons/pencil';
 	import Plus from '@lucide/svelte/icons/plus';
@@ -28,7 +29,7 @@
 	import X from '@lucide/svelte/icons/x';
 	import BookingStatus from './booking/parts/BookingStatus.svelte';
 	import RequestSheet from './booking/RequestSheet.svelte';
-	import { byDay } from './booking/booking';
+	import { byDay, joinSlots } from './booking/booking';
 	import LaneStrip from './LaneStrip.svelte';
 	import type { EventProps } from '..';
 	import { can, membershipOf, meQuery } from '#lib/me';
@@ -47,12 +48,12 @@
 	const inPeriod = (r: ReservationView) => zonedInput(new Date(r.startsAt), tz) <= periodEnd && zonedInput(new Date(r.endsAt), tz) > periodStart;
 	let past = $state(false);
 	const showPast = $derived(past || closed);
-	const key = $derived([...keys.reservations(tenantId, eventId), showPast, ranges.map((r) => r.id).join(',')]);
+	const key = $derived([...keys.reservations(tenantId, eventId), ranges.map((r) => r.id).join(',')]);
 	const reservations = createQuery(() => ({
 		queryKey: key,
 		queryFn: async () => {
 			const lists = await Promise.all(
-				ranges.map((r) => call(api.GET('/api/tenants/{tenantId}/ranges/{rangeId}/reservations', { params: { path: { tenantId, rangeId: r.id }, query: { all: showPast } } })))
+				ranges.map((r) => call(api.GET('/api/tenants/{tenantId}/ranges/{rangeId}/reservations', { params: { path: { tenantId, rangeId: r.id }, query: { all: true } } })))
 			);
 			return lists.flatMap((list, i) => list.map((r) => ({ ...r, rangeName: ranges[i].name })));
 		},
@@ -113,10 +114,10 @@
 		}
 	}
 
-	/** Deletes a reservation after confirmation. */
-	async function remove(r: ReservationView) {
+	/** Deletes a reservation (all slots of a joined one) after confirmation. */
+	async function remove(r: ReservationView, parts: ReservationView[]) {
 		if (!(await ask({ title: $t`Delete reservation?`, description: $t`"${r.description}" is removed and its lanes are free again.`, action: $t`Delete`, destructive: true }))) return;
-		await call(api.DELETE('/api/tenants/{tenantId}/reservations/{reservationId}', { params: { path: { tenantId, reservationId: r.id } } }));
+		for (const p of parts) await call(api.DELETE('/api/tenants/{tenantId}/reservations/{reservationId}', { params: { path: { tenantId, reservationId: p.id } } }));
 		await queryClient.invalidateQueries({ queryKey: keys.reservations(tenantId, eventId) });
 		await queryClient.invalidateQueries({ queryKey: keys.lanes(tenantId, eventId) });
 	}
@@ -145,25 +146,77 @@
 		return q ? clubOf(q) : r.description;
 	}
 	type BookingItem = BookingRequest['items'][number];
-	type Line = { key: string; start: string; end: string; rangeId: number; reservation?: Row; request?: BookingRequest; item?: BookingItem };
-	/** Reservations and the slots of open requests, grouped by day; confirmed requests show through their reservations. */
+	type Line = { key: string; start: string; end: string; rangeId: number; join: string; reservation?: Row; request?: BookingRequest; item?: BookingItem };
+	/** Reservations and the slots of open requests, grouped by day; slots of one booking in a row on the same lanes are one line, confirmed requests show through their reservations. */
 	const days = $derived(
-		byDay<Line>(
-			[
-				...(reservations.data ?? []).filter(inPeriod).map((r) => ({ key: `r${r.id}`, start: r.startsAt, end: r.endsAt, rangeId: r.rangeId, reservation: r })),
-				...(requests.data ?? [])
-					.filter((q) => q.status === 'pending')
-					.flatMap((q) => q.items.map((it, i) => ({ key: `q${q.id}-${i}`, start: it.start, end: it.end, rangeId: it.rangeId, request: q, item: it })))
-			],
+		byDay(
+			joinSlots<Line>(
+				[
+					...(reservations.data ?? []).filter(inPeriod).map((r) => ({ key: `r${r.id}`, start: r.startsAt, end: r.endsAt, rangeId: r.rangeId, join: r.bookingRequestId ? `r${r.bookingRequestId}|${r.rangeId}|${r.lanesText}` : `r${r.id}`, reservation: r })),
+					...(requests.data ?? [])
+						.filter((q) => q.status === 'pending')
+						.flatMap((q) => q.items.map((it, i) => ({ key: `q${q.id}-${i}`, start: it.start, end: it.end, rangeId: it.rangeId, join: `q${q.id}|${it.rangeId}|${it.lanes}|${it.wanted?.join()}`, request: q, item: it })))
+				],
+				(l) => l.join
+			).filter((l) => l.request || showPast || Date.parse(l.end) > Date.now()),
 			tz
 		)
 	);
 	const rejected = $derived((requests.data ?? []).filter((q) => q.status === 'declined' || q.status === 'cancelled'));
 	/** The range of the event with that ID. */
 	const rangeOf = (id: number) => ranges.find((r) => r.id === id);
+	/** Joined lines that show their single slots. */
+	let opened = $state<Record<string, boolean>>({});
 	let requestId = $state<number | null>(null);
 	let sheet: RequestSheet;
 </script>
+
+{#snippet line(r: Row, parts: Row[], key?: string)}
+	{const range = $derived(rangeOf(r.rangeId))}
+	{const st = $derived(status(r))}
+	{const name = $derived(nameOf(r))}
+	<li class={['flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-sm', !key && 'bg-muted/40 pl-8', st === 'finished' && 'opacity-50']} aria-label={key ? $t`Reservation ${nameOf(r)}` : $t`Slot ${time(r.startsAt)}–${time(r.endsAt)}`}>
+		<span class="w-28 font-medium tabular-nums">{time(r.startsAt)}–{time(r.endsAt)}</span>
+		<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
+			{#if r.bookingRequestId}
+				{const qid = $derived(r.bookingRequestId)}
+				<button type="button" class="truncate font-semibold hover:underline" onclick={() => (requestId = qid)}>{name}</button>
+				<span class="shrink-0 text-muted-foreground" title={$t`online booking`}><Globe class="size-3.5" /><span class="sr-only">{$t`online booking`}</span></span>
+			{:else}
+				<span class="truncate font-semibold">{name}</span>
+				{#if r.leadMinutes}<span class="hidden shrink-0 text-xs text-muted-foreground sm:inline">{$t`shown ${r.leadMinutes} min before`}</span>{/if}
+			{/if}
+			{#if st !== 'planned'}
+				<Badge variant="outline" class="shrink-0 {st === 'active' ? 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400' : ''}">{statusLabel(st)}</Badge>
+			{/if}
+			{#if key && parts.length > 1}
+				<Button variant="ghost" size="xs" class="shrink-0" aria-expanded={!!opened[key]} onclick={() => (opened[key] = !opened[key])}>
+					{$plural(parts.length, { one: '# slot', other: '# slots' })}<ChevronDown class={opened[key] ? 'rotate-180' : ''} />
+				</Button>
+			{/if}
+		</span>
+		{#if range}<LaneStrip count={range.laneCount} lanes={r.lanes} disabled={range.disabledLanes} />{/if}
+		<span class="text-muted-foreground sm:w-48">{ranges.length > 1 ? `${r.rangeName} · ` : ''}{$t`lanes ${r.lanesText}`}</span>
+		{#if !closed}
+			<DropdownMenu.Root>
+				<DropdownMenu.Trigger>
+					{#snippet child({ props })}<Button variant="ghost" size="icon-sm" class="ml-auto" aria-label={$t`Actions for ${nameOf(r)}`} {...props}><MoreHorizontal /></Button>{/snippet}
+				</DropdownMenu.Trigger>
+				<DropdownMenu.Content align="end">
+					{#if r.bookingRequestId}
+						{const qid = $derived(r.bookingRequestId)}
+						<DropdownMenu.Item onSelect={() => (requestId = qid)}><Info />{$t`Request details`}</DropdownMenu.Item>
+						<DropdownMenu.Separator />
+					{/if}
+					{#if parts.length === 1}<DropdownMenu.Item onSelect={() => open(r)}><Pencil />{$t`Edit`}</DropdownMenu.Item>{/if}
+					<DropdownMenu.Item onSelect={() => open(r, true)}><Copy />{$t`Copy`}</DropdownMenu.Item>
+					<DropdownMenu.Separator />
+					<DropdownMenu.Item variant="destructive" onSelect={() => remove(r, parts)}><Trash />{$t`Delete`}</DropdownMenu.Item>
+				</DropdownMenu.Content>
+			</DropdownMenu.Root>
+		{/if}
+	</li>
+{/snippet}
 
 <PageHeader help="user-guide/reservations" title={$t`Reservations`} description={$t`Lanes reserved for trainings or groups; they show as reserved from the lead time on.`}>
 	{#snippet actions()}
@@ -182,51 +235,16 @@
 				{#each list as l (l.key)}
 					{const range = $derived(rangeOf(l.rangeId))}
 					{#if l.reservation}
-						{const r = $derived(l.reservation)}
-						{const st = $derived(status(r))}
-						{const name = $derived(nameOf(r))}
-						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-sm" class:opacity-50={st === 'finished'} aria-label={$t`Reservation ${nameOf(r)}`}>
-							<span class="w-28 font-medium tabular-nums">{time(r.startsAt)}–{time(r.endsAt)}</span>
-							<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
-								{#if r.bookingRequestId}
-									{const qid = $derived(r.bookingRequestId)}
-									<button type="button" class="truncate font-semibold hover:underline" onclick={() => (requestId = qid)}>{name}</button>
-									<span class="shrink-0 text-muted-foreground" title={$t`online booking`}><Globe class="size-3.5" /><span class="sr-only">{$t`online booking`}</span></span>
-								{:else}
-									<span class="truncate font-semibold">{name}</span>
-									{#if r.leadMinutes}<span class="hidden shrink-0 text-xs text-muted-foreground sm:inline">{$t`shown ${r.leadMinutes} min before`}</span>{/if}
-								{/if}
-								{#if st !== 'planned'}
-									<Badge variant="outline" class="shrink-0 {st === 'active' ? 'border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400' : ''}">{statusLabel(st)}</Badge>
-								{/if}
-							</span>
-							{#if range}<LaneStrip count={range.laneCount} lanes={r.lanes} disabled={range.disabledLanes} />{/if}
-							<span class="text-muted-foreground sm:w-48">{ranges.length > 1 ? `${r.rangeName} · ` : ''}{$t`lanes ${r.lanesText}`}</span>
-							{#if !closed}
-								<DropdownMenu.Root>
-									<DropdownMenu.Trigger>
-										{#snippet child({ props })}<Button variant="ghost" size="icon-sm" class="ml-auto" aria-label={$t`Actions for ${nameOf(r)}`} {...props}><MoreHorizontal /></Button>{/snippet}
-									</DropdownMenu.Trigger>
-									<DropdownMenu.Content align="end">
-										{#if r.bookingRequestId}
-											{const qid = $derived(r.bookingRequestId)}
-											<DropdownMenu.Item onSelect={() => (requestId = qid)}><Info />{$t`Request details`}</DropdownMenu.Item>
-											<DropdownMenu.Separator />
-										{/if}
-										<DropdownMenu.Item onSelect={() => open(r)}><Pencil />{$t`Edit`}</DropdownMenu.Item>
-										<DropdownMenu.Item onSelect={() => open(r, true)}><Copy />{$t`Copy`}</DropdownMenu.Item>
-										<DropdownMenu.Separator />
-										<DropdownMenu.Item variant="destructive" onSelect={() => remove(r)}><Trash />{$t`Delete`}</DropdownMenu.Item>
-									</DropdownMenu.Content>
-								</DropdownMenu.Root>
-							{/if}
-						</li>
+						{@render line({ ...l.reservation, endsAt: l.end }, l.parts.map((p) => p.reservation!), l.key)}
+						{#if opened[l.key]}
+							{#each l.parts as p (p.key)}{@render line(p.reservation!, [p.reservation!])}{/each}
+						{/if}
 					{:else if l.request && l.item}
 						{const q = $derived(l.request)}
 						{const it = $derived(l.item)}
 						{const name = $derived(clubOf(q))}
 						<li class="flex flex-wrap items-center gap-x-4 gap-y-1 bg-amber-500/5 px-4 py-2.5 text-sm" aria-label={$t`Request of ${clubOf(q)}`}>
-							<span class="w-28 font-medium tabular-nums">{time(it.start)}–{time(it.end)}</span>
+							<span class="w-28 font-medium tabular-nums">{time(l.start)}–{time(l.end)}</span>
 							<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
 								<button type="button" class="truncate font-semibold hover:underline" onclick={() => (requestId = q.id)}>{name}</button>
 								<Badge variant="outline" class="shrink-0 border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-400">{$t`requested`}</Badge>

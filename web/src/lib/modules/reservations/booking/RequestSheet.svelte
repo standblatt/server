@@ -7,7 +7,7 @@
 	import X from '@lucide/svelte/icons/x';
 	import { toast } from 'svelte-sonner';
 	import { api, call, type BookingRequest, type BookingShooter, type Club, type Event } from '#lib/api';
-	import { slotDay, slotTime } from './booking';
+	import { joinSlots, slotDay, slotTime } from './booking';
 	import { formatLanes } from '#lib/format';
 	import { intlLocale } from '#lib/locale.svelte';
 	import BookingStatus from './parts/BookingStatus.svelte';
@@ -156,7 +156,7 @@
 				{#if r.note}<p class="rounded-md bg-muted px-3 py-2">{r.note}</p>{/if}
 				{#if r.status === 'declined' && r.declineReason}<p class="text-muted-foreground">{$t`Reason: ${r.declineReason}`}</p>{/if}
 				<ul class="grid gap-1">
-					{#each r.items as it (`${it.rangeId}-${it.start}`)}
+					{#each joinSlots(r.items, (x) => `${x.rangeId}|${x.lanes}|${x.assigned.join()}|${x.wanted?.join()}`) as it (`${it.rangeId}-${it.start}`)}
 						<li class="flex flex-wrap gap-x-3">
 							<span>{slotDay(it.start, tz)}</span>
 							<span class="tabular-nums">{slotTime(it.start, tz)}–{slotTime(it.end, tz)}</span>

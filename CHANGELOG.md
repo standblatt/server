@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Online booked slots in a row on the same lanes show as one reservation or request, and the lane grid names the end of the last one; the line unfolds to the single slots (by @HB9HIL)
+
 ## [0.39.1] - 2027-01-02
 
 ### Fixed

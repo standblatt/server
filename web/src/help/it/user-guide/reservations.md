@@ -30,8 +30,13 @@ conferma. Il server annuncia da sé inizio e fine delle prenotazioni, così
 gli schermi cambiano senza ricaricare.
 
 Le richieste aperte che le società esterne inviano tramite la [prenotazione
-online](online-booking.md) compaiono nello stesso elenco, una riga per
-fascia oraria segnata *richiesta*, con i bersagli desiderati in ambra. Una
-volta confermate diventano prenotazioni ordinarie a nome della società a cui
-sono state assegnate, segnate con un globo; le richieste rifiutate e
-annullate sono raccolte sotto l’elenco.
+online](online-booking.md) compaiono nello stesso elenco, segnate
+*richiesta*, con i bersagli desiderati in ambra. Una volta confermate
+diventano prenotazioni ordinarie a nome della società a cui sono state
+assegnate, segnate con un globo; le richieste rifiutate e annullate sono
+raccolte sotto l’elenco.
+
+Le fasce orarie consecutive di una prenotazione sugli stessi bersagli
+formano una sola riga con tutta la durata. *2 fasce orarie* sulla riga le
+apre, per modificare o eliminare una singola fascia; **Elimina** sulla riga
+stessa le toglie tutte.

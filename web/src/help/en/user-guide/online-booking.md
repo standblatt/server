@@ -32,7 +32,7 @@ A bar at the bottom of the screen counts the chosen slots and lanes and holds **
 
 ## Confirming requests {#confirm}
 
-Every admin with an email gets a mail for each new, changed or cancelled request. On **Reservations**, every slot of an open request is a line marked *requested* among the reservations of its day, with the lanes the club wants; the sidebar shows how many requests are waiting as a red counter. A click on the club's name opens the request with its contact, slots and shooters. It shows when the request was received, to the second, and an open one also when the club last changed it, so when two clubs want the same lanes, the first one can get them. Declined and cancelled requests are folded away below the list.
+Every admin with an email gets a mail for each new, changed or cancelled request. On **Reservations**, an open request is marked *requested* among the reservations of its day, with the lanes the club wants (slots in a row on the same lanes are one line); the sidebar shows how many requests are waiting as a red counter. A click on the club's name opens the request with its contact, slots and shooters. It shows when the request was received, to the second, and an open one also when the club last changed it, so when two clubs want the same lanes, the first one can get them. Declined and cancelled requests are folded away below the list.
 
 ![Booking requests on the reservations page](../images/screenshots/booking-requests.png){ .screenshot }
 

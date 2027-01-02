@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -40,15 +41,38 @@ func (s *Store) ListReservations(ctx context.Context, tenantID, rangeID int64, a
 	return pgx.CollectRows(rows, pgx.RowToStructByPos[Reservation])
 }
 
-// ActiveReservations lists the reservations of a range that are shown as reserved at time t.
+// continues tells whether r follows p without a gap: another slot of the same online booking on the same lanes.
+func (r Reservation) continues(p Reservation) bool {
+	return r.BookingRequestID != nil && p.BookingRequestID != nil && *r.BookingRequestID == *p.BookingRequestID &&
+		r.StartsAt.Equal(p.EndsAt) && slices.Equal(r.Lanes, p.Lanes)
+}
+
+// ActiveReservations lists the reservations of a range that are shown as reserved at time t. One that continues in
+// the next slot of its online booking ends with the last of these slots.
 func (s *Store) ActiveReservations(ctx context.Context, rangeID int64, t time.Time) ([]Reservation, error) {
 	rows, err := s.pool.Query(ctx, `SELECT `+reservationCols+` FROM reservations
-		WHERE range_id = $1 AND starts_at - make_interval(mins => lead_minutes) <= $2 AND ends_at > $2
-		ORDER BY starts_at`, rangeID, t)
+		WHERE range_id = $1 AND starts_at - make_interval(mins => lead_minutes) <= $2::timestamptz + interval '1 day' AND ends_at > $2
+		ORDER BY starts_at, id`, rangeID, t)
 	if err != nil {
 		return nil, err
 	}
-	return pgx.CollectRows(rows, pgx.RowToStructByPos[Reservation])
+	list, err := pgx.CollectRows(rows, pgx.RowToStructByPos[Reservation])
+	if err != nil {
+		return nil, err
+	}
+	active := []Reservation{}
+	for i, r := range list {
+		if r.StartsAt.Add(-time.Duration(r.LeadMinutes) * time.Minute).After(t) {
+			continue
+		}
+		for _, next := range list[i+1:] {
+			if next.continues(r) {
+				r.EndsAt = next.EndsAt
+			}
+		}
+		active = append(active, r)
+	}
+	return active, nil
 }
 
 // GetReservation returns one reservation of a tenant.

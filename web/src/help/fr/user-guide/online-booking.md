@@ -74,15 +74,16 @@ tireurs la laisse confirmée.
 ## Confirmer les demandes {#confirm}
 
 Chaque admin avec un e-mail reçoit un mail pour chaque demande nouvelle,
-modifiée ou annulée. Sur **Réservations**, chaque créneau d’une demande
-ouverte est une ligne marquée *demandée* parmi les réservations de son jour,
-avec les cibles souhaitées par la société ; la barre latérale indique par un
-compteur rouge combien de demandes attendent. Un clic sur le nom de la
-société ouvre la demande avec son contact, ses créneaux et ses tireurs. Elle
-indique à la seconde près quand elle a été reçue, une demande ouverte aussi
-quand la société l’a modifiée pour la dernière fois ; ainsi, quand deux
-sociétés veulent les mêmes cibles, la première peut les obtenir. Les
-demandes refusées et annulées sont repliées sous la liste.
+modifiée ou annulée. Sur **Réservations**, une demande ouverte est marquée
+*demandée* parmi les réservations de son jour, avec les cibles souhaitées
+par la société (des créneaux qui se suivent sur les mêmes cibles forment une
+ligne) ; la barre latérale indique par un compteur rouge combien de demandes
+attendent. Un clic sur le nom de la société ouvre la demande avec son
+contact, ses créneaux et ses tireurs. Elle indique à la seconde près quand
+elle a été reçue, une demande ouverte aussi quand la société l’a modifiée
+pour la dernière fois ; ainsi, quand deux sociétés veulent les mêmes cibles,
+la première peut les obtenir. Les demandes refusées et annulées sont
+repliées sous la liste.
 
 ![Demandes de réservation sur la page des
 réservations](../images/screenshots/booking-requests.png){ .screenshot }
