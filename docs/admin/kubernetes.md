@@ -17,6 +17,8 @@ The repository contains a Helm chart in `helm/`. It deploys the app as a Deploym
 | `ingress.tls.clusterIssuer` | `letsencrypt` | cert-manager ClusterIssuer |
 | `priorityClassName` | empty | e.g. `production` or `staging` |
 
+Traefik keeps a browser on one pod with the cookie `standblatt_pod`, so that during an update a page does not load its scripts from a pod of another version.
+
 The pods run as non-root with a read-only root filesystem and all capabilities dropped.
 
 ## Example

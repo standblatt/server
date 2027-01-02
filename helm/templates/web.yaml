@@ -77,6 +77,13 @@ metadata:
   name: {{ .Release.Name }}
   labels:
     {{- include "standblatt.labels" . | nindent 4 }}
+  # A browser stays on one pod, so during an update a page and its scripts come from the same version.
+  annotations:
+    traefik.ingress.kubernetes.io/service.sticky.cookie: "true"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.name: standblatt_pod
+    traefik.ingress.kubernetes.io/service.sticky.cookie.secure: "true"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.httponly: "true"
+    traefik.ingress.kubernetes.io/service.sticky.cookie.samesite: lax
 spec:
   type: ClusterIP
   ports:

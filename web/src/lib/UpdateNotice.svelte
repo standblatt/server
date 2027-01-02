@@ -23,4 +23,12 @@
 	beforeNavigate(({ willUnload, to }) => {
 		if (updated.current && !willUnload && to) location.href = to.url.href;
 	});
+
+	// A script of the page that is gone means a new release: check at once instead of at the next poll.
+	$effect(() => {
+		/** Asks the server for its version. */
+		const check = () => void updated.check();
+		window.addEventListener('vite:preloadError', check);
+		return () => window.removeEventListener('vite:preloadError', check);
+	});
 </script>

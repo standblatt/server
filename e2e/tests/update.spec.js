@@ -38,6 +38,15 @@ test.describe("new release", () => {
     expect(await page.evaluate(() => window.marker)).toBeUndefined();
   });
 
+  test("offers the reload at once when a script of the old release is gone", async ({ page }) => {
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}`);
+    await expect(c(page, "header", "Indoor 2026")).toBeVisible();
+    await newVersion(page);
+    await page.evaluate(() => window.dispatchEvent(new Event("vite:preloadError")));
+    await expect(c(page, "[data-sonner-toast]", "A new version of Standblatt is available.")).toBeVisible();
+  });
+
   test("reloads a kiosk display by itself", async ({ page }) => {
     await page.clock.install();
     await page.goto(`/kiosk/${ids.kiosk}`);
