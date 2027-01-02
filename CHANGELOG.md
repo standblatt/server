@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The PDF library moved from GitHub to Codeberg: `codeberg.org/go-pdf/fpdf` v0.12.0 instead of v0.9.0; all documents look the same (by @HB9HIL)
 - Tests for the sums of money in the reports, the lanes other clubs asked for, the values on forms and typing results in My training; `npm test` runs the frontend unit tests (by @HB9HIL)
 - The operations and development documentation and the description of the API tokens in the API match the code again (by @HB9HIL)
+- Removed two development packages the app does not use, `csstype` and `@lingui/conf` (by @HB9HIL)
 - Dependency update (by @dependabot)
 
 ## [0.40.2] - 2027-01-02
