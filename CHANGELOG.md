@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Log in with a passkey or a FIDO2 security key such as a YubiKey alone, or after the password, which is no longer enough on its own then; an account has either passkeys or an authenticator app. Add and remove keys under *Account*. A new key is announced by mail, removing one logs out the other devices (by @HB9HIL)
 
+### Changed
+- Admin panel: *Reset second factor* also logs the user out everywhere (by @HB9HIL)
+
 ## [0.40.2] - 2027-01-02
 
 ### Added

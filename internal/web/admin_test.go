@@ -195,10 +195,15 @@ func TestAdminUserActions(t *testing.T) {
 	if keys, err := e.st.ListPasskeys(ctx, uid); err != nil || len(keys) != 0 {
 		t.Errorf("passkeys after the reset: %v %v", keys, err)
 	}
+	if e.loggedIn(anna) || !e.loggedIn(bruno) {
+		t.Error("resetting the second factor: the user is still in or another one is out")
+	}
 	if code := e.loginStatus("anna", "anna-new-password"); code != 200 {
 		t.Errorf("login after the second factor was reset: %d", code)
 	}
 
+	code, b = e.do(anna, "POST", "/api/auth/login", map[string]string{"name": "anna", "password": "anna-new-password"})
+	expect(t, "login after the reset", code, 200, b)
 	if !e.loggedIn(anna) {
 		t.Fatal("anna has no session to revoke")
 	}

@@ -245,7 +245,7 @@ func (s *Server) passkeyAdded(ctx context.Context, u store.User, name string) {
 	s.mail(mail.Message{To: a.Email, Subject: i18n.T(l, "New passkey in your Standblatt account"), Parts: []mail.Part{
 		mail.P(greeting(l, u.Name)),
 		mail.P(i18n.Tf(l, "the passkey or security key “%s” was added to your account. It can log in without your password.", name)),
-		mail.P(i18n.T(l, "Was it not you? Set a new password with this link, which logs out every device, and remove the passkey in your account. If you cannot log in any more, ask the operator to reset your second factor.")),
+		mail.P(i18n.T(l, "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes all passkeys and logs out every device.")),
 		mail.Button(i18n.T(l, "Choose a new password"), s.link(ctx, "/forgot-password")),
 	}})
 }

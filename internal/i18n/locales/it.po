@@ -1297,8 +1297,8 @@ msgid "This took too long. Start again."
 msgstr "Ci è voluto troppo tempo. Ricomincia."
 
 #: internal/web/passkeys.go
-msgid "Was it not you? Set a new password with this link, which logs out every device, and remove the passkey in your account. If you cannot log in any more, ask the operator to reset your second factor."
-msgstr "Non eri tu? Imposta una nuova password con questo link, che disconnette tutti i dispositivi, e rimuovi la passkey nel tuo account. Se non riesci più ad accedere, chiedi al gestore di reimpostare il tuo secondo fattore."
+msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes all passkeys and logs out every device."
+msgstr "Non eri tu? Imposta prima una nuova password con questo link. Poi chiedi al gestore della piattaforma di reimpostare il tuo secondo fattore: così vengono rimosse tutte le passkey e disconnessi tutti i dispositivi."
 
 #: internal/web/passkeys.go
 #, go-format

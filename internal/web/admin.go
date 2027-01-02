@@ -565,12 +565,16 @@ func (s *Server) sendPasswordLink(r *http.Request, userID int64) error {
 	return nil
 }
 
-// adminResetTOTP removes the authenticator and the passkeys of the user in the path.
+// adminResetTOTP removes the authenticator and the passkeys of the user in the path and ends all sessions, so nobody
+// who logged in with a stolen or foreign key stays in.
 func (s *Server) adminResetTOTP(w http.ResponseWriter, r *http.Request) {
 	id := pathID(r)
 	err := s.Store.SetTOTP(r.Context(), id, "")
 	if err == nil {
 		err = s.Store.DeleteUserPasskeys(r.Context(), id)
+	}
+	if err == nil {
+		_, err = s.Store.DeleteUserSessions(r.Context(), id)
 	}
 	if err == nil {
 		s.adminLog(r, "2fa reset", strconv.FormatInt(id, 10))
