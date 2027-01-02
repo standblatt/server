@@ -30,7 +30,7 @@ func TestOf(t *testing.T) {
 	if got := Of(Member, []string{"nope", ReportsView, EventsView}); strings.Join(got, ",") != "events.view,reports.view" {
 		t.Fatalf("got %v", got)
 	}
-	if !Any([]string{EventsView}) || Any([]string{EventsView}, ClubManage) || !Any([]string{EventsView}, ClubManage, EventsView) {
+	if Any([]string{EventsView}) || Any([]string{EventsView}, ClubManage) || !Any([]string{EventsView}, ClubManage, EventsView) {
 		t.Fatal("Any")
 	}
 }

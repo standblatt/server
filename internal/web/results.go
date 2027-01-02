@@ -337,9 +337,6 @@ func (s *Server) registerResults(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-results", Metadata: needs("", permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/registrations/{registrationId}/results", Tags: []string{"results"},
 	}, func(ctx context.Context, in *RegistrationPath) (*sheetOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		sheet, err := resultSheet(ctx, s.Store, in.TenantID, in.RegistrationID)
 		return &sheetOut{Body: sheet}, err
 	})
@@ -356,9 +353,6 @@ func (s *Server) registerResults(api huma.API) {
 		Summary:     "Replace the results of a programme and choose its award",
 		Description: "Keeps the award of the programme and of the programmes that take series from it while it is still reached, otherwise gives the most valuable award reached.",
 	}, func(ctx context.Context, in *saveIn) (*sheetOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		e, err := s.Store.GetEntry(ctx, in.TenantID, in.EntryID)
 		if err != nil {
 			return nil, notFound(err, "Programme of the registration not found")
@@ -376,9 +370,6 @@ func (s *Server) registerResults(api huma.API) {
 		Summary:     "Enter the results of a shooter in a programme without the desk",
 		Description: "Fills the shooter's first attempt at the programme without results, otherwise registers the shooter without a lane for a new attempt. 409 when the shooter has no attempts left.",
 	}, func(ctx context.Context, in *enterIn) (*sheetOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		sheet, err := s.enterResult(ctx, in.TenantID, in.EventID, in.Body)
 		return &sheetOut{Body: sheet}, err
 	})
@@ -392,9 +383,6 @@ func (s *Server) registerResults(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "set-award", Metadata: needs(modules.Awards, permissions.EventsOperate), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/entries/{entryId}/award", Tags: []string{"results"},
 	}, func(ctx context.Context, in *awardIn) (*sheetOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		e, err := s.Store.GetEntry(ctx, in.TenantID, in.EntryID)
 		if err != nil {
 			return nil, notFound(err, "Programme of the registration not found")

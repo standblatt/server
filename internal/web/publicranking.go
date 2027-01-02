@@ -100,9 +100,6 @@ func (s *Server) registerPublicRanking(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-public-ranking-settings", Metadata: needs(modules.PublicRanking, permissions.EventsConfigure), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/public-ranking", Tags: []string{"rankings"},
 	}, func(ctx context.Context, in *EventPath) (*settingsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		u, err := s.Store.RankingURL(ctx, in.TenantID, in.EventID)
 		return &settingsOut{Body: PublicRankingSettings{URL: u}}, notFound(err, "Event not found")
 	})
@@ -115,9 +112,6 @@ func (s *Server) registerPublicRanking(api huma.API) {
 		OperationID: "set-public-ranking-settings", Metadata: needs(modules.PublicRanking, permissions.EventsConfigure), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/events/{eventId}/public-ranking", Tags: []string{"rankings"},
 		Summary: "Set the address of the club's own ranking; works on closed events too", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *settingsIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		raw := strings.TrimSpace(in.Body.URL)
 		if u, err := url.Parse(raw); raw != "" && (err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "") {
 			return nil, invalid("Enter a complete address starting with https://")

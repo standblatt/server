@@ -33,7 +33,7 @@ func (s *Server) registerExport(api huma.API) {
 		Summary:   "Results, rankings and reports of an event and the shooters of the club as a ZIP of CSV files; needs shooters.view as well",
 		Responses: map[string]*huma.Response{"200": {Description: "ZIP", Content: map[string]*huma.MediaType{"application/zip": {}}}},
 	}, func(ctx context.Context, in *EventPath) (*FileOutput, error) {
-		_, have, err := s.access(ctx, in.TenantID)
+		_, have, err := s.access(ctx, in.TenantID, permissions.ReportsView)
 		if err != nil {
 			return nil, err
 		}

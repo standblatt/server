@@ -3,9 +3,11 @@ package web
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"slices"
 	"strconv"
+	"strings"
 
 	"github.com/danielgtaylor/huma/v2"
 
@@ -27,7 +29,8 @@ var reportModules = map[string]string{
 }
 
 // moduleGate refuses operations of a module (see modules.Metadata) with 404 while the module is off for the event
-// in the path, or for the club of the path for club modules. Requests the handler refuses anyway (no access, unknown event) pass through to it.
+// in the path, or for the club of the path for club modules. It runs after permissionGate; an unknown event passes
+// through to the handler, which answers.
 func (s *Server) moduleGate(api huma.API) func(ctx huma.Context, next func(huma.Context)) {
 	return func(ctx huma.Context, next func(huma.Context)) {
 		key := modules.Of(ctx.Operation().Metadata)
@@ -53,14 +56,11 @@ func moduleOff() error {
 	return missing("This module is off")
 }
 
-// moduleOn tells whether a module is on for the event the path points to; true when the caller has no access or the
-// event is unknown, so the handler answers.
+// moduleOn tells whether a module is on for the event the path points to; true when the event
+// is unknown, so the handler answers.
 func (s *Server) moduleOn(ctx context.Context, key string, param func(string) string) (bool, error) {
 	tenantID, err := strconv.ParseInt(param("tenantId"), 10, 64)
 	if err != nil {
-		return true, nil
-	}
-	if _, _, err := s.access(ctx, tenantID); err != nil {
 		return true, nil
 	}
 	if m, _ := modules.Get(key); m.Level == modules.Club {
@@ -152,9 +152,6 @@ func (s *Server) registerModules(api huma.API) {
 		OperationID: "set-club-modules", Metadata: needs("", permissions.ClubManage), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/modules", Tags: []string{"tenants"},
 		Summary: "Choose the modules of a club; modules that hold data stay on", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *clubModulesIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		err := s.Store.SetClubModules(ctx, in.TenantID, in.Body.Modules)
 		var used *store.ModuleUsedError
 		if errors.As(err, &used) {
@@ -186,15 +183,24 @@ func permissionsOf(metadata map[string]any) []string {
 	return p
 }
 
-// permissionGate refuses an operation of a club (tenantId in the path) when the caller's role has none of its
-// permissions (see needs): 401 without login, 404 for non-members, 403 otherwise. It runs before the input is
-// parsed, so a missing permission never reaches validation or the handler.
+// permissionGate is the one place that decides who may call an operation of a club (tenantId in the path); handlers do
+// not check again. The caller's role needs one of the operation's permissions (see needs): 401 without login, 404 for
+// non-members, 403 otherwise. An operation that declares no permissions is refused for everybody. The gate runs before
+// the input is parsed, so a refused request never reaches validation or the handler.
 func (s *Server) permissionGate(api huma.API) func(ctx huma.Context, next func(huma.Context)) {
 	return func(ctx huma.Context, next func(huma.Context)) {
-		perms := permissionsOf(ctx.Operation().Metadata)
-		tenantID, err := strconv.ParseInt(ctx.Param("tenantId"), 10, 64)
-		if len(perms) == 0 || err != nil {
+		if !strings.Contains(ctx.Operation().Path, "{tenantId}") {
 			next(ctx)
+			return
+		}
+		tenantID, err := strconv.ParseInt(ctx.Param("tenantId"), 10, 64)
+		if err != nil {
+			huma.WriteErr(api, ctx, http.StatusNotFound, missing("Club not found").Error())
+			return
+		}
+		perms := permissionsOf(ctx.Operation().Metadata)
+		if len(perms) == 0 {
+			huma.WriteErr(api, ctx, http.StatusInternalServerError, "internal error", fmt.Errorf("operation %s declares no permissions", ctx.Operation().OperationID))
 			return
 		}
 		if _, _, err := s.access(ctx.Context(), tenantID, perms...); err != nil {

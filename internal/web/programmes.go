@@ -83,9 +83,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-programmes", Metadata: needs("", permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/programmes", Tags: []string{"programmes"},
 	}, func(ctx context.Context, in *EventPath) (*listOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListProgrammes(ctx, in.TenantID, in.EventID)
 		return &listOut{Body: list}, err
 	})
@@ -112,9 +109,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		OperationID: "create-programme", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/programmes", Tags: []string{"programmes"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createIn) (*programmeOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return createAndReturn(ctx, in.TenantID, in.EventID, in.Body)
 	})
 
@@ -126,9 +120,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		OperationID: "import-programme", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/programmes/import", Tags: []string{"programmes"},
 		Summary: "Add a programme from an export file", DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *importIn) (*programmeOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return createAndReturn(ctx, in.TenantID, in.EventID, in.Body.Programme)
 	})
 
@@ -142,9 +133,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		OperationID: "programme-from-template", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/programmes/from-template", Tags: []string{"programmes"},
 		Summary: "Add a copy of a library template", DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *fromTemplateIn) (*programmeOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		tpl, err := s.Store.GetTemplate(ctx, in.Body.TemplateID)
 		if err != nil {
 			return nil, notFound(err, "Template not found")
@@ -167,9 +155,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		OperationID: "copy-programmes", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/programmes/copy", Tags: []string{"programmes"},
 		Summary: "Copy all programmes of another event of the club; existing name/variant pairs are skipped",
 	}, func(ctx context.Context, in *copyIn) (*copyOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		n, err := s.Store.CopyProgrammes(ctx, in.TenantID, in.Body.FromEventID, in.EventID)
 		if err == nil {
 			s.notify(ctx, in.TenantID, in.EventID, realtime.TopicProgrammes)
@@ -182,9 +167,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-programme", Metadata: needs("", permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/programmes/{programmeId}", Tags: []string{"programmes"},
 	}, func(ctx context.Context, in *ProgrammePath) (*programmeOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		p, err := s.Store.GetProgramme(ctx, in.TenantID, in.ProgrammeID)
 		return &programmeOut{Body: p}, notFound(err, "Programme not found")
 	})
@@ -196,9 +178,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "export-programme", Metadata: needs("", permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/programmes/{programmeId}/export", Tags: []string{"programmes"},
 	}, func(ctx context.Context, in *ProgrammePath) (*exportOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		p, err := s.Store.GetProgramme(ctx, in.TenantID, in.ProgrammeID)
 		if err != nil {
 			return nil, notFound(err, "Programme not found")
@@ -217,9 +196,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		OperationID: "update-programme", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/programmes/{programmeId}", Tags: []string{"programmes"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *updateIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := checkDefinition(&in.Body); err != nil {
 			return nil, err
 		}
@@ -241,9 +217,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		OperationID: "set-programme-active", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/programmes/{programmeId}/active", Tags: []string{"programmes"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *activeIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return nil, s.programmeChanged(ctx, in.TenantID, in.ProgrammeID, notFound(s.Store.SetProgrammeActive(ctx, in.TenantID, in.ProgrammeID, in.Body.Active), "Programme not found"))
 	})
 
@@ -257,9 +230,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		OperationID: "set-programme-combination", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/programmes/{programmeId}/combination", Tags: []string{"programmes"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *combinationIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if in.Body.CombinableWithID != nil {
 			for _, id := range []int64{in.ProgrammeID, *in.Body.CombinableWithID} {
 				if p, err := s.Store.GetProgramme(ctx, in.TenantID, id); err == nil && (p.AttemptLimit() != 1 || p.Multiplier != nil) {
@@ -286,9 +256,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		Summary:       "Tie the programme to one range of its event; allowed while shooters are registered",
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *rangeIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return nil, s.programmeChanged(ctx, in.TenantID, in.ProgrammeID, notFound(s.Store.SetProgrammeRange(ctx, in.TenantID, in.ProgrammeID, in.Body.RangeID), "Programme not found, or the range is not one of the event"))
 	})
 
@@ -297,9 +264,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		Summary:       "Set the special prize rules of a programme; allowed while shooters are registered",
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *prizesIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if errs := domain.CheckAmounts(in.Body.Amounts, in.Body.Ranks); len(errs) > 0 {
 			return nil, invalidList(errs)
 		}
@@ -310,9 +274,6 @@ func (s *Server) registerProgrammes(api huma.API) {
 		OperationID: "delete-programme", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/programmes/{programmeId}", Tags: []string{"programmes"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *ProgrammePath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		p, err := s.Store.GetProgramme(ctx, in.TenantID, in.ProgrammeID)
 		if err != nil {
 			return nil, notFound(err, "Programme not found")

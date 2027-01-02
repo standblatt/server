@@ -29,7 +29,30 @@ flowchart LR
 
 ## Tenancy
 
-A tenant is a club. Every tenant-scoped store method takes the tenant ID and every query filters on it; there is no row-level security. API paths are `/api/tenants/{tenantId}/…` and every handler first calls `s.access(ctx, tenantID, adminOnly)`, which answers 404 to non-members. Join tables carry `tenant_id` with composite foreign keys. `internal/store/tenants_test.go` checks the isolation and must grow with every new table.
+A tenant is a club. Every tenant-scoped store method takes the tenant ID and every query filters on it; there is no row-level security. Join tables carry `tenant_id` with composite foreign keys. `internal/store/tenants_test.go` checks the isolation and must grow with every new table.
+
+### Who checks access {#access-checks}
+
+A request to `/api/…` passes these checks in this order, each in one place. The first one that refuses answers.
+
+| # | Question | Code | Applies to | Refuses with |
+|---|---|---|---|---|
+| 1 | Who is calling? | `withSession` | everything below `/api/` | 401 for an unknown API token, 403 for a path no token reaches; an unknown cookie or helper link counts as not logged in |
+| 2 | Is this on the list of the helper link, for its event and lanes? | `authorize`, list `helperOps` | helper links only | 403, 404 |
+| 3 | Is the caller a member, with a second factor if the role needs one, and has the role (and the API token) one of the permissions of the operation? | `permissionGate` → `access` | every path with `{tenantId}` | 401, 404 for non-members, 403 |
+| 4 | Is the module on? | `moduleGate` | operations of a module | 404 |
+| 5 | Does the record belong to the club? | every query of `internal/store` filters by `tenant_id` | every record | 404 |
+
+So a handler does **not** check access again. What an operation needs stands in its declaration, `Metadata: needs(module, permissions…)`, and the whole list is in `internal/web/testdata/permissions.txt`. The gate refuses when in doubt: an operation without declared permissions answers 500 to everybody, admins included.
+
+A check inside a handler means that the operation needs something the gate cannot know:
+
+- `s.access(ctx, tenantID, permission)`: the live WebSocket, which is not an API operation, and the export, which needs a second permission.
+- `roleWithin`, `memberWithin`: nobody hands out or takes away more than they have themselves.
+- `requireModule`: the module follows from the body or the kind of document, not from the path.
+- `helperDocument`, `sameProgrammes`: what a helper link may print or change stands in the body.
+
+Checks 3 and 5 are the real double protection: one asks whether the caller may do this, the other whether the record is theirs to see. The tests call every operation: `TestPermissionLeaks` (without and with its permissions, tokens, helper links), `TestSecondFactorEverywhere`, `TestAnonymousAccess`, `TestClubIsolation` (IDs of another club) and `TestGateRefusesUndeclared`.
 
 ## Authentication
 

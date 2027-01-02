@@ -150,9 +150,6 @@ func (s *Server) registerClassifications(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-classifications", Metadata: needs(modules.Classifications, permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/classifications", Tags: []string{"classifications"},
 	}, func(ctx context.Context, in *EventPath) (*listOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListClassifications(ctx, in.TenantID, in.EventID)
 		return &listOut{Body: list}, err
 	})
@@ -166,9 +163,6 @@ func (s *Server) registerClassifications(api huma.API) {
 		OperationID: "create-classification", Metadata: needs(modules.Classifications, permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/classifications", Tags: []string{"classifications"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createIn) (*createOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := s.checkClassification(ctx, in.TenantID, in.EventID, &in.Body); err != nil {
 			return nil, err
 		}
@@ -188,9 +182,6 @@ func (s *Server) registerClassifications(api huma.API) {
 		OperationID: "update-classification", Metadata: needs(modules.Classifications, permissions.EventsConfigure), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/events/{eventId}/classifications/{classificationId}", Tags: []string{"classifications"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *updateIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := s.checkClassification(ctx, in.TenantID, in.EventID, &in.Body); err != nil {
 			return nil, err
 		}
@@ -205,9 +196,6 @@ func (s *Server) registerClassifications(api huma.API) {
 		OperationID: "delete-classification", Metadata: needs(modules.Classifications, permissions.EventsConfigure), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/events/{eventId}/classifications/{classificationId}", Tags: []string{"classifications"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *ClassificationPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := s.Store.DeleteClassification(ctx, in.TenantID, in.EventID, in.ClassificationID); err != nil {
 			return nil, notFound(err, "Classification not found")
 		}
@@ -224,9 +212,6 @@ func (s *Server) registerClassifications(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-classification-rankings", Metadata: needs(modules.Classifications, permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/classification-rankings", Tags: []string{"classifications"},
 	}, func(ctx context.Context, in *rankingsIn) (*rankingsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.classificationRankings(ctx, in.TenantID, in.EventID, false)
 		if in.Classification != 0 {
 			list = slices.DeleteFunc(list, func(c ClassificationRanking) bool { return c.ID != in.Classification })

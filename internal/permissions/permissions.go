@@ -97,10 +97,7 @@ func Of(roleKey string, list []string) []string {
 	return out
 }
 
-// Any reports whether have contains one of want; an empty want is always met.
+// Any reports whether have contains one of want; an empty want is never met, so a forgotten permission refuses.
 func Any(have []string, want ...string) bool {
-	if len(want) == 0 {
-		return true
-	}
 	return slices.ContainsFunc(want, func(w string) bool { return slices.Contains(have, w) })
 }

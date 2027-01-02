@@ -247,9 +247,6 @@ func (s *Server) registerResultImport(api huma.API) {
 		Description:  "All or nothing: with any error in a line nothing is imported. Shooters that are not in the master data are created; unknown clubs are an error.",
 		MaxBodyBytes: maxImportBytes,
 	}, func(ctx context.Context, in *importIn) (*importOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if _, err := s.Store.GetEvent(ctx, in.TenantID, in.EventID); err != nil {
 			return nil, notFound(err, "Event not found")
 		}

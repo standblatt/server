@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"os"
 	"regexp"
 	"slices"
@@ -166,5 +167,21 @@ func TestPermissionLeaks(t *testing.T) {
 				t.Errorf("%s link may call %s %s: %d %s", r, op.Method, op.Path, status, b)
 			}
 		}
+	}
+}
+
+// TestGateRefusesUndeclared checks that an operation of a club that forgot to declare its permissions is closed, even
+// for an admin, and that a club ID that is no number never gets past the gate.
+func TestGateRefusesUndeclared(t *testing.T) {
+	t.Parallel()
+	e := newEnv(t)
+	h, reached := web.UndeclaredForTest(e.st)
+	for path, want := range map[string]int{"/api/tenants/1/undeclared": 500, "/api/tenants/x/undeclared": 404, "/api/open": 204} {
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest("GET", path, nil))
+		if rec.Code != want || *reached != (want == 204) {
+			t.Errorf("%s: %d, want %d, handler reached: %v", path, rec.Code, want, *reached)
+		}
+		*reached = false
 	}
 }

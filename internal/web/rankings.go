@@ -174,9 +174,6 @@ func (s *Server) registerRankings(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-rankings", Metadata: needs("", permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/rankings", Tags: []string{"rankings"},
 	}, func(ctx context.Context, in *rankingsIn) (*rankingsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.rankings(ctx, in.TenantID, in.EventID, func(p store.Programme) bool { return in.Programme == 0 || p.ID == in.Programme })
 		return &rankingsOut{Body: in.programmes(list)}, notFound(err, "Event not found")
 	})
@@ -185,9 +182,6 @@ func (s *Server) registerRankings(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-kiosk-tokens", Metadata: needs(modules.Kiosk, permissions.EventsConfigure), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/kiosk-tokens", Tags: []string{"kiosk"},
 	}, func(ctx context.Context, in *EventPath) (*tokensOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListKioskTokens(ctx, in.TenantID, in.EventID)
 		if err != nil {
 			return nil, err
@@ -218,9 +212,6 @@ func (s *Server) registerRankings(api huma.API) {
 		OperationID: "create-kiosk-token", Metadata: needs(modules.Kiosk, permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/kiosk-tokens", Tags: []string{"kiosk"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createIn) (*createOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		secret := randomToken()
 		name := strings.TrimSpace(in.Body.Name)
 		params := kioskParams(in.Body.Params)
@@ -244,9 +235,6 @@ func (s *Server) registerRankings(api huma.API) {
 		OperationID: "delete-kiosk-token", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/kiosk-tokens/{tokenId}", Tags: []string{"kiosk"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *tokenPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return nil, notFound(s.Store.DeleteKioskToken(ctx, in.TenantID, in.TokenID), "Kiosk token not found")
 	})
 

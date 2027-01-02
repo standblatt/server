@@ -62,7 +62,7 @@ func (s *Server) registerInvites(api huma.API) {
 		OperationID: "invite-users", Metadata: needs("", permissions.ClubManage), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/invitations", Tags: []string{"users"},
 		Summary: "Invite people by email; they become members when they accept through the link in the mail",
 	}, func(ctx context.Context, in *inviteIn) (*inviteOut, error) {
-		by, _, err := s.access(ctx, in.TenantID)
+		by, err := currentUser(ctx)
 		if err != nil {
 			return nil, err
 		}
@@ -95,9 +95,6 @@ func (s *Server) registerInvites(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-invitations", Metadata: needs("", permissions.ClubManage), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/invitations", Tags: []string{"users"},
 	}, func(ctx context.Context, in *TenantPath) (*listOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListInvitations(ctx, in.TenantID)
 		return &listOut{Body: list}, err
 	})
@@ -106,7 +103,7 @@ func (s *Server) registerInvites(api huma.API) {
 		OperationID: "resend-invitation", Metadata: needs("", permissions.ClubManage), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/invitations/{invitationId}/resend", Tags: []string{"users"},
 		Summary: "Send an invitation again with a new link valid for seven days", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *InvitationPath) (*struct{}, error) {
-		by, _, err := s.access(ctx, in.TenantID)
+		by, err := currentUser(ctx)
 		if err != nil {
 			return nil, err
 		}
@@ -129,9 +126,6 @@ func (s *Server) registerInvites(api huma.API) {
 		OperationID: "delete-invitation", Metadata: needs("", permissions.ClubManage), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/invitations/{invitationId}", Tags: []string{"users"},
 		Summary: "Withdraw an invitation; its link stops working", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *InvitationPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		inv, err := s.Store.GetInvitation(ctx, in.TenantID, in.InvitationID)
 		if err != nil {
 			return nil, notFound(err, "Invitation not found")

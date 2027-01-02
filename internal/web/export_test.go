@@ -163,3 +163,20 @@ func ReferencesForTest() []string {
 
 // MailForTest queues a mail like the handlers do.
 func MailForTest(s *Server, ctx context.Context, m mail.Message) error { return s.mail(ctx, m) }
+
+// UndeclaredForTest serves two operations behind the permission gate, one of a club without declared permissions and
+// one without a club, and tells whether a handler was reached.
+func UndeclaredForTest(st *store.Store) (http.Handler, *bool) {
+	s := &Server{Store: st}
+	mux := http.NewServeMux()
+	api := humago.New(mux, huma.DefaultConfig("test", "1"))
+	api.UseMiddleware(s.permissionGate(api))
+	reached := new(bool)
+	for _, path := range []string{"/api/tenants/{tenantId}/undeclared", "/api/open"} {
+		huma.Register(api, huma.Operation{OperationID: path, Method: http.MethodGet, Path: path}, func(context.Context, *struct{}) (*struct{}, error) {
+			*reached = true
+			return nil, nil
+		})
+	}
+	return mux, reached
+}

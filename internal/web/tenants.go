@@ -41,8 +41,9 @@ type MemberPath struct {
 	UserID   int64 `path:"userId"`
 }
 
-// access checks that the logged-in user belongs to the tenant and that their role has one of perms (none: any member).
-// It returns the user and the role's permissions. Non-members get 404 so tenant IDs cannot be probed. Helper links
+// access checks that the logged-in user belongs to the tenant and that their role has one of perms (none given: refused).
+// permissionGate calls it for every operation of a club; call it yourself only outside the API (the WebSocket) or for
+// a permission beyond the declared ones. It returns the user and the role's permissions. Non-members get 404 so tenant IDs cannot be probed. Helper links
 // pass only for viewing and operating events; authorize already checked the operation and the path.
 func (s *Server) access(ctx context.Context, tenantID int64, perms ...string) (store.User, []string, error) {
 	if h := helperOf(ctx); h != nil {
@@ -196,9 +197,6 @@ func (s *Server) registerTenants(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-ranges", Metadata: needs("", permissions.EventsView, permissions.RangesManage), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/ranges", Tags: []string{"ranges"},
 	}, func(ctx context.Context, in *TenantPath) (*rangesOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListRanges(ctx, in.TenantID)
 		return &rangesOut{Body: list}, err
 	})
@@ -212,9 +210,6 @@ func (s *Server) registerTenants(api huma.API) {
 		OperationID: "create-range", Metadata: needs("", permissions.RangesManage), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/ranges", Tags: []string{"ranges"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *rangeIn) (*rangeOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := validateRange(in.Body); err != nil {
 			return nil, err
 		}
@@ -233,9 +228,6 @@ func (s *Server) registerTenants(api huma.API) {
 		OperationID: "update-range", Metadata: needs("", permissions.RangesManage), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/ranges/{rangeId}", Tags: []string{"ranges"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *rangeUpdateIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := validateRange(in.Body); err != nil {
 			return nil, err
 		}
@@ -253,9 +245,6 @@ func (s *Server) registerTenants(api huma.API) {
 		OperationID: "delete-range", Metadata: needs("", permissions.RangesManage), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/ranges/{rangeId}", Tags: []string{"ranges"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *RangePath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		err := s.Store.DeleteRange(ctx, in.TenantID, in.RangeID)
 		if errors.Is(err, store.ErrInUse) {
 			return nil, conflict("The range is used by events")
@@ -267,9 +256,6 @@ func (s *Server) registerTenants(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-events", Metadata: needs("", permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events", Tags: []string{"events"},
 	}, func(ctx context.Context, in *TenantPath) (*eventsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListEvents(ctx, in.TenantID)
 		return &eventsOut{Body: list}, err
 	})
@@ -278,9 +264,6 @@ func (s *Server) registerTenants(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-event", Metadata: needs("", permissions.EventsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}", Tags: []string{"events"},
 	}, func(ctx context.Context, in *EventPath) (*eventOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		ev, err := s.Store.GetEvent(ctx, in.TenantID, in.EventID)
 		return &eventOut{Body: ev}, notFound(err, "Event not found")
 	})
@@ -293,9 +276,6 @@ func (s *Server) registerTenants(api huma.API) {
 		OperationID: "create-event", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events", Tags: []string{"events"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *eventIn) (*eventOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := normalizeEvent(&in.Body); err != nil {
 			return nil, err
 		}
@@ -326,9 +306,6 @@ func (s *Server) registerTenants(api huma.API) {
 		Summary:       "Create a new event with the settings and programmes of this one, e.g. for next year; registrations are not copied",
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *copyEventIn) (*eventOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		id, err := s.Store.CopyEvent(ctx, in.TenantID, in.EventID, strings.TrimSpace(in.Body.Name), in.Body.StartsOn, in.Body.Template)
 		if err != nil {
 			return nil, notFound(err, "Event not found")
@@ -345,9 +322,6 @@ func (s *Server) registerTenants(api huma.API) {
 		OperationID: "update-event", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/events/{eventId}", Tags: []string{"events"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *eventUpdateIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := normalizeEvent(&in.Body); err != nil {
 			return nil, err
 		}
@@ -373,9 +347,6 @@ func (s *Server) registerTenants(api huma.API) {
 		OperationID: "delete-event", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/events/{eventId}", Tags: []string{"events"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *EventPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		err := s.Store.DeleteEvent(ctx, in.TenantID, in.EventID)
 		if errors.Is(err, store.ErrInUse) {
 			return nil, conflict("Events with registrations cannot be deleted")
@@ -394,9 +365,6 @@ func (s *Server) registerTenants(api huma.API) {
 		Summary:       "Archive or unarchive an event; an archived event stays readable but refuses every change",
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *archiveIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if in.Body.Archived {
 			ev, err := s.Store.GetEvent(ctx, in.TenantID, in.EventID)
 			if err != nil {
@@ -419,9 +387,6 @@ func (s *Server) registerMembers(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-users", Metadata: needs("", permissions.ClubManage), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/users", Tags: []string{"users"},
 	}, func(ctx context.Context, in *TenantPath) (*membersOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.Members(ctx, in.TenantID)
 		return &membersOut{Body: list}, err
 	})
@@ -439,9 +404,6 @@ func (s *Server) registerMembers(api huma.API) {
 		Summary:       "Add an existing user to the tenant, or create the user with the given password",
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *addIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := s.roleWithin(ctx, in.TenantID, in.Body.RoleID); err != nil {
 			return nil, err
 		}
@@ -487,9 +449,6 @@ func (s *Server) registerMembers(api huma.API) {
 		OperationID: "set-user-role", Metadata: needs("", permissions.ClubManage), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/users/{userId}", Tags: []string{"users"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *roleIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := s.memberWithin(ctx, in.TenantID, in.UserID); err != nil {
 			return nil, err
 		}
@@ -514,9 +473,6 @@ func (s *Server) registerMembers(api huma.API) {
 		OperationID: "remove-user", Metadata: needs("", permissions.ClubManage), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/users/{userId}", Tags: []string{"users"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *MemberPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := s.memberWithin(ctx, in.TenantID, in.UserID); err != nil {
 			return nil, err
 		}
@@ -547,9 +503,6 @@ func (s *Server) registerRoles(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-roles", Metadata: needs("", permissions.ClubManage), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/roles", Tags: []string{"users"},
 	}, func(ctx context.Context, in *TenantPath) (*listOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListRoles(ctx, in.TenantID)
 		for i, r := range list {
 			list[i].SecondFactorRequired = s.secondFactorRequired(r.Key, r.SecondFactorRequired)
@@ -566,9 +519,6 @@ func (s *Server) registerRoles(api huma.API) {
 		OperationID: "create-role", Metadata: needs("", permissions.ClubManage), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/roles", Tags: []string{"users"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createIn) (*createOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		in.Body.Name = strings.TrimSpace(in.Body.Name)
 		if in.Body.Name == "" {
 			return nil, invalid("Name is required")
@@ -595,9 +545,6 @@ func (s *Server) registerRoles(api huma.API) {
 		OperationID: "update-role", Metadata: needs("", permissions.ClubManage), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/roles/{roleId}", Tags: []string{"users"},
 		Summary: "Rename a role and set its permissions; the admin role keeps every permission", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *updateIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		r, err := s.Store.GetRole(ctx, in.TenantID, in.RoleID)
 		if err != nil {
 			return nil, notFound(err, "Role not found")
@@ -619,9 +566,6 @@ func (s *Server) registerRoles(api huma.API) {
 		OperationID: "delete-role", Metadata: needs("", permissions.ClubManage), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/roles/{roleId}", Tags: []string{"users"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *RolePath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		r, err := s.Store.GetRole(ctx, in.TenantID, in.RoleID)
 		if err != nil {
 			return nil, notFound(err, "Role not found")

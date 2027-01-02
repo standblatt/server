@@ -140,9 +140,6 @@ func (s *Server) registerMasterData(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-clubs", Metadata: needs("", permissions.ShootersView, permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/clubs", Tags: []string{"clubs"},
 	}, func(ctx context.Context, in *TenantPath) (*clubsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListClubs(ctx, in.TenantID)
 		return &clubsOut{Body: list}, err
 	})
@@ -156,9 +153,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "create-club", Metadata: needs("", permissions.ShootersEdit, permissions.EventsOperate), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/clubs", Tags: []string{"clubs"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *clubIn) (*clubOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		in.Body.Name = strings.TrimSpace(in.Body.Name)
 		c, err := s.Store.CreateClub(ctx, in.TenantID, in.Body)
 		if errors.Is(err, store.ErrExists) {
@@ -175,9 +169,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "match-club", Metadata: needs("", permissions.ShootersView, permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/clubs/similar", Tags: []string{"clubs"},
 		Summary: "The club with this name regardless of case and spaces, and the clubs with a similar name",
 	}, func(ctx context.Context, in *similarIn) (*struct{ Body ClubMatch }, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		clubs, err := s.Store.ListClubs(ctx, in.TenantID)
 		return &struct{ Body ClubMatch }{Body: matchClub(in.Name, clubs)}, err
 	})
@@ -193,9 +184,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		Summary:       "Merge the club into another: shooters, registrations (of closed events too) and booking requests move, the club is deleted",
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *mergeIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return nil, notFound(s.Store.MergeClubs(ctx, in.TenantID, in.ClubID, in.Body.IntoID), "Club not found")
 	})
 
@@ -207,9 +195,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "update-club", Metadata: needs("", permissions.ShootersManage), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/clubs/{clubId}", Tags: []string{"clubs"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *clubUpdateIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		in.Body.Name = strings.TrimSpace(in.Body.Name)
 		err := s.Store.UpdateClub(ctx, in.TenantID, in.ClubID, in.Body)
 		if errors.Is(err, store.ErrExists) {
@@ -222,9 +207,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "delete-club", Metadata: needs("", permissions.ShootersManage), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/clubs/{clubId}", Tags: []string{"clubs"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *ClubPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		err := s.Store.DeleteClub(ctx, in.TenantID, in.ClubID)
 		if errors.Is(err, store.ErrInUse) {
 			return nil, conflict("Registrations refer to this club; it cannot be deleted")
@@ -246,9 +228,6 @@ func (s *Server) registerMasterData(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "search-shooters", Metadata: needs("", permissions.ShootersView, permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/shooters", Tags: []string{"shooters"},
 	}, func(ctx context.Context, in *searchIn) (*shootersOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if helperOf(ctx) != nil {
 			list, err := s.helperSearch(ctx, in.TenantID, in.Q, in.ClubID, in.Limit)
 			return &shootersOut{Total: len(list), Body: list}, err
@@ -265,9 +244,6 @@ func (s *Server) registerMasterData(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-shooter", Metadata: needs("", permissions.ShootersView, permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/shooters/{shooterId}", Tags: []string{"shooters"},
 	}, func(ctx context.Context, in *ShooterPath) (*shooterOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		sh, err := s.Store.GetShooter(ctx, in.TenantID, in.ShooterID)
 		return &shooterOut{Body: sh}, notFound(err, "Shooter not found")
 	})
@@ -280,9 +256,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "create-shooter", Metadata: needs("", permissions.ShootersEdit, permissions.EventsOperate), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/shooters", Tags: []string{"shooters"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createIn) (*shooterOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := normalizeShooter(&in.Body.ShooterInput); err != nil {
 			return nil, err
 		}
@@ -313,9 +286,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "update-shooter", Metadata: needs("", permissions.ShootersEdit, permissions.EventsOperate), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/shooters/{shooterId}", Tags: []string{"shooters"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *updateIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := normalizeShooter(&in.Body); err != nil {
 			return nil, err
 		}
@@ -326,9 +296,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "delete-shooter", Metadata: needs("", permissions.ShootersManage), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/shooters/{shooterId}", Tags: []string{"shooters"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *ShooterPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		err := s.Store.DeleteShooter(ctx, in.TenantID, in.ShooterID)
 		if errors.Is(err, store.ErrInUse) {
 			return nil, conflict("The shooter has registrations and cannot be deleted")
@@ -347,9 +314,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "add-shooter-club", Metadata: needs("", permissions.ShootersEdit, permissions.EventsOperate), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/shooters/{shooterId}/clubs", Tags: []string{"shooters"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *addClubIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		clubID := in.Body.ClubID
 		if clubID == 0 {
 			name := strings.TrimSpace(in.Body.ClubName)
@@ -368,9 +332,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		OperationID: "remove-shooter-club", Metadata: needs("", permissions.ShootersEdit, permissions.EventsOperate), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/shooters/{shooterId}/clubs/{clubId}", Tags: []string{"shooters"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *ShooterClubPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return nil, notFound(s.Store.RemoveShooterClub(ctx, in.TenantID, in.ShooterID, in.ClubID), "Assignment not found")
 	})
 
@@ -387,9 +348,6 @@ func (s *Server) registerMasterData(api huma.API) {
 		Summary:      "Import shooters and their clubs from CSV (firstname, lastname, optional license, birthday, postalcode, city, club)",
 		MaxBodyBytes: maxImportBytes,
 	}, func(ctx context.Context, in *importIn) (*importOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		data := in.RawBody.Data()
 		rows, lineErrs, err := parseShooterCSV(data.File)
 		if err != nil {

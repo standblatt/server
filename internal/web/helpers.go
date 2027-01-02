@@ -177,9 +177,6 @@ func (s *Server) registerHelpers(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-helper-codes", Metadata: needs(modules.Helpers, permissions.EventsConfigure), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/helper-codes", Tags: []string{"helpers"},
 	}, func(ctx context.Context, in *EventPath) (*listOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListHelperCodes(ctx, in.TenantID, in.EventID)
 		return &listOut{Body: list}, err
 	})
@@ -203,9 +200,6 @@ func (s *Server) registerHelpers(api huma.API) {
 		OperationID: "create-helper-code", Metadata: needs(modules.Helpers, permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/helper-codes", Tags: []string{"helpers"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createIn) (*createOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		ev, err := s.Store.GetEvent(ctx, in.TenantID, in.EventID)
 		if err != nil {
 			return nil, notFound(err, "Event not found")
@@ -249,9 +243,6 @@ func (s *Server) registerHelpers(api huma.API) {
 		OperationID: "delete-helper-code", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/helper-codes/{codeId}", Tags: []string{"helpers"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *codePath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		eventID, err := s.Store.DeleteHelperCode(ctx, in.TenantID, in.CodeID)
 		if err != nil {
 			return nil, notFound(err, "Helper link not found")

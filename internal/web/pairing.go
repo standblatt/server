@@ -165,9 +165,6 @@ func (s *Server) registerPairing(api huma.API) {
 		OperationID: "pair-print-agent", Metadata: needs("", permissions.RangesManage), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/print-agents/pair", Tags: []string{"printing"},
 		Summary: "Confirm a pairing code: the computer becomes a print agent of the range", DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *confirmIn) (*confirmOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if err := s.rateLimited(ctx, "pair-code:"+reqInfo(ctx).ip, pairWindow, pairCodesMax); err != nil {
 			return nil, err
 		}

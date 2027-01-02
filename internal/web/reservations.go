@@ -130,9 +130,6 @@ func (s *Server) registerReservations(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-reservations", Metadata: needs("", permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/reservations", Tags: []string{"reservations"},
 	}, func(ctx context.Context, in *listIn) (*listOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListReservations(ctx, in.TenantID, in.RangeID, in.All)
 		out := &listOut{Body: []ReservationView{}}
 		for _, r := range list {
@@ -150,9 +147,6 @@ func (s *Server) registerReservations(api huma.API) {
 		OperationID: "create-reservation", Metadata: needs("", permissions.EventsOperate), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/reservations", Tags: []string{"reservations"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createIn) (*viewOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		r, err := s.saveReservation(ctx, in.TenantID, store.Reservation{RangeID: in.RangeID}, in.Body, true)
 		return &viewOut{Body: reservationView(r)}, err
 	})
@@ -164,9 +158,6 @@ func (s *Server) registerReservations(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "update-reservation", Metadata: needs("", permissions.EventsOperate), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/reservations/{reservationId}", Tags: []string{"reservations"},
 	}, func(ctx context.Context, in *updateIn) (*viewOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		current, err := s.Store.GetReservation(ctx, in.TenantID, in.ReservationID)
 		if err != nil {
 			return nil, notFound(err, "Reservation not found")
@@ -182,9 +173,6 @@ func (s *Server) registerReservations(api huma.API) {
 		OperationID: "release-reservation", Metadata: needs("", permissions.EventsOperate), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/reservations/{reservationId}/release", Tags: []string{"reservations"},
 		Summary: "Give the lanes free before the end; the reservation stays in the list",
 	}, func(ctx context.Context, in *ReservationPath) (*viewOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		r, err := s.Store.ReleaseReservation(ctx, in.TenantID, in.ReservationID)
 		if err != nil {
 			return nil, notFound(err, "Reservation not found")
@@ -197,9 +185,6 @@ func (s *Server) registerReservations(api huma.API) {
 		OperationID: "delete-reservation", Metadata: needs("", permissions.EventsOperate), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/reservations/{reservationId}", Tags: []string{"reservations"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *ReservationPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		rangeID, err := s.Store.DeleteReservation(ctx, in.TenantID, in.ReservationID)
 		if err != nil {
 			return nil, notFound(err, "Reservation not found")

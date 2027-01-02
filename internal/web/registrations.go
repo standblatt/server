@@ -186,9 +186,6 @@ func (s *Server) registerRegistrations(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-registrations", Metadata: needs("", permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/registrations", Tags: []string{"registrations"},
 	}, func(ctx context.Context, in *listIn) (*listOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		if in.Completed {
 			list, total, err := s.Store.CompletedRegistrations(ctx, in.TenantID, in.EventID, in.Shooters, in.Limit, in.Offset)
 			return &listOut{Total: total, Body: list}, err
@@ -206,9 +203,6 @@ func (s *Server) registerRegistrations(api huma.API) {
 		OperationID: "create-registration", Metadata: needs("", permissions.EventsOperate), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/registrations", Tags: []string{"registrations"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createIn) (*regOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		id, err := s.register(ctx, in.TenantID, in.EventID, in.Body)
 		if err != nil {
 			return nil, err
@@ -220,9 +214,6 @@ func (s *Server) registerRegistrations(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-registration", Metadata: needs("", permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/registrations/{registrationId}", Tags: []string{"registrations"},
 	}, func(ctx context.Context, in *RegistrationPath) (*regOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		r, err := s.Store.GetRegistration(ctx, in.TenantID, in.RegistrationID)
 		return &regOut{Body: r}, notFound(err, "Registration not found")
 	})
@@ -234,9 +225,6 @@ func (s *Server) registerRegistrations(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "update-registration", Metadata: needs("", permissions.EventsOperate), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/registrations/{registrationId}", Tags: []string{"registrations"},
 	}, func(ctx context.Context, in *updateIn) (*regOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		current, err := s.Store.GetRegistration(ctx, in.TenantID, in.RegistrationID)
 		if err != nil {
 			return nil, notFound(err, "Registration not found")
@@ -284,9 +272,6 @@ func (s *Server) registerRegistrations(api huma.API) {
 			OperationID: op, Metadata: needs(module, permissions.EventsOperate), Method: method, Path: "/api/tenants/{tenantId}/registrations/{registrationId}" + suffix, Tags: []string{"registrations"},
 			DefaultStatus: http.StatusNoContent,
 		}, func(ctx context.Context, in *RegistrationPath) (*struct{}, error) {
-			if _, _, err := s.access(ctx, in.TenantID); err != nil {
-				return nil, err
-			}
 			current, err := s.Store.GetRegistration(ctx, in.TenantID, in.RegistrationID)
 			if err != nil {
 				return nil, notFound(err, "Registration not found")
@@ -322,9 +307,6 @@ func (s *Server) registerRegistrations(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-lanes", Metadata: needs("", permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/lanes", Tags: []string{"registrations"},
 	}, func(ctx context.Context, in *EventPath) (*lanesOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		lanes, err := s.laneStates(ctx, in.TenantID, in.EventID)
 		return &lanesOut{Body: lanes}, err
 	})
@@ -333,9 +315,6 @@ func (s *Server) registerRegistrations(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-event-stats", Metadata: needs("", permissions.EventsOperate), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/stats", Tags: []string{"registrations"},
 	}, func(ctx context.Context, in *EventPath) (*statsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		st, err := s.Store.GetEventStats(ctx, in.TenantID, in.EventID)
 		return &statsOut{Body: st}, err
 	})

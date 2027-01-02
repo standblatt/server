@@ -136,9 +136,6 @@ func (s *Server) registerPrinting(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-print-agents", Metadata: needs("", permissions.RangesManage), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/print-agents", Tags: []string{"printing"},
 	}, func(ctx context.Context, in *RangePrintPath) (*agentsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListPrintAgents(ctx, in.TenantID, in.RangeID)
 		return &agentsOut{Body: list}, err
 	})
@@ -159,9 +156,6 @@ func (s *Server) registerPrinting(api huma.API) {
 		OperationID: "create-print-agent", Metadata: needs("", permissions.RangesManage), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/print-agents", Tags: []string{"printing"},
 		DefaultStatus: http.StatusCreated,
 	}, func(ctx context.Context, in *createAgentIn) (*createAgentOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		secret := randomToken()
 		name := strings.TrimSpace(in.Body.Name)
 		id, err := s.Store.CreatePrintAgent(ctx, in.TenantID, in.RangeID, name, sessionID(secret))
@@ -182,9 +176,6 @@ func (s *Server) registerPrinting(api huma.API) {
 		OperationID: "delete-print-agent", Metadata: needs("", permissions.RangesManage), Method: http.MethodDelete, Path: "/api/tenants/{tenantId}/print-agents/{agentId}", Tags: []string{"printing"},
 		DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *agentPath) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return nil, notFound(s.Store.DeletePrintAgent(ctx, in.TenantID, in.AgentID), "Print agent not found")
 	})
 
@@ -192,9 +183,6 @@ func (s *Server) registerPrinting(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-print-settings", Metadata: needs("", permissions.EventsOperate, permissions.RangesManage), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/print-settings", Tags: []string{"printing"},
 	}, func(ctx context.Context, in *RangePrintPath) (*settingsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListPrintSettings(ctx, in.TenantID, in.RangeID)
 		return &settingsOut{Body: list}, err
 	})
@@ -207,9 +195,6 @@ func (s *Server) registerPrinting(api huma.API) {
 		OperationID: "set-print-setting", Metadata: needs("", permissions.RangesManage), Method: http.MethodPut, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/print-settings", Tags: []string{"printing"},
 		Summary: "Route a document to a printer; an empty printer turns printing off for it", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *settingIn) (*struct{}, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		return nil, notFound(s.Store.SetPrintSetting(ctx, in.TenantID, in.RangeID, in.Body), "Range not found")
 	})
 
@@ -225,9 +210,6 @@ func (s *Server) registerPrinting(api huma.API) {
 		OperationID: "print-test-page", Metadata: needs("", permissions.RangesManage), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/print-test", Tags: []string{"printing"},
 		Summary: "Send a test page to a printer of the range with the given options; 409 when no agent of the range is online",
 	}, func(ctx context.Context, in *testIn) (*testOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		pdf, title, err := s.renderTestPage(ctx, in.TenantID, in.RangeID, in.Body.Printer, in.Body.Options)
 		if err != nil {
 			return nil, err
@@ -246,9 +228,6 @@ func (s *Server) registerPrinting(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "list-print-jobs", Metadata: needs("", permissions.EventsOperate, permissions.RangesManage), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/ranges/{rangeId}/print-jobs", Tags: []string{"printing"},
 	}, func(ctx context.Context, in *RangePrintPath) (*jobsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		list, err := s.Store.ListPrintJobs(ctx, in.TenantID, in.RangeID, 50)
 		return &jobsOut{Body: list}, err
 	})

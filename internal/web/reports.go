@@ -823,9 +823,6 @@ func (s *Server) registerReports(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-statistics", Metadata: needs("", permissions.ReportsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/statistics", Tags: []string{"reports"},
 	}, func(ctx context.Context, in *EventPath) (*statsOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		d, err := s.loadEventData(ctx, in.TenantID, in.EventID)
 		if err != nil {
 			return nil, err
@@ -837,9 +834,6 @@ func (s *Server) registerReports(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "get-club-competition", Metadata: needs(modules.ClubCompetition, permissions.ReportsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/club-competition", Tags: []string{"reports"},
 	}, func(ctx context.Context, in *EventPath) (*clubOut, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		d, err := s.loadEventData(ctx, in.TenantID, in.EventID)
 		if err != nil {
 			return nil, err
@@ -857,9 +851,6 @@ func (s *Server) registerReports(api huma.API) {
 		OperationID: "get-report", Metadata: needs("", permissions.ReportsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/events/{eventId}/reports/{report}", Tags: []string{"reports"},
 		Responses: fileResponses,
 	}, func(ctx context.Context, in *reportIn) (*FileOutput, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		d, err := s.loadEventData(ctx, in.TenantID, in.EventID)
 		if err != nil {
 			return nil, err
@@ -883,9 +874,6 @@ func (s *Server) registerReports(api huma.API) {
 		OperationID: "ranking-csv", Metadata: needs("", permissions.ReportsView), Method: http.MethodGet, Path: "/api/tenants/{tenantId}/programmes/{programmeId}/ranking.csv", Tags: []string{"reports"},
 		Responses: fileResponses,
 	}, func(ctx context.Context, in *rankingCSVIn) (*FileOutput, error) {
-		if _, _, err := s.access(ctx, in.TenantID); err != nil {
-			return nil, err
-		}
 		p, err := s.Store.GetProgramme(ctx, in.TenantID, in.ProgrammeID)
 		if err != nil {
 			return nil, notFound(err, "Programme not found")
