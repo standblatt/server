@@ -15,3 +15,7 @@
 Every report is available as **PDF** and **CSV**; which reports there are and what they contain: [Reports](../reference/documents.md#reports). Awards still to collect: [See what is still open](../how-to/hand-out-awards.md#open).
 
 Below the reports, the ranking of every programme can be downloaded as PDF or CSV.
+
+## Download everything {#export}
+
+**Download everything** saves a ZIP with the data of the event as CSV files, for your own archive or for Excel. It needs the permissions *Statistics and reports* and *See shooters and clubs*. What is in it: [Export of an event](../reference/documents.md#export).

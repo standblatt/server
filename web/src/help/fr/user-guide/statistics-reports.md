@@ -30,3 +30,7 @@ existent et ce qu’ils contiennent :
 
 Sous les rapports, le classement de chaque programme peut être téléchargé en
 PDF ou en CSV.
+
+## Tout télécharger {#export}
+
+**Tout télécharger** enregistre un ZIP avec les données de la manifestation en fichiers CSV, pour vos propres archives ou pour Excel. Il faut les droits *Statistiques et rapports* et *Voir les tireurs et les sociétés*. Contenu : [Export d’une manifestation](../reference/documents.md#export).

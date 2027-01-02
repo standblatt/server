@@ -54,3 +54,21 @@ Il PDF di un rapporto è A4, *Distinzioni* in orizzontale. La classifica di
 ogni programma è anche un file CSV: rango, cognome, nome, anno, categoria,
 società, serie, totale e mouche, per i programmi con più tentativi anche il
 tentativo che conta e il numero di tentativi.
+
+## Esportazione di una manifestazione {#export}
+
+**Scarica tutto** in **Statistiche** salva uno ZIP con questi file CSV:
+
+| File | Contenuto |
+|---|---|
+| `results.csv` | una riga per programma iscritto: tiratore con licenza e data di nascita, società, punti, mouches e colpi singoli per serie, categoria d’età, stand, bersaglio, orari, prezzo, distinzione e totale; compresi i programmi senza risultati |
+| `shooters.csv` | tutti i tiratori della società, anche chi non ha partecipato, una riga per tiratore e società |
+| `rankings/` | la classifica di ogni programma |
+| `reports/` | i rapporti dei moduli attivi |
+
+- `results.csv` e `shooters.csv` hanno nomi di colonna in inglese, gli
+  stessi dell’[importazione CSV](csv-import.md). Gli altri file seguono la
+  lingua della manifestazione.
+- I file contengono dati personali: conserva lo ZIP in un luogo sicuro.
+- Lo ZIP non è un backup ripristinabile in un solo passo. Modelli di stampa,
+  utenti e link non sono inclusi.

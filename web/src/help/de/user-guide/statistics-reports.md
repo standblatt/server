@@ -31,3 +31,7 @@ ist](../how-to/hand-out-awards.md#open).
 
 Unter den Berichten lässt sich die Rangliste jedes Programms als PDF oder
 CSV herunterladen.
+
+## Alles herunterladen {#export}
+
+**Alles herunterladen** speichert eine ZIP mit den Daten des Anlasses als CSV-Dateien, für dein eigenes Archiv oder für Excel. Dafür braucht es die Rechte *Statistik und Berichte* und *Schützen und Vereine sehen*. Was drin ist: [Export eines Anlasses](../reference/documents.md#export).

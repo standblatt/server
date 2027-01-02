@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- *Download everything* on *Statistics*: a ZIP with all registrations and results of the event, its rankings and reports, and the shooters of the club as CSV files (by @HB9HIL)
+
 ## [0.40.1] - 2027-01-02
 
 ### Changed

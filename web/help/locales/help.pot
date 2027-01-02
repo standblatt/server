@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 13:39+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 15:48+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -3947,9 +3947,45 @@ msgid "| Report | Content | Module |\n|---|---|---|\n| Financial report | revenu
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/documents.md:41
+#: ../src/help/en/reference/documents.md:42
 #, markdown-text
 msgid "The PDF of a report is A4, *Awards* in landscape. The ranking of every programme is also a CSV file: rank, last name, first name, year, category, club, series, total and mouches, for programmes with several attempts also the counting attempt and the number of attempts."
+msgstr ""
+
+#. type: Title ##
+#: ../src/help/en/reference/documents.md:43
+#, markdown-text, no-wrap
+msgid "Export of an event {#export}"
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/reference/documents.md:46
+#, markdown-text, no-wrap
+msgid "**Download everything** on **Statistics** saves a ZIP with these CSV files:\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/reference/documents.md:53
+#, markdown-text, no-wrap
+msgid "| File | Content |\n|---|---|\n| `results.csv` | one line per registered programme: shooter with licence and birthday, club, points, mouches and single shots per series, age category, range, lane, times, price, award and total; programmes without results are included |\n| `shooters.csv` | all shooters of the club, also those who did not take part, one line per shooter and club |\n| `rankings/` | the ranking of every programme |\n| `reports/` | the reports of the modules that are on |\n"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+#, markdown-text
+msgid "`results.csv` and `shooters.csv` have English column names, the same as the [CSV import](csv-import.md). The other files follow the language of the event."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+#, markdown-text
+msgid "The files contain personal data: keep the ZIP in a safe place."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+#, markdown-text
+msgid "The ZIP is not a backup that can be restored in one step. Print forms, users and links are not in it."
 msgstr ""
 
 #. type: Title #
@@ -7094,9 +7130,21 @@ msgid "Every report is available as **PDF** and **CSV**; which reports there are
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:17
+#: ../src/help/en/user-guide/statistics-reports.md:18
 #, markdown-text
 msgid "Below the reports, the ranking of every programme can be downloaded as PDF or CSV."
+msgstr ""
+
+#. type: Title ##
+#: ../src/help/en/user-guide/statistics-reports.md:19
+#, markdown-text, no-wrap
+msgid "Download everything {#export}"
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/user-guide/statistics-reports.md:21
+#, markdown-text, no-wrap
+msgid "**Download everything** saves a ZIP with the data of the event as CSV files, for your own archive or for Excel. It needs the permissions *Statistics and reports* and *See shooters and clubs*. What is in it: [Export of an event](../reference/documents.md#export).\n"
 msgstr ""
 
 #. type: Title #

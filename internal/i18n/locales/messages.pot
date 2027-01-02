@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:30+0100\n"
+"POT-Creation-Date: 2027-01-02 16:47+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -929,6 +929,10 @@ msgstr ""
 #: internal/web/documents.go
 #, go-format
 msgid "Wreath card %s"
+msgstr ""
+
+#: internal/web/export.go
+msgid "The export contains master data, which you may not view"
 msgstr ""
 
 #: internal/web/forms.go

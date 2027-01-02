@@ -31,6 +31,7 @@ DELETE /api/tenants/{tenantId}/events/{eventId}/classifications/{classificationI
 PUT    /api/tenants/{tenantId}/events/{eventId}/classifications/{classificationId}    events.configure
 GET    /api/tenants/{tenantId}/events/{eventId}/club-competition                      reports.view
 POST   /api/tenants/{tenantId}/events/{eventId}/copy                                  events.configure
+GET    /api/tenants/{tenantId}/events/{eventId}/export                                reports.view
 GET    /api/tenants/{tenantId}/events/{eventId}/helper-codes                          events.configure
 POST   /api/tenants/{tenantId}/events/{eventId}/helper-codes                          events.configure
 GET    /api/tenants/{tenantId}/events/{eventId}/kiosk-tokens                          events.configure

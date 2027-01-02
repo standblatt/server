@@ -57,6 +57,10 @@ test.describe("statistics and exports", () => {
     expect((await download(page, "Club competition", "PDF")).headers()["content-type"]).toBe("application/pdf");
     expect(await (await download(page, "Ranking Main", "CSV")).text()).toContain("1;Shooter;S0;1990;Elite;Home;95;95;190;0");
 
+    const zip = await page.request.get(await page.getByRole("link", { name: "Download everything" }).getAttribute("href"));
+    expect(zip.headers()["content-type"]).toBe("application/zip");
+    expect((await zip.body()).subarray(0, 2).toString()).toBe("PK");
+
     await shoot(page, "Late", null);
     await expect(figures).toContainText("83.3%");
     await expect(figures).toContainText("CHF 120.00");

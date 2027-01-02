@@ -146,6 +146,7 @@ func (s *Server) registerAPI(api huma.API) {
 	s.registerPrinting(api)
 	s.registerPairing(api)
 	s.registerReports(api)
+	s.registerExport(api)
 	s.registerReservations(api)
 	s.registerAccount(api)
 	s.registerMy(api)

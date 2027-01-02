@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 13:39+0000\n"
+"POT-Creation-Date: 2027-01-02 15:48+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -6232,7 +6232,7 @@ msgstr ""
 "| Scheibenreservationen | die Vereine, die über die [Online-Reservation](../user-guide/online-booking.md) Scheiben angefragt haben, bestätigt oder noch offen, mit Kontakt, Zeitblöcken, Scheibennummern und angemeldeten Schützen | Reservationen |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/documents.md:41
+#: ../src/help/en/reference/documents.md:42
 msgid ""
 "The PDF of a report is A4, *Awards* in landscape. The ranking of every "
 "programme is also a CSV file: rank, last name, first name, year, category, "
@@ -6243,6 +6243,63 @@ msgstr ""
 "jedes Programms gibt es auch als CSV-Datei: Rang, Nachname, Vorname, "
 "Jahrgang, Kategorie, Verein, Passen, Total und Mouchen, bei Programmen mit "
 "mehreren Durchgängen auch der zählende Durchgang und die Anzahl Durchgänge."
+
+#. type: Title ##
+#: ../src/help/en/reference/documents.md:43
+#, no-wrap
+msgid "Export of an event {#export}"
+msgstr "Export eines Anlasses {#export}"
+
+#. type: Plain text
+#: ../src/help/en/reference/documents.md:46
+#, no-wrap
+msgid "**Download everything** on **Statistics** saves a ZIP with these CSV files:\n"
+msgstr "**Alles herunterladen** unter **Statistik** speichert eine ZIP mit diesen CSV-Dateien:\n"
+
+#. type: Plain text
+#: ../src/help/en/reference/documents.md:53
+#, no-wrap
+msgid ""
+"| File | Content |\n"
+"|---|---|\n"
+"| `results.csv` | one line per registered programme: shooter with licence and birthday, club, points, mouches and single shots per series, age category, range, lane, times, price, award and total; programmes without results are included |\n"
+"| `shooters.csv` | all shooters of the club, also those who did not take part, one line per shooter and club |\n"
+"| `rankings/` | the ranking of every programme |\n"
+"| `reports/` | the reports of the modules that are on |\n"
+msgstr ""
+"| Datei | Inhalt |\n"
+"|---|---|\n"
+"| `results.csv` | eine Zeile pro angemeldetem Programm: Schütze mit Lizenz und Geburtsdatum, Verein, Punkte, Mouchen und Einzelschüsse pro Passe, Alterskategorie, Stand, Scheibe, Zeiten, Preis, Auszeichnung und Total; auch Programme ohne Resultate |\n"
+"| `shooters.csv` | alle Schützen des Vereins, auch solche, die nicht teilgenommen haben, eine Zeile pro Schütze und Verein |\n"
+"| `rankings/` | die Rangliste jedes Programms |\n"
+"| `reports/` | die Berichte der eingeschalteten Module |\n"
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+msgid ""
+"`results.csv` and `shooters.csv` have English column names, the same as the "
+"[CSV import](csv-import.md). The other files follow the language of the "
+"event."
+msgstr ""
+"`results.csv` und `shooters.csv` haben englische Spaltennamen, dieselben wie "
+"der [CSV-Import](csv-import.md). Die anderen Dateien folgen der Sprache des "
+"Anlasses."
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+msgid "The files contain personal data: keep the ZIP in a safe place."
+msgstr ""
+"Die Dateien enthalten Personendaten: Bewahre die ZIP an einem sicheren Ort "
+"auf."
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+msgid ""
+"The ZIP is not a backup that can be restored in one step. Print forms, users "
+"and links are not in it."
+msgstr ""
+"Die ZIP ist kein Backup, das sich in einem Schritt wiederherstellen lässt. "
+"Druckformulare, Benutzer und Links sind nicht enthalten."
 
 #. type: Title #
 #: ../src/help/en/reference/form-placeholders.md:1
@@ -11610,13 +11667,25 @@ msgstr ""
 "offen ist](../how-to/hand-out-awards.md#open)."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:17
+#: ../src/help/en/user-guide/statistics-reports.md:18
 msgid ""
 "Below the reports, the ranking of every programme can be downloaded as PDF "
 "or CSV."
 msgstr ""
 "Unter den Berichten lässt sich die Rangliste jedes Programms als PDF oder "
 "CSV herunterladen."
+
+#. type: Title ##
+#: ../src/help/en/user-guide/statistics-reports.md:19
+#, no-wrap
+msgid "Download everything {#export}"
+msgstr "Alles herunterladen {#export}"
+
+#. type: Plain text
+#: ../src/help/en/user-guide/statistics-reports.md:21
+#, no-wrap
+msgid "**Download everything** saves a ZIP with the data of the event as CSV files, for your own archive or for Excel. It needs the permissions *Statistics and reports* and *See shooters and clubs*. What is in it: [Export of an event](../reference/documents.md#export).\n"
+msgstr "**Alles herunterladen** speichert eine ZIP mit den Daten des Anlasses als CSV-Dateien, für dein eigenes Archiv oder für Excel. Dafür braucht es die Rechte *Statistik und Berichte* und *Schützen und Vereine sehen*. Was drin ist: [Export eines Anlasses](../reference/documents.md#export).\n"
 
 #. type: Title #
 #: ../src/help/en/user-guide/users.md:1

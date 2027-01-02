@@ -53,3 +53,22 @@ Das PDF eines Berichts ist A4, *Auszeichnungen* im Querformat. Die Rangliste
 jedes Programms gibt es auch als CSV-Datei: Rang, Nachname, Vorname,
 Jahrgang, Kategorie, Verein, Passen, Total und Mouchen, bei Programmen mit
 mehreren Durchgängen auch der zählende Durchgang und die Anzahl Durchgänge.
+
+## Export eines Anlasses {#export}
+
+**Alles herunterladen** unter **Statistik** speichert eine ZIP mit diesen CSV-Dateien:
+
+| Datei | Inhalt |
+|---|---|
+| `results.csv` | eine Zeile pro angemeldetem Programm: Schütze mit Lizenz und Geburtsdatum, Verein, Punkte, Mouchen und Einzelschüsse pro Passe, Alterskategorie, Stand, Scheibe, Zeiten, Preis, Auszeichnung und Total; auch Programme ohne Resultate |
+| `shooters.csv` | alle Schützen des Vereins, auch solche, die nicht teilgenommen haben, eine Zeile pro Schütze und Verein |
+| `rankings/` | die Rangliste jedes Programms |
+| `reports/` | die Berichte der eingeschalteten Module |
+
+- `results.csv` und `shooters.csv` haben englische Spaltennamen, dieselben
+  wie der [CSV-Import](csv-import.md). Die anderen Dateien folgen der
+  Sprache des Anlasses.
+- Die Dateien enthalten Personendaten: Bewahre die ZIP an einem sicheren Ort
+  auf.
+- Die ZIP ist kein Backup, das sich in einem Schritt wiederherstellen
+  lässt. Druckformulare, Benutzer und Links sind nicht enthalten.

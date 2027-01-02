@@ -55,3 +55,22 @@ chaque programme est aussi un fichier CSV : rang, nom, prénom, année,
 catégorie, société, passes, total et mouches, pour les programmes à
 plusieurs tentatives aussi la tentative qui compte et le nombre de
 tentatives.
+
+## Export d’une manifestation {#export}
+
+**Tout télécharger** sous **Statistiques** enregistre un ZIP avec ces fichiers CSV :
+
+| Fichier | Contenu |
+|---|---|
+| `results.csv` | une ligne par programme inscrit : tireur avec licence et date de naissance, société, points, mouches et coups isolés par passe, catégorie d’âge, stand, cible, heures, prix, distinction et total ; y compris les programmes sans résultats |
+| `shooters.csv` | tous les tireurs de la société, même ceux qui n’ont pas participé, une ligne par tireur et société |
+| `rankings/` | le classement de chaque programme |
+| `reports/` | les rapports des modules activés |
+
+- `results.csv` et `shooters.csv` ont des noms de colonnes en anglais, les
+  mêmes que l’[import CSV](csv-import.md). Les autres fichiers suivent la
+  langue de la manifestation.
+- Les fichiers contiennent des données personnelles : conservez le ZIP en
+  lieu sûr.
+- Le ZIP n’est pas une sauvegarde qui se restaure en une seule étape. Les
+  modèles d’impression, les utilisateurs et les liens n’y figurent pas.

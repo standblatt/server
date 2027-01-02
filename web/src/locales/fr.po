@@ -2072,6 +2072,10 @@ msgstr "Terminé"
 msgid "down"
 msgstr "en bas"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Download everything"
+msgstr "Tout télécharger"
+
 #: src/routes/t/[tenantId]/forms/[layoutId]/+page.svelte
 msgid "Drag fields onto the sheet; positions and sizes are in millimetres from the top left corner."
 msgstr "Glissez les champs sur la feuille ; positions et tailles en millimètres depuis le coin supérieur gauche."

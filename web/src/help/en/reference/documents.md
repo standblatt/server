@@ -39,3 +39,18 @@ Under **Statistics** (permission *Statistics and reports*). Every report is avai
 | Lane bookings | the clubs that asked for lanes through [online booking](../user-guide/online-booking.md), confirmed or still waiting, with contact, slots, lane numbers and announced shooters | Reservations |
 
 The PDF of a report is A4, *Awards* in landscape. The ranking of every programme is also a CSV file: rank, last name, first name, year, category, club, series, total and mouches, for programmes with several attempts also the counting attempt and the number of attempts.
+
+## Export of an event {#export}
+
+**Download everything** on **Statistics** saves a ZIP with these CSV files:
+
+| File | Content |
+|---|---|
+| `results.csv` | one line per registered programme: shooter with licence and birthday, club, points, mouches and single shots per series, age category, range, lane, times, price, award and total; programmes without results are included |
+| `shooters.csv` | all shooters of the club, also those who did not take part, one line per shooter and club |
+| `rankings/` | the ranking of every programme |
+| `reports/` | the reports of the modules that are on |
+
+- `results.csv` and `shooters.csv` have English column names, the same as the [CSV import](csv-import.md). The other files follow the language of the event.
+- The files contain personal data: keep the ZIP in a safe place.
+- The ZIP is not a backup that can be restored in one step. Print forms, users and links are not in it.

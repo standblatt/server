@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 23:30+0100\n"
+"POT-Creation-Date: 2027-01-02 16:47+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -930,6 +930,10 @@ msgstr "Veteranen"
 #, go-format
 msgid "Wreath card %s"
 msgstr "Kranzkarte %s"
+
+#: internal/web/export.go
+msgid "The export contains master data, which you may not view"
+msgstr "Der Export enthält Stammdaten, die du nicht ansehen darfst"
 
 #: internal/web/forms.go
 msgid "A print form with this name already exists"

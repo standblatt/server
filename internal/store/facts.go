@@ -60,3 +60,35 @@ func (s *Store) ListEntryFacts(ctx context.Context, tenantID, eventID int64) ([]
 	}
 	return pgx.CollectRows(rows, pgx.RowToStructByPos[EntryFact])
 }
+
+// EntryDetail is what the export of an event adds to the EntryFact of an entry.
+type EntryDetail struct {
+	EntryID       int64
+	LicenseNumber string
+	Birthday      string
+	RangeName     string
+	Lane          *int
+	Multiplier    *int
+	Series        []domain.SeriesResult
+}
+
+// ListEntryDetails returns the details of every entry of an event by entry ID.
+func (s *Store) ListEntryDetails(ctx context.Context, tenantID, eventID int64) (map[int64]EntryDetail, error) {
+	rows, err := s.pool.Query(ctx, `SELECT en.id, coalesce(sh.license_number, ''), coalesce(sh.birthday::text, ''), coalesce(rg.name, ''), r.lane, en.multiplier,
+			coalesce((SELECT json_agg(json_build_object('points', re.points, 'mouches', re.mouches, 'shots', re.shots) ORDER BY re.series_number)
+				FROM results re WHERE re.entry_id = en.id), '[]')
+		FROM entries en
+		JOIN registrations r ON r.id = en.registration_id
+		JOIN shooters sh ON sh.id = r.shooter_id
+		LEFT JOIN ranges rg ON rg.id = r.range_id
+		WHERE en.tenant_id = $1 AND en.event_id = $2`, tenantID, eventID)
+	if err != nil {
+		return nil, err
+	}
+	list, err := pgx.CollectRows(rows, pgx.RowToStructByPos[EntryDetail])
+	out := make(map[int64]EntryDetail, len(list))
+	for _, d := range list {
+		out[d.EntryID] = d
+	}
+	return out, err
+}

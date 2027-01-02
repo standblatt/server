@@ -696,6 +696,77 @@ func eventNow(ev store.Event) time.Time {
 	return time.Now().In(eventLoc(ev.Timezone))
 }
 
+// loadReport loads what only some reports need and builds the report of kind with its file name.
+func (s *Server) loadReport(ctx context.Context, tenantID int64, d eventData, kind string) (docs.Report, string, error) {
+	var err error
+	switch kind {
+	case ReportBookings:
+		d.bookings, err = s.Store.ListBookingRequests(ctx, tenantID, d.event.ID)
+	case ReportClassifications:
+		d.ranked, err = s.classificationRankings(ctx, tenantID, d.event.ID, false)
+	case ReportSpecialPrizes:
+		d.rankings, err = s.rankings(ctx, tenantID, d.event.ID, nil)
+	}
+	if err != nil {
+		return docs.Report{}, "", err
+	}
+	return d.report(kind, eventNow(d.event))
+}
+
+// rankingReport returns the ranking of a programme as a table for the CSV export.
+func rankingReport(ev store.Event, p store.Programme, rankings []ProgrammeRanking) docs.Report {
+	l := i18n.Get(ev.Locale)
+	cols := []docs.Column{col(i18n.T(l, "Rank"), 1, "C"), col(i18n.T(l, "Last name"), 2, "L"), col(i18n.T(l, "First name"), 2, "L"), col(i18n.T(l, "Year"), 1, "C"), col(i18n.T(l, "Category"), 1, "L"), col(i18n.T(l, "Club"), 3, "L")}
+	for i := range p.Series {
+		cols = append(cols, col(i18n.Tf(l, "S%d", i+1), 1, "R"))
+	}
+	cols = append(cols, col(i18n.T(l, "Total"), 1, "R"), col(i18n.T(l, "Mouches"), 1, "R"))
+	if p.Multiplier != nil {
+		cols = append(cols, col(i18n.T(l, "Multiplier"), 1, "R"))
+	}
+	repeatable := p.AttemptLimit() != 1
+	if repeatable {
+		cols = append(cols, col(i18n.T(l, "Attempt"), 1, "C"), col(i18n.T(l, "Attempts"), 1, "C"))
+	}
+	remote := slices.Contains(ev.Modules, modules.Remote)
+	if remote {
+		cols = append(cols, col(i18n.T(l, "Remote"), 1, "C"))
+	}
+	sec := docs.Section{Columns: cols}
+	for _, r := range rankings {
+		if r.ProgrammeID != p.ID {
+			continue
+		}
+		for _, line := range r.Lines {
+			row := []string{strconv.Itoa(line.Rank), line.Lastname, line.Firstname, line.BirthYear, categoryLabel(l, line.Category), line.Club}
+			for i := range p.Series {
+				v := ""
+				if i < len(line.Series) {
+					v = docs.Points(line.Series[i])
+				}
+				row = append(row, v)
+			}
+			row = append(row, docs.Points(line.Total), strconv.Itoa(line.Mouches))
+			if line.Multiplier != nil {
+				row = append(row, strconv.Itoa(*line.Multiplier))
+			}
+			if repeatable {
+				row = append(row, strconv.Itoa(line.Attempt), strconv.Itoa(line.Attempts))
+			}
+			if remote {
+				mark := ""
+				if line.Remote {
+					mark = i18n.T(l, "yes")
+				}
+				row = append(row, mark)
+			}
+			sec.Rows = append(sec.Rows, row)
+		}
+	}
+	title := programmeTitle(p.Name, p.Variant)
+	return docs.Report{Lang: l, Title: i18n.Tf(l, "Ranking %s", title), Subtitle: ev.Name + " · " + swissDate(ev.StartsOn), Sections: []docs.Section{sec}}
+}
+
 // registerReports registers the statistics, club competition, report and ranking CSV endpoints.
 func (s *Server) registerReports(api huma.API) {
 	type statsOut struct{ Body Statistics }
@@ -748,22 +819,7 @@ func (s *Server) registerReports(api huma.API) {
 				return nil, err
 			}
 		}
-		if in.Report == ReportBookings {
-			if d.bookings, err = s.Store.ListBookingRequests(ctx, in.TenantID, in.EventID); err != nil {
-				return nil, err
-			}
-		}
-		if in.Report == ReportClassifications {
-			if d.ranked, err = s.classificationRankings(ctx, in.TenantID, in.EventID, false); err != nil {
-				return nil, err
-			}
-		}
-		if in.Report == ReportSpecialPrizes {
-			if d.rankings, err = s.rankings(ctx, in.TenantID, in.EventID, nil); err != nil {
-				return nil, err
-			}
-		}
-		r, name, err := d.report(in.Report, eventNow(d.event))
+		r, name, err := s.loadReport(ctx, in.TenantID, d, in.Report)
 		if err != nil {
 			return nil, err
 		}
@@ -792,56 +848,7 @@ func (s *Server) registerReports(api huma.API) {
 		if err != nil {
 			return nil, err
 		}
-		l := i18n.Get(ev.Locale)
-		cols := []docs.Column{col(i18n.T(l, "Rank"), 1, "C"), col(i18n.T(l, "Last name"), 2, "L"), col(i18n.T(l, "First name"), 2, "L"), col(i18n.T(l, "Year"), 1, "C"), col(i18n.T(l, "Category"), 1, "L"), col(i18n.T(l, "Club"), 3, "L")}
-		for i := range p.Series {
-			cols = append(cols, col(i18n.Tf(l, "S%d", i+1), 1, "R"))
-		}
-		cols = append(cols, col(i18n.T(l, "Total"), 1, "R"), col(i18n.T(l, "Mouches"), 1, "R"))
-		if p.Multiplier != nil {
-			cols = append(cols, col(i18n.T(l, "Multiplier"), 1, "R"))
-		}
-		repeatable := p.AttemptLimit() != 1
-		if repeatable {
-			cols = append(cols, col(i18n.T(l, "Attempt"), 1, "C"), col(i18n.T(l, "Attempts"), 1, "C"))
-		}
-		remote := slices.Contains(ev.Modules, modules.Remote)
-		if remote {
-			cols = append(cols, col(i18n.T(l, "Remote"), 1, "C"))
-		}
-		sec := docs.Section{Columns: cols}
-		for _, r := range rankings {
-			if r.ProgrammeID != p.ID {
-				continue
-			}
-			for _, line := range r.Lines {
-				row := []string{strconv.Itoa(line.Rank), line.Lastname, line.Firstname, line.BirthYear, categoryLabel(l, line.Category), line.Club}
-				for i := range p.Series {
-					v := ""
-					if i < len(line.Series) {
-						v = docs.Points(line.Series[i])
-					}
-					row = append(row, v)
-				}
-				row = append(row, docs.Points(line.Total), strconv.Itoa(line.Mouches))
-				if line.Multiplier != nil {
-					row = append(row, strconv.Itoa(*line.Multiplier))
-				}
-				if repeatable {
-					row = append(row, strconv.Itoa(line.Attempt), strconv.Itoa(line.Attempts))
-				}
-				if remote {
-					mark := ""
-					if line.Remote {
-						mark = i18n.T(l, "yes")
-					}
-					row = append(row, mark)
-				}
-				sec.Rows = append(sec.Rows, row)
-			}
-		}
-		title := programmeTitle(p.Name, p.Variant)
-		r := docs.Report{Lang: l, Title: i18n.Tf(l, "Ranking %s", title), Subtitle: ev.Name + " · " + swissDate(ev.StartsOn), Sections: []docs.Section{sec}}
+		r := rankingReport(ev, p, rankings)
 		return fileOut(r, filename("Ranking", p.Name, p.Variant), "csv")
 	})
 }

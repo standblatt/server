@@ -30,3 +30,7 @@ aperto](../how-to/hand-out-awards.md#open).
 
 Sotto i rapporti si può scaricare la classifica di ogni programma in PDF o
 CSV.
+
+## Scarica tutto {#export}
+
+**Scarica tutto** salva uno ZIP con i dati della manifestazione in file CSV, per il tuo archivio o per Excel. Servono i permessi *Statistiche e rapporti* e *Vedere tiratori e società*. Contenuto: [Esportazione di una manifestazione](../reference/documents.md#export).

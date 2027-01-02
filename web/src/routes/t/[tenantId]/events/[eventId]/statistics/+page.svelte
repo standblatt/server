@@ -5,6 +5,7 @@
 	import { createQuery } from '@tanstack/svelte-query';
 	import { api, call } from '#lib/api';
 	import FileSpreadsheet from '@lucide/svelte/icons/file-spreadsheet';
+	import Download from '@lucide/svelte/icons/download';
 	import FileText from '@lucide/svelte/icons/file-text';
 	import { ageCategoryLabel } from '#lib/labels';
 	import { chf, formatDate, programmeTitle } from '#lib/format';
@@ -20,10 +21,12 @@
 	import * as NativeSelect from '#lib/components/ui/native-select';
 	import ModuleSlot from '#lib/modules/ModuleSlot.svelte';
 	import { enabled, has } from '#lib/modules';
+	import { can, membershipOf, meQuery } from '#lib/me';
 	import { eventQuery, keys, programmesQuery } from '#lib/tenant';
 
 	const tenantId = $derived(Number(page.params.tenantId));
 	const eventId = $derived(Number(page.params.eventId));
+	const me = meQuery();
 	const path = $derived({ params: { path: { tenantId, eventId } } });
 	const stats = createQuery(() => ({
 		queryKey: [...keys.reports(tenantId, eventId), 'statistics'],
@@ -105,7 +108,13 @@
 	});
 </script>
 
-<PageHeader help="user-guide/statistics-reports" title={$t`Statistics`} description={$t`Key figures, club competition and exports of this event.`} />
+<PageHeader help="user-guide/statistics-reports" title={$t`Statistics`} description={$t`Key figures, club competition and exports of this event.`}>
+	{#snippet actions()}
+		{#if can(membershipOf(me.data, tenantId), 'shooters.view')}
+			<Button variant="outline" href="/api/tenants/{tenantId}/events/{eventId}/export"><Download />{$t`Download everything`}</Button>
+		{/if}
+	{/snippet}
+</PageHeader>
 
 <div class="space-y-4">
 	{#if stats.data}

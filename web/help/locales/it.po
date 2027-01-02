@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 13:39+0000\n"
+"POT-Creation-Date: 2027-01-02 15:48+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -6211,7 +6211,7 @@ msgstr ""
 "| Prenotazioni di bersagli | le società che hanno richiesto bersagli tramite la [prenotazione online](../user-guide/online-booking.md), confermate o in attesa, con contatto, fasce orarie, numeri dei bersagli e tiratori annunciati | Prenotazioni |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/documents.md:41
+#: ../src/help/en/reference/documents.md:42
 msgid ""
 "The PDF of a report is A4, *Awards* in landscape. The ranking of every "
 "programme is also a CSV file: rank, last name, first name, year, category, "
@@ -6222,6 +6222,61 @@ msgstr ""
 "ogni programma è anche un file CSV: rango, cognome, nome, anno, categoria, "
 "società, serie, totale e mouche, per i programmi con più tentativi anche il "
 "tentativo che conta e il numero di tentativi."
+
+#. type: Title ##
+#: ../src/help/en/reference/documents.md:43
+#, no-wrap
+msgid "Export of an event {#export}"
+msgstr "Esportazione di una manifestazione {#export}"
+
+#. type: Plain text
+#: ../src/help/en/reference/documents.md:46
+#, no-wrap
+msgid "**Download everything** on **Statistics** saves a ZIP with these CSV files:\n"
+msgstr "**Scarica tutto** in **Statistiche** salva uno ZIP con questi file CSV:\n"
+
+#. type: Plain text
+#: ../src/help/en/reference/documents.md:53
+#, no-wrap
+msgid ""
+"| File | Content |\n"
+"|---|---|\n"
+"| `results.csv` | one line per registered programme: shooter with licence and birthday, club, points, mouches and single shots per series, age category, range, lane, times, price, award and total; programmes without results are included |\n"
+"| `shooters.csv` | all shooters of the club, also those who did not take part, one line per shooter and club |\n"
+"| `rankings/` | the ranking of every programme |\n"
+"| `reports/` | the reports of the modules that are on |\n"
+msgstr ""
+"| File | Contenuto |\n"
+"|---|---|\n"
+"| `results.csv` | una riga per programma iscritto: tiratore con licenza e data di nascita, società, punti, mouches e colpi singoli per serie, categoria d’età, stand, bersaglio, orari, prezzo, distinzione e totale; compresi i programmi senza risultati |\n"
+"| `shooters.csv` | tutti i tiratori della società, anche chi non ha partecipato, una riga per tiratore e società |\n"
+"| `rankings/` | la classifica di ogni programma |\n"
+"| `reports/` | i rapporti dei moduli attivi |\n"
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+msgid ""
+"`results.csv` and `shooters.csv` have English column names, the same as the "
+"[CSV import](csv-import.md). The other files follow the language of the "
+"event."
+msgstr ""
+"`results.csv` e `shooters.csv` hanno nomi di colonna in inglese, gli stessi "
+"dell’[importazione CSV](csv-import.md). Gli altri file seguono la lingua "
+"della manifestazione."
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+msgid "The files contain personal data: keep the ZIP in a safe place."
+msgstr "I file contengono dati personali: conserva lo ZIP in un luogo sicuro."
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/documents.md:56
+msgid ""
+"The ZIP is not a backup that can be restored in one step. Print forms, users "
+"and links are not in it."
+msgstr ""
+"Lo ZIP non è un backup ripristinabile in un solo passo. Modelli di stampa, "
+"utenti e link non sono inclusi."
 
 #. type: Title #
 #: ../src/help/en/reference/form-placeholders.md:1
@@ -11595,13 +11650,25 @@ msgstr ""
 "awards.md#open)."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:17
+#: ../src/help/en/user-guide/statistics-reports.md:18
 msgid ""
 "Below the reports, the ranking of every programme can be downloaded as PDF "
 "or CSV."
 msgstr ""
 "Sotto i rapporti si può scaricare la classifica di ogni programma in PDF o "
 "CSV."
+
+#. type: Title ##
+#: ../src/help/en/user-guide/statistics-reports.md:19
+#, no-wrap
+msgid "Download everything {#export}"
+msgstr "Scarica tutto {#export}"
+
+#. type: Plain text
+#: ../src/help/en/user-guide/statistics-reports.md:21
+#, no-wrap
+msgid "**Download everything** saves a ZIP with the data of the event as CSV files, for your own archive or for Excel. It needs the permissions *Statistics and reports* and *See shooters and clubs*. What is in it: [Export of an event](../reference/documents.md#export).\n"
+msgstr "**Scarica tutto** salva uno ZIP con i dati della manifestazione in file CSV, per il tuo archivio o per Excel. Servono i permessi *Statistiche e rapporti* e *Vedere tiratori e società*. Contenuto: [Esportazione di una manifestazione](../reference/documents.md#export).\n"
 
 #. type: Title #
 #: ../src/help/en/user-guide/users.md:1
