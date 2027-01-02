@@ -8,8 +8,8 @@ The repository contains a Helm chart in `helm/`. It deploys the app as a Deploym
 |---|---|---|
 | `image.repository`, `image.tag` | empty | the image, e.g. tag `latest` (releases) or `bleeding_edge` (master) |
 | `image.pullPolicy` | `Always` | keep `Always` when the tag moves, otherwise nodes keep their cached image |
-| `imagePullSecrets` | `[]` | e.g. `[{name: regcred}]` for the private registry |
-| `envFromSecret` | empty | existing Secret whose keys become environment variables (`DATABASE_URL`, `STANDBLATT_ADMIN_TOKEN`) |
+| `imagePullSecrets` | `[]` | only for a private registry, e.g. `[{name: regcred}]`; the public image needs none |
+| `envFromSecret` | empty | existing Secret whose keys become environment variables (`DATABASE_URL`, `STANDBLATT_ADMIN_TOKEN`, `STANDBLATT_SMTP_PASSWORD`; see [Configuration](configuration.md)) |
 | `env` | `STANDBLATT_TRUST_PROXY: "true"`, `STANDBLATT_LOG_LEVEL: info` | plain environment variables |
 | `web.replicas` | `2` | replicas; with more than one a PodDisruptionBudget is created |
 | `metrics.podMonitor.enabled` | `false` | needs the Prometheus operator CRDs |
@@ -30,7 +30,7 @@ kubectl -n standblatt create secret generic standblatt-env \
 
 helm upgrade --install standblatt-app helm -n standblatt \
   --set image.repository=ghcr.io/standblatt/server \
-  --set image.tag=v0.3.0 \
+  --set image.tag=latest \
   --set envFromSecret=standblatt-env \
   --set 'ingress.hosts[0]=standblatt.example.org'
 ```

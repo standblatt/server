@@ -4,7 +4,7 @@ Standblatt is a single Go binary with the web app embedded, shipped as a contain
 
 ## Requirements
 
-- PostgreSQL 18 (any 15+ should work), one database per installation.
+- PostgreSQL 15 or newer (developed and tested with 18), one database per installation.
 - The container image `ghcr.io/standblatt/server` (distroless, runs as a non-root user, read-only root filesystem works).
 - A reverse proxy or ingress for HTTPS that passes WebSocket upgrades (Traefik does by default).
 

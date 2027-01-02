@@ -136,7 +136,7 @@ func (s *Server) apiConfig() huma.Config {
 	c.CreateHooks = nil
 	c.Transformers = append(c.Transformers, translateErrors, auditCreated)
 	c.Components.SecuritySchemes = map[string]*huma.SecurityScheme{
-		"apiToken": {Type: "http", Scheme: "bearer", Description: "Personal API token (sb_…) for the training log under /api/my, created in My training → Settings. Scopes: training:read for GET, training:write for everything else. X-API-Key works too."},
+		"apiToken": {Type: "http", Scheme: "bearer", Description: "Personal API token (sb_…), created under Account. Its scopes are permissions in the clubs it is for (events.view … club.manage, for /api/tenants/*) and training:read and training:write for the training log under /api/my. X-API-Key works too."},
 	}
 	return c
 }

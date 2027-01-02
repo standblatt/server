@@ -24,4 +24,4 @@ Standblatt reads environment variables only.
 
 Generate the admin token with `openssl rand -base64 32` and keep it in a secret store.
 
-> **Stateless:** Sessions, login rate limits, maintenance mode, print jobs and realtime events all live in PostgreSQL. Any number of replicas can run behind a load balancer without sticky sessions.
+> **Stateless:** Sessions, login rate limits, maintenance mode, print jobs and realtime events all live in PostgreSQL. Any number of replicas can run behind a load balancer, and any of them can answer any request. Sticky sessions are only useful during an update, so that a page loads its scripts from the version it came from; the [Helm chart](kubernetes.md) sets them.

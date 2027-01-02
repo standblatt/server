@@ -14,12 +14,12 @@ A single Go server with an embedded SvelteKit app, in English, German, French an
 
 ## Development
 
-Requirements: Go, Node and Docker.
+Requirements: Go 1.27, Node 26, Docker, Python 3 and gettext 0.25 or newer (`xgettext` reads Go since then); the last two for `make prepare`.
 
 ```sh
 make dev      # PostgreSQL, Mailpit, backend and Vite; app on http://localhost:5173, login dev / devpassword
 make prepare  # before a commit (also the pre-commit hook): API types, catalogs, gofmt, vet, staticcheck, svelte-check
-make test     # Go tests, then the Playwright e2e specs
+make test     # frontend unit tests, Go tests, then the Playwright e2e specs
 make docs     # help translations and screenshots
 make clean    # containers down, node_modules and build output removed
 ```

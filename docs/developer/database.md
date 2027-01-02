@@ -6,8 +6,8 @@ PostgreSQL, accessed with a handwritten pgx store (`internal/store`). Migrations
 
 | Rule | How |
 |---|---|
-| one active registration per lane and event | partial unique index `registrations_lane_taken` |
-| a shooter shoots a programme once per event | unique constraint `entries_programme_once` |
+| one active registration per range, lane and event | partial unique index `registrations_lane_taken` |
+| a shooter shoots each attempt of a programme once per event | unique constraint `entries_programme_once` |
 | no cross-tenant references | composite foreign keys `(id, tenant_id)` |
 | shooters, clubs and programmes in use cannot be deleted | foreign keys without cascade, mapped to `ErrInUse` |
 | archived events cannot change | triggers from `0011_archive.sql`, SQLSTATE `TLARC`, mapped to 409 by the `huma.NewError` hook in `internal/web/server.go` |

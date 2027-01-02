@@ -13,6 +13,8 @@ The frontend uses `openapi-fetch` with types generated from the spec: after chan
 |---|---|
 | App | session cookie `standblatt_session` from `POST /api/auth/login` |
 | Kiosk screen | `Authorization: Bearer <kiosk token>` on `/api/kiosk/*`, `?token=` on the WebSocket |
+| Helper link | `Authorization: Bearer sh_…` on the operations of its role (`helperOps`), `?token=` on the WebSocket |
+| Booking club | `Authorization: Bearer bk_…` on `/api/booking-manage`; `/api/booking/{code}` needs no login |
 | Print agent | `Authorization: Bearer <agent token>` on `/api/agent/*` |
 | Scripts and tools | personal API token `sb_…` as `Authorization: Bearer` or `X-API-Key` on `/api/tenants/*`, the training paths of `/api/my`, `GET /api/token`, `/api/version`, `/api/auth/options`, and with `events.configure` `/api/modules` and `/api/programme-templates` |
 
@@ -38,6 +40,6 @@ curl -H "Authorization: Bearer $TOKEN" https://app.standblatt.ch/api/tenants/12/
 ## Conventions
 
 - Tenant-scoped paths: `/api/tenants/{tenantId}/…`; non-members get 404, members whose role lacks the permission of the operation get 403 (see `internal/permissions`).
-- Errors are RFC 9457 problem details (`application/problem+json`) with an English `detail`.
-- A change to an archived event answers 409.
+- Errors are RFC 9457 problem details (`application/problem+json`); `detail` follows `Accept-Language` (English, German, French, Italian), without the header it is English.
+- A change to an archived (*closed*) event answers 409.
 - WebSockets: `/api/tenants/{tenantId}/events/{eventId}/live` and `/api/kiosk/live` send `{topic}` messages; clients refetch what the topic covers.

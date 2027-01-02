@@ -19,10 +19,12 @@ flowchart LR
 | `internal/domain` | rules without storage or HTTP: age categories, programme definitions, registration rules, results and awards, ranking, club competition, special prizes, lane syntax, amount in words |
 | `internal/store` | handwritten pgx store; `migrations/*.sql` embedded and applied at startup |
 | `internal/web` | HTTP: health checks, huma API under `/api`, admin panel, SPA fallback |
+| `internal/permissions`, `internal/modules` | the only lists of the permissions and of the modules |
+| `internal/mail` | builds mails as text and HTML and sends them by SMTP |
 | `internal/docs` | PDF rendering with codeberg.org/go-pdf/fpdf |
 | `internal/i18n` | gettext catalogs for documents and exports |
 | `internal/realtime` | WebSocket hub fed by PostgreSQL `NOTIFY` |
-| `web/` | SvelteKit 2 SPA (Svelte 5, Tailwind, TanStack Query, shadcn-svelte); the help pages in `web/src/help/` |
+| `web/` | SvelteKit 3 SPA (Svelte 5, Tailwind, TanStack Query, shadcn-svelte); the help pages in `web/src/help/` |
 | `e2e/` | Playwright specs |
 | `helm/` | Helm chart (values per environment live in the cluster's GitOps repo) |
 | `docs/` | operations and development documentation (this folder) |
@@ -56,7 +58,7 @@ Checks 3 and 5 are the real double protection: one asks whether the caller may d
 
 ## Authentication
 
-Global users with bcrypt passwords; sessions in PostgreSQL keyed by the SHA-256 of the cookie token (`standblatt_session`, sliding 7 days, at most 30). Passkeys and FIDO2 security keys (`web/passkeys.go`, library go-webauthn) log in without a password, and then the key must verify the person, or as the second step after the password. A user has passkeys or an authenticator app, never both, and with either the password alone is not enough; the open challenges live in PostgreSQL so any replica can finish a login. Kiosk links and print agents use their own hashed tokens and never create a session; kiosk tokens also keep the secret and the display options, so the club can copy the link and its QR code again. The admin panel uses a stateless HMAC-signed cookie scoped to `/admin`.
+Global users with bcrypt passwords; sessions in PostgreSQL keyed by the SHA-256 of the cookie token (`standblatt_session`, sliding 7 days, at most 30; 90 days with *Stay logged in*). Passkeys and FIDO2 security keys (`web/passkeys.go`, library go-webauthn) log in without a password, and then the key must verify the person, or as the second step after the password. A user has passkeys or an authenticator app, never both, and with either the password alone is not enough; the open challenges live in PostgreSQL so any replica can finish a login. Kiosk links and print agents use their own hashed tokens and never create a session; kiosk tokens also keep the secret and the display options, so the club can copy the link and its QR code again. The admin panel uses a stateless HMAC-signed cookie scoped to `/admin`.
 
 ### What the login protects {#login-security}
 
@@ -84,7 +86,7 @@ Handlers call `s.notify(ctx, tenant, event, topics…)` after a change, which ru
 
 ## Documents
 
-`internal/docs` renders PDFs with fpdf's core Helvetica (cp1252), QR codes and Interleaved 2 of 5 barcodes. Reports are generic tables (`docs.Report`) rendered as PDF or CSV; a new report is a new case in `eventData.report` in `internal/web/reports.go`.
+`internal/docs` renders PDFs with fpdf's core Helvetica (cp1252), QR codes, Code 128 and Interleaved 2 of 5 barcodes. Reports are generic tables (`docs.Report`) rendered as PDF or CSV; a new report is a new case in `eventData.report` in `internal/web/reports.go`.
 
 ## Mails
 

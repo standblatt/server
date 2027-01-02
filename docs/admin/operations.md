@@ -6,7 +6,7 @@ Standblatt writes JSON lines to stderr: startup, background work, warnings, erro
 
 ## Audit log
 
-Lines with `"msg":"audit"` tell who did what. Every API operation writes one, reads as well as changes, successful or not, and so do refused API tokens and the actions in the admin panel. Only the requests that print agents and kiosk displays repeat all the time are at `debug` level. It is not an access log: static files, WebSocket connections and health checks are not in it; use the ingress for those. Opening a page of the app makes several API calls, so expect several lines.
+Lines with `"msg":"audit"` tell who did what. Every API operation writes one, reads as well as changes, successful or not, and so do refused API tokens and the actions in the admin panel. Only the requests that print agents, kiosk displays and open public rankings repeat all the time are at `debug` level. It is not an access log: static files, WebSocket connections and health checks are not in it; use the ingress for those. Opening a page of the app makes several API calls, so expect several lines.
 
 | Field | Content |
 | --- | --- |
@@ -48,6 +48,6 @@ Open browser tabs check for a new version every minute. They then show a *Reload
 
 ## Background work
 
-Every replica runs small janitors (expired sessions, old print jobs, requeueing unconfirmed jobs). The reservation ticker announces reservation starts and ends every 30 seconds; a PostgreSQL advisory lock makes sure only one replica does it at a time.
+Every replica runs small janitors (expired sessions, links, invitations and pairings, old print jobs, requeueing unconfirmed jobs, mails that could not be sent). The reservation ticker announces reservation starts and ends every 30 seconds; a PostgreSQL advisory lock makes sure only one replica does it at a time.
 
 Outgoing mails wait in the table `mails`. Every replica sends from it, at most four per second, and deletes a mail once the mail server took it. When sending fails, the log has `mail not sent, trying again later` and the mail goes out again after 1, 4, 9 … minutes, at most an hour; after a day it is given up (`mails given up`). `SELECT id, message->>'To', attempts, next_at FROM mails` shows what is waiting. The messages contain working invitation and password links until then, so treat the table like the passwords. If a replica is killed between sending and deleting, the mail is sent twice.

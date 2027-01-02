@@ -1,11 +1,11 @@
 # Development
 
-Requirements: Go, Node and Docker.
+Requirements: Go 1.27, Node 26, Docker, Python 3 and gettext 0.25 or newer (`xgettext` reads Go since then). Python and gettext are only needed by `make prepare`, and so by the pre-commit hook. With `pdftotext` and `pdfinfo` (poppler) installed, the Go tests also check the text of the PDFs.
 
 ```sh
 make dev      # PostgreSQL, Mailpit, backend and Vite in the foreground, app on http://localhost:5173; Ctrl-C stops everything
 make prepare  # before a commit: OpenAPI spec and TS types, PO catalogs, gofmt, go vet, staticcheck, doc comments, svelte-check
-make test     # Go unit and integration tests against the compose PostgreSQL, then the Playwright e2e specs
+make test     # frontend unit tests, Go unit and integration tests against the compose PostgreSQL, then the Playwright e2e specs
 make docs     # help: update the PO catalogs, write the translated pages, regenerate the screenshots
 make clean    # stop the containers, remove node_modules and build output (keeps .env and the database volume)
 ```
