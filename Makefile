@@ -95,4 +95,4 @@ docs:
 # database volume (docker compose -f docker/compose.yaml down -v drops that too).
 clean:
 	-$(COMPOSE) --profile e2e down --remove-orphans
-	rm -rf bin internal/webui/dist tmp web/node_modules web/.svelte-kit web/build web/src/locales/*.ts e2e/node_modules e2e/test-results
+	rm -rf bin internal/webui/dist web/node_modules web/.svelte-kit web/build web/src/locales/*.ts e2e/node_modules e2e/test-results
