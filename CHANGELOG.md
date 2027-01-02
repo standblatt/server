@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.39.0] - 2027-01-02
+
 ### Added
 - A wreath card that already went to the printer asks before it prints again and tells when it was printed, also on another device (by @HB9HIL)
 
