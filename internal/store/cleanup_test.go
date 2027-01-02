@@ -141,6 +141,14 @@ func TestCleanup(t *testing.T) {
 		t.Error(err)
 	}
 	f.left(`SELECT title FROM print_jobs ORDER BY title`, "recent done", "recent queued")
+
+	for to, age := range map[string]string{"old": "25 hours", "recent": "23 hours"} {
+		f.exec(`INSERT INTO mails (message, created_at) VALUES (jsonb_build_object('To', $1::text), now() - $2::interval)`, to, age)
+	}
+	if n, err := f.st.DeleteOldMails(ctx); err != nil || n != 1 {
+		t.Errorf("mails removed: %d %v", n, err)
+	}
+	f.left(`SELECT message->>'To' FROM mails`, "recent")
 }
 
 // TestRequeueStalePrintJobs checks that a job whose agent went silent is handed out again, at most three times, and

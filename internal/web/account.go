@@ -35,28 +35,49 @@ func (s *Server) link(ctx context.Context, path string) string {
 // mailInterval spaces outgoing mails so a bulk invitation never sends more than four per second per pod.
 const mailInterval = 250 * time.Millisecond
 
-// mail sends m in the background with a one-minute timeout and logs failures instead of returning them.
-// Sends are spaced by mailInterval, so a burst drains at four mails per second.
-func (s *Server) mail(m mail.Message) {
+// MailPoll is how often RunMails looks for new mails.
+var MailPoll = time.Second
+
+// mail puts m into the queue that RunMails sends from, even when the client is gone already.
+func (s *Server) mail(ctx context.Context, m mail.Message) error {
+	return s.Store.QueueMail(context.WithoutCancel(ctx), m)
+}
+
+// RunMails sends the queued mails one after the other until ctx ends; a mail being sent then is finished first.
+func (s *Server) RunMails(ctx context.Context) {
 	send := s.SendMail
 	if send == nil {
 		send = (&mail.Sender{Log: s.Log}).Send
 	}
-	s.mailMu.Lock()
-	slot := s.mailNext
-	if now := time.Now(); slot.Before(now) {
-		slot = now
-	}
-	s.mailNext = slot.Add(mailInterval)
-	s.mailMu.Unlock()
-	go func() {
-		time.Sleep(time.Until(slot))
-		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
-		defer cancel()
-		if err := send(ctx, m); err != nil {
-			s.Log.Error("mail", "to", m.To, "err", err)
+	for ctx.Err() == nil {
+		wait := mailInterval
+		id, m, err := s.Store.ClaimMail(ctx)
+		if err == nil {
+			s.deliver(context.WithoutCancel(ctx), send, id, m)
+		} else {
+			wait = MailPoll
+			if !errors.Is(err, store.ErrNotFound) && ctx.Err() == nil {
+				s.Log.Error("mail queue", "err", err)
+			}
 		}
-	}()
+		select {
+		case <-ctx.Done():
+		case <-time.After(wait):
+		}
+	}
+}
+
+// deliver sends a claimed mail within its first minute, before another attempt is due, and removes it from the queue.
+func (s *Server) deliver(ctx context.Context, send func(context.Context, mail.Message) error, id int64, m mail.Message) {
+	sendCtx, cancel := context.WithTimeout(ctx, 50*time.Second)
+	defer cancel()
+	if err := send(sendCtx, m); err != nil {
+		s.Log.Error("mail not sent, trying again later", "mail", id, "to", m.To, "err", err)
+		return
+	}
+	if err := s.Store.DeleteMail(ctx, id); err != nil {
+		s.Log.Error("sent mail stays in the queue and goes out again", "mail", id, "to", m.To, "err", err)
+	}
 }
 
 // greeting returns the translated salutation of a mail, with the name when one is known.
@@ -74,13 +95,12 @@ func (s *Server) sendVerification(ctx context.Context, userID int64, email, name
 	if err := s.Store.CreateUserToken(ctx, sessionID(token), userID, "verify", time.Now().Add(verifyTTL)); err != nil {
 		return err
 	}
-	s.mail(mail.Message{To: email, Subject: i18n.T(l, "Confirm your email address"), Parts: []mail.Part{
+	return s.mail(ctx, mail.Message{To: email, Subject: i18n.T(l, "Confirm your email address"), Parts: []mail.Part{
 		mail.P(greeting(l, name)),
 		mail.P(i18n.T(l, "please confirm your email address for Standblatt:")),
 		mail.Button(i18n.T(l, "Confirm email address"), s.link(ctx, "/verify?token="+token)),
 		mail.P(i18n.T(l, "The link is valid for 7 days. If you did not create an account, ignore this mail.")),
 	}})
-	return nil
 }
 
 // AuthOptions tells the login page what this server offers.
@@ -319,11 +339,10 @@ func (s *Server) forgot(ctx context.Context, in *ForgotInput) (*struct{}, error)
 	if p, err := s.Store.GetProfile(ctx, u.ID); err == nil {
 		name = p.Firstname
 	}
-	s.mail(mail.Message{To: strings.ToLower(strings.TrimSpace(in.Body.Email)), Subject: i18n.T(l, "Reset your Standblatt password"), Parts: []mail.Part{
+	return nil, s.mail(ctx, mail.Message{To: strings.ToLower(strings.TrimSpace(in.Body.Email)), Subject: i18n.T(l, "Reset your Standblatt password"), Parts: []mail.Part{
 		mail.P(greeting(l, name)),
 		mail.P(i18n.T(l, "someone, hopefully you, asked to reset the password of your Standblatt account. Choose a new password here:")),
 		mail.Button(i18n.T(l, "Choose a new password"), s.link(ctx, "/reset-password?token="+token)),
 		mail.P(i18n.T(l, "The link is valid for one hour. If you did not ask for it, ignore this mail; your password stays the same.")),
 	}})
-	return nil, nil
 }

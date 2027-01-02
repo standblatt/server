@@ -243,13 +243,16 @@ func (s *Server) factorAdded(ctx context.Context, u store.User, subject, text st
 		return
 	}
 	l := mailLang(ctx, u.Locale)
-	s.mail(mail.Message{To: a.Email, Subject: subject, Parts: []mail.Part{
+	err = s.mail(ctx, mail.Message{To: a.Email, Subject: subject, Parts: []mail.Part{
 		mail.P(greeting(l, u.Name)),
 		mail.P(text),
 		mail.P(i18n.T(l, "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device.")),
 		mail.P(i18n.T(l, "Your other devices were logged out, but API tokens keep working: check in your account that you know all of them.")),
 		mail.Button(i18n.T(l, "Choose a new password"), s.link(ctx, "/forgot-password")),
 	}})
+	if err != nil {
+		s.Log.Error("second factor mail", "err", err)
+	}
 }
 
 // registerPasskeys registers the login with a passkey or security key and the endpoints that manage the own ones.

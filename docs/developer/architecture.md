@@ -63,6 +63,10 @@ Handlers call `s.notify(ctx, tenant, event, topics…)` after a change, which ru
 
 `internal/docs` renders PDFs with fpdf's core Helvetica (cp1252), QR codes and Interleaved 2 of 5 barcodes. Reports are generic tables (`docs.Report`) rendered as PDF or CSV; a new report is a new case in `eventData.report` in `internal/web/reports.go`.
 
+## Mails
+
+`s.mail` puts a mail into the queue `mails` in PostgreSQL; `RunMails` of any replica claims it with `FOR UPDATE SKIP LOCKED`, sends it and deletes it. Claiming sets the next attempt already, so a mail survives a failing mail server and a stopped replica. An invitation and its mail are saved in one transaction.
+
 ## Printing
 
 `print_jobs` is a queue in PostgreSQL. Agents long-poll `GET /api/agent/jobs/next`, which claims a job with `FOR UPDATE SKIP LOCKED`, and confirm it with `POST /api/agent/jobs/{id}`.

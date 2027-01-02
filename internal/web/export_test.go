@@ -10,6 +10,7 @@ import (
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humago"
+	"github.com/standblatt/server/internal/mail"
 	"github.com/standblatt/server/internal/permissions"
 	"github.com/standblatt/server/internal/store"
 	"golang.org/x/crypto/bcrypt"
@@ -159,3 +160,6 @@ func ReferencesForTest() []string {
 	slices.Sort(out)
 	return slices.Compact(out)
 }
+
+// MailForTest queues a mail like the handlers do.
+func MailForTest(s *Server, ctx context.Context, m mail.Message) error { return s.mail(ctx, m) }

@@ -9,7 +9,6 @@ import (
 	"net/http"
 	"path"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/danielgtaylor/huma/v2"
@@ -54,7 +53,7 @@ type Server struct {
 	Log        *slog.Logger
 	// PublicURL is the base of links in mails; empty means the scheme and host of the request.
 	PublicURL string
-	// SendMail delivers a mail; nil only logs it.
+	// SendMail delivers a mail of the queue (see RunMails); nil only logs it.
 	SendMail func(context.Context, mail.Message) error
 	Signup   bool
 	// Environment names the deployment (e.g. staging); anything but production is shown as a banner in the SPA.
@@ -69,10 +68,6 @@ type Server struct {
 	APIRateLimit int
 	// Stopping is closed when the server shuts down, so that waiting print agents get their answer; nil never stops.
 	Stopping <-chan struct{}
-
-	// mailMu guards mailNext, the earliest time for the next mail (see mail).
-	mailMu   sync.Mutex
-	mailNext time.Time
 }
 
 // observeOperation, when set by tests, learns every API call with its status and whether a token made it.

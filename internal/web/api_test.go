@@ -55,6 +55,7 @@ func newEnvWith(t *testing.T, configure func(*web.Server)) *env {
 	if configure != nil {
 		configure(s)
 	}
+	go s.RunMails(ctx)
 	srv := httptest.NewServer(s.Handler())
 	t.Cleanup(srv.Close)
 	return &env{t: t, st: st, srv: srv}

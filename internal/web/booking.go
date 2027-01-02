@@ -317,7 +317,9 @@ func (s *Server) mailClub(ctx context.Context, ev store.Event, req store.Booking
 	if manageLink != "" {
 		parts = append(parts, mail.P(i18n.T(l, "Check, change or cancel your request here:")), mail.Button(i18n.T(l, "Open your request"), manageLink))
 	}
-	s.mail(mail.Message{To: req.Email, Subject: subject, Parts: parts})
+	if err := s.mail(ctx, mail.Message{To: req.Email, Subject: subject, Parts: parts}); err != nil {
+		s.Log.Error("booking mail", "err", err)
+	}
 }
 
 // mailAdmins tells every admin of the club with an email about a request that needs a look.
@@ -336,7 +338,9 @@ func (s *Server) mailAdmins(ctx context.Context, tenantID int64, ev store.Event,
 		parts := append([]mail.Part{mail.P(greeting(l, "")), mail.P(i18n.Tf(l, "%s (%s, %s) asks for lanes at %s:", req.Club, req.Contact, req.Email, ev.Name))},
 			bookingSummary(l, ev, req)...)
 		parts = append(parts, mail.P(i18n.T(l, "Confirm or decline the request here:")), mail.Button(i18n.T(l, "Open the requests"), link))
-		s.mail(mail.Message{To: m.Email, Subject: subject, Parts: parts})
+		if err := s.mail(ctx, mail.Message{To: m.Email, Subject: subject, Parts: parts}); err != nil {
+			s.Log.Error("booking mail", "err", err)
+		}
 	}
 }
 

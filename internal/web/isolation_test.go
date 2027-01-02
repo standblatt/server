@@ -196,7 +196,7 @@ func dbState(t *testing.T, conn *pgx.Conn) map[string]string {
 	t.Helper()
 	ctx := context.Background()
 	rows, err := conn.Query(ctx, `SELECT tablename FROM pg_tables WHERE schemaname = 'public'
-		AND tablename NOT IN ('sessions', 'rate_limits', 'api_tokens', 'settings') AND tablename NOT LIKE '%audit%' ORDER BY 1`)
+		AND tablename NOT IN ('sessions', 'rate_limits', 'api_tokens', 'settings', 'mails') AND tablename NOT LIKE '%audit%' ORDER BY 1`)
 	if err != nil {
 		t.Fatal(err)
 	}

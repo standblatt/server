@@ -261,15 +261,21 @@ func (s *Server) invite(ctx context.Context, tenantID int64, club, email string,
 		return "", err
 	}
 	token := invitePrefix + randomToken()
-	if err := s.Store.SaveInvitation(ctx, tenantID, email, roleID, by, sessionID(token), time.Now().Add(inviteTTL)); err != nil {
-		return "", notFound(err, "Role not found")
-	}
 	l := mailLang(ctx, "")
-	s.mail(tlmail.Message{To: email, Subject: i18n.Tf(l, "%s invites you to Standblatt", club), Parts: []tlmail.Part{
+	m := tlmail.Message{To: email, Subject: i18n.Tf(l, "%s invites you to Standblatt", club), Parts: []tlmail.Part{
 		tlmail.P(i18n.T(l, "Hello,")),
 		tlmail.P(i18n.Tf(l, "%s uses Standblatt for its shooting events and invites you to join. Accept the invitation with this link:", club)),
 		tlmail.Button(i18n.T(l, "Accept invitation"), s.link(ctx, "/invite/"+token)),
 		tlmail.P(i18n.T(l, "The link is valid for seven days.")),
-	}})
+	}}
+	err := s.Store.InTx(ctx, func(st *store.Store) error {
+		if err := st.SaveInvitation(ctx, tenantID, email, roleID, by, sessionID(token), time.Now().Add(inviteTTL)); err != nil {
+			return err
+		}
+		return st.QueueMail(ctx, m)
+	})
+	if err != nil {
+		return "", notFound(err, "Role not found")
+	}
 	return "invited", nil
 }

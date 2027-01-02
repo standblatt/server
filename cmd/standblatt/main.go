@@ -210,6 +210,11 @@ func run(ctx context.Context, cfg config, log *slog.Logger) error {
 	go janitor(ctx, st, log)
 	go printJanitor(ctx, st, log)
 	go srv.RunReservationTicker(ctx)
+	mailsDone := make(chan struct{})
+	go func() {
+		srv.RunMails(ctx)
+		close(mailsDone)
+	}()
 	httpSrv := &http.Server{
 		Addr:              cfg.listen,
 		Handler:           srv.Handler(),
@@ -247,10 +252,14 @@ func run(ctx context.Context, cfg config, log *slog.Logger) error {
 	if metricsSrv != nil {
 		metricsSrv.Close()
 	}
+	select {
+	case <-mailsDone:
+	case <-shutdownCtx.Done():
+	}
 	return err
 }
 
-// janitor removes expired sessions, rate limits, print jobs, user tokens, invitations and pairings now and every
+// janitor removes expired sessions, rate limits, print jobs, user tokens, invitations, pairings and mails now and every
 // janitorInterval.
 func janitor(ctx context.Context, st *store.Store, log *slog.Logger) {
 	tick := time.NewTicker(janitorInterval)
@@ -278,6 +287,11 @@ func janitor(ctx context.Context, st *store.Store, log *slog.Logger) {
 		}
 		if err := st.DeleteOldPairings(ctx); err != nil {
 			log.Warn("pairing cleanup", "err", err)
+		}
+		if n, err := st.DeleteOldMails(ctx); err != nil {
+			log.Warn("mail cleanup", "err", err)
+		} else if n > 0 {
+			log.Error("mails given up, not sent within a day", "count", n)
 		}
 		select {
 		case <-ctx.Done():

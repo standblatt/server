@@ -35,6 +35,7 @@ func TestMain(m *testing.M) {
 		flag.Set("test.parallel", strconv.Itoa(maxParallel))
 	}
 	web.AgentWait = 2 * time.Second
+	web.MailPoll = 50 * time.Millisecond
 	web.ObserveOperationsForTest(func(op string, status int, token bool) {
 		if status >= 400 {
 			return
