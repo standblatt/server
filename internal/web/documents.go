@@ -1,6 +1,7 @@
 package web
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -147,7 +148,8 @@ func pdfOp(op, tag, path, summary string) huma.Operation {
 	}
 }
 
-// renderRegistrationDoc renders the lane sheet, control strip or result sheet of a registration.
+// renderRegistrationDoc renders the lane sheet, control strip or result sheet of a registration. On the sheets a
+// missing lane is a line to write on and a missing license a dash.
 func (s *Server) renderRegistrationDoc(ctx context.Context, tenantID, registrationID int64, document string) (rendered, error) {
 	reg, ev, programmes, err := s.registrationContext(ctx, tenantID, registrationID)
 	if err != nil {
@@ -188,6 +190,10 @@ func (s *Server) renderRegistrationDoc(ctx context.Context, tenantID, registrati
 	values, err := s.registrationValues(ctx, tenantID, ev, reg, programmes)
 	if err != nil {
 		return out, err
+	}
+	if document != store.DocControlStrip {
+		values["lane"] = cmp.Or(values["lane"], "_____")
+		values["shooter.license"] = cmp.Or(values["shooter.license"], "–")
 	}
 	out.pdf, err = docs.RenderLayout(l, layout, []map[string]string{values}, nil, images, false)
 	return out, err

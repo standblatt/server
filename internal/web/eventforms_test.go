@@ -77,6 +77,17 @@ func TestEventForms(t *testing.T) {
 		}
 	}
 
+	for doc, want := range map[string][]string{"lane_sheet": {"LANE _____\n", "\n–\n"}, "result_sheet": {"\n–\n"}} {
+		code, b = e.do(c, "GET", fmt.Sprintf("%s/registrations/%d/documents/%s", base, reg.ID, doc), nil)
+		expect(t, doc+" without lane and license", code, 200, b)
+		txt := pdfWords(t, b)
+		for _, w := range want {
+			if txt != "" && !strings.Contains(txt, w) {
+				t.Fatalf("%s has no %q: %s", doc, w, txt)
+			}
+		}
+	}
+
 	form := func(name, source, text string) int64 {
 		code, b := e.do(c, "POST", base+"/layouts", map[string]any{"name": name, "width": 105, "height": 148, "source": source,
 			"elements": []map[string]any{{"type": "text", "x": 10, "y": 10, "value": text}}})
