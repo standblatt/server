@@ -197,6 +197,7 @@ func run(ctx context.Context, cfg config, log *slog.Logger) error {
 		Matomo:      cfg.matomo,
 
 		APIRateLimit: cfg.apiRateLimit,
+		Stopping:     ctx.Done(),
 	}
 	if cfg.adminToken == "" {
 		log.Info("STANDBLATT_ADMIN_TOKEN not set, admin panel disabled")

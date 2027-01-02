@@ -55,6 +55,8 @@ type Server struct {
 	Matomo Matomo
 	// APIRateLimit is how many requests one API token may make per five minutes; 0 means no limit.
 	APIRateLimit int
+	// Stopping is closed when the server shuts down, so that waiting print agents get their answer; nil never stops.
+	Stopping <-chan struct{}
 
 	// mailMu guards mailNext, the earliest time for the next mail (see mail).
 	mailMu   sync.Mutex

@@ -252,3 +252,25 @@ func TestPrinting(t *testing.T) {
 	code, b = hello(cupsHello)
 	expect(t, "deleted agent", code, 401, b)
 }
+
+func TestShutdownAnswersWaitingAgents(t *testing.T) {
+	t.Parallel()
+	stopping := make(chan struct{})
+	e := newEnvWith(t, func(s *web.Server) { s.Stopping = stopping })
+	f := e.registrationFixture("Club")
+	e.user("boss", f.tenant, store.RoleAdmin)
+	ev, _ := e.st.GetEvent(context.Background(), f.tenant, f.event)
+	code, b := e.do(e.login("boss"), "POST", fmt.Sprintf("/api/tenants/%d/ranges/%d/print-agents", f.tenant, ev.Ranges[0].ID), map[string]any{"name": "Pi"})
+	expect(t, "create agent", code, 201, b)
+	var agent struct {
+		Secret string `json:"secret"`
+	}
+	json.Unmarshal(b, &agent)
+	time.AfterFunc(200*time.Millisecond, func() { close(stopping) })
+	start := time.Now()
+	code, b = agentCall(t, e.srv.URL, agent.Secret, "GET", "/api/agent/jobs/next", nil)
+	expect(t, "next job during the shutdown", code, 204, b)
+	if d := time.Since(start); d < 200*time.Millisecond || d >= web.AgentWait {
+		t.Fatalf("the agent waited %s", d)
+	}
+}

@@ -97,6 +97,8 @@ func (s *Server) registerPrinting(api huma.API) {
 			select {
 			case <-ctx.Done():
 				return nil, ctx.Err()
+			case <-s.Stopping:
+				return &jobOut{Status: http.StatusNoContent}, nil
 			case <-deadline:
 				return &jobOut{Status: http.StatusNoContent}, nil
 			case <-tick.C:
