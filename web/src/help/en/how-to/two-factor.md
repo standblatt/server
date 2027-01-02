@@ -12,7 +12,7 @@ Do you have a security key such as a YubiKey? Then use [passkeys](passkey.md) in
 4. Scan the QR code with the app. If it cannot scan, type the key shown below the code into the app.
 5. Enter the code the app shows in **Code from the app** and your password, and click **Switch on**.
 
-From now on, the login asks for **Code from your authenticator app** after the password. Each code works once.
+From now on, the login asks for **Code from your authenticator app** after the password. Each code works once. Your other devices are logged out; API tokens keep working, so check under **API tokens** that you know all of them.
 
 ![Account](../images/screenshots/account.png){ .screenshot }
 

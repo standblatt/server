@@ -23,7 +23,9 @@ application d’authentification.
    de passe, puis clique sur **Activer**.
 
 Désormais, la connexion demande le **Code de ton app d’authentification**
-après le mot de passe. Chaque code ne fonctionne qu’une fois.
+après le mot de passe. Chaque code ne fonctionne qu’une fois. Tes autres
+appareils sont déconnectés ; les jetons API continuent de fonctionner,
+vérifie donc sous **Jetons API** que tu les connais tous.
 
 ![Compte](../images/screenshots/account.png){ .screenshot }
 

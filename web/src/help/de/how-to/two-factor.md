@@ -23,7 +23,9 @@ eine Authenticator-App.
    Passwort, und klicke auf **Einschalten**.
 
 Ab jetzt fragt die Anmeldung nach dem Passwort nach dem **Code aus deiner
-Authenticator-App**. Jeder Code funktioniert einmal.
+Authenticator-App**. Jeder Code funktioniert einmal. Deine anderen Geräte
+werden abgemeldet; API-Tokens funktionieren weiter, prüfe deshalb unter
+**API-Tokens**, ob du alle kennst.
 
 ![Konto](../images/screenshots/account.png){ .screenshot }
 

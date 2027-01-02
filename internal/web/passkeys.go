@@ -232,6 +232,7 @@ func (s *Server) noAuthenticator(ctx context.Context, userID int64) error {
 }
 
 // factorAdded tells the user by mail about a new passkey or authenticator app, so a foreign one does not go unnoticed.
+// The callers end the other sessions: one opened with the password alone must not profit from the new factor.
 func (s *Server) factorAdded(ctx context.Context, u store.User, subject, text string) {
 	a, err := s.Store.GetAccount(ctx, u.ID)
 	if err != nil {
@@ -246,6 +247,7 @@ func (s *Server) factorAdded(ctx context.Context, u store.User, subject, text st
 		mail.P(greeting(l, u.Name)),
 		mail.P(text),
 		mail.P(i18n.T(l, "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device.")),
+		mail.P(i18n.T(l, "Your other devices were logged out, but API tokens keep working: check in your account that you know all of them.")),
 		mail.Button(i18n.T(l, "Choose a new password"), s.link(ctx, "/forgot-password")),
 	}})
 }
@@ -385,7 +387,7 @@ func (s *Server) registerPasskeys(api huma.API) {
 		l := mailLang(ctx, u.Locale)
 		s.factorAdded(ctx, u, i18n.T(l, "New passkey in your Standblatt account"),
 			i18n.Tf(l, "the passkey or security key “%s” was added to your account. It can log in without your password.", name))
-		return &struct{ Body store.Passkey }{p}, nil
+		return &struct{ Body store.Passkey }{p}, s.endOtherSessions(ctx, u.ID)
 	})
 
 	type deleteIn struct {

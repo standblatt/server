@@ -23,7 +23,9 @@ autenticazione.
    password, poi clicca **Attiva**.
 
 Da ora in poi l’accesso chiede **Codice dalla tua app di autenticazione**
-dopo la password. Ogni codice funziona una sola volta.
+dopo la password. Ogni codice funziona una sola volta. Gli altri dispositivi
+vengono disconnessi; i token API continuano a funzionare, controlla quindi
+sotto **Token API** di conoscerli tutti.
 
 ![Account](../images/screenshots/account.png){ .screenshot }
 

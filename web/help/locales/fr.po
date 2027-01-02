@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 18:07+0000\n"
+"POT-Creation-Date: 2027-01-02 18:25+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4409,15 +4409,19 @@ msgstr ""
 "touche-la. Pour une clé d’accès sur ton téléphone ou ton ordinateur, utilise "
 "ton empreinte, ton visage ou le code PIN de l’appareil."
 
+#
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:13
 msgid ""
-"From now on, your password alone no longer logs you in. An account is "
-"protected either by passkeys or by an [authenticator app](two-factor.md); "
-"switch the app off first if you use one."
+"From now on, your password alone no longer logs you in. Your other devices "
+"are logged out; API tokens keep working, so check under **API tokens** that "
+"you know all of them. An account is protected either by passkeys or by an "
+"[authenticator app](two-factor.md); switch the app off first if you use one."
 msgstr ""
-"Désormais, ton mot de passe seul ne suffit plus pour te connecter. Un compte "
-"est protégé soit par des clés d’accès, soit par une [application "
+"Désormais, ton mot de passe seul ne suffit plus pour te connecter. Tes "
+"autres appareils sont déconnectés ; les jetons API continuent de "
+"fonctionner, vérifie donc sous **Jetons API** que tu les connais tous. Un "
+"compte est protégé soit par des clés d’accès, soit par une [application "
 "d’authentification](two-factor.md) ; si tu utilises l’application, désactive-"
 "la d’abord."
 
@@ -4611,14 +4615,18 @@ msgstr ""
 "Saisis le code que montre l’app dans **Code de l’app** ainsi que ton mot de "
 "passe, puis clique sur **Activer**."
 
+#
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:16
 msgid ""
 "From now on, the login asks for **Code from your authenticator app** after "
-"the password. Each code works once."
+"the password. Each code works once. Your other devices are logged out; API "
+"tokens keep working, so check under **API tokens** that you know all of them."
 msgstr ""
 "Désormais, la connexion demande le **Code de ton app d’authentification** "
-"après le mot de passe. Chaque code ne fonctionne qu’une fois."
+"après le mot de passe. Chaque code ne fonctionne qu’une fois. Tes autres "
+"appareils sont déconnectés ; les jetons API continuent de fonctionner, "
+"vérifie donc sous **Jetons API** que tu les connais tous."
 
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:18

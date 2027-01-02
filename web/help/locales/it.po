@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 18:07+0000\n"
+"POT-Creation-Date: 2027-01-02 18:25+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4342,15 +4342,19 @@ msgstr ""
 "toccala. Per una passkey sul telefono o sul computer usa l’impronta, il "
 "volto o il PIN del dispositivo."
 
+#
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:13
 msgid ""
-"From now on, your password alone no longer logs you in. An account is "
-"protected either by passkeys or by an [authenticator app](two-factor.md); "
-"switch the app off first if you use one."
+"From now on, your password alone no longer logs you in. Your other devices "
+"are logged out; API tokens keep working, so check under **API tokens** that "
+"you know all of them. An account is protected either by passkeys or by an "
+"[authenticator app](two-factor.md); switch the app off first if you use one."
 msgstr ""
-"Da ora la sola password non basta più per accedere. Un account è protetto o "
-"dalle passkey o da un’[app di autenticazione](two-factor.md); se usi l’app, "
+"Da ora la sola password non basta più per accedere. Gli altri dispositivi "
+"vengono disconnessi; i token API continuano a funzionare, controlla quindi "
+"sotto **Token API** di conoscerli tutti. Un account è protetto o dalle "
+"passkey o da un’[app di autenticazione](two-factor.md); se usi l’app, "
 "disattivala prima."
 
 #. type: Plain text
@@ -4541,14 +4545,18 @@ msgstr ""
 "Inserisci il codice mostrato dall’app in **Codice dall’app** e la tua "
 "password, poi clicca **Attiva**."
 
+#
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:16
 msgid ""
 "From now on, the login asks for **Code from your authenticator app** after "
-"the password. Each code works once."
+"the password. Each code works once. Your other devices are logged out; API "
+"tokens keep working, so check under **API tokens** that you know all of them."
 msgstr ""
 "Da ora in poi l’accesso chiede **Codice dalla tua app di autenticazione** "
-"dopo la password. Ogni codice funziona una sola volta."
+"dopo la password. Ogni codice funziona una sola volta. Gli altri dispositivi "
+"vengono disconnessi; i token API continuano a funzionare, controlla quindi "
+"sotto **Token API** di conoscerli tutti."
 
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:18

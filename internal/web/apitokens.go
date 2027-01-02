@@ -177,7 +177,8 @@ type TokenInfo struct {
 }
 
 // checkTokenScopes refuses clubs the user is no member of and club scopes that the user's role has in none of the
-// chosen clubs, so a token never carries a permission its owner could not use.
+// chosen clubs, so a token never carries a permission its owner could not use. Clubs that are closed to the user for
+// lack of a second factor get no token that would wake up later.
 func (s *Server) checkTokenScopes(ctx context.Context, userID int64, scopes []string, tenants []int64) error {
 	ms, err := s.Store.Memberships(ctx, userID)
 	if err != nil {
@@ -188,6 +189,12 @@ func (s *Server) checkTokenScopes(ctx context.Context, userID int64, scopes []st
 		i := slices.IndexFunc(ms, func(m store.Membership) bool { return m.TenantID == t })
 		if i < 0 {
 			return invalid("You are no member of club %d", t)
+		}
+		role := store.Role{Key: ms[i].RoleKey, SecondFactorRequired: ms[i].SecondFactorRequired}
+		if missing, err := s.secondFactorMissing(ctx, role, userID); err != nil {
+			return err
+		} else if missing {
+			return forbidden("Your role in this club needs a second factor; set up a passkey or an authenticator app in your account")
 		}
 		for _, p := range ms[i].Permissions {
 			perms[p] = true

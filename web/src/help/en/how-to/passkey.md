@@ -9,7 +9,7 @@ You need this when a password alone is not enough for your account, or when you 
 3. Enter a **Name** that tells you later which key it is, and your password, then click **Continue**.
 4. Follow your browser: plug in the security key, enter its PIN and touch it. For a passkey on your phone or computer, use your fingerprint, face or device PIN.
 
-From now on, your password alone no longer logs you in. An account is protected either by passkeys or by an [authenticator app](two-factor.md); switch the app off first if you use one.
+From now on, your password alone no longer logs you in. Your other devices are logged out; API tokens keep working, so check under **API tokens** that you know all of them. An account is protected either by passkeys or by an [authenticator app](two-factor.md); switch the app off first if you use one.
 
 A security key without a PIN gets one in this step; your browser asks for it.
 

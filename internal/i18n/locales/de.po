@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 19:00+0100\n"
+"POT-Creation-Date: 2027-01-02 19:25+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -692,6 +692,10 @@ msgstr "Du bist nicht Mitglied von Verein %d"
 msgid "Your role in the chosen clubs does not have %s"
 msgstr "Deine Rolle in den gewählten Vereinen hat %s nicht"
 
+#: internal/web/apitokens.go internal/web/tenants.go
+msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
+msgstr "Deine Rolle in diesem Verein braucht einen zweiten Faktor; richte in deinem Konto einen Passkey oder eine Authenticator-App ein"
+
 #: internal/web/auth.go
 msgid "Maintenance: logging in is not possible right now."
 msgstr "Wartung: Anmelden ist gerade nicht möglich."
@@ -1299,6 +1303,10 @@ msgstr "Das hat zu lange gedauert. Fang nochmals an."
 #: internal/web/passkeys.go
 msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device."
 msgstr "Warst das nicht du? Setze zuerst über diesen Link ein neues Passwort. Bitte danach den Betreiber der Plattform, deinen zweiten Faktor zurückzusetzen: Das entfernt ihn und meldet alle Geräte ab."
+
+#: internal/web/passkeys.go
+msgid "Your other devices were logged out, but API tokens keep working: check in your account that you know all of them."
+msgstr "Deine anderen Geräte wurden abgemeldet, API-Tokens funktionieren aber weiter: Prüfe in deinem Konto, ob du alle kennst."
 
 #: internal/web/passkeys.go
 #, go-format
@@ -2265,10 +2273,6 @@ msgstr "Unbekannte Zeitzone: %s"
 #: internal/web/tenants.go
 msgid "User not found"
 msgstr "Benutzer nicht gefunden"
-
-#: internal/web/tenants.go
-msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
-msgstr "Deine Rolle in diesem Verein braucht einen zweiten Faktor; richte in deinem Konto einen Passkey oder eine Authenticator-App ein"
 
 #: internal/web/totp.go
 msgid "Authenticator app in your Standblatt account"

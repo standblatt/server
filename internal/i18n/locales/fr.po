@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 19:00+0100\n"
+"POT-Creation-Date: 2027-01-02 19:25+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -692,6 +692,10 @@ msgstr "Tu n’es pas membre de la société %d"
 msgid "Your role in the chosen clubs does not have %s"
 msgstr "Ton rôle dans les sociétés choisies n’a pas %s"
 
+#: internal/web/apitokens.go internal/web/tenants.go
+msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
+msgstr "Ton rôle dans cette société demande un deuxième facteur ; configure une clé d’accès ou une application d’authentification dans ton compte"
+
 #: internal/web/auth.go
 msgid "Maintenance: logging in is not possible right now."
 msgstr "Maintenance : la connexion n’est pas possible pour le moment."
@@ -1299,6 +1303,10 @@ msgstr "Cela a pris trop de temps. Recommence."
 #: internal/web/passkeys.go
 msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device."
 msgstr "Ce n’était pas toi ? Définis d’abord un nouveau mot de passe avec ce lien. Demande ensuite à l’exploitant de la plateforme de réinitialiser ton deuxième facteur : cela le supprime et déconnecte tous les appareils."
+
+#: internal/web/passkeys.go
+msgid "Your other devices were logged out, but API tokens keep working: check in your account that you know all of them."
+msgstr "Tes autres appareils ont été déconnectés, mais les jetons API continuent de fonctionner : vérifie dans ton compte que tu les connais tous."
 
 #: internal/web/passkeys.go
 #, go-format
@@ -2265,10 +2273,6 @@ msgstr "Fuseau horaire inconnu : %s"
 #: internal/web/tenants.go
 msgid "User not found"
 msgstr "Utilisateur introuvable"
-
-#: internal/web/tenants.go
-msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
-msgstr "Ton rôle dans cette société demande un deuxième facteur ; configure une clé d’accès ou une application d’authentification dans ton compte"
 
 #: internal/web/totp.go
 msgid "Authenticator app in your Standblatt account"

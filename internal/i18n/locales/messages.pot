@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 19:00+0100\n"
+"POT-Creation-Date: 2027-01-02 19:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -692,6 +692,10 @@ msgstr ""
 msgid "Your role in the chosen clubs does not have %s"
 msgstr ""
 
+#: internal/web/apitokens.go internal/web/tenants.go
+msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
+msgstr ""
+
 #: internal/web/auth.go
 msgid "Maintenance: logging in is not possible right now."
 msgstr ""
@@ -1298,6 +1302,10 @@ msgstr ""
 
 #: internal/web/passkeys.go
 msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device."
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "Your other devices were logged out, but API tokens keep working: check in your account that you know all of them."
 msgstr ""
 
 #: internal/web/passkeys.go
@@ -2264,10 +2272,6 @@ msgstr ""
 
 #: internal/web/tenants.go
 msgid "User not found"
-msgstr ""
-
-#: internal/web/tenants.go
-msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
 msgstr ""
 
 #: internal/web/totp.go

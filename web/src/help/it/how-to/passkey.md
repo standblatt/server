@@ -16,8 +16,10 @@ indirizzo di Standblatt, mai su una pagina di accesso contraffatta.
    toccala. Per una passkey sul telefono o sul computer usa l’impronta, il
    volto o il PIN del dispositivo.
 
-Da ora la sola password non basta più per accedere. Un account è protetto o
-dalle passkey o da un’[app di autenticazione](two-factor.md); se usi l’app,
+Da ora la sola password non basta più per accedere. Gli altri dispositivi
+vengono disconnessi; i token API continuano a funzionare, controlla quindi
+sotto **Token API** di conoscerli tutti. Un account è protetto o dalle
+passkey o da un’[app di autenticazione](two-factor.md); se usi l’app,
 disattivala prima.
 
 Una chiave di sicurezza senza PIN ne riceve uno in questo passaggio; te lo

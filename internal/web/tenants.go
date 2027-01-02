@@ -95,7 +95,7 @@ func (s *Server) secondFactorMissing(ctx context.Context, role store.Role, userI
 }
 
 // changeSecondFactor checks whether the caller may set if role (zero for a new one) needs a second factor: only admins
-// may, nobody locks themselves out, and the admin role always needs one.
+// with a login may (no API token), nobody locks themselves out, and the admin role always needs one.
 func (s *Server) changeSecondFactor(ctx context.Context, tenantID int64, role store.Role, want *bool) error {
 	if want == nil || *want == s.secondFactorRequired(role.Key, role.SecondFactorRequired) {
 		return nil
@@ -103,6 +103,9 @@ func (s *Server) changeSecondFactor(ctx context.Context, tenantID int64, role st
 	u, err := currentUser(ctx)
 	if err != nil {
 		return err
+	}
+	if tokenOf(ctx) != nil {
+		return forbidden("Not allowed for this API token")
 	}
 	me, err := s.Store.MemberRole(ctx, tenantID, u.ID)
 	if err != nil {

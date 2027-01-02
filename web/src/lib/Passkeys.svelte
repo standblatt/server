@@ -45,7 +45,7 @@
 			password = '';
 			await queryClient.invalidateQueries({ queryKey: passkeysKey });
 			await queryClient.invalidateQueries({ queryKey: meKey });
-			toast.success($t`Passkey added`);
+			toast.success($t`Passkey added. Other devices were logged out.`);
 		} catch (err) {
 			if (!(err instanceof DOMException)) error = (err as Error).message;
 			else if (err.name === 'InvalidStateError') error = $t`This key is already in your account.`;

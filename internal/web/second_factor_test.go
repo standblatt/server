@@ -91,6 +91,7 @@ func TestAdminSecondFactor(t *testing.T) {
 			t.Errorf("role %s: %v", r.Key, r.SecondFactorRequired)
 		}
 	}
+	anna.Transport = nil // only a login changes the requirement
 	code, b = e.do(anna, "PUT", fmt.Sprintf("%s/roles/%d", base, e.role(tid, store.RoleAdmin)), map[string]any{"name": "", "permissions": []string{}, "secondFactorRequired": false})
 	expect(t, "switch it off for admins", code, 409, b)
 
@@ -128,6 +129,8 @@ func TestRoleSecondFactor(t *testing.T) {
 	e.user("max", tid, store.RoleMember)
 	bea := e.user("bea", tid, store.RoleBoard)
 	admin, max, board := e.login("boss"), e.login("max"), e.login("bea")
+	byToken := &http.Client{Transport: admin.Transport}
+	admin.Transport, board.Transport = nil, nil // only a login changes the requirement
 	base := fmt.Sprintf("/api/tenants/%d", tid)
 	set := func(c *http.Client, role string, perms []string, on any) (int, []byte) {
 		t.Helper()
@@ -149,6 +152,11 @@ func TestRoleSecondFactor(t *testing.T) {
 
 	code, b := set(admin, store.RoleAdmin, []string{}, true)
 	expect(t, "lock oneself out", code, 409, b)
+	if viaTokens {
+		byToken.Jar = admin.Jar
+		code, b = set(byToken, store.RoleMember, view, true)
+		expect(t, "by API token", code, 403, b)
+	}
 	code, b = set(admin, store.RoleMember, view, true)
 	expect(t, "require it for members", code, 204, b)
 	code, b = e.do(max, "GET", base+"/events", nil)
@@ -187,4 +195,37 @@ func TestRoleSecondFactor(t *testing.T) {
 	expect(t, "switch it off", code, 204, b)
 	code, b = e.do(max, "GET", base+"/events", nil)
 	expect(t, "member afterwards", code, 200, b)
+}
+
+// TestFactorEndsOldAccess checks that what somebody with only the password opened before does not profit from the
+// factor the user adds: other sessions end, and a closed club gets no API token.
+func TestFactorEndsOldAccess(t *testing.T) {
+	t.Parallel()
+	e := passkeyEnv{newEnvWith(t, func(s *web.Server) { s.Admin2FA, s.PublicURL = true, passkeyOrigin })}
+	tid := e.tenant("Club")
+	e.user("anna", tid, store.RoleAdmin)
+	e.user("bert", tid, store.RoleAdmin)
+	token := map[string]any{"name": "sleeper", "scopes": []string{permissions.ShootersView}, "tenants": []int64{tid}}
+	events := fmt.Sprintf("/api/tenants/%d/events", tid)
+	for name, add := range map[string]func(c *http.Client){
+		"anna": func(c *http.Client) { e.added(c, "anna") },
+		"bert": func(c *http.Client) {
+			now, _ := web.TOTPCodeForTest(testSecret, time.Now())
+			code, b := e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": testSecret, "code": now, "password": "password-bert"})
+			expect(t, "authenticator", code, 204, b)
+		},
+	} {
+		user, thief := e.login(name), e.login(name)
+		code, b := e.do(thief, "POST", "/api/me/tokens", token)
+		expect(t, name+": token for a closed club", code, 403, b)
+		code, b = e.do(thief, "POST", "/api/me/tokens", map[string]any{"name": "log", "scopes": []string{permissions.TrainingRead}, "tenants": []int64{}})
+		expect(t, name+": token for the training log", code, 201, b)
+		add(user)
+		code, b = e.do(thief, "GET", "/api/me", nil)
+		expect(t, name+": the older session", code, 401, b)
+		code, b = e.do(user, "GET", events, nil)
+		expect(t, name+": the own session", code, 200, b)
+		code, b = e.do(user, "POST", "/api/me/tokens", token)
+		expect(t, name+": token with a factor", code, 201, b)
+	}
 }

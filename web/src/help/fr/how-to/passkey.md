@@ -17,8 +17,10 @@ la vraie adresse de Standblatt, jamais sur une fausse page de connexion.
    touche-la. Pour une clé d’accès sur ton téléphone ou ton ordinateur,
    utilise ton empreinte, ton visage ou le code PIN de l’appareil.
 
-Désormais, ton mot de passe seul ne suffit plus pour te connecter. Un compte
-est protégé soit par des clés d’accès, soit par une [application
+Désormais, ton mot de passe seul ne suffit plus pour te connecter. Tes
+autres appareils sont déconnectés ; les jetons API continuent de
+fonctionner, vérifie donc sous **Jetons API** que tu les connais tous. Un
+compte est protégé soit par des clés d’accès, soit par une [application
 d’authentification](two-factor.md) ; si tu utilises l’application,
 désactive-la d’abord.
 

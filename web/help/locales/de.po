@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 18:07+0000\n"
+"POT-Creation-Date: 2027-01-02 18:25+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4359,16 +4359,20 @@ msgstr ""
 "und berühre ihn. Für einen Passkey auf dem Handy oder Computer nimmst du "
 "Fingerabdruck, Gesicht oder die PIN des Geräts."
 
+#
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:13
 msgid ""
-"From now on, your password alone no longer logs you in. An account is "
-"protected either by passkeys or by an [authenticator app](two-factor.md); "
-"switch the app off first if you use one."
+"From now on, your password alone no longer logs you in. Your other devices "
+"are logged out; API tokens keep working, so check under **API tokens** that "
+"you know all of them. An account is protected either by passkeys or by an "
+"[authenticator app](two-factor.md); switch the app off first if you use one."
 msgstr ""
-"Ab jetzt reicht dein Passwort allein nicht mehr zum Anmelden. Ein Konto ist "
-"entweder mit Passkeys oder mit einer [Authenticator-App](two-factor.md) "
-"geschützt; verwendest du die App, schalte sie zuerst aus."
+"Ab jetzt reicht dein Passwort allein nicht mehr zum Anmelden. Deine anderen "
+"Geräte werden abgemeldet; API-Tokens funktionieren weiter, prüfe deshalb "
+"unter **API-Tokens**, ob du alle kennst. Ein Konto ist entweder mit Passkeys "
+"oder mit einer [Authenticator-App](two-factor.md) geschützt; verwendest du "
+"die App, schalte sie zuerst aus."
 
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:15
@@ -4561,14 +4565,18 @@ msgstr ""
 "Gib den Code, den die App zeigt, in **Code aus der App** ein, dazu dein "
 "Passwort, und klicke auf **Einschalten**."
 
+#
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:16
 msgid ""
 "From now on, the login asks for **Code from your authenticator app** after "
-"the password. Each code works once."
+"the password. Each code works once. Your other devices are logged out; API "
+"tokens keep working, so check under **API tokens** that you know all of them."
 msgstr ""
 "Ab jetzt fragt die Anmeldung nach dem Passwort nach dem **Code aus deiner "
-"Authenticator-App**. Jeder Code funktioniert einmal."
+"Authenticator-App**. Jeder Code funktioniert einmal. Deine anderen Geräte "
+"werden abgemeldet; API-Tokens funktionieren weiter, prüfe deshalb unter "
+"**API-Tokens**, ob du alle kennst."
 
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:18

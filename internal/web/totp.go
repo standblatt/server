@@ -176,7 +176,10 @@ func (s *Server) registerTOTP(api huma.API) {
 		s.Log.Info("totp enabled", "user", u.Name)
 		l := mailLang(ctx, u.Locale)
 		s.factorAdded(ctx, u, i18n.T(l, "Authenticator app in your Standblatt account"), i18n.T(l, "an authenticator app was added to your account. Logging in with the password asks for its code now."))
-		return nil, s.Store.UseTOTP(ctx, u.ID, step)
+		if err := s.Store.UseTOTP(ctx, u.ID, step); err != nil {
+			return nil, err
+		}
+		return nil, s.endOtherSessions(ctx, u.ID)
 	})
 
 	type disableIn struct {

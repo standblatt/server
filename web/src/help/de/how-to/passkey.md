@@ -18,9 +18,11 @@ Standblatt, nie auf einer nachgemachten Anmeldeseite.
    ein und berühre ihn. Für einen Passkey auf dem Handy oder Computer nimmst
    du Fingerabdruck, Gesicht oder die PIN des Geräts.
 
-Ab jetzt reicht dein Passwort allein nicht mehr zum Anmelden. Ein Konto ist
-entweder mit Passkeys oder mit einer [Authenticator-App](two-factor.md)
-geschützt; verwendest du die App, schalte sie zuerst aus.
+Ab jetzt reicht dein Passwort allein nicht mehr zum Anmelden. Deine anderen
+Geräte werden abgemeldet; API-Tokens funktionieren weiter, prüfe deshalb
+unter **API-Tokens**, ob du alle kennst. Ein Konto ist entweder mit Passkeys
+oder mit einer [Authenticator-App](two-factor.md) geschützt; verwendest du
+die App, schalte sie zuerst aus.
 
 Ein Sicherheitsschlüssel ohne PIN bekommt in diesem Schritt eine; dein
 Browser fragt danach.

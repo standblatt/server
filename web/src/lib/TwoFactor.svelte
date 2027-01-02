@@ -38,7 +38,7 @@
 			setup = undefined;
 			password = '';
 			await queryClient.invalidateQueries({ queryKey: meKey });
-			toast.success($t`Second factor switched on`);
+			toast.success($t`Second factor switched on. Other devices were logged out.`);
 		} catch (err) {
 			error = (err as Error).message;
 		}

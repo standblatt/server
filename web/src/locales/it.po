@@ -4082,8 +4082,8 @@ msgid "Passes"
 msgstr "Serie"
 
 #: src/lib/Passkeys.svelte
-msgid "Passkey added"
-msgstr "Passkey aggiunta"
+msgid "Passkey added. Other devices were logged out."
+msgstr "Passkey aggiunta. Gli altri dispositivi sono stati disconnessi."
 
 #: src/lib/Passkeys.svelte
 msgid "Passkey removed. Other devices were logged out."
@@ -5260,8 +5260,8 @@ msgid "Second factor switched off"
 msgstr "Secondo fattore disattivato"
 
 #: src/lib/TwoFactor.svelte
-msgid "Second factor switched on"
-msgstr "Secondo fattore attivato"
+msgid "Second factor switched on. Other devices were logged out."
+msgstr "Secondo fattore attivato. Gli altri dispositivi sono stati disconnessi."
 
 #: src/lib/permissions.ts
 msgid "See events and rankings"

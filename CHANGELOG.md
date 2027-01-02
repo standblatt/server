@@ -8,12 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Log in with a passkey or a FIDO2 security key such as a YubiKey alone, or after the password, which is no longer enough on its own then; an account has either passkeys or an authenticator app. Add and remove keys under *Account*. A new key is announced by mail, removing one logs out the other devices (by @HB9HIL)
+- Log in with a passkey or a FIDO2 security key such as a YubiKey alone, or after the password, which is no longer enough on its own then; an account has either passkeys or an authenticator app. Add and remove keys under *Account*. A new key is announced by mail; adding or removing one logs out the other devices (by @HB9HIL)
 - Admins of a club need a second factor: after the login they set up a passkey or an authenticator app before they can do anything else. Under *Users → Roles* admins can require one for other roles too (off by default). API tokens stop working for a club while their owner lacks it. Operators can switch it off for admins with `STANDBLATT_ADMIN_2FA=false` (by @HB9HIL)
 
 ### Changed
 - The login asks for the user name first and for the password on a second page; the passkey button is on the first one (by @HB9HIL)
-- Setting up an authenticator app asks for the password, and the user is told by mail (by @HB9HIL)
+- Setting up an authenticator app asks for the password and logs out the other devices, and the user is told by mail (by @HB9HIL)
 - Admin panel: *Reset second factor* also logs the user out everywhere (by @HB9HIL)
 
 ### Chore
