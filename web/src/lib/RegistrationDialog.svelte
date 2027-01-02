@@ -151,9 +151,11 @@
 		onclose();
 	}
 
-	/** Saves lane and programmes of the open registration and closes the dialog. */
+	/** Saves lane and programmes of the open registration, prints the lane sheet when a waiting shooter gets a lane, and closes the dialog. */
 	async function save(r: { rangeId?: number; lane?: number; remote: boolean; programmes: ProgrammeChoice[] }) {
+		const sheet = laneSheet && printLaneSheet && !registration.data!.lane && !!r.lane;
 		await call(api.PUT('/api/tenants/{tenantId}/registrations/{registrationId}', { params: { path: { tenantId, registrationId: registrationId! } }, body: { rangeId: r.rangeId, lane: r.lane, remote: r.remote, programmes: r.programmes } }));
+		if (sheet) await printDocument(tenantId, { document: 'lane_sheet', registrationId: registrationId! });
 		await refresh();
 		toast.success($t`Registration saved`);
 		onclose();
@@ -238,7 +240,11 @@
 					submitLabel={$t`Save`}
 					onsubmit={save}
 					laneHint={bookings.length ? laneHint : undefined}
-				/>
+				>
+					{#snippet footer(lane)}
+						{#if laneSheet && lane && !registration.data?.lane}<label class="flex items-center gap-2 text-sm"><Checkbox bind:checked={printLaneSheet} />{$t`Print lane sheet`}</label>{/if}
+					{/snippet}
+				</RegistrationForm>
 			{:else}
 				<RegistrationForm
 					shooter={person}

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Giving a waiting shooter a lane prints the lane sheet on save: *Print lane sheet* is offered next to *Save* and ticked by default (by @HB9HIL)
+
 ## [0.38.1] - 2027-01-02
 
 ### Fixed

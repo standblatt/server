@@ -51,7 +51,8 @@
 		onsubmit: (r: { clubId?: number; clubName?: string; rangeId?: number; lane?: number; remote: boolean; programmes: ProgrammeChoice[] }) => Promise<void>;
 		/** Shown above the lanes. */
 		laneHint?: Snippet;
-		footer?: Snippet;
+		/** Shown next to the submit button; gets the chosen lane, 0 = none. */
+		footer?: Snippet<[lane: number]>;
 	} = $props();
 
 	const category = $derived(initial?.ageCategory ?? ageCategoryFor(shooter.birthday, lastDay));
@@ -339,7 +340,7 @@
 
 		{#if error}<p class="mx-6 mb-2 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">{error}</p>{/if}
 		<Dialog.Footer class="items-center border-t px-6 py-3 sm:justify-between">
-			<div class="flex flex-wrap items-center gap-2">{@render footer?.()}</div>
+			<div class="flex flex-wrap items-center gap-2">{@render footer?.(lane)}</div>
 			<div class="flex items-center gap-4">
 				<span class="text-base font-semibold tabular-nums">{$t`Total: CHF ${total.toFixed(2)}`}</span>
 				<Button type="submit" disabled={busy}>{submitLabel}</Button>

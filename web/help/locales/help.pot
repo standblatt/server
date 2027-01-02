@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-01 22:43+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 08:35+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -6637,14 +6637,20 @@ msgstr ""
 msgid "*Print lane sheet* and *Print control strip* are ticked by default (they only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.\n"
 msgstr ""
 
+#. type: Plain text
+#: ../src/help/en/user-guide/registrations.md:38
+#, markdown-text
+msgid "When you give a waiting shooter a lane, *Print lane sheet* appears next to **Save**, also ticked: saving prints the sheet with the lane."
+msgstr ""
+
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:37
+#: ../src/help/en/user-guide/registrations.md:39
 #, markdown-text, no-wrap
 msgid "Editing and deleting"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:39
+#: ../src/help/en/user-guide/registrations.md:41
 #, markdown-text
 msgid "Open a registration from the dashboard (**Edit**) or from the results (*Edit registration*) to change the lane or the programmes. Programmes that already have results cannot be removed; changing the picked series of a combination copies the new series. **Delete** removes the registration with its results after a confirmation."
 msgstr ""

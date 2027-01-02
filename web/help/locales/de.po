@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-01 22:43+0000\n"
+"POT-Creation-Date: 2027-01-02 08:35+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -10903,14 +10903,24 @@ msgstr ""
 msgid "*Print lane sheet* and *Print control strip* are ticked by default (they only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.\n"
 msgstr "*Standblatt drucken* und *Kontrollstreifen drucken* sind standardmässig angekreuzt (sie erscheinen nur, solange die Module *Standblatt* und *Kontrollstreifen* an sind, siehe [Module](events.md#modules)): Die Dokumente werden gleich nach der Anmeldung auf den Druckern des Schiessstands gedruckt oder öffnen sich als PDF, wenn kein Drucker eingerichtet ist (siehe [Drucken](printing.md)). [Druckvorlagen](print-forms.md#certificates) des Vereins, die eine Anmeldung drucken, z. B. eine Teilnehmerkarte, fügen je einen Knopf hinzu.\n"
 
+#. type: Plain text
+#: ../src/help/en/user-guide/registrations.md:38
+msgid ""
+"When you give a waiting shooter a lane, *Print lane sheet* appears next to "
+"**Save**, also ticked: saving prints the sheet with the lane."
+msgstr ""
+"Wenn du einem wartenden Schützen eine Scheibe zuweist, erscheint *Standblatt "
+"drucken* neben **Speichern**, ebenfalls angekreuzt: Beim Speichern wird das "
+"Standblatt mit der Scheibe gedruckt."
+
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:37
+#: ../src/help/en/user-guide/registrations.md:39
 #, no-wrap
 msgid "Editing and deleting"
 msgstr "Bearbeiten und löschen"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:39
+#: ../src/help/en/user-guide/registrations.md:41
 msgid ""
 "Open a registration from the dashboard (**Edit**) or from the results (*Edit "
 "registration*) to change the lane or the programmes. Programmes that already "

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-01 22:43+0000\n"
+"POT-Creation-Date: 2027-01-02 08:35+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -11015,14 +11015,24 @@ msgstr ""
 msgid "*Print lane sheet* and *Print control strip* are ticked by default (they only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.\n"
 msgstr "*Imprimer la feuille de stand* et *Imprimer la bande de contrôle* sont cochés par défaut (ils n’apparaissent que tant que les modules *Feuille de stand* et *Bande de contrôle* sont activés, voir [Modules](events.md#modules)) : les documents s’impriment sur les imprimantes du stand juste après l’inscription, ou s’ouvrent en PDF si aucune imprimante n’est configurée (voir [Impression](printing.md)). Les [modèles d’impression](print-forms.md#certificates) de la société qui impriment une inscription, p. ex. une carte de participant, ajoutent chacun un bouton.\n"
 
+#. type: Plain text
+#: ../src/help/en/user-guide/registrations.md:38
+msgid ""
+"When you give a waiting shooter a lane, *Print lane sheet* appears next to "
+"**Save**, also ticked: saving prints the sheet with the lane."
+msgstr ""
+"Quand vous attribuez une cible à un tireur en attente, *Imprimer la feuille "
+"de stand* apparaît à côté de **Enregistrer**, également coché : "
+"l’enregistrement imprime la feuille avec la cible."
+
 #. type: Title ##
-#: ../src/help/en/user-guide/registrations.md:37
+#: ../src/help/en/user-guide/registrations.md:39
 #, no-wrap
 msgid "Editing and deleting"
 msgstr "Modifier et supprimer"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/registrations.md:39
+#: ../src/help/en/user-guide/registrations.md:41
 msgid ""
 "Open a registration from the dashboard (**Edit**) or from the results (*Edit "
 "registration*) to change the lane or the programmes. Programmes that already "

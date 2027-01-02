@@ -72,6 +72,10 @@ test.describe("registration and dashboard", () => {
 
   test("shows changes from elsewhere live and opens registrations by code", async ({ page }) => {
     await login(page, admin);
+    await page.addInitScript(() => {
+      window.opened = [];
+      window.open = (url) => (window.opened.push(url), null);
+    });
     await page.goto(`/t/${ids.tenant}/events/${ids.event}`);
     await expect(c(page, "[aria-label='Live updates']", "live")).toBeVisible();
     await expect(c(page, "h2", "Waiting (0)")).toBeVisible();
@@ -89,8 +93,11 @@ test.describe("registration and dashboard", () => {
     await expect(page.locator(":focus")).toHaveAttribute("aria-label", "Series 1");
     await c(page, "button", "Edit registration").click();
     const dialog = c(page, "[role=dialog]", "Total: CHF");
+    await expect(c(dialog, "label", "Print lane sheet")).toHaveCount(0);
     await c(dialog, "button", /^3$/).click();
+    await expect(c(dialog, "label", "Print lane sheet").locator("[role=checkbox]")).toBeChecked();
     await c(dialog, "button", "Save").click();
+    await expect.poll(() => page.evaluate(() => window.opened)).toEqual([`/api/tenants/${ids.tenant}/registrations/${reg.id}/documents/lane_sheet`]);
     await expect(c(page, "h2", "Shooting (2)")).toBeVisible();
   });
 

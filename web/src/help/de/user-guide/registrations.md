@@ -55,6 +55,10 @@ andere Variante in einer separaten Anmeldung schiessen.
 
 *Standblatt drucken* und *Kontrollstreifen drucken* sind standardmässig angekreuzt (sie erscheinen nur, solange die Module *Standblatt* und *Kontrollstreifen* an sind, siehe [Module](events.md#modules)): Die Dokumente werden gleich nach der Anmeldung auf den Druckern des Schiessstands gedruckt oder öffnen sich als PDF, wenn kein Drucker eingerichtet ist (siehe [Drucken](printing.md)). [Druckvorlagen](print-forms.md#certificates) des Vereins, die eine Anmeldung drucken, z. B. eine Teilnehmerkarte, fügen je einen Knopf hinzu.
 
+Wenn du einem wartenden Schützen eine Scheibe zuweist, erscheint *Standblatt
+drucken* neben **Speichern**, ebenfalls angekreuzt: Beim Speichern wird das
+Standblatt mit der Scheibe gedruckt.
+
 ## Bearbeiten und löschen
 
 Öffne eine Anmeldung im Dashboard (**Bearbeiten**) oder aus den Resultaten

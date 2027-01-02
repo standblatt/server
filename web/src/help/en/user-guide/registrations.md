@@ -34,6 +34,8 @@ If the shooter is or was registered at this event before, a notice lists those r
 
 *Print lane sheet* and *Print control strip* are ticked by default (they only appear while the modules *Lane sheet* and *Control strip* are on, see [Modules](events.md#modules)): the documents print on the range's printers right after registering, or open as PDF if no printer is set up (see [Printing](printing.md)). [Print forms](print-forms.md#certificates) of the club that print a registration, e.g. a participant card, add a button each.
 
+When you give a waiting shooter a lane, *Print lane sheet* appears next to **Save**, also ticked: saving prints the sheet with the lane.
+
 ## Editing and deleting
 
 Open a registration from the dashboard (**Edit**) or from the results (*Edit registration*) to change the lane or the programmes. Programmes that already have results cannot be removed; changing the picked series of a combination copies the new series. **Delete** removes the registration with its results after a confirmation.
