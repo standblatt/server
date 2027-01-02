@@ -79,11 +79,12 @@ export function clubsQuery(tenantId: () => number) {
 	}));
 }
 
-/** Query of one event. */
+/** Query of one event; waits while the IDs are still 0. */
 export function eventQuery(tenantId: () => number, eventId: () => number) {
 	return createQuery(() => ({
 		queryKey: keys.event(tenantId(), eventId()),
-		queryFn: () => call(api.GET('/api/tenants/{tenantId}/events/{eventId}', { params: { path: { tenantId: tenantId(), eventId: eventId() } } }))
+		queryFn: () => call(api.GET('/api/tenants/{tenantId}/events/{eventId}', { params: { path: { tenantId: tenantId(), eventId: eventId() } } })),
+		enabled: tenantId() > 0 && eventId() > 0
 	}));
 }
 

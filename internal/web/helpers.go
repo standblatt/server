@@ -27,7 +27,7 @@ const helperKey ctxKey = 10
 var helperOps = func() map[store.HelperRole]map[string]bool {
 	set := func(ops ...string) map[string]bool {
 		m := map[string]bool{}
-		for _, o := range append(ops, "get-event", "get-registration", "list-lanes", "list-programmes", "get-event-stats", "get-results", "live", "helper") {
+		for _, o := range append(ops, "get-event", "get-registration", "list-lanes", "list-programmes", "get-event-stats", "get-results", "live", "helper", "get-version") {
 			m[o] = true
 		}
 		return m

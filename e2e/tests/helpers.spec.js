@@ -47,8 +47,11 @@ test.describe("helper links", () => {
   });
 
   test("lets the scorer enter results on their lanes only", async ({ page }) => {
+    const refused = [];
+    page.on("response", (r) => r.status() >= 400 && refused.push(`${r.status()} ${r.url()}`));
     await page.goto(ids.scorer);
     await expect(c(page, "h1", "Helper match")).toBeVisible();
+    expect(refused).toEqual([]);
     await expect(page.locator("[aria-label='Lane 2: Annason Anna']")).toBeVisible();
     await expect(page.locator("[aria-label^='Lane 5']")).toHaveCount(0);
     await expect(c(page, "h2", "Shooting (1)")).toBeVisible();
