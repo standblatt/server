@@ -101,6 +101,15 @@ test.describe("admin panel and tenancy", () => {
     await expect(page).toHaveURL((u) => u.pathname === "/login");
   });
 
+  test("the login page sends a user who is still logged in on to the app", async ({ page }) => {
+    await login(page, staff);
+    await expect(page).toHaveURL((u) => u.pathname === "/");
+    await page.goto("/login?next=/account");
+    await expect(page).toHaveURL((u) => u.pathname === "/account");
+    await page.goto("/login?next=//evil.test");
+    await expect(page).toHaveURL((u) => u.pathname === "/" && u.hostname === "localhost");
+  });
+
   test("shows a login error for a wrong password", async ({ page }) => {
     await page.goto("/login");
     await page.locator("input[name=name]").fill(admin);

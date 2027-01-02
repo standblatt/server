@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from 'lingui-for-svelte/macro';
+	import { onMount } from 'svelte';
 	import { pushState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { useQueryClient } from '@tanstack/svelte-query';
@@ -31,13 +32,24 @@
 	let passwordField = $state<HTMLInputElement | null>(null);
 	$effect(() => passwordField?.focus());
 
+	/** The page the login was asked for. */
+	const next = () => {
+		const path = page.url.searchParams.get('next') ?? '';
+		return path.startsWith('/') && !path.startsWith('//') ? path : '/';
+	};
+
+	// The app on the home screen of an iPhone may start on this page although the user is still logged in.
+	onMount(async () => {
+		const me = await api.GET('/api/me').catch(() => undefined);
+		if (me?.data) location.replace(next());
+	});
+
 	/** Takes over the new session and opens the page the login was asked for. */
 	function enter(me: Me) {
 		forgetMy();
 		queryClient.removeQueries({ queryKey: myKey });
 		queryClient.setQueryData(meKey, me);
-		const next = page.url.searchParams.get('next') ?? '';
-		location.assign(next.startsWith('/') && !next.startsWith('//') ? next : '/');
+		location.assign(next());
 	}
 
 	/** Logs in with a passkey; without options of a login with password the key alone tells who the user is. */
