@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 18:25+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 19:14+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -2152,19 +2152,19 @@ msgid "With any error, nothing is imported and the dialog shows *Nothing importe
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/import-results.md:35
+#: ../src/help/en/how-to/import-results.md:38
 #, markdown-text, no-wrap
-msgid "| Message | Fix |\n|---|---|\n| Programme \"…\" not found | write the programme as on its programme page, with the variant if there are several, or use its barcode |\n| Club \"…\" is not in the club list | correct the spelling or add the club under **Clubs** |\n| No shooter with the licence …; add first and last name to create one | add `firstname` and `lastname` to the line, so the shooter can be created |\n| Several shooters are called …; add the birthday or the licence | add `birthday` or `license` to the line |\n| Series … is missing, … is not a number | fill in every series of the programme; decimals take `.` or `,` |\n| Series …: points must be between 0 and … | correct the points; the maximum is set by the programme's series |\n| Series …: enter all … shots | give every single shot of the series, or none and only the series total |\n| The shooter already has results in … | remove the line; the results are in Standblatt already |\n| The same shooter and programme appear twice in the file | keep one of the two lines |\n| The shooter has no attempts left in … | remove the line, or raise the attempts of the programme |\n"
+msgid "| Message | Fix |\n|---|---|\n| Programme \"…\" not found | write the programme as on its programme page, with the variant if there are several, or use its barcode |\n| Club \"…\" is not in the club list | correct the spelling or add the club under **Clubs** |\n| No shooter with the licence …; add first and last name to create one | add `firstname` and `lastname` to the line, so the shooter can be created |\n| Several shooters are called …; add the birthday or the licence | add `birthday` or `license` to the line |\n| Series … is missing, … is not a number | fill in every series of the programme; decimals take `.` or `,` |\n| Series …: points must be between 0 and … | correct the points; the maximum is set by the programme's series |\n| Series …: enter all … shots | give every single shot of the series, or none and only the series total |\n| The shooter already has results in … | remove the line; the results are in Standblatt already |\n| The same shooter and programme appear twice in the file | keep one of the two lines |\n| The shooter has no attempts left in … | remove the line, or raise the attempts of the programme |\n| … is not open to the age category … | correct the programme or the birthday, or add a price for the age category on the programme page |\n| … is not active | turn on **Active** on the programme page |\n| The licence … is in the file with different names or birthdays | write the shooter the same way in every line |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/import-results.md:37
+#: ../src/help/en/how-to/import-results.md:40
 #, markdown-text
 msgid "A message about the header row (*The header row needs the column programme*, *… the column license or the columns firstname and lastname*) means a column name is missing or misspelt in the first line."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/import-results.md:38
+#: ../src/help/en/how-to/import-results.md:41
 #, markdown-text
 msgid "Shooters who are not in the master data are created by the import. Single results can still be corrected afterwards in the results of the registration (see [Results](../user-guide/results.md))."
 msgstr ""

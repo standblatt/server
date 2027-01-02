@@ -54,6 +54,9 @@ die ganze Datei erneut.
 | The shooter already has results in … | entferne die Zeile; die Resultate sind schon in Standblatt |
 | The same shooter and programme appear twice in the file | behalte eine der zwei Zeilen |
 | The shooter has no attempts left in … | entferne die Zeile oder erhöhe die Durchgänge des Programms |
+| … ist für die Alterskategorie … nicht offen | korrigiere das Programm oder den Geburtstag, oder gib auf der Programmseite einen Preis für die Alterskategorie ein |
+| … ist nicht aktiv | schalte auf der Programmseite **Aktiv** ein |
+| The licence … is in the file with different names or birthdays | schreibe den Schützen in jeder Zeile gleich |
 
 Eine Meldung zur Kopfzeile (*The header row needs the column programme*, *…
 the column license or the columns firstname and lastname*) heisst, dass in

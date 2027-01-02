@@ -51,6 +51,9 @@ chaque ligne listée dans le fichier et importe de nouveau tout le fichier.
 | Le tireur a déjà des résultats dans … | supprime la ligne ; les résultats sont déjà dans Standblatt |
 | The same shooter and programme appear twice in the file | garde l’une des deux lignes |
 | Le tireur n’a plus de tentatives dans … | supprime la ligne, ou augmente les tentatives du programme |
+| … n’est pas ouvert à la catégorie d’âge … | corrige le programme ou la date de naissance, ou ajoute un prix pour la catégorie d’âge sur la page du programme |
+| … n’est pas actif | active **Actif** sur la page du programme |
+| The licence … is in the file with different names or birthdays | écris le tireur de la même façon à chaque ligne |
 
 Un message sur la ligne d’en-tête (*The header row needs the column
 programme*, *… the column license or the columns firstname and lastname*)

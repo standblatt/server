@@ -58,7 +58,11 @@ func (s *Server) notifyRange(ctx context.Context, rangeID int64) {
 // releaseFinished gives the booked lanes free that a completed registration no longer needs; a failure is only logged,
 // because the results are saved already.
 func (s *Server) releaseFinished(ctx context.Context, tenantID, registrationID int64) {
-	ranges, err := s.Store.ReleaseFinished(ctx, tenantID, registrationID)
+	var ranges []int64
+	err := s.Store.InTx(ctx, func(st *store.Store) (err error) {
+		ranges, err = st.ReleaseFinished(ctx, tenantID, registrationID)
+		return err
+	})
 	if err != nil {
 		s.Log.Warn("release finished reservations", "err", err)
 	}

@@ -32,6 +32,9 @@ With any error, nothing is imported and the dialog shows *Nothing imported, plea
 | The shooter already has results in … | remove the line; the results are in Standblatt already |
 | The same shooter and programme appear twice in the file | keep one of the two lines |
 | The shooter has no attempts left in … | remove the line, or raise the attempts of the programme |
+| … is not open to the age category … | correct the programme or the birthday, or add a price for the age category on the programme page |
+| … is not active | turn on **Active** on the programme page |
+| The licence … is in the file with different names or birthdays | write the shooter the same way in every line |
 
 A message about the header row (*The header row needs the column programme*, *… the column license or the columns firstname and lastname*) means a column name is missing or misspelt in the first line.
 

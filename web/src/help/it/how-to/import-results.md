@@ -50,6 +50,9 @@ riga elencata nel file e importa di nuovo l’intero file.
 | The shooter already has results in … | rimuovi la riga; i risultati sono già in Standblatt |
 | The same shooter and programme appear twice in the file | tieni una delle due righe |
 | The shooter has no attempts left in … | rimuovi la riga, o aumenta i tentativi del programma |
+| … non è aperto alla categoria d’età … | correggi il programma o la data di nascita, o aggiungi un prezzo per la categoria d’età sulla pagina del programma |
+| … non è attivo | attiva **Attivo** sulla pagina del programma |
+| The licence … is in the file with different names or birthdays | scrivi il tiratore allo stesso modo in ogni riga |
 
 Un messaggio sulla riga d’intestazione (*The header row needs the column
 programme*, *… the column license or the columns firstname and lastname*)

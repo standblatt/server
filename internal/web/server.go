@@ -78,6 +78,22 @@ func init() {
 	humago.MultipartMaxMemory = maxImportBytes
 }
 
+// inTx runs fn with a copy of the server whose store is one transaction, so handlers' helpers can be combined to all or
+// nothing: live messages go out with the commit, and a failure takes back what they added to the audit log.
+func (s *Server) inTx(ctx context.Context, fn func(*Server) error) error {
+	rec := auditOf(ctx)
+	n := len(rec.changes)
+	err := s.Store.InTx(ctx, func(st *store.Store) error {
+		tx := *s
+		tx.Store = st
+		return fn(&tx)
+	})
+	if err != nil {
+		rec.changes = rec.changes[:n]
+	}
+	return err
+}
+
 // Handler returns the root handler: /healthz, /readyz, /api/*, /admin and the SPA for every other path.
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()

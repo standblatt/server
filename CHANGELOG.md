@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - My training: when the device cannot store a session typed offline, say so and keep the entry open instead of reporting it as saved and losing it (by @HB9HIL)
 - Unexpected server errors no longer show database messages in the answer; their cause is in the server log now, where it was missing (by @HB9HIL)
 - Results and their awards are saved together: a failure in between no longer loses the chosen award, and two attempts of a shooter saved at the same time get their awards right (by @HB9HIL)
+- The CSV import of results saves all lines or none: a failure halfway no longer leaves a part behind, and lines that cannot be saved, such as an age category without a price, are listed with their number (by @HB9HIL)
 - Mails wait in the database until they are sent: a restart no longer loses them, and when the mail server fails they are tried again for a day (by @HB9HIL)
 
 ### Chore

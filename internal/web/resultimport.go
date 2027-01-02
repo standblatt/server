@@ -185,8 +185,17 @@ func findProgramme(list []store.Programme, title string) (store.Programme, bool)
 	return store.Programme{}, false
 }
 
+// lineError is a mistake in a line of the file, as opposed to a failure of the server.
+type lineError string
+
+// Error returns the message for the report.
+func (e lineError) Error() string { return string(e) }
+
+// errLines rolls back an import whose errors are in the report.
+var errLines = errors.New("import has line errors")
+
 // importShooter finds the shooter of a row by licence, else by name and birthday, and returns the ID; for a shooter
-// that is not in the master data yet it returns 0 and the input to create one.
+// that is not in the master data yet it returns 0 and the input to create one. A lineError means the line is unclear.
 func (s *Server) importShooter(ctx context.Context, tenantID int64, row resultRow) (int64, store.ShooterInput, error) {
 	q := row.license
 	if q == "" {
@@ -211,9 +220,9 @@ func (s *Server) importShooter(ctx context.Context, tenantID int64, row resultRo
 	case len(hits) == 1:
 		return hits[0].ID, store.ShooterInput{}, nil
 	case len(hits) > 1:
-		return 0, store.ShooterInput{}, fmt.Errorf("Several shooters are called %s %s; add the birthday or the licence", row.firstname, row.lastname)
+		return 0, store.ShooterInput{}, lineError(fmt.Sprintf("Several shooters are called %s %s; add the birthday or the licence", row.firstname, row.lastname))
 	case row.firstname == "" || row.lastname == "":
-		return 0, store.ShooterInput{}, fmt.Errorf("No shooter with the licence %s; add first and last name to create one", row.license)
+		return 0, store.ShooterInput{}, lineError(fmt.Sprintf("No shooter with the licence %s; add first and last name to create one", row.license))
 	}
 	return 0, store.ShooterInput{LicenseNumber: row.license, Firstname: row.firstname, Lastname: row.lastname, Birthday: row.birthday}, nil
 }
@@ -235,7 +244,7 @@ func (s *Server) registerResultImport(api huma.API) {
 	huma.Register(api, huma.Operation{
 		OperationID: "import-results", Metadata: needs("", permissions.EventsConfigure), Method: http.MethodPost, Path: "/api/tenants/{tenantId}/events/{eventId}/results/import", Tags: []string{"results"},
 		Summary:      "Import results from CSV (license or firstname/lastname/birthday, optional club, optional remote, programme, s1…sN, optional m1…mN and sN_M shots)",
-		Description:  "Every line is checked first; with any error nothing is imported. Shooters that are not in the master data are created; unknown clubs are an error.",
+		Description:  "All or nothing: with any error in a line nothing is imported. Shooters that are not in the master data are created; unknown clubs are an error.",
 		MaxBodyBytes: maxImportBytes,
 	}, func(ctx context.Context, in *importIn) (*importOut, error) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
@@ -305,9 +314,13 @@ func (s *Server) registerResultImport(api huma.API) {
 				continue
 			}
 			shooterID, newcomer, err := s.importShooter(ctx, in.TenantID, row)
-			if err != nil {
-				fail(row.line, err.Error())
+			var wrong lineError
+			if errors.As(err, &wrong) {
+				fail(row.line, wrong.Error())
 				continue
+			}
+			if err != nil {
+				return nil, err
 			}
 			var clubID *int64
 			if row.club != "" {
@@ -358,35 +371,59 @@ func (s *Server) registerResultImport(api huma.API) {
 		if len(errs) > 0 {
 			return out, nil
 		}
-		// ponytail: no transaction around the whole file; every line was checked above, a failure now keeps the lines before it.
-		created := map[string]int64{}
-		for _, pl := range plans {
-			id := pl.shooterID
-			if id == 0 {
-				key := newcomerKey(pl.newcomer)
-				if id = created[key]; id == 0 {
-					var clubIDs []int64
+		// Some errors only show when a line is saved (an age category without a price, a result entered meanwhile): each
+		// line has its own savepoint, so all of them are reported, and any of them rolls back the whole file.
+		err = s.inTx(ctx, func(s *Server) error {
+			created := map[string]int64{}
+			for _, pl := range plans {
+				key, id := newcomerKey(pl.newcomer), pl.shooterID
+				if id == 0 {
+					id = created[key]
+				}
+				isNew := id == 0
+				err := s.inTx(ctx, func(s *Server) (err error) {
+					if isNew {
+						if id, err = s.Store.CreateShooter(ctx, in.TenantID, pl.newcomer, nil); errors.Is(err, store.ErrExists) {
+							return lineError(fmt.Sprintf("The licence %s is in the file with different names or birthdays", pl.newcomer.LicenseNumber))
+						} else if err != nil {
+							return err
+						}
+					}
 					if pl.clubID != nil {
-						clubIDs = []int64{*pl.clubID}
+						if err := s.Store.AddShooterClub(ctx, in.TenantID, id, *pl.clubID); err != nil {
+							return err
+						}
 					}
-					if id, err = s.Store.CreateShooter(ctx, in.TenantID, pl.newcomer, clubIDs); err != nil {
-						return nil, fmt.Errorf("line %d: %w", pl.row.line, err)
-					}
+					pl.line.ShooterID = id
+					_, err = s.enterResult(ctx, in.TenantID, in.EventID, pl.line)
+					return err
+				})
+				var refused *apiError
+				var wrong lineError
+				switch {
+				case errors.As(err, &refused):
+					fail(pl.row.line, refused.detail(requestLang(reqInfo(ctx).lang)))
+				case errors.As(err, &wrong):
+					fail(pl.row.line, wrong.Error())
+				case err != nil:
+					return fmt.Errorf("line %d: %w", pl.row.line, err)
+				case isNew:
 					created[key] = id
-					out.Body.CreatedShooters++
 				}
 			}
-			if pl.clubID != nil {
-				if err := s.Store.AddShooterClub(ctx, in.TenantID, id, *pl.clubID); err != nil {
-					return nil, fmt.Errorf("line %d: %w", pl.row.line, err)
-				}
+			out.Body.CreatedShooters = len(created)
+			if len(errs) > 0 {
+				return errLines
 			}
-			pl.line.ShooterID = id
-			if _, err := s.enterResult(ctx, in.TenantID, in.EventID, pl.line); err != nil {
-				return nil, fmt.Errorf("line %d: %w", pl.row.line, err)
-			}
-			out.Body.Imported++
+			return nil
+		})
+		if errors.Is(err, errLines) {
+			return &importOut{Body: ResultImportReport{Errors: errs}}, nil
 		}
+		if err != nil {
+			return nil, err
+		}
+		out.Body.Imported = len(plans)
 		auditAdd(ctx, "imported", out.Body.Imported)
 		auditAdd(ctx, "createdShooters", out.Body.CreatedShooters)
 		return out, nil

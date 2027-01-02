@@ -1557,7 +1557,7 @@ export interface paths {
         put?: never;
         /**
          * Import results from CSV (license or firstname/lastname/birthday, optional club, optional remote, programme, s1…sN, optional m1…mN and sN_M shots)
-         * @description Every line is checked first; with any error nothing is imported. Shooters that are not in the master data are created; unknown clubs are an error.
+         * @description All or nothing: with any error in a line nothing is imported. Shooters that are not in the master data are created; unknown clubs are an error.
          */
         post: operations["import-results"];
         delete?: never;

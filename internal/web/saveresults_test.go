@@ -101,6 +101,34 @@ func (f awardsFixture) awarded(t *testing.T) map[string]string {
 	return out
 }
 
+// failingWrites returns a connection to the database of st and a function that makes the nth row written to the
+// tables from then on fail.
+func failingWrites(t *testing.T, st *store.Store, tables ...string) (*pgx.Conn, func(n int)) {
+	t.Helper()
+	ctx := context.Background()
+	db, err := pgx.Connect(ctx, st.ConnString())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { db.Close(ctx) })
+	sql := `CREATE SEQUENCE boom_seq; CREATE TABLE boom_at (n int); INSERT INTO boom_at VALUES (0);
+		CREATE FUNCTION boom() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+			IF nextval('boom_seq') = (SELECT n FROM boom_at) THEN RAISE EXCEPTION 'boom'; END IF;
+			RETURN coalesce(NEW, OLD); END $$;`
+	for _, table := range tables {
+		sql += `CREATE TRIGGER boom BEFORE INSERT OR UPDATE OR DELETE ON ` + table + ` FOR EACH ROW EXECUTE FUNCTION boom();`
+	}
+	if _, err := db.Exec(ctx, sql); err != nil {
+		t.Fatal(err)
+	}
+	return db, func(n int) {
+		t.Helper()
+		if _, err := db.Exec(ctx, fmt.Sprintf(`SELECT setval('boom_seq', 1, false); UPDATE boom_at SET n = %d`, n)); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 // TestSaveResultsIsAtomic lets every single write of a save fail in turn: nothing may change until all succeed.
 func TestSaveResultsIsAtomic(t *testing.T) {
 	t.Parallel()
@@ -125,20 +153,7 @@ func TestSaveResultsIsAtomic(t *testing.T) {
 	code, b := f.do(f.staff, "PUT", awardPath, map[string]any{"tierId": badge})
 	expect(t, "choose the badge", code, 200, b)
 
-	db, err := pgx.Connect(ctx, f.st.ConnString())
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close(ctx)
-	if _, err := db.Exec(ctx, `CREATE SEQUENCE boom_seq; CREATE TABLE boom_at (n int); INSERT INTO boom_at VALUES (0);
-		CREATE FUNCTION boom() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
-			IF nextval('boom_seq') = (SELECT n FROM boom_at) THEN RAISE EXCEPTION 'boom'; END IF;
-			RETURN coalesce(NEW, OLD); END $$;
-		CREATE TRIGGER boom BEFORE INSERT OR UPDATE OR DELETE ON entries FOR EACH ROW EXECUTE FUNCTION boom();
-		CREATE TRIGGER boom BEFORE INSERT OR UPDATE OR DELETE ON results FOR EACH ROW EXECUTE FUNCTION boom();
-		CREATE TRIGGER boom BEFORE INSERT OR UPDATE OR DELETE ON registrations FOR EACH ROW EXECUTE FUNCTION boom()`); err != nil {
-		t.Fatal(err)
-	}
+	db, failAt := failingWrites(t, f.st, "entries", "results", "registrations")
 	state := func() (s string) {
 		t.Helper()
 		if err := db.QueryRow(ctx, `SELECT concat((SELECT json_agg(e ORDER BY id) FROM entries e), (SELECT json_agg(r ORDER BY entry_id, series_number) FROM results r),
@@ -164,12 +179,7 @@ func TestSaveResultsIsAtomic(t *testing.T) {
 	} {
 		before := state()
 		for n := 1; ; n++ {
-			if _, err := db.Exec(ctx, `SELECT setval('boom_seq', 1, false); `); err != nil {
-				t.Fatal(err)
-			}
-			if _, err := db.Exec(ctx, `UPDATE boom_at SET n = $1`, n); err != nil {
-				t.Fatal(err)
-			}
+			failAt(n)
 			code, b := c.save()
 			if code == 200 {
 				if n <= c.writes {

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 18:25+0000\n"
+"POT-Creation-Date: 2027-01-02 19:14+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3452,7 +3452,7 @@ msgstr ""
 "riga elencata nel file e importa di nuovo l’intero file."
 
 #. type: Plain text
-#: ../src/help/en/how-to/import-results.md:35
+#: ../src/help/en/how-to/import-results.md:38
 #, no-wrap
 msgid ""
 "| Message | Fix |\n"
@@ -3467,6 +3467,9 @@ msgid ""
 "| The shooter already has results in … | remove the line; the results are in Standblatt already |\n"
 "| The same shooter and programme appear twice in the file | keep one of the two lines |\n"
 "| The shooter has no attempts left in … | remove the line, or raise the attempts of the programme |\n"
+"| … is not open to the age category … | correct the programme or the birthday, or add a price for the age category on the programme page |\n"
+"| … is not active | turn on **Active** on the programme page |\n"
+"| The licence … is in the file with different names or birthdays | write the shooter the same way in every line |\n"
 msgstr ""
 "| Messaggio | Correzione |\n"
 "|---|---|\n"
@@ -3480,9 +3483,12 @@ msgstr ""
 "| The shooter already has results in … | rimuovi la riga; i risultati sono già in Standblatt |\n"
 "| The same shooter and programme appear twice in the file | tieni una delle due righe |\n"
 "| The shooter has no attempts left in … | rimuovi la riga, o aumenta i tentativi del programma |\n"
+"| … non è aperto alla categoria d’età … | correggi il programma o la data di nascita, o aggiungi un prezzo per la categoria d’età sulla pagina del programma |\n"
+"| … non è attivo | attiva **Attivo** sulla pagina del programma |\n"
+"| The licence … is in the file with different names or birthdays | scrivi il tiratore allo stesso modo in ogni riga |\n"
 
 #. type: Plain text
-#: ../src/help/en/how-to/import-results.md:37
+#: ../src/help/en/how-to/import-results.md:40
 msgid ""
 "A message about the header row (*The header row needs the column programme*, "
 "*… the column license or the columns firstname and lastname*) means a column "
@@ -3493,7 +3499,7 @@ msgstr ""
 "significa che nella prima riga manca un nome di colonna o è scritto male."
 
 #. type: Plain text
-#: ../src/help/en/how-to/import-results.md:38
+#: ../src/help/en/how-to/import-results.md:41
 msgid ""
 "Shooters who are not in the master data are created by the import. Single "
 "results can still be corrected afterwards in the results of the registration "
