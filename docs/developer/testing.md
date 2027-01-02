@@ -3,7 +3,7 @@
 ## Go
 
 ```sh
-make test   # Go tests, then e2e; for a quick loop: go test ./internal/domain/
+make test   # frontend unit tests, Go tests, then e2e; for a quick loop: go test ./internal/domain/
 ```
 
 - `internal/domain`: pure unit tests (ranking, club competition, special prizes, age categories, amounts in words …).
@@ -11,6 +11,10 @@ make test   # Go tests, then e2e; for a quick loop: go test ./internal/domain/
 - `internal/web` runs twice (`TestMain` in `main_test.go`): once with sessions and once with API tokens, where every logged-in test client sends a token with every scope of its user instead of the session cookie on each path a token reaches. After a full run, `TestMain` fails if an operation was never called successfully, or a token-reachable one never with a token: a new endpoint needs a test that calls it. `TestPermissionTable` and `TestPermissionLeaks` check who may call each club operation (see [modules](modules.md#permissions)).
 - `internal/docs`: checks the text of rendered PDFs with `pdftotext` when installed. `DOCS_OUT=dir go test ./internal/docs/` writes the PDFs for a visual check.
 - `internal/i18n`: fails on untranslated messages or mismatched format verbs.
+
+## Frontend
+
+`cd web && npm test` runs the `*.test.js` files next to the code with the test runner of Node, without other packages. Only plain logic is tested this way, such as typing results in My training (`web/src/lib/my/capture.ts`); pages and components belong to the end-to-end tests.
 
 ## End to end
 

@@ -180,3 +180,12 @@ func UndeclaredForTest(st *store.Store) (http.Handler, *bool) {
 	}
 	return mux, reached
 }
+
+// EntryFormValuesForTest returns the placeholder values of the print form or wreath card of an entry.
+func (s *Server) EntryFormValuesForTest(ctx context.Context, tenantID, entryID int64) (map[string]string, error) {
+	f, err := s.entryFormValues(ctx, tenantID, entryID)
+	return f.values, err
+}
+
+// SwissDateSpanForTest exposes the dates of an event on its documents.
+func SwissDateSpanForTest(days []string) string { return swissDateSpan(days) }

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 
@@ -73,5 +74,99 @@ func TestAwardsHandout(t *testing.T) {
 	expect(t, "awards report", code, 200, b)
 	if !strings.Contains(string(b), "Cash prize") {
 		t.Fatalf("awards report without the cash kind: %s", b)
+	}
+}
+
+// TestAwardsMoney checks the amounts the desk pays out and the values printed on a wreath card: only cash prizes count
+// as cash, handed-out awards are gone, and the awards report is sorted by kind and name.
+func TestAwardsMoney(t *testing.T) {
+	t.Parallel()
+	e := newEnv(t)
+	ctx := context.Background()
+	tid := e.tenant("Club")
+	e.user("helper", tid, store.RoleStaff)
+	c := e.login("helper")
+	ev := e.event(tid, "Match")
+	shoot := func(lastname, award string, kind domain.AwardKind, value, points float64) store.Registration {
+		t.Helper()
+		p, err := e.st.CreateProgramme(ctx, tid, ev, domain.ProgrammeDefinition{Name: "For " + lastname, Series: []domain.Series{{Shots: 10, MaxPoints: 100, TrackMouches: true}},
+			Prices: []domain.Price{{AgeCategory: domain.Elite, Price: 10}},
+			Awards: []domain.AwardTier{{Name: award, Kind: kind, Value: value, Limits: []domain.AwardLimit{{AgeCategory: domain.Elite, Points: 50}}}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		id, _ := e.st.CreateShooter(ctx, tid, store.ShooterInput{Firstname: "X", Lastname: lastname, Birthday: "1990-01-01"}, nil)
+		code, b := e.do(c, "POST", fmt.Sprintf("/api/tenants/%d/events/%d/registrations", tid, ev), web.RegistrationInput{ShooterID: id, Programmes: []domain.ProgrammeChoice{{ProgrammeID: p}}})
+		expect(t, "register", code, 201, b)
+		var reg store.Registration
+		json.Unmarshal(b, &reg)
+		if points > 0 {
+			code, b = e.do(c, "PUT", fmt.Sprintf("/api/tenants/%d/entries/%d/results", tid, reg.Entries[0].ID), map[string]any{"series": []map[string]any{{"points": points, "mouches": 2}}})
+			expect(t, "results", code, 200, b)
+		}
+		return reg
+	}
+	report := func(name string) []string {
+		t.Helper()
+		code, b := e.do(c, "GET", fmt.Sprintf("/api/tenants/%d/events/%d/reports/%s?format=csv", tid, ev, name), nil)
+		expect(t, name, code, 200, b)
+		return strings.Split(strings.ReplaceAll(string(b), "\r", ""), "\n")
+	}
+	contains := func(lines []string, want string) {
+		t.Helper()
+		if !slices.Contains(lines, want) {
+			t.Errorf("no line %q in\n%s", want, strings.Join(lines, "\n"))
+		}
+	}
+
+	shoot("Cash20", "Payout", domain.AwardCash, 20, 95)
+	paid := shoot("Cash12", "Payout", domain.AwardCash, 12.5, 90)
+	shoot("Ham", "Ham", domain.AwardNatural, 30, 80)
+	shoot("Zed", "Wreath", domain.AwardCard, 15, 70)
+	shoot("Bear", "Badge", domain.AwardCard, 8, 60)
+	pending := shoot("Nobody", "Payout", domain.AwardCash, 99, 0)
+
+	open := report("awards_open")
+	contains(open, "Shooters with awards to collect;5")
+	contains(open, "Cash to pay out;CHF 32.50")
+	contains(open, "Total;;;;;5;CHF 85.50")
+	code, b := e.do(c, "POST", fmt.Sprintf("/api/tenants/%d/registrations/%d/awards-issued", tid, paid.ID), nil)
+	expect(t, "hand out", code, 204, b)
+	open = report("awards_open")
+	contains(open, "Shooters with awards to collect;4")
+	contains(open, "Cash to pay out;CHF 20.00")
+	contains(open, "Total;;;;;4;CHF 73.00")
+
+	var order []string
+	for _, l := range report("awards") {
+		if name, _, ok := strings.Cut(l, ";X;"); ok {
+			order = append(order, name)
+		}
+	}
+	if got := strings.Join(order, " "); got != "Bear Zed Cash20 Cash12 Ham" && got != "Bear Zed Cash12 Cash20 Ham" {
+		t.Errorf("awards by kind and name: %s", got)
+	}
+
+	s := &web.Server{Store: e.st}
+	v, err := s.EntryFormValuesForTest(ctx, tid, paid.Entries[0].ID)
+	if err != nil || v["total"] != "90" || v["mouches"] != "2" || v["s1"] != "90" || v["award"] != "Payout" {
+		t.Errorf("values on the form: %v %v", v, err)
+	}
+	if v, err = s.EntryFormValuesForTest(ctx, tid, pending.Entries[0].ID); err != nil || v["total"] != "" || v["mouches"] != "" {
+		t.Errorf("a form without results shows a total: %v %v", v, err)
+	}
+}
+
+// TestSwissDateSpan checks the dates of an event on documents.
+func TestSwissDateSpan(t *testing.T) {
+	t.Parallel()
+	for want, days := range map[string][]string{
+		"":                      nil,
+		"08.01.2027":            {"2027-01-08"},
+		"20.12.2026–10.01.2027": {"2026-12-20", "2027-01-02", "2027-01-10"},
+	} {
+		if got := web.SwissDateSpanForTest(days); got != want {
+			t.Errorf("%v: %q, want %q", days, got, want)
+		}
 	}
 }

@@ -97,6 +97,27 @@ func TestOnlineBooking(t *testing.T) {
 	if m == nil || !strings.Contains(clubMail.Text(), "Lanes: 3") {
 		t.Fatalf("club mail: %+v", clubMail)
 	}
+	wanted := func(item domain.BookingItem, lanes ...int) domain.BookingItem {
+		item.Lanes, item.Wanted = len(lanes), lanes
+		return item
+	}
+	picked := request
+	picked.Email = "other@example.org"
+	later := domain.BookingItem{RangeID: rng.ID, Start: second.Start, End: second.End}
+	for _, lanes := range [][]int{{4, 2}, {2, 3}} {
+		picked.Items = []domain.BookingItem{wanted(later, lanes...)}
+		code, b = e.do(anon, "POST", public+"/requests", picked)
+		expect(t, "request with picked lanes", code, 204, b)
+	}
+	code, b = e.do(anon, "GET", public, nil)
+	expect(t, "public info with requests", code, 200, b)
+	info = web.BookingInfo{}
+	json.Unmarshal(b, &info)
+	if a, z := info.Slots[0].Free[0], info.Slots[1].Free[0]; len(a.Requested) != 0 || a.Free != 4 || fmt.Sprint(z.Requested) != "[2 3 4]" || z.Free != 4 {
+		t.Fatalf("lanes other clubs asked for: %+v %+v", a, z)
+	}
+	newMailQueue(t, e.st).exec(`DELETE FROM booking_requests WHERE email = 'other@example.org'`)
+
 	secret := m[1]
 	adminMail := box.mailTo(t, "boss@example.org")
 	if !strings.Contains(adminMail.Text(), "SV Gäste") || !strings.Contains(adminMail.Text(), fmt.Sprintf("/t/%d/events/%d/reservations", tid, ev)) {

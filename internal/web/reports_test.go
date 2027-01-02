@@ -143,20 +143,25 @@ func TestReports(t *testing.T) {
 		body, _ := io.ReadAll(resp.Body)
 		return resp.StatusCode, resp.Header.Get("Content-Type"), string(body)
 	}
-	for report, want := range map[string]string{
-		"financial":         "Revenue;CHF 150.00",
-		"revenue":           "Main;U21;1;CHF 10.00;CHF 10.00",
-		"awards":            "Test;Home0;Elite;Home;Main;Wreath card;Wreath;CHF 15.00;285;0",
-		"club_competition":  "1;1001;Home;186.720;6;CHF 40.00",
-		"club_participants": "Home;1001;Elite;6",
+	for report, want := range map[string][]string{
+		"financial":         {"Revenue;CHF 150.00", "\nMain;8;CHF 150.00\nTotal;8;CHF 150.00\n", "\nMain;Wreath;Wreath card;CHF 15.00;7;CHF 105.00\nTotal;;;;7;CHF 105.00\n"},
+		"revenue":           {"\nMain;U21;1;CHF 10.00;CHF 10.00\nMain;Elite;7;CHF 20.00;CHF 140.00\nTotal;;8;;CHF 150.00\n"},
+		"awards":            {"Test;Home0;Elite;Home;Main;Wreath card;Wreath;CHF 15.00;285;0"},
+		"club_competition":  {"1;1001;Home;186.720;6;CHF 40.00\n", "\n;;Total;;;CHF 40.00\n"},
+		"club_participants": {"Home;1001;Elite;6", "\nTotal;;;8\n"},
 	} {
 		code, ct, body := get(base + "/reports/" + report)
 		if code != 200 || ct != "application/pdf" || !strings.HasPrefix(body, "%PDF") {
 			t.Errorf("%s pdf: %d %s", report, code, ct)
 		}
 		code, ct, body = get(base + "/reports/" + report + "?format=csv")
-		if code != 200 || !strings.HasPrefix(ct, "text/csv") || !strings.Contains(body, want) {
+		if code != 200 || !strings.HasPrefix(ct, "text/csv") {
 			t.Errorf("%s csv: %d %s\n%s", report, code, ct, body)
+		}
+		for _, w := range want {
+			if !strings.Contains(body, w) {
+				t.Errorf("%s csv misses %q:\n%s", report, w, body)
+			}
 		}
 	}
 	prizes := fmt.Sprintf("/api/tenants/%d/programmes/%d/special-prizes", tid, main)

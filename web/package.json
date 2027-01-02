@@ -11,6 +11,7 @@
 		"dev": "lingui compile --typescript && vite dev",
 		"build": "lingui extract --clean && lingui compile --typescript && vite build",
 		"check": "lingui compile --typescript && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "node --test 'src/**/*.test.js'",
 		"prepare": "svelte-kit sync || echo \"\"",
 		"i18n": "lingui extract --clean && lingui compile --typescript",
 		"api": "openapi-typescript openapi.json -o src/lib/api.gen.ts"

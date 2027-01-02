@@ -59,6 +59,7 @@ prepare: web/node_modules internal/webui/dist/index.html
 
 # Go unit and integration tests against the in-memory PostgreSQL of the e2e profile, then the Playwright e2e specs against the real image.
 test: internal/webui/dist/index.html
+	cd web && npm test
 	@$(COMPOSE) --profile e2e up -d --wait --force-recreate e2e-db; \
 		TEST_DATABASE_URL=postgres://standblatt:standblatt@localhost:5434/standblatt go test ./...; status=$$?; \
 		$(COMPOSE) --profile e2e rm --stop --force e2e-db >/dev/null 2>&1; exit $$status

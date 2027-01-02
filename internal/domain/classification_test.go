@@ -101,4 +101,12 @@ func TestClassificationValidate(t *testing.T) {
 			t.Errorf("missing %q in %q", want, got)
 		}
 	}
+	empty := ClassificationDefinition{Name: "Empty"}
+	if got := Join(empty.Validate(nil), "; "); got != "Choose at least one programme" {
+		t.Errorf("without programmes: %q", got)
+	}
+	good := ClassificationDefinition{Name: "Good", Parts: []ClassificationPart{{ProgrammeID: 1, Count: 1}}, Best: 1, TieBreak: SSVTieBreak}
+	if got := good.Validate(map[int64]bool{1: true}); len(got) != 0 {
+		t.Errorf("a valid classification is refused: %v", got)
+	}
 }
