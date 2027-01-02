@@ -9,6 +9,7 @@
 	import * as NativeSelect from '#lib/components/ui/native-select';
 	import FormError from '#lib/FormError.svelte';
 	import FormField from '#lib/FormField.svelte';
+	import SecondFactorGate from '#lib/SecondFactorGate.svelte';
 	import { can, meQuery } from '#lib/me';
 	import { rangesQuery } from '#lib/tenant';
 
@@ -57,6 +58,7 @@
 
 <svelte:head><title>{$t`Connect a print agent`} · Standblatt</title></svelte:head>
 
+<SecondFactorGate>
 <AuthShell>
 	<h1 class="text-2xl font-semibold tracking-tight">{$t`Connect a print agent`}</h1>
 	{#if me.isPending}
@@ -101,3 +103,4 @@
 		</form>
 	{/if}
 </AuthShell>
+</SecondFactorGate>

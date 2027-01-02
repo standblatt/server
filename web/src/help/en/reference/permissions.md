@@ -33,6 +33,7 @@ A member's role in a club is a set of permissions. Roles are edited under **User
 - **New role** starts with *See events and rankings* only.
 - A role can be deleted once nobody has it; the admin role never.
 - A club always keeps at least one member with the admin role.
+- Admins always need a second factor; for the other roles it is a choice of the club (see [Roles](../user-guide/users.md#roles)).
 - Members with *Users and club* but without the admin role give, change and remove only roles whose permissions they have themselves.
 
 ## Helper links {#helper-links}
@@ -59,6 +60,7 @@ A token (**Account** → **API tokens**, see [API tokens](../user-guide/login-la
 
 - A club permission can only be chosen if the owner's role has it in one of the token's clubs.
 - A token never has more than the owner's role: a permission the role loses, or a club the owner leaves, is gone for the token at once.
+- If the role needs a second factor and the owner has none, the token gets no access to the club.
 - A token without clubs reaches only the training log.
 
 ### Presets {#presets}

@@ -44,6 +44,8 @@ den Rollen **Admin**, **Vorstand**, **Helfer** und **Mitglied** (siehe
 
 **Neue Rolle** fügt eine eigene Rolle hinzu, die nur die Anlässe sieht, bis du mehr anhakst. Der Stift benennt eine Rolle um (ein leerer Name behält den Vorgabenamen), der Papierkorb löscht sie, sobald niemand sie mehr hat. Die App zeigt jedem Mitglied nur die Seiten und Knöpfe, die seine Rolle erlaubt: Ein Mitglied ohne *Anlässe durchführen* öffnet einen Anlass bei seinen Ranglisten.
 
+**Zweiter Faktor Pflicht** in der letzten Zeile sperrt den Verein für die Mitglieder einer Rolle, bis sie einen [Passkey](../how-to/passkey.md) oder eine [Authenticator-App](../how-to/two-factor.md) im Konto haben. Für Admins ist das immer eingeschaltet, für die anderen Rollen zuerst aus; nur Admins ändern es. Vor dem Einschalten nennt Standblatt die Mitglieder, denen noch einer fehlt; mach es deshalb nicht an einem Schiesstag. In der Liste der Mitglieder siehst du, wem er noch fehlt. Kiosk- und Helferlinks sind nicht betroffen.
+
 Mitglieder mit *Benutzer und Verein*, aber ohne die Rolle Admin, bleiben
 innerhalb ihrer eigenen Rechte: Sie vergeben, ändern, entfernen und laden
 nur mit Rollen ein, deren Rechte sie selbst haben, und legen Rollen nur

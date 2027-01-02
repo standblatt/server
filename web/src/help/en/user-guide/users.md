@@ -23,6 +23,8 @@ Every permission and what it allows: [Permissions](../reference/permissions.md#p
 
 **New role** adds a role of your own, which may only see the events until you tick more. The pencil renames a role (an empty name keeps the default name), the bin deletes it once nobody has it any more. The app shows each member only the pages and buttons their role allows: a member without *Run events* opens an event on its rankings.
 
+**Second factor required** in the last row closes the club to the members of a role until they have a [passkey](../how-to/passkey.md) or an [authenticator app](../how-to/two-factor.md) in their account. It is always on for admins and off for the other roles at first; only admins change it. Before it is switched on, Standblatt names the members who have none yet, so do not do it on a shooting day. The list of members shows who is still missing one. Kiosk and helper links are not affected.
+
 Members with *Users and club* but without the admin role stay within their own permissions: they give, change, remove and invite only with roles whose permissions they have themselves, and make or change roles only within them. So only admins make, change or remove admins.
 
 Accounts are global (see [One account, a role per club](../explanation/data.md#accounts)): deleting an account is done by the platform operator in the admin panel. For a forgotten password see [Forgotten password](login-language.md#password).

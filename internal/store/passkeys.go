@@ -87,3 +87,11 @@ func (s *Store) DeleteExpiredPasskeyChallenges(ctx context.Context) error {
 	_, err := s.pool.Exec(ctx, `DELETE FROM passkey_challenges WHERE expires_at <= now()`)
 	return err
 }
+
+// HasSecondFactor reports whether the user has a passkey or, where totp allows it, an authenticator app.
+func (s *Store) HasSecondFactor(ctx context.Context, userID int64, totp bool) (bool, error) {
+	var has bool
+	err := s.pool.QueryRow(ctx, `SELECT ($2 AND totp_secret IS NOT NULL) OR EXISTS (SELECT 1 FROM passkeys WHERE user_id = $1)
+		FROM users WHERE id = $1`, userID, totp).Scan(&has)
+	return has, mapErr(err)
+}

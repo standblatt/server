@@ -521,7 +521,7 @@ func TestAnonymousAccess(t *testing.T) {
 		"set-my-locale":         obj{"locale": "de"},
 		"change-password":       obj{"currentPassword": "x", "newPassword": "long-enough-1"},
 		"create-api-token":      obj{"name": "x", "scopes": []string{"training:read"}},
-		"totp-enable":           obj{"code": "123456", "secret": "ABCDEFGHIJKLMNOP"},
+		"totp-enable":           obj{"code": "123456", "secret": "ABCDEFGHIJKLMNOP", "password": "x"},
 		"totp-disable":          obj{"password": "x"},
 		"passkey-options":       obj{"password": "x"},
 		"delete-passkey":        obj{"password": "x"},

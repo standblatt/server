@@ -56,8 +56,9 @@ export function rolesQuery(tenantId: () => number) {
 }
 
 /** Query of the tenant's events. */
-export function eventsQuery(tenantId: () => number) {
+export function eventsQuery(tenantId: () => number, enabled: () => boolean = () => true) {
 	return createQuery(() => ({
+		enabled: enabled(),
 		queryKey: keys.events(tenantId()),
 		queryFn: () => call(api.GET('/api/tenants/{tenantId}/events', path(tenantId())))
 	}));

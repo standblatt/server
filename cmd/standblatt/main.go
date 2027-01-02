@@ -42,6 +42,7 @@ type config struct {
 	smtp          mail.Sender
 	signup        bool
 	totp          bool
+	admin2FA      bool
 	matomo        web.Matomo
 	apiRateLimit  int
 }
@@ -85,6 +86,9 @@ func loadConfig() (config, error) {
 		return c, err
 	}
 	if c.totp, err = envBool("STANDBLATT_TOTP", true); err != nil {
+		return c, err
+	}
+	if c.admin2FA, err = envBool("STANDBLATT_ADMIN_2FA", true); err != nil {
 		return c, err
 	}
 	if c.matomo, err = loadMatomo(os.Getenv("STANDBLATT_MATOMO_URL"), os.Getenv("STANDBLATT_MATOMO_SITE_ID")); err != nil {
@@ -194,6 +198,7 @@ func run(ctx context.Context, cfg config, log *slog.Logger) error {
 		SendMail:    cfg.smtp.Send,
 		Signup:      cfg.signup,
 		TOTP:        cfg.totp,
+		Admin2FA:    cfg.admin2FA,
 		Matomo:      cfg.matomo,
 
 		APIRateLimit: cfg.apiRateLimit,

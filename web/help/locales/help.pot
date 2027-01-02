@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 17:41+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 18:02+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -2816,7 +2816,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:4
 #, markdown-text
-msgid "You need this when a password alone is not enough for your account, e.g. as a club admin. After the password, Standblatt then asks for the six-digit code of an authenticator app (Google Authenticator, Aegis, 1Password and the like)."
+msgid "You need this when a password alone is not enough for your account. Club admins must have a second factor, and a club can require it for other roles too; without one, Standblatt asks you to set it up after the login. After the password, Standblatt then asks for the six-digit code of an authenticator app (Google Authenticator, Aegis, 1Password and the like)."
 msgstr ""
 
 #. type: Plain text
@@ -2852,7 +2852,7 @@ msgstr ""
 #. type: Bullet: '5. '
 #: ../src/help/en/how-to/two-factor.md:14
 #, markdown-text
-msgid "Enter the code the app shows in **Code from the app** and click **Switch on**."
+msgid "Enter the code the app shows in **Code from the app** and your password, and click **Switch on**."
 msgstr ""
 
 #. type: Plain text
@@ -2892,14 +2892,20 @@ msgstr ""
 msgid "Under **Second factor**, click **Switch off**, enter your password and confirm with **Switch off**."
 msgstr ""
 
+#. type: Plain text
+#: ../src/help/en/how-to/two-factor.md:27
+#, markdown-text
+msgid "If your role needs a second factor, the club is closed to you until you set up a new one."
+msgstr ""
+
 #. type: Title ##
-#: ../src/help/en/how-to/two-factor.md:26
+#: ../src/help/en/how-to/two-factor.md:28
 #, markdown-text, no-wrap
 msgid "Lost the phone {#lost}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:28
+#: ../src/help/en/how-to/two-factor.md:30
 #, markdown-text
 msgid "Without the app you cannot log in. Ask the platform operator to reset the second factor in the admin panel (**Reset second factor** on your user), then log in with the password and set it up again on the new phone."
 msgstr ""
@@ -4476,115 +4482,127 @@ msgid "| Role | Permissions |\n|---|---|\n| **Admin** | all; the column cannot b
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:37
+#: ../src/help/en/reference/permissions.md:38
 #, markdown-text
 msgid "**New role** starts with *See events and rankings* only."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:37
+#: ../src/help/en/reference/permissions.md:38
 #, markdown-text
 msgid "A role can be deleted once nobody has it; the admin role never."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:37
+#: ../src/help/en/reference/permissions.md:38
 #, markdown-text
 msgid "A club always keeps at least one member with the admin role."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:37
+#: ../src/help/en/reference/permissions.md:38
+#, markdown-text
+msgid "Admins always need a second factor; for the other roles it is a choice of the club (see [Roles](../user-guide/users.md#roles))."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/permissions.md:38
 #, markdown-text
 msgid "Members with *Users and club* but without the admin role give, change and remove only roles whose permissions they have themselves."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/reference/permissions.md:38
+#: ../src/help/en/reference/permissions.md:39
 #, markdown-text, no-wrap
 msgid "Helper links {#helper-links}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:41
+#: ../src/help/en/reference/permissions.md:42
 #, markdown-text
 msgid "Helper links are not roles of the club; each link has one of these roles (see [Creating a link](../user-guide/helpers.md#create)):"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:47
+#: ../src/help/en/reference/permissions.md:48
 #, markdown-text, no-wrap
 msgid "| Role | Sees | Can |\n|---|---|---|\n| **Scorer** | the lane grid of their own lanes, the shooters on them | enter results and awards, **Finish** a shooter |\n| **Ammunition desk** | the search box, the waiting list, the shooters on all lanes | mark the ammunition as issued (**Ammo**), assign a lane to a waiting shooter, print the lane sheet |\n| **Results clerk** | the search box, the shooters on all lanes, the completed list | enter results and awards on every lane |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:49
+#: ../src/help/en/reference/permissions.md:50
 #, markdown-text
 msgid "Scorers and results clerks may also print [print forms](../user-guide/print-forms.md#use) of their lanes; a results clerk may mark awards as handed out. The search box needs at least two characters and shows helpers only name, licence number and clubs, never birthday or address."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/reference/permissions.md:50
+#: ../src/help/en/reference/permissions.md:51
 #, markdown-text, no-wrap
 msgid "API token scopes {#scopes}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:53
+#: ../src/help/en/reference/permissions.md:54
 #, markdown-text
 msgid "A token (**Account** → **API tokens**, see [API tokens](../user-guide/login-language.md#api-tokens)) has a list of clubs and of scopes:"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:59
+#: ../src/help/en/reference/permissions.md:60
 #, markdown-text, no-wrap
 msgid "| Scope | Key | Allows |\n|---|---|---|\n| *Read my training log* | `training:read` | read the own training log |\n| *Log and change my training sessions* | `training:write` | add, change and delete the own sessions, disciplines, weapons and goals |\n| a permission above | `events.view`, `events.operate`, `events.configure`, `reports.view`, `shooters.view`, `shooters.edit`, `shooters.manage`, `ranges.manage`, `forms.manage`, `club.manage` | the same as in a role, in the token's clubs |\n"
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:63
+#: ../src/help/en/reference/permissions.md:65
 #, markdown-text
 msgid "A club permission can only be chosen if the owner's role has it in one of the token's clubs."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:63
+#: ../src/help/en/reference/permissions.md:65
 #, markdown-text
 msgid "A token never has more than the owner's role: a permission the role loses, or a club the owner leaves, is gone for the token at once."
 msgstr ""
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:63
+#: ../src/help/en/reference/permissions.md:65
+#, markdown-text
+msgid "If the role needs a second factor and the owner has none, the token gets no access to the club."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/permissions.md:65
 #, markdown-text
 msgid "A token without clubs reaches only the training log."
 msgstr ""
 
 #. type: Title ###
-#: ../src/help/en/reference/permissions.md:64
+#: ../src/help/en/reference/permissions.md:66
 #, markdown-text, no-wrap
 msgid "Presets {#presets}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:71
+#: ../src/help/en/reference/permissions.md:73
 #, markdown-text, no-wrap
 msgid "| Preset | Scopes |\n|---|---|\n| **Rankings for a website** | *See events and rankings* |\n| **Training app** | *Read my training log*, *Log and change my training sessions* |\n| **Read only** | *See events and rankings*, *Statistics and reports*, *See shooters and clubs*, *Read my training log* |\n"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:73
+#: ../src/help/en/reference/permissions.md:75
 #, markdown-text
 msgid "A preset only fills in the permissions the chosen clubs allow."
 msgstr ""
 
 #. type: Title ###
-#: ../src/help/en/reference/permissions.md:74
+#: ../src/help/en/reference/permissions.md:76
 #, markdown-text, no-wrap
 msgid "Using a token {#token-use}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:86
+#: ../src/help/en/reference/permissions.md:88
 #, markdown-text, no-wrap
 msgid "| What | Value |\n|---|---|\n| Format | `sb_` and 40 hexadecimal digits, shown once |\n| Header | `Authorization: Bearer sb_…` or `X-API-Key: sb_…` |\n| Expires | in 30 or 90 days, in a year, or never |\n| Endpoints | `/api/tenants/…` (club data, by permission), `/api/my/…` (training log, by scope), `GET /api/token`, `/api/version`, `/api/auth/options`; with *Configure events* also `/api/modules` and `/api/programme-templates`; everything else answers 403 |\n| `GET /api/token` | the token's name, scopes and clubs |\n| Rate limit | by default 600 requests per token in five minutes, then 429; the operator changes it with `STANDBLATT_API_RATE_LIMIT` (0 = no limit) |\n| Unknown tokens | after 20 unknown or revoked tokens from one address in 15 minutes, 429 |\n| API description | `/api/docs` |\n| Never reachable | password, email, account settings, other tokens |\n"
 msgstr ""
@@ -7389,12 +7407,18 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/user-guide/users.md:27
+#, markdown-text, no-wrap
+msgid "**Second factor required** in the last row closes the club to the members of a role until they have a [passkey](../how-to/passkey.md) or an [authenticator app](../how-to/two-factor.md) in their account. It is always on for admins and off for the other roles at first; only admins change it. Before it is switched on, Standblatt names the members who have none yet, so do not do it on a shooting day. The list of members shows who is still missing one. Kiosk and helper links are not affected.\n"
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/user-guide/users.md:29
 #, markdown-text
 msgid "Members with *Users and club* but without the admin role stay within their own permissions: they give, change, remove and invite only with roles whose permissions they have themselves, and make or change roles only within them. So only admins make, change or remove admins."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/user-guide/users.md:28
+#: ../src/help/en/user-guide/users.md:30
 #, markdown-text
 msgid "Accounts are global (see [One account, a role per club](../explanation/data.md#accounts)): deleting an account is done by the platform operator in the admin panel. For a forgotten password see [Forgotten password](login-language.md#password)."
 msgstr ""

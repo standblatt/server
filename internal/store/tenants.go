@@ -32,6 +32,9 @@ type Membership struct {
 	Permissions []string `json:"permissions" enum:"events.view,events.operate,events.configure,reports.view,shooters.view,shooters.edit,shooters.manage,ranges.manage,forms.manage,club.manage"`
 	Modules     []string `json:"modules" enum:"forms" doc:"The club modules that are on"`
 	InUse       []string `json:"modulesInUse" enum:"forms" doc:"The club modules with data; they cannot be switched off"`
+
+	SecondFactorRequired bool `json:"-"`
+	SecondFactorMissing  bool `json:"secondFactorMissing" db:"-" doc:"The role needs a second factor and the user has none, so the club is closed to them"`
 }
 
 // Member is a user within a tenant with their role.
@@ -43,6 +46,8 @@ type Member struct {
 	RoleKey     string   `json:"-"`
 	RoleName    string   `json:"-"`
 	Permissions []string `json:"-"`
+
+	SecondFactor bool `json:"secondFactor" doc:"The account has a passkey or an authenticator app"`
 }
 
 // RoleLabel is the role's own name or, for an unnamed default role, its key (the admin panel shows it untranslated).
@@ -124,7 +129,7 @@ func (s *Store) RemoveMembership(ctx context.Context, tenantID, userID int64) er
 // Memberships lists the tenants a user belongs to.
 func (s *Store) Memberships(ctx context.Context, userID int64) ([]Membership, error) {
 	rows, err := s.pool.Query(ctx, `SELECT t.id, t.name, r.id, coalesce(r.key, ''), coalesce(r.name, ''), r.permissions,
-			t.modules, `+clubUsed+` FROM memberships m
+			t.modules, `+clubUsed+`, r.second_factor FROM memberships m
 		JOIN tenants t ON t.id = m.tenant_id JOIN roles r ON r.id = m.role_id WHERE m.user_id = $1 ORDER BY t.name`, userID)
 	if err != nil {
 		return nil, err
@@ -139,7 +144,8 @@ func (s *Store) Memberships(ctx context.Context, userID int64) ([]Membership, er
 
 // Members lists the users of a tenant.
 func (s *Store) Members(ctx context.Context, tenantID int64) ([]Member, error) {
-	rows, err := s.pool.Query(ctx, `SELECT u.id, u.name, coalesce(u.email, ''), r.id, coalesce(r.key, ''), coalesce(r.name, ''), r.permissions FROM memberships m
+	rows, err := s.pool.Query(ctx, `SELECT u.id, u.name, coalesce(u.email, ''), r.id, coalesce(r.key, ''), coalesce(r.name, ''), r.permissions,
+			u.totp_secret IS NOT NULL OR EXISTS (SELECT 1 FROM passkeys p WHERE p.user_id = u.id) FROM memberships m
 		JOIN users u ON u.id = m.user_id JOIN roles r ON r.id = m.role_id WHERE m.tenant_id = $1 ORDER BY u.name`, tenantID)
 	if err != nil {
 		return nil, err

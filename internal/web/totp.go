@@ -22,6 +22,7 @@ import (
 	"github.com/danielgtaylor/huma/v2"
 
 	"github.com/standblatt/server/internal/domain"
+	"github.com/standblatt/server/internal/i18n"
 	"github.com/standblatt/server/internal/store"
 )
 
@@ -136,15 +137,16 @@ func (s *Server) registerTOTP(api huma.API) {
 
 	type enableIn struct {
 		Body struct {
-			Secret string `json:"secret" minLength:"16" maxLength:"64"`
-			Code   string `json:"code" minLength:"6" maxLength:"8" doc:"Current code from the app, proves the secret was saved"`
+			Secret   string `json:"secret" minLength:"16" maxLength:"64"`
+			Code     string `json:"code" minLength:"6" maxLength:"8" doc:"Current code from the app, proves the secret was saved"`
+			Password string `json:"password" minLength:"1"`
 		}
 	}
 	huma.Register(api, huma.Operation{
 		OperationID: "totp-enable", Method: http.MethodPut, Path: "/api/me/totp", Tags: []string{"auth"},
-		Summary: "Switch the second factor on", DefaultStatus: http.StatusNoContent,
+		Summary: "Switch the second factor on; needs the password", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *enableIn) (*struct{}, error) {
-		u, err := currentUser(ctx)
+		u, err := s.checkPassword(ctx, in.Body.Password)
 		if err != nil {
 			return nil, err
 		}
@@ -172,6 +174,8 @@ func (s *Server) registerTOTP(api huma.API) {
 			return nil, err
 		}
 		s.Log.Info("totp enabled", "user", u.Name)
+		l := mailLang(ctx, u.Locale)
+		s.factorAdded(ctx, u, i18n.T(l, "Authenticator app in your Standblatt account"), i18n.T(l, "an authenticator app was added to your account. Logging in with the password asks for its code now."))
 		return nil, s.Store.UseTOTP(ctx, u.ID, step)
 	})
 

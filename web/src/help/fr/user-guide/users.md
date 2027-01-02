@@ -44,6 +44,8 @@ par défaut](../reference/permissions.md#default-roles)).
 
 **Nouveau rôle** ajoute un rôle propre, qui ne voit que les manifestations tant que vous ne cochez pas davantage. Le crayon renomme un rôle (un nom vide garde le nom par défaut), la corbeille le supprime dès que plus personne ne l’a. L’application ne montre à chaque membre que les pages et boutons que son rôle permet : un membre sans *Gérer les manifestations* ouvre une manifestation sur ses classements.
 
+**Deuxième facteur obligatoire** dans la dernière ligne ferme la société aux membres d’un rôle jusqu’à ce qu’ils aient une [clé d’accès](../how-to/passkey.md) ou une [app d’authentification](../how-to/two-factor.md) dans leur compte. C’est toujours activé pour les admins et d’abord désactivé pour les autres rôles ; seuls les admins le modifient. Avant l’activation, Standblatt nomme les membres qui n’en ont pas encore ; ne le fais donc pas un jour de tir. La liste des membres montre à qui il en manque encore un. Les liens de kiosque et d’aide ne sont pas concernés.
+
 Les membres avec *Utilisateurs et société* mais sans le rôle Admin restent
 dans leurs propres droits : ils donnent, modifient, retirent et invitent
 seulement avec des rôles dont ils ont eux-mêmes les droits, et ne créent ou

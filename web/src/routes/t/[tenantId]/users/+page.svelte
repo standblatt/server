@@ -169,6 +169,7 @@
 					<Table.Cell>
 						<div class="font-medium">{m.name}</div>
 						{#if m.email && m.email !== m.name}<div class="text-xs text-muted-foreground">{m.email}</div>{/if}
+						{#if !m.secondFactor && roles.data?.find((r) => r.id === m.roleId)?.secondFactorRequired}<div class="text-xs text-destructive">{$t`No second factor yet, the club is closed to them`}</div>{/if}
 					</Table.Cell>
 					<Table.Cell>
 						{#if mayManage(m.roleId)}

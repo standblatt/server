@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 18:41+0100\n"
+"POT-Creation-Date: 2027-01-02 19:00+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1297,8 +1297,8 @@ msgid "This took too long. Start again."
 msgstr "Das hat zu lange gedauert. Fang nochmals an."
 
 #: internal/web/passkeys.go
-msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes all passkeys and logs out every device."
-msgstr "Warst das nicht du? Setze zuerst über diesen Link ein neues Passwort. Bitte danach den Betreiber der Plattform, deinen zweiten Faktor zurückzusetzen: Das entfernt alle Passkeys und meldet alle Geräte ab."
+msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device."
+msgstr "Warst das nicht du? Setze zuerst über diesen Link ein neues Passwort. Bitte danach den Betreiber der Plattform, deinen zweiten Faktor zurückzusetzen: Das entfernt ihn und meldet alle Geräte ab."
 
 #: internal/web/passkeys.go
 #, go-format
@@ -2201,6 +2201,10 @@ msgid "A range with this name already exists"
 msgstr "Einen Schiessstand mit diesem Namen gibt es bereits"
 
 #: internal/web/tenants.go
+msgid "Admins always need a second factor"
+msgstr "Admins brauchen immer einen zweiten Faktor"
+
+#: internal/web/tenants.go
 msgid "Events with registrations cannot be deleted"
 msgstr "Anlässe mit Anmeldungen können nicht gelöscht werden"
 
@@ -2222,8 +2226,16 @@ msgid "Not allowed for your role"
 msgstr "Für deine Rolle nicht erlaubt"
 
 #: internal/web/tenants.go
+msgid "Only admins change whether a role needs a second factor"
+msgstr "Nur Admins ändern, ob eine Rolle einen zweiten Faktor braucht"
+
+#: internal/web/tenants.go
 msgid "Only admins give or change permissions your role does not have"
 msgstr "Nur Admins vergeben oder ändern Rechte, die deine Rolle nicht hat"
+
+#: internal/web/tenants.go
+msgid "Set up a second factor for yourself first"
+msgstr "Richte zuerst für dich selbst einen zweiten Faktor ein"
 
 #: internal/web/tenants.go
 msgid "Shooters or programmes use a range that was removed from the event"
@@ -2254,6 +2266,14 @@ msgstr "Unbekannte Zeitzone: %s"
 msgid "User not found"
 msgstr "Benutzer nicht gefunden"
 
+#: internal/web/tenants.go
+msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
+msgstr "Deine Rolle in diesem Verein braucht einen zweiten Faktor; richte in deinem Konto einen Passkey oder eine Authenticator-App ein"
+
+#: internal/web/totp.go
+msgid "Authenticator app in your Standblatt account"
+msgstr "Authenticator-App in deinem Standblatt-Konto"
+
 #: internal/web/totp.go
 msgid "Enter the code from your authenticator app."
 msgstr "Gib den Code aus deiner Authenticator-App ein."
@@ -2281,6 +2301,13 @@ msgstr "Falscher Code."
 #: internal/web/totp.go
 msgid "Your passkeys already protect the login; remove them first"
 msgstr "Deine Passkeys schützen die Anmeldung bereits; entferne sie zuerst"
+
+#: internal/web/totp.go
+msgid "an authenticator app was added to your account. Logging in with the password asks for its code now."
+msgstr "deinem Konto wurde eine Authenticator-App hinzugefügt. Die Anmeldung mit Passwort fragt jetzt nach ihrem Code."
+
+#~ msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes all passkeys and logs out every device."
+#~ msgstr "Warst das nicht du? Setze zuerst über diesen Link ein neues Passwort. Bitte danach den Betreiber der Plattform, deinen zweiten Faktor zurückzusetzen: Das entfernt alle Passkeys und meldet alle Geräte ab."
 
 #~ msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
 #~ msgstr "Warst das nicht du? Setze über diesen Link ein neues Passwort; damit werden auch alle Passkeys entfernt und alle Geräte abgemeldet:"

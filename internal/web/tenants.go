@@ -66,6 +66,11 @@ func (s *Server) access(ctx context.Context, tenantID int64, perms ...string) (s
 	if err != nil {
 		return u, nil, err
 	}
+	if missing, err := s.secondFactorMissing(ctx, role, u.ID); err != nil {
+		return u, nil, err
+	} else if missing {
+		return u, nil, forbidden("Your role in this club needs a second factor; set up a passkey or an authenticator app in your account")
+	}
 	if !permissions.Any(have, perms...) {
 		if tokenOf(ctx) != nil && permissions.Any(role.Permissions, perms...) {
 			return u, have, forbidden("Not allowed for this API token")
@@ -73,6 +78,52 @@ func (s *Server) access(ctx context.Context, tenantID int64, perms ...string) (s
 		return u, have, forbidden("Not allowed for your role")
 	}
 	return u, have, nil
+}
+
+// secondFactorRequired reports whether the members of a role need a second factor.
+func (s *Server) secondFactorRequired(key string, chosen bool) bool {
+	return chosen || s.Admin2FA && key == store.RoleAdmin
+}
+
+// secondFactorMissing reports whether the role needs a second factor that the user does not have.
+func (s *Server) secondFactorMissing(ctx context.Context, role store.Role, userID int64) (bool, error) {
+	if !s.secondFactorRequired(role.Key, role.SecondFactorRequired) {
+		return false, nil
+	}
+	has, err := s.Store.HasSecondFactor(ctx, userID, s.TOTP)
+	return !has, err
+}
+
+// changeSecondFactor checks whether the caller may set if role (zero for a new one) needs a second factor: only admins
+// may, nobody locks themselves out, and the admin role always needs one.
+func (s *Server) changeSecondFactor(ctx context.Context, tenantID int64, role store.Role, want *bool) error {
+	if want == nil || *want == s.secondFactorRequired(role.Key, role.SecondFactorRequired) {
+		return nil
+	}
+	u, err := currentUser(ctx)
+	if err != nil {
+		return err
+	}
+	me, err := s.Store.MemberRole(ctx, tenantID, u.ID)
+	if err != nil {
+		return notFound(err, "Club not found")
+	}
+	if me.Key != store.RoleAdmin {
+		return forbidden("Only admins change whether a role needs a second factor")
+	}
+	if !*want {
+		if role.Key == store.RoleAdmin && s.Admin2FA {
+			return conflict("Admins always need a second factor")
+		}
+		return nil
+	}
+	role.SecondFactorRequired = true
+	if missing, err := s.secondFactorMissing(ctx, role, u.ID); err != nil {
+		return err
+	} else if missing && role.ID == me.ID {
+		return conflict("Set up a second factor for yourself first")
+	}
+	return nil
 }
 
 // callerPermissions returns the user's role in the tenant and the permissions the request may use: the role's,
@@ -497,6 +548,9 @@ func (s *Server) registerRoles(api huma.API) {
 			return nil, err
 		}
 		list, err := s.Store.ListRoles(ctx, in.TenantID)
+		for i, r := range list {
+			list[i].SecondFactorRequired = s.secondFactorRequired(r.Key, r.SecondFactorRequired)
+		}
 		return &listOut{Body: list}, err
 	})
 
@@ -517,6 +571,9 @@ func (s *Server) registerRoles(api huma.API) {
 			return nil, invalid("Name is required")
 		}
 		if err := s.within(ctx, in.TenantID, in.Body.Permissions); err != nil {
+			return nil, err
+		}
+		if err := s.changeSecondFactor(ctx, in.TenantID, store.Role{}, in.Body.SecondFactorRequired); err != nil {
 			return nil, err
 		}
 		id, err := s.Store.CreateRole(ctx, in.TenantID, in.Body)
@@ -547,6 +604,9 @@ func (s *Server) registerRoles(api huma.API) {
 			return nil, invalid("Name is required")
 		}
 		if err := s.within(ctx, in.TenantID, append(r.Permissions, in.Body.Permissions...)); err != nil {
+			return nil, err
+		}
+		if err := s.changeSecondFactor(ctx, in.TenantID, r, in.Body.SecondFactorRequired); err != nil {
 			return nil, err
 		}
 		return nil, notFound(s.Store.UpdateRole(ctx, in.TenantID, in.RoleID, in.Body), "Role not found")

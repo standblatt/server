@@ -347,6 +347,12 @@ test.describe("documentation screenshots", () => {
       await expect(page.getByText(text).first()).toBeVisible();
       await shot(page, name);
     }
+    // The test server lets admins in without a second factor; the help shows the default.
+    await page.route("**/api/tenants/*/roles", async (route) => {
+      const res = await route.fetch();
+      await route.fulfill({ response: res, json: (await res.json()).map((r) => ({ ...r, secondFactorRequired: r.key === "admin" })) });
+    });
+    await visit(page, `/t/${ids.tenant}/users`);
     await page.locator("section[aria-label=Roles]").scrollIntoViewIfNeeded();
     await shot(page, "roles");
     await page.context().clearCookies();

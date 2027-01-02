@@ -1,9 +1,11 @@
 # Proteggere l’accesso con un secondo fattore
 
-Ti serve quando una password da sola non basta per il tuo account,
-p. es. come admin di una società. Dopo la password, Standblatt chiede allora
-il codice a sei cifre di un’app di autenticazione (Google Authenticator,
-Aegis, 1Password e simili).
+Ti serve quando una password da sola non basta per il tuo account. Gli admin
+di una società devono avere un secondo fattore, e una società può
+richiederlo anche per altri ruoli; se manca, Standblatt ti chiede di
+configurarlo dopo l’accesso. Dopo la password, Standblatt chiede allora il
+codice a sei cifre di un’app di autenticazione (Google Authenticator, Aegis,
+1Password e simili).
 
 Hai una chiave di sicurezza come una YubiKey? Allora usa le
 [passkey](passkey.md); un account ha o le passkey o un’app di
@@ -17,8 +19,8 @@ autenticazione.
 3. In **Secondo fattore** clicca **Configura**.
 4. Scansiona il codice QR con l’app. Se non riesce a scansionarlo, digita
    nell’app la chiave mostrata sotto il codice.
-5. Inserisci il codice mostrato dall’app in **Codice dall’app** e clicca
-   **Attiva**.
+5. Inserisci il codice mostrato dall’app in **Codice dall’app** e la tua
+   password, poi clicca **Attiva**.
 
 Da ora in poi l’accesso chiede **Codice dalla tua app di autenticazione**
 dopo la password. Ogni codice funziona una sola volta.
@@ -33,6 +35,9 @@ funzione per l’intero server.
 1. Apri **Account**.
 2. In **Secondo fattore** clicca **Disattiva**, inserisci la tua password e
    conferma con **Disattiva**.
+
+Se il tuo ruolo richiede un secondo fattore, la società è bloccata per te
+finché non ne configuri uno nuovo.
 
 ## Telefono perso {#lost}
 

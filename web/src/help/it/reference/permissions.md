@@ -38,6 +38,8 @@ delle stesse autorizzazioni.
 - **Nuovo ruolo** parte solo con *Vedere manifestazioni e classifiche*.
 - Un ruolo si può eliminare quando nessuno lo ha più; il ruolo admin mai.
 - Una società mantiene sempre almeno un membro con il ruolo admin.
+- Gli admin hanno sempre bisogno di un secondo fattore; per gli altri ruoli
+  decide la società (vedi [Ruoli](../user-guide/users.md#roles)).
 - I membri con *Utenti e società* ma senza il ruolo admin assegnano,
   modificano e rimuovono solo ruoli di cui hanno essi stessi le
   autorizzazioni.
@@ -76,6 +78,8 @@ di ambiti:
 - Un token non ha mai più del ruolo del proprietario: un’autorizzazione che
   il ruolo perde, o una società che il proprietario lascia, sparisce subito
   per il token.
+- Se il ruolo richiede un secondo fattore e il proprietario non ne ha, il
+  token non ha accesso alla società.
 - Un token senza società raggiunge solo il diario di allenamento.
 
 ### Preimpostazioni {#presets}

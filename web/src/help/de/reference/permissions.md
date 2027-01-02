@@ -38,6 +38,8 @@ derselben Rechte.
 - Eine Rolle lässt sich löschen, sobald niemand sie hat; die Rolle Admin
   nie.
 - Ein Verein behält immer mindestens ein Mitglied mit der Rolle Admin.
+- Admins brauchen immer einen zweiten Faktor; bei den anderen Rollen
+  entscheidet der Verein (siehe [Rollen](../user-guide/users.md#roles)).
 - Mitglieder mit *Benutzer und Verein*, aber ohne die Rolle Admin vergeben,
   ändern und entfernen nur Rollen, deren Rechte sie selbst haben.
 
@@ -75,6 +77,8 @@ Vereinen und von Berechtigungen:
 - Ein Token hat nie mehr als die Rolle des Besitzers: Ein Recht, das die
   Rolle verliert, oder ein Verein, den der Besitzer verlässt, ist für das
   Token sofort weg.
+- Braucht die Rolle einen zweiten Faktor und der Besitzer hat keinen, erhält
+  der Token keinen Zugang zum Verein.
 - Ein Token ohne Vereine erreicht nur das Trainingslog.
 
 ### Vorlagen {#presets}

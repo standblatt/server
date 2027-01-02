@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 17:41+0000\n"
+"POT-Creation-Date: 2027-01-02 18:02+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4478,16 +4478,20 @@ msgstr ""
 msgid "Protect your login with a second factor"
 msgstr "Proteggere l’accesso con un secondo fattore"
 
+#
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:4
 msgid ""
-"You need this when a password alone is not enough for your account, e.g. as "
-"a club admin. After the password, Standblatt then asks for the six-digit "
-"code of an authenticator app (Google Authenticator, Aegis, 1Password and the "
-"like)."
+"You need this when a password alone is not enough for your account. Club "
+"admins must have a second factor, and a club can require it for other roles "
+"too; without one, Standblatt asks you to set it up after the login. After "
+"the password, Standblatt then asks for the six-digit code of an "
+"authenticator app (Google Authenticator, Aegis, 1Password and the like)."
 msgstr ""
-"Ti serve quando una password da sola non basta per il tuo account, p. es. "
-"come admin di una società. Dopo la password, Standblatt chiede allora il "
+"Ti serve quando una password da sola non basta per il tuo account. Gli admin "
+"di una società devono avere un secondo fattore, e una società può "
+"richiederlo anche per altri ruoli; se manca, Standblatt ti chiede di "
+"configurarlo dopo l’accesso. Dopo la password, Standblatt chiede allora il "
 "codice a sei cifre di un’app di autenticazione (Google Authenticator, Aegis, "
 "1Password e simili)."
 
@@ -4525,14 +4529,15 @@ msgstr ""
 "Scansiona il codice QR con l’app. Se non riesce a scansionarlo, digita "
 "nell’app la chiave mostrata sotto il codice."
 
+#
 #. type: Bullet: '5. '
 #: ../src/help/en/how-to/two-factor.md:14
 msgid ""
-"Enter the code the app shows in **Code from the app** and click **Switch "
-"on**."
+"Enter the code the app shows in **Code from the app** and your password, and "
+"click **Switch on**."
 msgstr ""
-"Inserisci il codice mostrato dall’app in **Codice dall’app** e clicca "
-"**Attiva**."
+"Inserisci il codice mostrato dall’app in **Codice dall’app** e la tua "
+"password, poi clicca **Attiva**."
 
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:16
@@ -4578,14 +4583,23 @@ msgstr ""
 "In **Secondo fattore** clicca **Disattiva**, inserisci la tua password e "
 "conferma con **Disattiva**."
 
+#. type: Plain text
+#: ../src/help/en/how-to/two-factor.md:27
+msgid ""
+"If your role needs a second factor, the club is closed to you until you set "
+"up a new one."
+msgstr ""
+"Se il tuo ruolo richiede un secondo fattore, la società è bloccata per te "
+"finché non ne configuri uno nuovo."
+
 #. type: Title ##
-#: ../src/help/en/how-to/two-factor.md:26
+#: ../src/help/en/how-to/two-factor.md:28
 #, no-wrap
 msgid "Lost the phone {#lost}"
 msgstr "Telefono perso {#lost}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:28
+#: ../src/help/en/how-to/two-factor.md:30
 msgid ""
 "Without the app you cannot log in. Ask the platform operator to reset the "
 "second factor in the admin panel (**Reset second factor** on your user), "
@@ -7299,23 +7313,32 @@ msgstr ""
 "| **Membro** | vedere manifestazioni e classifiche |\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:37
+#: ../src/help/en/reference/permissions.md:38
 msgid "**New role** starts with *See events and rankings* only."
 msgstr "**Nuovo ruolo** parte solo con *Vedere manifestazioni e classifiche*."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:37
+#: ../src/help/en/reference/permissions.md:38
 msgid "A role can be deleted once nobody has it; the admin role never."
 msgstr ""
 "Un ruolo si può eliminare quando nessuno lo ha più; il ruolo admin mai."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:37
+#: ../src/help/en/reference/permissions.md:38
 msgid "A club always keeps at least one member with the admin role."
 msgstr "Una società mantiene sempre almeno un membro con il ruolo admin."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:37
+#: ../src/help/en/reference/permissions.md:38
+msgid ""
+"Admins always need a second factor; for the other roles it is a choice of "
+"the club (see [Roles](../user-guide/users.md#roles))."
+msgstr ""
+"Gli admin hanno sempre bisogno di un secondo fattore; per gli altri ruoli "
+"decide la società (vedi [Ruoli](../user-guide/users.md#roles))."
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/permissions.md:38
 msgid ""
 "Members with *Users and club* but without the admin role give, change and "
 "remove only roles whose permissions they have themselves."
@@ -7324,13 +7347,13 @@ msgstr ""
 "modificano e rimuovono solo ruoli di cui hanno essi stessi le autorizzazioni."
 
 #. type: Title ##
-#: ../src/help/en/reference/permissions.md:38
+#: ../src/help/en/reference/permissions.md:39
 #, no-wrap
 msgid "Helper links {#helper-links}"
 msgstr "Link aiutante {#helper-links}"
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:41
+#: ../src/help/en/reference/permissions.md:42
 msgid ""
 "Helper links are not roles of the club; each link has one of these roles "
 "(see [Creating a link](../user-guide/helpers.md#create)):"
@@ -7339,7 +7362,7 @@ msgstr ""
 "ruoli (vedi [Creare un link](../user-guide/helpers.md#create)):"
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:47
+#: ../src/help/en/reference/permissions.md:48
 #, no-wrap
 msgid ""
 "| Role | Sees | Can |\n"
@@ -7355,7 +7378,7 @@ msgstr ""
 "| **Registrazione risultati** | il campo di ricerca, i tiratori su tutti i bersagli, l’elenco dei terminati | registrare risultati e distinzioni su ogni bersaglio |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:49
+#: ../src/help/en/reference/permissions.md:50
 msgid ""
 "Scorers and results clerks may also print [print forms](../user-guide/print-"
 "forms.md#use) of their lanes; a results clerk may mark awards as handed out. "
@@ -7369,13 +7392,13 @@ msgstr ""
 "numero di licenza e società, mai la data di nascita o l’indirizzo."
 
 #. type: Title ##
-#: ../src/help/en/reference/permissions.md:50
+#: ../src/help/en/reference/permissions.md:51
 #, no-wrap
 msgid "API token scopes {#scopes}"
 msgstr "Ambiti dei token API {#scopes}"
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:53
+#: ../src/help/en/reference/permissions.md:54
 msgid ""
 "A token (**Account** → **API tokens**, see [API tokens](../user-guide/login-"
 "language.md#api-tokens)) has a list of clubs and of scopes:"
@@ -7384,7 +7407,7 @@ msgstr ""
 "language.md#api-tokens)) ha un elenco di società e di ambiti:"
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:59
+#: ../src/help/en/reference/permissions.md:60
 #, no-wrap
 msgid ""
 "| Scope | Key | Allows |\n"
@@ -7400,7 +7423,7 @@ msgstr ""
 "| un’autorizzazione qui sopra | `events.view`, `events.operate`, `events.configure`, `reports.view`, `shooters.view`, `shooters.edit`, `shooters.manage`, `ranges.manage`, `forms.manage`, `club.manage` | lo stesso che in un ruolo, nelle società del token |\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:63
+#: ../src/help/en/reference/permissions.md:65
 msgid ""
 "A club permission can only be chosen if the owner's role has it in one of "
 "the token's clubs."
@@ -7409,7 +7432,7 @@ msgstr ""
 "proprietario la ha in una delle società del token."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:63
+#: ../src/help/en/reference/permissions.md:65
 msgid ""
 "A token never has more than the owner's role: a permission the role loses, "
 "or a club the owner leaves, is gone for the token at once."
@@ -7419,18 +7442,27 @@ msgstr ""
 "il token."
 
 #. type: Bullet: '- '
-#: ../src/help/en/reference/permissions.md:63
+#: ../src/help/en/reference/permissions.md:65
+msgid ""
+"If the role needs a second factor and the owner has none, the token gets no "
+"access to the club."
+msgstr ""
+"Se il ruolo richiede un secondo fattore e il proprietario non ne ha, il "
+"token non ha accesso alla società."
+
+#. type: Bullet: '- '
+#: ../src/help/en/reference/permissions.md:65
 msgid "A token without clubs reaches only the training log."
 msgstr "Un token senza società raggiunge solo il diario di allenamento."
 
 #. type: Title ###
-#: ../src/help/en/reference/permissions.md:64
+#: ../src/help/en/reference/permissions.md:66
 #, no-wrap
 msgid "Presets {#presets}"
 msgstr "Preimpostazioni {#presets}"
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:71
+#: ../src/help/en/reference/permissions.md:73
 #, no-wrap
 msgid ""
 "| Preset | Scopes |\n"
@@ -7446,20 +7478,20 @@ msgstr ""
 "| **Solo lettura** | *Vedere manifestazioni e classifiche*, *Statistiche e rapporti*, *Vedere tiratori e società*, *Leggere il mio diario di allenamento* |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:73
+#: ../src/help/en/reference/permissions.md:75
 msgid "A preset only fills in the permissions the chosen clubs allow."
 msgstr ""
 "Una preimpostazione compila solo le autorizzazioni che le società scelte "
 "permettono."
 
 #. type: Title ###
-#: ../src/help/en/reference/permissions.md:74
+#: ../src/help/en/reference/permissions.md:76
 #, no-wrap
 msgid "Using a token {#token-use}"
 msgstr "Usare un token {#token-use}"
 
 #. type: Plain text
-#: ../src/help/en/reference/permissions.md:86
+#: ../src/help/en/reference/permissions.md:88
 #, no-wrap
 msgid ""
 "| What | Value |\n"
@@ -12039,6 +12071,12 @@ msgstr "**Nuovo ruolo** aggiunge un ruolo proprio, che vede solo le manifestazio
 
 #. type: Plain text
 #: ../src/help/en/user-guide/users.md:27
+#, no-wrap
+msgid "**Second factor required** in the last row closes the club to the members of a role until they have a [passkey](../how-to/passkey.md) or an [authenticator app](../how-to/two-factor.md) in their account. It is always on for admins and off for the other roles at first; only admins change it. Before it is switched on, Standblatt names the members who have none yet, so do not do it on a shooting day. The list of members shows who is still missing one. Kiosk and helper links are not affected.\n"
+msgstr "**Secondo fattore obbligatorio** nell’ultima riga blocca la società per i membri di un ruolo finché non hanno una [passkey](../how-to/passkey.md) o un’[app di autenticazione](../how-to/two-factor.md) nell’account. Per gli admin è sempre attivo, per gli altri ruoli all’inizio è disattivato; solo gli admin lo modificano. Prima dell’attivazione Standblatt nomina i membri che non ne hanno ancora uno; non farlo quindi in un giorno di tiro. L’elenco dei membri mostra a chi manca ancora. I link per chiosco e aiutanti non sono interessati.\n"
+
+#. type: Plain text
+#: ../src/help/en/user-guide/users.md:29
 msgid ""
 "Members with *Users and club* but without the admin role stay within their "
 "own permissions: they give, change, remove and invite only with roles whose "
@@ -12052,7 +12090,7 @@ msgstr ""
 "admin."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/users.md:28
+#: ../src/help/en/user-guide/users.md:30
 msgid ""
 "Accounts are global (see [One account, a role per club](../explanation/"
 "data.md#accounts)): deleting an account is done by the platform operator in "

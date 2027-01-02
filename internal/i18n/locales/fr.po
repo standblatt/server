@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 18:41+0100\n"
+"POT-Creation-Date: 2027-01-02 19:00+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1297,8 +1297,8 @@ msgid "This took too long. Start again."
 msgstr "Cela a pris trop de temps. Recommence."
 
 #: internal/web/passkeys.go
-msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes all passkeys and logs out every device."
-msgstr "Ce n’était pas toi ? Définis d’abord un nouveau mot de passe avec ce lien. Demande ensuite à l’exploitant de la plateforme de réinitialiser ton deuxième facteur : cela supprime toutes les clés d’accès et déconnecte tous les appareils."
+msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device."
+msgstr "Ce n’était pas toi ? Définis d’abord un nouveau mot de passe avec ce lien. Demande ensuite à l’exploitant de la plateforme de réinitialiser ton deuxième facteur : cela le supprime et déconnecte tous les appareils."
 
 #: internal/web/passkeys.go
 #, go-format
@@ -2201,6 +2201,10 @@ msgid "A range with this name already exists"
 msgstr "Un stand de tir portant ce nom existe déjà"
 
 #: internal/web/tenants.go
+msgid "Admins always need a second factor"
+msgstr "Les admins ont toujours besoin d’un deuxième facteur"
+
+#: internal/web/tenants.go
 msgid "Events with registrations cannot be deleted"
 msgstr "Les manifestations avec des inscriptions ne peuvent pas être supprimées"
 
@@ -2222,8 +2226,16 @@ msgid "Not allowed for your role"
 msgstr "Non autorisé pour ton rôle"
 
 #: internal/web/tenants.go
+msgid "Only admins change whether a role needs a second factor"
+msgstr "Seuls les admins décident si un rôle demande un deuxième facteur"
+
+#: internal/web/tenants.go
 msgid "Only admins give or change permissions your role does not have"
 msgstr "Seuls les admins donnent ou modifient des droits que ton rôle n’a pas"
+
+#: internal/web/tenants.go
+msgid "Set up a second factor for yourself first"
+msgstr "Configure d’abord un deuxième facteur pour toi-même"
 
 #: internal/web/tenants.go
 msgid "Shooters or programmes use a range that was removed from the event"
@@ -2254,6 +2266,14 @@ msgstr "Fuseau horaire inconnu : %s"
 msgid "User not found"
 msgstr "Utilisateur introuvable"
 
+#: internal/web/tenants.go
+msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
+msgstr "Ton rôle dans cette société demande un deuxième facteur ; configure une clé d’accès ou une application d’authentification dans ton compte"
+
+#: internal/web/totp.go
+msgid "Authenticator app in your Standblatt account"
+msgstr "Application d’authentification dans ton compte Standblatt"
+
 #: internal/web/totp.go
 msgid "Enter the code from your authenticator app."
 msgstr "Saisis le code de ton app d’authentification."
@@ -2281,6 +2301,13 @@ msgstr "Code erroné."
 #: internal/web/totp.go
 msgid "Your passkeys already protect the login; remove them first"
 msgstr "Tes clés d’accès protègent déjà la connexion ; supprime-les d’abord"
+
+#: internal/web/totp.go
+msgid "an authenticator app was added to your account. Logging in with the password asks for its code now."
+msgstr "une application d’authentification a été ajoutée à ton compte. La connexion par mot de passe demande maintenant son code."
+
+#~ msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes all passkeys and logs out every device."
+#~ msgstr "Ce n’était pas toi ? Définis d’abord un nouveau mot de passe avec ce lien. Demande ensuite à l’exploitant de la plateforme de réinitialiser ton deuxième facteur : cela supprime toutes les clés d’accès et déconnecte tous les appareils."
 
 #~ msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
 #~ msgstr "Ce n’était pas toi ? Définis un nouveau mot de passe avec ce lien ; cela supprime aussi toutes les clés d’accès et déconnecte tous les appareils :"

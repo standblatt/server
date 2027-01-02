@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { expect } from "@playwright/test";
 
 export const baseURL = process.env.BASE_URL || "http://localhost:3002";
@@ -70,4 +71,17 @@ export async function mailToken(page, to, subject = "", pattern = /token=([A-Za-
     .toBeTruthy();
   const msg = await (await page.request.get(`${mailpit}/api/v1/message/${id}`)).json();
   return msg.Text.match(pattern)[1];
+}
+
+/** RFC 6238 code (SHA-1, 30 s, six digits) for a base32 secret, like the authenticator app would show. */
+export function totp(secret, at = Date.now()) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = "";
+  for (const ch of secret.toUpperCase()) bits += alphabet.indexOf(ch).toString(2).padStart(5, "0");
+  const key = Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)));
+  const step = Buffer.alloc(8);
+  step.writeBigUInt64BE(BigInt(Math.floor(at / 30000)));
+  const mac = createHmac("sha1", key).update(step).digest();
+  const off = mac[mac.length - 1] & 0x0f;
+  return String((mac.readUInt32BE(off) & 0x7fffffff) % 1000000).padStart(6, "0");
 }

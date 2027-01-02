@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { addUser, api, c, createClub, login, newPage } from "../helpers.js";
+import { addUser, api, c, createClub, login, newPage, password, totp } from "../helpers.js";
 
 const run = Date.now().toString(36);
 const club = `Roles Club ${run}`;
@@ -84,5 +84,47 @@ test.describe("roles", () => {
     await expect(matrix.getByRole("button", { name: "Delete Board" })).toHaveCount(0);
     await expect(matrix.getByRole("checkbox", { name: "Run events for Member" })).toBeDisabled();
     await expect(matrix.getByRole("checkbox", { name: "See events and rankings for Member" })).toBeEnabled();
+  });
+
+  test("closes the club to a role until its members have a second factor", async ({ page }) => {
+    const name = `helper-${run}`;
+    await login(page, admin);
+    await addUser(page, ids.tenant, name, "member");
+    await page.goto(`/t/${ids.tenant}/users`);
+    await page.getByLabel("Second factor required for Member").click();
+    await expect(page.locator("[role=alertdialog]")).toContainText(name);
+    await c(page, "[role=alertdialog] button", "Require").click();
+    await expect(page.getByLabel("Second factor required for Member")).toBeChecked();
+    await expect(c(page, "tr", name)).toContainText("No second factor yet");
+
+    await login(page, name);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}`);
+    await expect(c(page, "h1", "Set up a second factor first")).toBeVisible();
+    expect((await page.request.get(`/api/tenants/${ids.tenant}/events`)).status()).toBe(403);
+    await c(page, "a", "Back to the list").click();
+    await expect(c(page, "a", "My training")).toBeVisible();
+  });
+
+  test("lets an admin do nothing before a second factor is set up", async ({ page }) => {
+    await login(page, admin);
+    const { secret } = await api(page, "POST", "/api/me/totp/setup");
+    await api(page, "PUT", "/api/me/totp", { secret, code: totp(secret), password });
+    const role = (await api(page, "GET", `/api/tenants/${ids.tenant}/roles`)).find((r) => r.key === "admin");
+    await api(page, "PUT", `/api/tenants/${ids.tenant}/roles/${role.id}`, { name: "", permissions: [], secondFactorRequired: true });
+    const second = `second-admin-${run}`;
+    await addUser(page, ids.tenant, second, "admin");
+
+    await login(page, second);
+    for (const path of ["/", "/my", `/t/${ids.tenant}`]) {
+      await page.goto(path);
+      await expect(c(page, "h1", "Set up a second factor first")).toBeVisible();
+      await expect(c(page, "a", "My training")).toHaveCount(0);
+    }
+    await c(page, "button", "Set up").click();
+    const key = (await page.locator("[role=dialog] code").innerText()).trim();
+    await page.locator("[role=dialog] input[name=code]").fill(totp(key));
+    await page.locator("[role=dialog] input[name=password]").fill(password);
+    await c(page, "[role=dialog] button", "Switch on").click();
+    await expect(c(page, "h1", "Events")).toBeVisible();
   });
 });

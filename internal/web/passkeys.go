@@ -231,21 +231,21 @@ func (s *Server) noAuthenticator(ctx context.Context, userID int64) error {
 	return err
 }
 
-// passkeyAdded tells the user by mail about a new passkey, so a foreign one does not go unnoticed.
-func (s *Server) passkeyAdded(ctx context.Context, u store.User, name string) {
+// factorAdded tells the user by mail about a new passkey or authenticator app, so a foreign one does not go unnoticed.
+func (s *Server) factorAdded(ctx context.Context, u store.User, subject, text string) {
 	a, err := s.Store.GetAccount(ctx, u.ID)
 	if err != nil {
-		s.Log.Error("passkey mail", "err", err)
+		s.Log.Error("second factor mail", "err", err)
 		return
 	}
 	if !a.EmailVerified {
 		return
 	}
 	l := mailLang(ctx, u.Locale)
-	s.mail(mail.Message{To: a.Email, Subject: i18n.T(l, "New passkey in your Standblatt account"), Parts: []mail.Part{
+	s.mail(mail.Message{To: a.Email, Subject: subject, Parts: []mail.Part{
 		mail.P(greeting(l, u.Name)),
-		mail.P(i18n.Tf(l, "the passkey or security key “%s” was added to your account. It can log in without your password.", name)),
-		mail.P(i18n.T(l, "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes all passkeys and logs out every device.")),
+		mail.P(text),
+		mail.P(i18n.T(l, "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device.")),
 		mail.Button(i18n.T(l, "Choose a new password"), s.link(ctx, "/forgot-password")),
 	}})
 }
@@ -382,7 +382,9 @@ func (s *Server) registerPasskeys(api huma.API) {
 			return nil, err
 		}
 		s.Log.Info("passkey added", "user", u.Name)
-		s.passkeyAdded(ctx, u, name)
+		l := mailLang(ctx, u.Locale)
+		s.factorAdded(ctx, u, i18n.T(l, "New passkey in your Standblatt account"),
+			i18n.Tf(l, "the passkey or security key “%s” was added to your account. It can log in without your password.", name))
 		return &struct{ Body store.Passkey }{p}, nil
 	})
 

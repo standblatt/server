@@ -1120,6 +1120,10 @@ msgstr "Torna al login"
 msgid "Back to the event"
 msgstr "Torna alla manifestazione"
 
+#: src/lib/SecondFactorGate.svelte
+msgid "Back to the list"
+msgstr "Torna all’elenco"
+
 #: src/routes/my/log/[id]/+page.svelte
 msgid "Back to the log"
 msgstr "Torna al diario"
@@ -3247,6 +3251,7 @@ msgid "Log one now"
 msgstr "Registrane uno ora"
 
 #: src/lib/AppSidebar.svelte
+#: src/lib/SecondFactorGate.svelte
 #: src/routes/+page.svelte
 #: src/routes/my/+layout.svelte
 msgid "Log out"
@@ -3262,6 +3267,7 @@ msgid "Logging in asks for a code from your authenticator app."
 msgstr "All’accesso viene richiesto un codice dalla tua app di autenticazione."
 
 #: src/lib/AccountSettings.svelte
+#: src/lib/RoleMatrix.svelte
 msgid "Login"
 msgstr "Accesso"
 
@@ -3740,6 +3746,10 @@ msgstr "Ancora nessun risultato."
 #: src/lib/modules/kiosk/KioskTokens.svelte
 msgid "No search"
 msgstr "Senza ricerca"
+
+#: src/routes/t/[tenantId]/users/+page.svelte
+msgid "No second factor yet, the club is closed to them"
+msgstr "Ancora nessun secondo fattore, la società è bloccata"
 
 #: src/routes/my/progress/+page.svelte
 msgid "No sessions in this discipline yet. Log a few and your progress shows up here."
@@ -4903,6 +4913,15 @@ msgstr "Richiesta salvata"
 msgid "requested"
 msgstr "richiesta"
 
+#: src/lib/RoleMatrix.svelte
+msgid "Require"
+msgstr "Richiedi"
+
+#. placeholder {0}: roleName(r)
+#: src/lib/RoleMatrix.svelte
+msgid "Require a second factor for {0}?"
+msgstr "Richiedere un secondo fattore per {0}?"
+
 #. placeholder {0}: nameOf(r)
 #: src/lib/modules/reservations/Page.svelte
 msgid "Reservation {0}"
@@ -5221,6 +5240,15 @@ msgstr "Cerca nell’aiuto"
 msgid "Second factor"
 msgstr "Secondo fattore"
 
+#: src/lib/RoleMatrix.svelte
+msgid "Second factor required"
+msgstr "Secondo fattore obbligatorio"
+
+#. placeholder {0}: roleName(r)
+#: src/lib/RoleMatrix.svelte
+msgid "Second factor required for {0}"
+msgstr "Secondo fattore obbligatorio per {0}"
+
 #: src/lib/TwoFactor.svelte
 msgid "Second factor switched off"
 msgstr "Secondo fattore disattivato"
@@ -5351,6 +5379,10 @@ msgstr "Imposta un obiettivo"
 #: src/lib/TwoFactor.svelte
 msgid "Set up"
 msgstr "Configura"
+
+#: src/lib/SecondFactorGate.svelte
+msgid "Set up a second factor first"
+msgstr "Configura prima un secondo fattore"
 
 #: src/lib/SetupChecklist.svelte
 msgid "Set up programmes"
@@ -5876,6 +5908,15 @@ msgstr "La società riceve un’e-mail con il tuo motivo. I bersagli già riserv
 #: src/lib/RegistrationForm.svelte
 msgid "The club is added to the shooter's clubs."
 msgstr "La società viene aggiunta alle società del tiratore."
+
+#. placeholder {0}: missing.join(', ')
+#: src/lib/RoleMatrix.svelte
+msgid "The club is closed to these members until they have set one up: {0}"
+msgstr "La società è bloccata per questi membri finché non ne hanno configurato uno: {0}"
+
+#: src/lib/RoleMatrix.svelte
+msgid "The club opens only with a passkey or an authenticator app in the account. Always required for admins."
+msgstr "La società si apre solo con una passkey o un’app di autenticazione nell’account. Sempre obbligatorio per gli admin."
 
 #: src/lib/EventDesk.svelte
 msgid "The code belongs to another event"
@@ -6634,6 +6675,11 @@ msgstr "La tua richiesta"
 #: src/routes/b/manage/[token]/+page.svelte
 msgid "Your reserved lanes are released and the organizer has to confirm the request again."
 msgstr "I tuoi bersagli riservati vengono liberati e l’organizzatore deve confermare di nuovo la richiesta."
+
+#. placeholder {0}: club.tenantName
+#: src/lib/SecondFactorGate.svelte
+msgid "Your role in {0} needs more than a password. Choose one of the two, then you can go on."
+msgstr "Il tuo ruolo presso {0} richiede più di una password. Scegli una delle due possibilità, poi puoi continuare."
 
 #: src/lib/AccountSettings.svelte
 msgid "Your training log, goals and settings are deleted for good. Export your sessions first if you want to keep them."

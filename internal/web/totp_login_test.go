@@ -25,11 +25,13 @@ func TestTOTPLogin(t *testing.T) {
 	if len(setup.Secret) != 32 || setup.QR[:22] != "data:image/png;base64," || setup.URL[:15] != "otpauth://totp/" {
 		t.Fatalf("setup: %s", b)
 	}
-	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": "000000"})
+	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": "000000", "password": "password-anna"})
 	expect(t, "enable with wrong code", code, 401, b)
 	now := func() string { v, _ := web.TOTPCodeForTest(setup.Secret, time.Now()); return v }
 	enabled := now()
-	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": enabled})
+	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": enabled, "password": "nope"})
+	expect(t, "enable with a wrong password", code, 403, b)
+	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": enabled, "password": "password-anna"})
 	expect(t, "enable", code, 204, b)
 	code, b = e.do(c, "GET", "/api/me", nil)
 	expect(t, "me", code, 200, b)
@@ -52,7 +54,7 @@ func TestTOTPLogin(t *testing.T) {
 	code, b = login(map[string]string{"name": "anna", "password": "password-anna", "code": next})
 	expect(t, "login with the next code", code, 200, b) // one step of clock drift is accepted and newer than the burned step
 
-	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": next})
+	code, b = e.do(c, "PUT", "/api/me/totp", map[string]string{"secret": setup.Secret, "code": next, "password": "password-anna"})
 	expect(t, "a session cannot replace the secret", code, 409, b)
 	code, b = e.do(c, "POST", "/api/me/totp/disable", map[string]string{"password": "nope"})
 	expect(t, "disable wrong password", code, 403, b)

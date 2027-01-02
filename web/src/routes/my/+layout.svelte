@@ -11,6 +11,7 @@
 	import Plus from '@lucide/svelte/icons/plus';
 	import Settings from '@lucide/svelte/icons/settings';
 	import TrendingUp from '@lucide/svelte/icons/trending-up';
+	import SecondFactorGate from '#lib/SecondFactorGate.svelte';
 	import Wordmark from '#lib/Wordmark.svelte';
 	import { meQuery, versionQuery } from '#lib/me';
 	import UserCog from '@lucide/svelte/icons/user-cog';
@@ -57,6 +58,7 @@
 	const clubs = $derived(me.data?.tenants ?? []);
 </script>
 
+<SecondFactorGate>
 {#if my.data && fullscreen}
 	{@render children()}
 {:else if my.data}
@@ -142,3 +144,4 @@
 		</nav>
 	</div>
 {/if}
+</SecondFactorGate>

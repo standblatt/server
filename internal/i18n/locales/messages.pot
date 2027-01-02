@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 18:49+0100\n"
+"POT-Creation-Date: 2027-01-02 19:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1297,7 +1297,7 @@ msgid "This took too long. Start again."
 msgstr ""
 
 #: internal/web/passkeys.go
-msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes all passkeys and logs out every device."
+msgid "Was it not you? Set a new password with this link first. Then ask the operator of the platform to reset your second factor: that removes it and logs out every device."
 msgstr ""
 
 #: internal/web/passkeys.go
@@ -2201,6 +2201,10 @@ msgid "A range with this name already exists"
 msgstr ""
 
 #: internal/web/tenants.go
+msgid "Admins always need a second factor"
+msgstr ""
+
+#: internal/web/tenants.go
 msgid "Events with registrations cannot be deleted"
 msgstr ""
 
@@ -2222,7 +2226,15 @@ msgid "Not allowed for your role"
 msgstr ""
 
 #: internal/web/tenants.go
+msgid "Only admins change whether a role needs a second factor"
+msgstr ""
+
+#: internal/web/tenants.go
 msgid "Only admins give or change permissions your role does not have"
+msgstr ""
+
+#: internal/web/tenants.go
+msgid "Set up a second factor for yourself first"
 msgstr ""
 
 #: internal/web/tenants.go
@@ -2254,6 +2266,14 @@ msgstr ""
 msgid "User not found"
 msgstr ""
 
+#: internal/web/tenants.go
+msgid "Your role in this club needs a second factor; set up a passkey or an authenticator app in your account"
+msgstr ""
+
+#: internal/web/totp.go
+msgid "Authenticator app in your Standblatt account"
+msgstr ""
+
 #: internal/web/totp.go
 msgid "Enter the code from your authenticator app."
 msgstr ""
@@ -2280,4 +2300,8 @@ msgstr ""
 
 #: internal/web/totp.go
 msgid "Your passkeys already protect the login; remove them first"
+msgstr ""
+
+#: internal/web/totp.go
+msgid "an authenticator app was added to your account. Logging in with the password asks for its code now."
 msgstr ""

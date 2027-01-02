@@ -51,6 +51,8 @@ type Server struct {
 	Environment string
 	// TOTP lets users add an authenticator app as second factor; off ignores stored secrets.
 	TOTP bool
+	// Admin2FA closes a club to its admins until they have a second factor; other roles have a switch of their own.
+	Admin2FA bool
 	// Matomo is the web analytics the SPA reports page views to; a zero value turns it off.
 	Matomo Matomo
 	// APIRateLimit is how many requests one API token may make per five minutes; 0 means no limit.

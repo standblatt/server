@@ -9,6 +9,7 @@
 	import { roleLabel } from '#lib/labels';
 	import { meQuery } from '#lib/me';
 	import { logout } from '#lib/my.svelte';
+	import SecondFactorGate from '#lib/SecondFactorGate.svelte';
 	import Wordmark from '#lib/Wordmark.svelte';
 
 	const me = meQuery();
@@ -20,6 +21,7 @@
 	});
 </script>
 
+<SecondFactorGate>
 <main class="flex min-h-svh items-center justify-center bg-sidebar p-6">
 	<div class="w-full max-w-3xl">
 		<div class="mb-6 flex items-center gap-3 text-white">
@@ -51,3 +53,4 @@
 		{/if}
 	</div>
 </main>
+</SecondFactorGate>

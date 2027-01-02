@@ -244,6 +244,13 @@ func (s *Server) me(ctx context.Context, u store.User) (Me, error) {
 	if err != nil {
 		return Me{}, err
 	}
+	has, err := s.Store.HasSecondFactor(ctx, u.ID, s.TOTP)
+	if err != nil {
+		return Me{}, err
+	}
+	for i, m := range ms {
+		ms[i].SecondFactorMissing = !has && s.secondFactorRequired(m.RoleKey, m.SecondFactorRequired)
+	}
 	return Me{User: u, Tenants: ms, Email: a.Email, EmailVerified: a.EmailVerified, TOTP: s.TOTP && secret != ""}, nil
 }
 

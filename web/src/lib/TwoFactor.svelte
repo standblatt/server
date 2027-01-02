@@ -26,7 +26,7 @@
 
 	/** Starts the TOTP setup and fetches the secret and QR code. */
 	async function start() {
-		error = code = '';
+		error = code = password = '';
 		setup = await call(api.POST('/api/me/totp/setup'));
 	}
 	/** Switches the second factor on with the setup secret and the entered code. */
@@ -34,8 +34,9 @@
 		e.preventDefault();
 		error = '';
 		try {
-			await call(api.PUT('/api/me/totp', { body: { secret: setup!.secret, code } }));
+			await call(api.PUT('/api/me/totp', { body: { secret: setup!.secret, code, password } }));
 			setup = undefined;
+			password = '';
 			await queryClient.invalidateQueries({ queryKey: meKey });
 			toast.success($t`Second factor switched on`);
 		} catch (err) {
@@ -73,7 +74,7 @@
 			</div>
 			{#if on}
 				<Button variant="outline" size="sm" onclick={() => {
-						error = '';
+						error = password = '';
 						offOpen = true;
 					}}>{$t`Switch off`}</Button>
 			{:else if !passkeys.data?.length}
@@ -94,6 +95,7 @@
 				<img src={setup.qr} alt={$t`QR code for the authenticator app`} width="240" height="240" class="mx-auto rounded-md bg-white p-2" />
 				<p class="text-center text-xs break-all text-muted-foreground">{$t`Cannot scan? Enter this key:`} <code class="select-all">{setup.secret}</code></p>
 				<FormField label={$t`Code from the app`}><Input bind:value={code} required name="code" inputmode="numeric" autocomplete="one-time-code" pattern={"[0-9 ]{6,8}"} /></FormField>
+				<FormField label={$t`Your password`}><Input type="password" bind:value={password} required name="password" autocomplete="current-password" /></FormField>
 				<FormError message={error} />
 				<Button type="submit">{$t`Switch on`}</Button>
 			</form>

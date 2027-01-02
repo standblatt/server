@@ -18,11 +18,12 @@
 	import { canGive, meKey, membershipOf, meQuery } from './me';
 	import { hasClub } from './modules';
 	import { permissionKeys, permissionUI } from './permissions';
-	import { keys, rolesQuery } from './tenant';
+	import { keys, rolesQuery, usersQuery } from './tenant';
 
 	let { tenantId }: { tenantId: number } = $props();
 	const queryClient = useQueryClient();
 	const roles = rolesQuery(() => tenantId);
+	const users = usersQuery(() => tenantId);
 	const me = meQuery();
 	const club = $derived(membershipOf(me.data, tenantId));
 	const shown = $derived(permissionKeys.filter((p) => !permissionUI[p].module || hasClub(club, permissionUI[p].module!)));
@@ -47,6 +48,32 @@
 			await call(api.PUT('/api/tenants/{tenantId}/roles/{roleId}', { params: { path: { tenantId, roleId: r.id } }, body: { name: r.name, permissions } }));
 		} catch (err) {
 			toast.error((err as Error).message);
+		}
+		await refresh();
+	}
+
+	/** Sets whether a role needs a second factor; asks first when that closes the club to members who have none. */
+	async function toggleFactor(r: Role, on: boolean) {
+		const missing = (users.data ?? []).filter((m) => m.roleId === r.id && !m.secondFactor).map((m) => m.name);
+		const confirmed =
+			!on ||
+			!missing.length ||
+			(await ask({
+				title: $t`Require a second factor for ${roleName(r)}?`,
+				description: $t`The club is closed to these members until they have set one up: ${missing.join(', ')}`,
+				action: $t`Require`
+			}));
+		if (confirmed) {
+			try {
+				await call(
+					api.PUT('/api/tenants/{tenantId}/roles/{roleId}', {
+						params: { path: { tenantId, roleId: r.id } },
+						body: { name: r.name, permissions: r.permissions, secondFactorRequired: on }
+					})
+				);
+			} catch (err) {
+				toast.error((err as Error).message);
+			}
 		}
 		await refresh();
 	}
@@ -135,6 +162,22 @@
 						{/each}
 					</Table.Row>
 				{/each}
+				<Table.Row class="bg-muted/40 hover:bg-muted/40"><Table.Cell colspan={(roles.data?.length ?? 0) + 1} class="py-1.5 text-xs font-semibold uppercase text-muted-foreground">{$t`Login`}</Table.Cell></Table.Row>
+				<Table.Row>
+					<Table.Cell class="min-w-56 whitespace-normal">
+						<div class="font-medium">{$t`Second factor required`}</div>
+						<div class="text-xs text-muted-foreground">{$t`The club opens only with a passkey or an authenticator app in the account. Always required for admins.`}</div>
+					</Table.Cell>
+					{#each roles.data ?? [] as r (r.id)}
+						<Table.Cell class="text-center">
+							<Checkbox
+								bind:checked={() => r.secondFactorRequired, (v) => toggleFactor(r, v)}
+								disabled={r.key === 'admin' || club?.roleKey !== 'admin'}
+								aria-label={$t`Second factor required for ${roleName(r)}`}
+							/>
+						</Table.Cell>
+					{/each}
+				</Table.Row>
 			</Table.Body>
 		</Table.Root>
 	</div>

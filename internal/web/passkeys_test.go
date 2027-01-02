@@ -326,14 +326,14 @@ func TestPasskeySecondStep(t *testing.T) {
 	expect(t, "add a key with the challenge of a login", code, 422, b)
 
 	secret := "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
-	totp := func() map[string]string {
+	totp := func(user string) map[string]string {
 		v, _ := web.TOTPCodeForTest(secret, time.Now())
-		return map[string]string{"secret": secret, "code": v}
+		return map[string]string{"secret": secret, "code": v, "password": "password-" + user}
 	}
-	code, b = e.do(anna, "PUT", "/api/me/totp", totp())
+	code, b = e.do(anna, "PUT", "/api/me/totp", totp("anna"))
 	expect(t, "authenticator next to a passkey", code, 409, b)
 	started := newSoftKey(t, passkeyOrigin).create(e.start(otto, "otto"))
-	code, b = e.do(otto, "PUT", "/api/me/totp", totp())
+	code, b = e.do(otto, "PUT", "/api/me/totp", totp("otto"))
 	expect(t, "authenticator", code, 204, b)
 	code, b = e.add(otto, started)
 	expect(t, "passkey started before the authenticator", code, 409, b)

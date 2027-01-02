@@ -12,6 +12,7 @@
 	import { membershipOf, meQuery, setMyLocale } from '#lib/me';
 	import { logout as endSession } from '#lib/my.svelte';
 	import { eventsQuery } from '#lib/tenant';
+	import SecondFactorGate from '#lib/SecondFactorGate.svelte';
 	import OfflineBanner from '#lib/OfflineBanner.svelte';
 	import ThemeToggle from '#lib/ThemeToggle.svelte';
 
@@ -22,12 +23,13 @@
 	const tenantId = $derived(Number(page.params.tenantId));
 	const routeEventId = $derived(page.params.eventId ? Number(page.params.eventId) : undefined);
 	const membership = $derived(membershipOf(me.data, tenantId));
-	const events = eventsQuery(() => tenantId);
+	const open = $derived(!!membership && !membership.secondFactorMissing);
+	const events = eventsQuery(() => tenantId, () => open);
 	const event = $derived(events.data?.find((e) => e.id === routeEventId));
 
 	let live = $state<Live>();
 	$effect(() => {
-		if (!routeEventId) return;
+		if (!routeEventId || !open) return;
 		const l = eventLive(tenantId, routeEventId, queryClient);
 		live = l;
 		return () => {
@@ -86,6 +88,7 @@
 		<p class="text-sm"><Trans>Club not found. <a class="font-medium underline" href="/">Back to the list</a></Trans></p>
 	</main>
 {:else if me.data && membership}
+	<SecondFactorGate {tenantId}>
 	<Sidebar.Provider open={sidebarOpen}>
 		<AppSidebar me={me.data} {tenantId} {event} live={live?.connected} onlogout={() => endSession(queryClient)} onlocale={changeLocale} />
 		<Sidebar.Inset class="min-w-0">
@@ -124,4 +127,5 @@
 			</div>
 		</Sidebar.Inset>
 	</Sidebar.Provider>
+	</SecondFactorGate>
 {/if}

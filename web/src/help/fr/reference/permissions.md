@@ -39,6 +39,8 @@ sélection des mêmes droits.
   classements*.
 - Un rôle peut être supprimé dès que personne ne l’a ; le rôle Admin jamais.
 - Une société garde toujours au moins un membre avec le rôle Admin.
+- Les admins ont toujours besoin d’un deuxième facteur ; pour les autres
+  rôles, la société décide (voir [Rôles](../user-guide/users.md#roles)).
 - Les membres avec *Utilisateurs et société* mais sans le rôle Admin ne
   donnent, modifient et retirent que des rôles dont ils ont eux-mêmes les
   droits.
@@ -78,6 +80,8 @@ de portées :
 - Un jeton n’a jamais plus que le rôle du propriétaire : un droit que le
   rôle perd, ou une société que le propriétaire quitte, disparaît aussitôt
   pour le jeton.
+- Si le rôle demande un deuxième facteur et que le propriétaire n’en a pas,
+  le jeton n’a pas accès à la société.
 - Un jeton sans société n’atteint que le journal d’entraînement.
 
 ### Modèles prédéfinis {#presets}

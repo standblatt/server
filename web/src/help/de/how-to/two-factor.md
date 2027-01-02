@@ -1,9 +1,11 @@
 # Die Anmeldung mit einem zweiten Faktor schützen
 
-Das brauchst du, wenn ein Passwort allein für dein Konto nicht reicht,
-z. B. als Vereins-Admin. Nach dem Passwort fragt Standblatt dann nach dem
-sechsstelligen Code einer Authenticator-App (Google Authenticator, Aegis,
-1Password und ähnliche).
+Das brauchst du, wenn ein Passwort allein für dein Konto nicht
+reicht. Vereins-Admins müssen einen zweiten Faktor haben, und ein Verein
+kann ihn auch für andere Rollen verlangen; fehlt er, fordert dich Standblatt
+nach der Anmeldung auf, ihn einzurichten. Nach dem Passwort fragt Standblatt
+dann nach dem sechsstelligen Code einer Authenticator-App (Google
+Authenticator, Aegis, 1Password und ähnliche).
 
 Hast du einen Sicherheitsschlüssel wie einen YubiKey? Dann verwende
 stattdessen [Passkeys](passkey.md); ein Konto hat entweder Passkeys oder
@@ -17,8 +19,8 @@ eine Authenticator-App.
 3. Klicke unter **Zweiter Faktor** auf **Einrichten**.
 4. Scanne den QR-Code mit der App. Kann sie nicht scannen, tippe den unter
    dem Code angezeigten Schlüssel in die App.
-5. Gib den Code, den die App zeigt, in **Code aus der App** ein und klicke
-   auf **Einschalten**.
+5. Gib den Code, den die App zeigt, in **Code aus der App** ein, dazu dein
+   Passwort, und klicke auf **Einschalten**.
 
 Ab jetzt fragt die Anmeldung nach dem Passwort nach dem **Code aus deiner
 Authenticator-App**. Jeder Code funktioniert einmal.
@@ -33,6 +35,9 @@ den ganzen Server ausgeschaltet.
 1. Öffne **Konto**.
 2. Klicke unter **Zweiter Faktor** auf **Ausschalten**, gib dein Passwort
    ein und bestätige mit **Ausschalten**.
+
+Braucht deine Rolle einen zweiten Faktor, ist der Verein für dich gesperrt,
+bis du einen neuen einrichtest.
 
 ## Handy verloren {#lost}
 

@@ -43,6 +43,8 @@ parte con i ruoli **Admin**, **Comitato**, **Aiutante** e **Membro** (vedi
 
 **Nuovo ruolo** aggiunge un ruolo proprio, che vede solo le manifestazioni finché non ne spunti di più. La matita rinomina un ruolo (un nome vuoto mantiene il nome predefinito), il cestino lo elimina quando nessuno lo ha più. L’app mostra a ogni membro solo le pagine e i pulsanti che il suo ruolo consente: un membro senza *Gestire le manifestazioni* apre una manifestazione sulle sue classifiche.
 
+**Secondo fattore obbligatorio** nell’ultima riga blocca la società per i membri di un ruolo finché non hanno una [passkey](../how-to/passkey.md) o un’[app di autenticazione](../how-to/two-factor.md) nell’account. Per gli admin è sempre attivo, per gli altri ruoli all’inizio è disattivato; solo gli admin lo modificano. Prima dell’attivazione Standblatt nomina i membri che non ne hanno ancora uno; non farlo quindi in un giorno di tiro. L’elenco dei membri mostra a chi manca ancora. I link per chiosco e aiutanti non sono interessati.
+
 I membri con *Utenti e società* ma senza il ruolo Admin restano entro i
 propri diritti: assegnano, modificano, rimuovono e invitano solo con ruoli
 di cui hanno essi stessi i diritti, e creano o modificano ruoli solo entro

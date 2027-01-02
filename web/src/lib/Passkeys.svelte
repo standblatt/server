@@ -12,7 +12,7 @@
 	import { formatDate } from './format';
 	import FormError from './FormError.svelte';
 	import FormField from './FormField.svelte';
-	import { meQuery } from './me';
+	import { meKey, meQuery } from './me';
 	import { passkeySupport, passkeysKey, passkeysQuery } from './passkey';
 
 	const queryClient = useQueryClient();
@@ -44,6 +44,7 @@
 			open = false;
 			password = '';
 			await queryClient.invalidateQueries({ queryKey: passkeysKey });
+			await queryClient.invalidateQueries({ queryKey: meKey });
 			toast.success($t`Passkey added`);
 		} catch (err) {
 			if (!(err instanceof DOMException)) error = (err as Error).message;
@@ -64,6 +65,7 @@
 			removing = undefined;
 			password = '';
 			await queryClient.invalidateQueries({ queryKey: passkeysKey });
+			await queryClient.invalidateQueries({ queryKey: meKey });
 			toast.success($t`Passkey removed. Other devices were logged out.`);
 		} catch (err) {
 			error = (err as Error).message;

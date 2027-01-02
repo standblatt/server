@@ -573,7 +573,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Switch the second factor on */
+        /** Switch the second factor on; needs the password */
         put: operations["totp-enable"];
         post?: never;
         delete?: never;
@@ -3146,6 +3146,7 @@ export interface components {
         EnableInBody: {
             /** @description Current code from the app, proves the secret was saved */
             code: string;
+            password: string;
             secret: string;
         };
         Entry: {
@@ -3640,6 +3641,8 @@ export interface components {
             name: string;
             /** Format: int64 */
             roleId: number;
+            /** @description The account has a passkey or an authenticator app */
+            secondFactor: boolean;
             /** Format: int64 */
             userId: number;
         };
@@ -3658,6 +3661,8 @@ export interface components {
             roleKey?: "admin" | "board" | "staff" | "member";
             /** @description Empty for a default role that keeps its translated name */
             roleName: string;
+            /** @description The role needs a second factor and the user has none, so the club is closed to them */
+            secondFactorMissing: boolean;
             /** Format: int64 */
             tenantId: number;
             tenantName: string;
@@ -4299,6 +4304,8 @@ export interface components {
             /** @description Empty for a default role that keeps its translated name */
             name: string;
             permissions: ("events.view" | "events.operate" | "events.configure" | "reports.view" | "shooters.view" | "shooters.edit" | "shooters.manage" | "ranges.manage" | "forms.manage" | "club.manage")[];
+            /** @description Members reach the club only with a passkey or an authenticator app; always on for admins unless the operator switched that off */
+            secondFactorRequired: boolean;
         };
         RoleInBody: {
             /** Format: int64 */
@@ -4308,6 +4315,8 @@ export interface components {
             /** @description Empty keeps the translated name of a default role */
             name: string;
             permissions: ("events.view" | "events.operate" | "events.configure" | "reports.view" | "shooters.view" | "shooters.edit" | "shooters.manage" | "ranges.manage" | "forms.manage" | "club.manage")[];
+            /** @description Only admins change it; left out = unchanged, off for a new role */
+            secondFactorRequired?: boolean;
         };
         SaveInBody: {
             /**
