@@ -2,11 +2,11 @@
 
 ## Se connecter
 
-Connecte-toi avec ton adresse e-mail (ou ton nom d’utilisateur) et ton mot
-de passe : tu as choisi le mot de passe en acceptant l’invitation de ta
-société, ou tu l’as reçu de l’admin de ta société ou de l’exploitant de la
-plateforme. Les comptes de société ne se créent pas par inscription ; seul
-[Mon entraînement](../my-training/account.md) a sa propre
+Connecte-toi avec ton adresse e-mail (ou ton nom d’utilisateur) et, à la
+page suivante, ton mot de passe : tu as choisi le mot de passe en acceptant
+l’invitation de ta société, ou tu l’as reçu de l’admin de ta société ou de
+l’exploitant de la plateforme. Les comptes de société ne se créent pas par
+inscription ; seul [Mon entraînement](../my-training/account.md) a sa propre
 inscription. Connecté, tu changes ton mot de passe toi-même sous
 [Compte](#account).
 

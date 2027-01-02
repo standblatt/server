@@ -38,9 +38,9 @@ Sur la page de connexion, tu as deux possibilités :
 - **Clé seule** : clique sur **Utiliser une clé d’accès ou de sécurité** et
   suis ton navigateur. Tu ne saisis pas de nom d’utilisateur, la clé connaît
   ton compte. Elle demande son code PIN, ton empreinte ou ton visage.
-- **Mot de passe et clé** : saisis ton nom d’utilisateur et ton mot de
-  passe, puis clique sur **Se connecter** ; ton navigateur demande ensuite
-  la clé.
+- **Mot de passe et clé** : saisis ton nom d’utilisateur et clique sur
+  **Continuer**, puis saisis ton mot de passe et clique sur **Se connecter**
+  ; ton navigateur demande ensuite la clé.
 
 ## Supprimer une clé {#remove}
 

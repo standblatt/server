@@ -26,6 +26,7 @@ async function trainOffline(page, context) {
 async function loginForm(page, name) {
   await expect(page).toHaveURL((u) => u.pathname === "/login");
   await page.locator("input[name=name]").fill(name);
+  await c(page, "button", "Continue").click();
   await page.locator("input[name=password]").fill(password);
   await c(page, "button", "Log in").click();
   await expect(page).not.toHaveURL((u) => u.pathname === "/login");

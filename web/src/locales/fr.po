@@ -1104,6 +1104,7 @@ msgid "Awards to hand out"
 msgstr "Distinctions à remettre"
 
 #: src/routes/account/+page.svelte
+#: src/routes/login/+page.svelte
 #: src/routes/my/log/[id]/+page.svelte
 msgid "Back"
 msgstr "Retour"
@@ -1663,6 +1664,7 @@ msgid "Contents"
 msgstr "Sommaire"
 
 #: src/lib/Passkeys.svelte
+#: src/routes/login/+page.svelte
 msgid "Continue"
 msgstr "Continuer"
 
@@ -2303,6 +2305,10 @@ msgstr "Saisis les montants en chiffres, p. ex. 20 / 10 / 5."
 #: src/routes/connect/+page.svelte
 msgid "Enter the code the Standblatt app shows on the computer next to the printers."
 msgstr "Saisis le code que l’application Standblatt affiche sur l’ordinateur près des imprimantes."
+
+#: src/routes/login/+page.svelte
+msgid "Enter the password of your account."
+msgstr "Saisis le mot de passe de ton compte."
 
 #: src/routes/b/[code]/+page.svelte
 msgid "Enter your club, a contact person and your shooters; the shooters can follow later."

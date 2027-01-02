@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 18:02+0000\n"
+"POT-Creation-Date: 2027-01-02 18:07+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4419,14 +4419,16 @@ msgstr ""
 "ein, der Schlüssel kennt dein Konto. Er fragt nach seiner PIN, deinem "
 "Fingerabdruck oder deinem Gesicht."
 
+#
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/passkey.md:26
 msgid ""
-"**Password and key**: enter your user name and password and click **Log "
-"in**; your browser then asks for the key."
+"**Password and key**: enter your user name, click **Continue**, enter your "
+"password and click **Log in**; your browser then asks for the key."
 msgstr ""
-"**Passwort und Schlüssel**: Gib Benutzername und Passwort ein und klicke auf "
-"**Anmelden**; danach fragt dein Browser nach dem Schlüssel."
+"**Passwort und Schlüssel**: Gib deinen Benutzernamen ein und klicke auf "
+"**Weiter**, gib dann dein Passwort ein und klicke auf **Anmelden**; danach "
+"fragt dein Browser nach dem Schlüssel."
 
 #. type: Title ##
 #: ../src/help/en/how-to/passkey.md:27
@@ -9099,21 +9101,24 @@ msgstr "Anmeldung und Sprache"
 msgid "Logging in"
 msgstr "Anmelden"
 
+#
 #. type: Plain text
 #: ../src/help/en/user-guide/login-language.md:6
 msgid ""
-"Log in with your email address (or user name) and password: you chose the "
-"password when you accepted the invitation of your club, or you received it "
-"from your club admin or the platform operator. Club accounts are not created "
-"by sign-up; only [My training](../my-training/account.md) has its own sign-"
-"up. Logged in, you change your password yourself under [Account](#account)."
+"Log in with your email address (or user name) and, on the next page, your "
+"password: you chose the password when you accepted the invitation of your "
+"club, or you received it from your club admin or the platform operator. Club "
+"accounts are not created by sign-up; only [My training](../my-training/"
+"account.md) has its own sign-up. Logged in, you change your password "
+"yourself under [Account](#account)."
 msgstr ""
-"Melde dich mit deiner E-Mail-Adresse (oder deinem Benutzernamen) und deinem "
-"Passwort an: Das Passwort hast du beim Annehmen der Einladung deines Vereins "
-"gewählt, oder du hast es von deinem Vereinsadmin oder vom Plattformbetreiber "
-"erhalten. Vereinskonten entstehen nicht durch Registrierung; nur [Mein "
-"Training](../my-training/account.md) hat eine eigene Registrierung. "
-"Angemeldet änderst du dein Passwort selbst unter [Konto](#account)."
+"Melde dich mit deiner E-Mail-Adresse (oder deinem Benutzernamen) und auf der "
+"nächsten Seite mit deinem Passwort an: Das Passwort hast du beim Annehmen "
+"der Einladung deines Vereins gewählt, oder du hast es von deinem "
+"Vereinsadmin oder vom Plattformbetreiber erhalten. Vereinskonten entstehen "
+"nicht durch Registrierung; nur [Mein Training](../my-training/account.md) "
+"hat eine eigene Registrierung. Angemeldet änderst du dein Passwort selbst "
+"unter [Konto](#account)."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/login-language.md:8

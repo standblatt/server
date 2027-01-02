@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from 'lingui-for-svelte/macro';
+	import { pushState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { useQueryClient } from '@tanstack/svelte-query';
 	import Fingerprint from '@lucide/svelte/icons/fingerprint-pattern';
@@ -24,6 +25,11 @@
 	let needCode = $state(false);
 	let error = $state('');
 	let busy = $state(false);
+	/** The second page asks for the password; a history entry of its own, so the browser's back button works. */
+	const askPassword = $derived(!!page.state.askPassword && !!name);
+
+	let passwordField = $state<HTMLInputElement | null>(null);
+	$effect(() => passwordField?.focus());
 
 	/** Takes over the new session and opens the page the login was asked for. */
 	function enter(me: Me) {
@@ -49,11 +55,17 @@
 		}
 	}
 
-	/** Logs in; asks for the passkey or the two-factor code when the server requires it. */
+	/** Goes on to the password without asking the server, which would tell whether the account exists; then logs in and asks for the passkey or the two-factor code when the server requires it. */
 	async function submit(e: SubmitEvent) {
 		e.preventDefault();
-		busy = true;
 		error = '';
+		if (!askPassword) {
+			password = code = '';
+			needCode = false;
+			pushState('', { askPassword: true });
+			return;
+		}
+		busy = true;
 		try {
 			enter(await call(api.POST('/api/auth/login', { body: { name, password, code: needCode ? code : undefined, remember } })));
 		} catch (err) {
@@ -72,20 +84,30 @@
 
 <AuthShell>
 	<h1 class="text-2xl font-semibold tracking-tight">{$t`Log in`}</h1>
-	<p class="mb-6 text-sm text-muted-foreground">{$t`With your email address, or the user name your club admin gave you.`}</p>
+	<p class="mb-6 text-sm text-muted-foreground">
+		{askPassword ? $t`Enter the password of your account.` : $t`With your email address, or the user name your club admin gave you.`}
+	</p>
 	<form class="grid gap-4" onsubmit={submit}>
-		<FormField label={$t`Email or user name`}><Input name="name" autocomplete="username" bind:value={name} required /></FormField>
-		<FormField label={$t`Password`}><Input name="password" type="password" autocomplete="current-password" bind:value={password} required /></FormField>
-		{#if needCode}
-			<FormField label={$t`Code from your authenticator app`}>
-				<!-- svelte-ignore a11y_autofocus -->
-				<Input name="code" inputmode="numeric" autocomplete="one-time-code" pattern={"[0-9 ]{6,8}"} bind:value={code} required autofocus />
+		<!-- The name stays in the form on the second page, so password managers know whose password it is. -->
+		<FormField label={$t`Email or user name`}><Input name="name" autocomplete="username" bind:value={name} required readonly={askPassword} class="read-only:bg-muted" /></FormField>
+		{#if askPassword}
+			<FormField label={$t`Password`}>
+				<Input name="password" type="password" autocomplete="current-password" bind:ref={passwordField} bind:value={password} required />
 			</FormField>
+			{#if needCode}
+				<FormField label={$t`Code from your authenticator app`}>
+					<!-- svelte-ignore a11y_autofocus -->
+					<Input name="code" inputmode="numeric" autocomplete="one-time-code" pattern={"[0-9 ]{6,8}"} bind:value={code} required autofocus />
+				</FormField>
+			{/if}
+		{:else}
+			<label class="flex items-center gap-2 text-sm"><Checkbox bind:checked={remember} name="remember" />{$t`Stay logged in for 90 days`}</label>
 		{/if}
-		<label class="flex items-center gap-2 text-sm"><Checkbox bind:checked={remember} name="remember" />{$t`Stay logged in for 90 days`}</label>
 		<FormError message={error} />
-		<Button type="submit" class="w-full" disabled={busy}>{$t`Log in`}</Button>
-		{#if passkeySupport()}
+		<Button type="submit" class="w-full" disabled={busy}>{askPassword ? $t`Log in` : $t`Continue`}</Button>
+		{#if askPassword}
+			<Button variant="ghost" class="w-full" disabled={busy} onclick={() => history.back()}>{$t`Back`}</Button>
+		{:else if passkeySupport()}
 			<Button variant="outline" class="w-full" disabled={busy} onclick={() => withPasskey()}><Fingerprint />{$t`Use a passkey or security key`}</Button>
 		{/if}
 	</form>

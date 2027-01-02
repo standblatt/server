@@ -22,7 +22,7 @@ Add a second key and keep it in a safe place, in case you lose the first one.
 You have two ways on the login page:
 
 - **Key only**: click **Use a passkey or security key** and follow your browser. You do not enter a user name, the key knows your account. The key asks for its PIN, your fingerprint or your face.
-- **Password and key**: enter your user name and password and click **Log in**; your browser then asks for the key.
+- **Password and key**: enter your user name, click **Continue**, enter your password and click **Log in**; your browser then asks for the key.
 
 ## Remove a key {#remove}
 

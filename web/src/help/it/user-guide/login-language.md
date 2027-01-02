@@ -2,12 +2,13 @@
 
 ## Accedere
 
-Accedi con il tuo indirizzo e-mail (o nome utente) e la tua password: la
-password l’hai scelta accettando l’invito della tua società, oppure l’hai
-ricevuta dall’admin della tua società o dal gestore della piattaforma. Gli
-account della società non nascono da una registrazione; solo [Il mio
-allenamento](../my-training/account.md) ha una sua registrazione. Da
-connesso cambi la password da solo sotto [Account](#account).
+Accedi con il tuo indirizzo e-mail (o nome utente) e, nella pagina
+successiva, la tua password: la password l’hai scelta accettando l’invito
+della tua società, oppure l’hai ricevuta dall’admin della tua società o dal
+gestore della piattaforma. Gli account della società non nascono da una
+registrazione; solo [Il mio allenamento](../my-training/account.md) ha una
+sua registrazione. Da connesso cambi la password da solo sotto
+[Account](#account).
 
 Dopo l’accesso arrivi alla pagina iniziale con una scheda per ogni società a
 cui appartieni e una per [Il mio allenamento](../my-training/index.md), che

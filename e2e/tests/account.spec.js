@@ -82,6 +82,7 @@ test.describe("account page", () => {
     await page.context().clearCookies();
     await page.goto("/login?next=/account");
     await page.locator("input[name=name]").fill(admin);
+    await c(page, "button", "Continue").click();
     await page.locator("input[name=password]").fill(newPassword);
     await page.locator("button[type=submit]").click();
     await expect(page).toHaveURL((u) => u.pathname === "/account");
@@ -115,6 +116,7 @@ test.describe("account page", () => {
     await page.context().clearCookies();
     await page.goto("/login");
     await page.locator("input[name=name]").fill(admin);
+    await c(page, "button", "Continue").click();
     await page.locator("input[name=password]").fill(newPassword);
     await c(page, "button", "Log in").click();
     const code = page.locator("input[name=code]");

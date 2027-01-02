@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 18:02+0000\n"
+"POT-Creation-Date: 2027-01-02 18:07+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4469,14 +4469,16 @@ msgstr ""
 "suis ton navigateur. Tu ne saisis pas de nom d’utilisateur, la clé connaît "
 "ton compte. Elle demande son code PIN, ton empreinte ou ton visage."
 
+#
 #. type: Bullet: '- '
 #: ../src/help/en/how-to/passkey.md:26
 msgid ""
-"**Password and key**: enter your user name and password and click **Log "
-"in**; your browser then asks for the key."
+"**Password and key**: enter your user name, click **Continue**, enter your "
+"password and click **Log in**; your browser then asks for the key."
 msgstr ""
-"**Mot de passe et clé** : saisis ton nom d’utilisateur et ton mot de passe, "
-"puis clique sur **Se connecter** ; ton navigateur demande ensuite la clé."
+"**Mot de passe et clé** : saisis ton nom d’utilisateur et clique sur "
+"**Continuer**, puis saisis ton mot de passe et clique sur **Se connecter** ; "
+"ton navigateur demande ensuite la clé."
 
 #. type: Title ##
 #: ../src/help/en/how-to/passkey.md:27
@@ -9176,21 +9178,24 @@ msgstr "Connexion et langue"
 msgid "Logging in"
 msgstr "Se connecter"
 
+#
 #. type: Plain text
 #: ../src/help/en/user-guide/login-language.md:6
 msgid ""
-"Log in with your email address (or user name) and password: you chose the "
-"password when you accepted the invitation of your club, or you received it "
-"from your club admin or the platform operator. Club accounts are not created "
-"by sign-up; only [My training](../my-training/account.md) has its own sign-"
-"up. Logged in, you change your password yourself under [Account](#account)."
+"Log in with your email address (or user name) and, on the next page, your "
+"password: you chose the password when you accepted the invitation of your "
+"club, or you received it from your club admin or the platform operator. Club "
+"accounts are not created by sign-up; only [My training](../my-training/"
+"account.md) has its own sign-up. Logged in, you change your password "
+"yourself under [Account](#account)."
 msgstr ""
-"Connecte-toi avec ton adresse e-mail (ou ton nom d’utilisateur) et ton mot "
-"de passe : tu as choisi le mot de passe en acceptant l’invitation de ta "
-"société, ou tu l’as reçu de l’admin de ta société ou de l’exploitant de la "
-"plateforme. Les comptes de société ne se créent pas par inscription ; seul "
-"[Mon entraînement](../my-training/account.md) a sa propre inscription. "
-"Connecté, tu changes ton mot de passe toi-même sous [Compte](#account)."
+"Connecte-toi avec ton adresse e-mail (ou ton nom d’utilisateur) et, à la "
+"page suivante, ton mot de passe : tu as choisi le mot de passe en acceptant "
+"l’invitation de ta société, ou tu l’as reçu de l’admin de ta société ou de "
+"l’exploitant de la plateforme. Les comptes de société ne se créent pas par "
+"inscription ; seul [Mon entraînement](../my-training/account.md) a sa propre "
+"inscription. Connecté, tu changes ton mot de passe toi-même sous [Compte]"
+"(#account)."
 
 #. type: Plain text
 #: ../src/help/en/user-guide/login-language.md:8

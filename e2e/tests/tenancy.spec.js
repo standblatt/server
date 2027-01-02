@@ -9,6 +9,7 @@ const staff = `helper-${run}`;
 async function login(page, name) {
   await page.goto("/login");
   await page.locator("input[name=name]").fill(name);
+  await c(page, "button", "Continue").click();
   await page.locator("input[name=password]").fill(password);
   await c(page, "button", "Log in").click();
 }
@@ -103,8 +104,22 @@ test.describe("admin panel and tenancy", () => {
   test("shows a login error for a wrong password", async ({ page }) => {
     await page.goto("/login");
     await page.locator("input[name=name]").fill(admin);
+    await c(page, "button", "Continue").click();
     await page.locator("input[name=password]").fill("wrong-wrong");
     await c(page, "button", "Log in").click();
     await expect(c(page, "[role=alert]", "Wrong user name or password")).toBeVisible();
+  });
+
+  test("asks for the password on a second page, also for an unknown name", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.locator("input[name=password]")).toHaveCount(0);
+    await expect(c(page, "button", "Use a passkey or security key")).toBeVisible();
+    await page.locator("input[name=name]").fill("nobody-at-all");
+    await c(page, "button", "Continue").click();
+    await expect(page.locator("input[name=password]")).toBeFocused();
+    await expect(c(page, "button", "Use a passkey or security key")).toHaveCount(0);
+    await page.goBack();
+    await expect(page.locator("input[name=password]")).toHaveCount(0);
+    await expect(page.locator("input[name=name]")).toHaveValue("nobody-at-all");
   });
 });

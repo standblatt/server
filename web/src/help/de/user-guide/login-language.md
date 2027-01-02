@@ -2,13 +2,13 @@
 
 ## Anmelden
 
-Melde dich mit deiner E-Mail-Adresse (oder deinem Benutzernamen) und deinem
-Passwort an: Das Passwort hast du beim Annehmen der Einladung deines Vereins
-gewählt, oder du hast es von deinem Vereinsadmin oder vom Plattformbetreiber
-erhalten. Vereinskonten entstehen nicht durch Registrierung; nur [Mein
-Training](../my-training/account.md) hat eine eigene
-Registrierung. Angemeldet änderst du dein Passwort selbst unter
-[Konto](#account).
+Melde dich mit deiner E-Mail-Adresse (oder deinem Benutzernamen) und auf der
+nächsten Seite mit deinem Passwort an: Das Passwort hast du beim Annehmen
+der Einladung deines Vereins gewählt, oder du hast es von deinem
+Vereinsadmin oder vom Plattformbetreiber erhalten. Vereinskonten entstehen
+nicht durch Registrierung; nur [Mein Training](../my-training/account.md)
+hat eine eigene Registrierung. Angemeldet änderst du dein Passwort selbst
+unter [Konto](#account).
 
 Nach dem Login landest du auf der Startseite mit einer Karte für jeden
 Verein, dem du angehörst, und einer für [Mein

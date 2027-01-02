@@ -39,8 +39,9 @@ Auf der Anmeldeseite hast du zwei Möglichkeiten:
   verwenden** und folge deinem Browser. Einen Benutzernamen gibst du nicht
   ein, der Schlüssel kennt dein Konto. Er fragt nach seiner PIN, deinem
   Fingerabdruck oder deinem Gesicht.
-- **Passwort und Schlüssel**: Gib Benutzername und Passwort ein und klicke
-  auf **Anmelden**; danach fragt dein Browser nach dem Schlüssel.
+- **Passwort und Schlüssel**: Gib deinen Benutzernamen ein und klicke auf
+  **Weiter**, gib dann dein Passwort ein und klicke auf **Anmelden**; danach
+  fragt dein Browser nach dem Schlüssel.
 
 ## Schlüssel entfernen {#remove}
 

@@ -56,6 +56,7 @@ test.describe("email invitations", () => {
     await expect(page.getByText(`There is an account with ${guest}`)).toBeVisible();
     await c(page, "a", "Log in").click();
     await page.locator("input[name=name]").fill(guest);
+    await c(page, "button", "Continue").click();
     await page.locator("input[name=password]").fill("my-chosen-password-1");
     await c(page, "button", "Log in").click();
     await expect(page.getByText(`You join as ${guest}.`)).toBeVisible();

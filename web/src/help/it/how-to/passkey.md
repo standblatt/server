@@ -36,8 +36,9 @@ Nella pagina di accesso hai due possibilità:
 - **Solo chiave**: fai clic su **Usa una passkey o una chiave di sicurezza**
   e segui il browser. Non inserisci nessun nome utente, la chiave conosce il
   tuo account. Ti chiede il suo PIN, l’impronta o il volto.
-- **Password e chiave**: inserisci nome utente e password e fai clic su
-  **Accedi**; il browser chiede poi la chiave.
+- **Password e chiave**: inserisci il nome utente e fai clic su
+  **Continua**, poi inserisci la password e fai clic su **Accedi**; il
+  browser chiede poi la chiave.
 
 ## Rimuovere una chiave {#remove}
 
