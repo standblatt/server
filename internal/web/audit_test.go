@@ -13,6 +13,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/store"
 	"github.com/standblatt/server/internal/web"
@@ -260,5 +262,44 @@ func TestAuditClientGone(t *testing.T) {
 	server.Handler().ServeHTTP(httptest.NewRecorder(), r)
 	if line, text := log.one(t, "agent-pair-status"); at(line, "status") != "499" {
 		t.Errorf("status of a request the client gave up: %s", text)
+	}
+}
+
+// TestServerErrorCause checks that the cause of a 500 is in the log and not in the answer, whether the handler or a
+// middleware fails.
+func TestServerErrorCause(t *testing.T) {
+	t.Parallel()
+	log := &auditLog{}
+	e := newEnvWith(t, func(s *web.Server) { s.Log = slog.New(slog.NewJSONHandler(log, nil)) })
+	tid := e.tenant("Club")
+	e.user("anna", tid, store.RoleStaff)
+	anna := e.login("anna")
+	db, err := pgx.Connect(t.Context(), e.st.ConnString())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close(context.Background())
+	for _, c := range []struct {
+		client      *http.Client
+		table, path string
+	}{
+		{e.client(), "events", "/api/booking/abc"},
+		{anna, "roles", fmt.Sprintf("/api/tenants/%d/events", tid)},
+	} {
+		if _, err := db.Exec(t.Context(), "ALTER TABLE "+c.table+" RENAME TO broken"); err != nil {
+			t.Fatal(err)
+		}
+		log.take(t, "")
+		code, b := e.do(c.client, "GET", c.path, nil)
+		expect(t, c.path, code, 500, b)
+		if strings.Contains(string(b), "SQLSTATE") || strings.Contains(string(b), c.table) {
+			t.Errorf("%s tells the cause: %s", c.path, b)
+		}
+		if _, text := log.take(t, ""); !strings.Contains(text, `"msg":"request failed"`) || !strings.Contains(text, "SQLSTATE 42P01") {
+			t.Errorf("%s: no cause in the log:\n%s", c.path, text)
+		}
+		if _, err := db.Exec(t.Context(), "ALTER TABLE broken RENAME TO "+c.table); err != nil {
+			t.Fatal(err)
+		}
 	}
 }

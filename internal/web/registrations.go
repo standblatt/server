@@ -410,6 +410,7 @@ func (s *Server) live(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, se.Error(), se.GetStatus())
 			return
 		}
+		s.lookupError(ctx, "live", err)
 		http.Error(w, "internal error", http.StatusInternalServerError)
 		return
 	}

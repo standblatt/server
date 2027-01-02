@@ -2,7 +2,7 @@
 
 ## Logs
 
-Standblatt writes JSON lines to stderr: startup, background work, warnings, errors and the audit log. `STANDBLATT_LOG_LEVEL=debug` adds more detail.
+Standblatt writes JSON lines to stderr: startup, background work, warnings, errors and the audit log. When a request fails with a 500, the answer says no more than that; the cause is in the line `"msg":"request failed"`. `STANDBLATT_LOG_LEVEL=debug` adds more detail.
 
 ## Audit log
 

@@ -51,6 +51,7 @@ type auditRecord struct {
 	attrs   []slog.Attr
 	changes []map[string]any
 	body    auditBody
+	err     error // why the request failed with a 500
 }
 
 // auditBody keeps the first maxAuditBody bytes written to it and counts all of them.
@@ -135,10 +136,13 @@ func callerAttr(ctx context.Context, rec *auditRecord) slog.Attr {
 
 // audit is the huma middleware that writes the audit log: one line per operation with the actor, the client address,
 // the IDs in the path, the status and the request body (see auditBodyTags), at info level
-// except for auditQuietOps.
+// except for auditQuietOps. The cause of a 500 gets a line of its own at error level.
 func (s *Server) audit(ctx huma.Context, next func(huma.Context)) {
 	next(ctx)
 	op, c := ctx.Operation(), ctx.Context()
+	if err := auditOf(c).err; err != nil && !clientGone(c) {
+		s.Log.Error("request failed", "op", op.OperationID, "err", err)
+	}
 	level := slog.LevelInfo
 	if slices.Contains(auditQuietOps, op.OperationID) {
 		level = slog.LevelDebug

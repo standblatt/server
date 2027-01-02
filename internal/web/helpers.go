@@ -72,7 +72,7 @@ func (s *Server) authorize(api huma.API) func(ctx huma.Context, next func(huma.C
 				huma.WriteErr(api, ctx, se.GetStatus(), se.Error())
 				return
 			}
-			huma.WriteErr(api, ctx, http.StatusInternalServerError, "internal error")
+			huma.WriteErr(api, ctx, http.StatusInternalServerError, "internal error", err)
 			return
 		}
 		next(ctx)

@@ -37,7 +37,7 @@ func (s *Server) moduleGate(api huma.API) func(ctx huma.Context, next func(huma.
 		}
 		on, err := s.moduleOn(ctx.Context(), key, ctx.Param)
 		if err != nil {
-			huma.WriteErr(api, ctx, http.StatusInternalServerError, "internal error")
+			huma.WriteErr(api, ctx, http.StatusInternalServerError, "internal error", err)
 			return
 		}
 		if !on {
@@ -200,8 +200,7 @@ func (s *Server) permissionGate(api huma.API) func(ctx huma.Context, next func(h
 		if _, _, err := s.access(ctx.Context(), tenantID, perms...); err != nil {
 			var se huma.StatusError
 			if !errors.As(err, &se) {
-				s.Log.Error("permission gate", "err", err)
-				huma.WriteErr(api, ctx, http.StatusInternalServerError, "internal error")
+				huma.WriteErr(api, ctx, http.StatusInternalServerError, "internal error", err)
 				return
 			}
 			huma.WriteErr(api, ctx, se.GetStatus(), err.Error())

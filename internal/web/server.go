@@ -3,6 +3,7 @@ package web
 
 import (
 	"context"
+	"errors"
 	"io/fs"
 	"log/slog"
 	"net/http"
@@ -19,7 +20,8 @@ import (
 	"github.com/standblatt/server/internal/store"
 )
 
-// init makes arrays non-nullable and turns archive trigger errors into a 409 in every huma error.
+// init makes arrays non-nullable, turns archive trigger errors into a 409 in every huma error and keeps the cause of a
+// 500 out of the answer: it goes into the log instead (see audit).
 func init() {
 	huma.DefaultArrayNullable = false
 	newError := huma.NewError
@@ -30,6 +32,14 @@ func init() {
 			}
 		}
 		return newError(status, msg, errs...)
+	}
+	huma.NewErrorWithContext = func(ctx huma.Context, status int, msg string, errs ...error) huma.StatusError {
+		err := huma.NewError(status, msg, errs...)
+		if err.GetStatus() != http.StatusInternalServerError {
+			return err
+		}
+		auditOf(ctx.Context()).err = errors.Join(errs...)
+		return huma.NewError(status, msg)
 	}
 }
 
