@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Wreath cards printed before the update to 0.39.0 ask before they print again too (by @HB9HIL)
+
 ## [0.39.0] - 2027-01-02
 
 ### Added

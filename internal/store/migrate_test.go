@@ -268,3 +268,75 @@ func TestMembershipsGetRoles(t *testing.T) {
 		t.Fatalf("default roles: %+v", roles)
 	}
 }
+
+func TestPrintedWreathCardsAreRemembered(t *testing.T) {
+	st := testdb.Bare(t)
+	ctx := context.Background()
+	if err := st.MigrateUntil(ctx, "0053_wreath_card_prints.sql"); err != nil {
+		t.Fatal(err)
+	}
+	db := st.Pool()
+	scan := func(sql string, args ...any) int64 {
+		t.Helper()
+		var id int64
+		if err := db.QueryRow(ctx, sql, args...).Scan(&id); err != nil {
+			t.Fatalf("%s: %v", sql, err)
+		}
+		return id
+	}
+	tid := scan(`INSERT INTO tenants (name) VALUES ('Club') RETURNING id`)
+	rid := scan(`INSERT INTO ranges (tenant_id, name, lane_count) VALUES ($1, 'Hall', 10) RETURNING id`, tid)
+	event := func(name string) int64 {
+		return scan(`INSERT INTO events (tenant_id, name, starts_on, days) VALUES ($1, $2, '2027-01-02', '{2027-01-02}') RETURNING id`, tid, name)
+	}
+	type prog struct{ id, card, gift int64 }
+	programme := func(ev int64, name string) prog {
+		p := prog{id: scan(`INSERT INTO programmes (tenant_id, event_id, name) VALUES ($1, $2, $3) RETURNING id`, tid, ev, name)}
+		tier := `INSERT INTO award_tiers (programme_id, position, name, kind, value) VALUES ($1, $2, 'Award', $3::award_kind, 10) RETURNING id`
+		p.card, p.gift = scan(tier, p.id, 0, "card"), scan(tier, p.id, 1, "natural")
+		return p
+	}
+	shooter := func(first, last string) int64 {
+		return scan(`INSERT INTO shooters (tenant_id, firstname, lastname) VALUES ($1, $2, $3) RETURNING id`, tid, first, last)
+	}
+	entry := func(ev, sh, programme, tier int64) int64 {
+		reg := scan(`INSERT INTO registrations (tenant_id, event_id, shooter_id, age_category, status) VALUES ($1, $2, $3, 'elite', 'completed') RETURNING id`, tid, ev, sh)
+		return scan(`INSERT INTO entries (tenant_id, registration_id, event_id, shooter_id, programme_id, status, award_tier_id)
+			VALUES ($1, $2, $3, $4, $5, 'completed', $6) RETURNING id`, tid, reg, ev, sh, programme, tier)
+	}
+	job := func(ev int64, document, title, status, age string) {
+		scan(`INSERT INTO print_jobs (tenant_id, range_id, event_id, document, title, pdf, printer, status, created_at)
+			VALUES ($1, $2, $3, $4, $5, '', 'A6', $6::print_status, now() - $7::interval) RETURNING id`, tid, rid, ev, document, title, status, age)
+	}
+	now, last := event("Now"), event("Last")
+	main, second, old := programme(now, "Main"), programme(now, "Second"), programme(last, "Main")
+	anna, bea, carl, dora, eva := shooter("Anna", "Muster"), shooter("Bea", "von Muster Anna"), shooter("Carl", "Failed"), shooter("Dora", "Sheet"), shooter("Eva", "Later")
+
+	want := map[int64]bool{
+		entry(now, anna, main.id, main.card):     true,
+		entry(now, anna, second.id, second.card): true,
+		entry(last, anna, old.id, old.card):      false,
+		entry(now, bea, main.id, main.card):      false,
+		entry(now, bea, second.id, second.gift):  false,
+		entry(now, carl, main.id, main.card):     false,
+		entry(now, dora, main.id, main.card):     false,
+		entry(now, eva, main.id, main.card):      false,
+	}
+	job(now, "wreath_card", "Kranzkarte Muster Anna", "done", "2 hours")
+	job(now, "wreath_card", "Kranzkarte Muster Anna", "done", "1 hour")
+	job(now, "wreath_card", "Kranzkarte Failed Carl", "failed", "1 hour")
+	job(now, "lane_sheet", "Standblatt Sheet Dora", "done", "1 hour")
+	job(now, "wreath_card", "Kranzkarte Later Eva", "done", "-1 hour")
+
+	if err := st.MigrateUntil(ctx, ""); err != nil {
+		t.Fatal(err)
+	}
+	for id, printed := range want {
+		if got := scan(`SELECT count(*) FROM wreath_card_prints WHERE entry_id = $1 AND printed_at BETWEEN now() - interval '61 minutes' AND now() - interval '59 minutes'`, id) == 1; got != printed {
+			t.Errorf("entry %d: printed %v, want %v", id, got, printed)
+		}
+	}
+	if n := scan(`SELECT count(*) FROM wreath_card_prints`); n != 2 {
+		t.Errorf("%d cards remembered, want 2", n)
+	}
+}
