@@ -77,11 +77,35 @@ test.describe("offline", () => {
     await expect(queued(page)).toHaveCount(0);
   });
 
+  test("keeps the draft when the device cannot store the session", async ({ page, context }) => {
+    await login(page, userA);
+    await page.addInitScript(() => {
+      const setItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key === "standblatt-outbox") throw new DOMException("full", "QuotaExceededError");
+        setItem.call(this, key, value);
+      };
+    });
+    await page.goto("/my/train");
+    await expect(page.locator("[data-testid=keypad]")).toBeVisible();
+    await context.setOffline(true);
+    await type(page, ["8", "8", "9", "0", "9", "1", "9", "2", "8", "9"]);
+    const save = c(page.locator("[role=dialog]"), "button", "Save session");
+    await save.click();
+    await expect(c(page, "[data-sonner-toast]", "No connection. Nothing was saved.")).toBeVisible();
+    await expect(page.getByText("Saved on this device")).toHaveCount(0);
+    await context.setOffline(false);
+    await save.click();
+    await expect(save).toHaveCount(0);
+    await page.goto("/my");
+    await expect(rows(page)).toHaveCount(3);
+  });
+
   test("shows a refused upload and discards it", async ({ page }) => {
     await login(page, userA);
     const my = await api(page, "GET", "/api/my");
     await page.goto("/my");
-    await expect(rows(page)).toHaveCount(2);
+    await expect(rows(page)).toHaveCount(3);
     await page.evaluate((userId) => {
       const input = { clientId: crypto.randomUUID(), disciplineId: 999999999, kind: "training", startedAt: new Date().toISOString(), series: [{ shots: [9] }] };
       localStorage.setItem("standblatt-outbox", JSON.stringify([{ userId, input }]));
@@ -94,20 +118,20 @@ test.describe("offline", () => {
     await c(failed, "button", "Discard").click();
     await c(page.locator("[role=alertdialog]"), "button", "Discard").click();
     await expect(failed).toHaveCount(0);
-    await expect(rows(page)).toHaveCount(2);
+    await expect(rows(page)).toHaveCount(3);
   });
 
   test("opens the log offline", async ({ page, context }) => {
     await login(page, userA);
     await page.goto("/my");
-    await expect(rows(page)).toHaveCount(2);
+    await expect(rows(page)).toHaveCount(3);
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
       if (!navigator.serviceWorker.controller) await new Promise((r) => navigator.serviceWorker.addEventListener("controllerchange", r));
     });
     await context.setOffline(true);
     await page.reload();
-    await expect(rows(page)).toHaveCount(2);
+    await expect(rows(page)).toHaveCount(3);
     await context.setOffline(false);
   });
 

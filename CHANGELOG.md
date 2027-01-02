@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Setting up an authenticator app asks for the password and logs out the other devices, and the user is told by mail (by @HB9HIL)
 - Admin panel: *Reset second factor* also logs the user out everywhere (by @HB9HIL)
 
+### Fixed
+- My training: when the device cannot store a session typed offline, say so and keep the entry open instead of reporting it as saved and losing it (by @HB9HIL)
+
 ### Chore
 - Dependency update (by @dependabot)
 

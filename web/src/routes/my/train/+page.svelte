@@ -262,8 +262,7 @@
 			await queryClient.invalidateQueries({ queryKey: myKey });
 			if (my.data) flushOutbox(queryClient, my.data.userId);
 		} catch (err) {
-			if (isOffline(err) && !draft.editId && my.data) {
-				queueOffline(input, my.data.userId);
+			if (isOffline(err) && !draft.editId && my.data && queueOffline(input, my.data.userId)) {
 				clearDraft();
 				finishing = false;
 				result = 'offline';

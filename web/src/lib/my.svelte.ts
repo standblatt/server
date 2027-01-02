@@ -99,15 +99,16 @@ function readOutbox(userId = 0): Queued[] {
 	}
 }
 
-/** Stores the offline outbox and updates the counts of userId. */
-function writeOutbox(list: Queued[], userId: number) {
+/** Stores the offline outbox and updates the counts of userId; false when the device cannot store it. */
+function writeOutbox(list: Queued[], userId: number): boolean {
 	try {
 		localStorage.setItem(outboxKey, JSON.stringify(list));
 		localStorage.removeItem('targetlog-outbox');
 	} catch {
-		// nothing we can do without storage
+		return false;
 	}
 	countOutbox(list, userId);
+	return true;
 }
 
 /** Updates the counts of the outbox for userId. */
@@ -120,9 +121,9 @@ function countOutbox(list: Queued[], userId: number) {
 /** Sessions saved on this device while offline, uploaded by flushOutbox; failed holds the errors of refused uploads. */
 export const outbox = $state<{ count: number; failed: string[] }>({ count: 0, failed: [] });
 
-/** Puts a session of userId into the offline outbox, replacing one with the same client ID. */
-export function queueOffline(input: TrainingInput, userId: number) {
-	writeOutbox([...readOutbox(userId).filter((x) => x.input.clientId !== input.clientId), { userId, input }], userId);
+/** Puts a session of userId into the offline outbox, replacing one with the same client ID; false when that failed. */
+export function queueOffline(input: TrainingInput, userId: number): boolean {
+	return writeOutbox([...readOutbox(userId).filter((x) => x.input.clientId !== input.clientId), { userId, input }], userId);
 }
 
 /** Removes the sessions of userId whose upload was refused. */
