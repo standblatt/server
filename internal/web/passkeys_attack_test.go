@@ -82,6 +82,10 @@ func TestPasskeyAttacks(t *testing.T) {
 	})
 
 	t.Run("forged answers", func(t *testing.T) {
+		viaAppID := func(answer map[string]any) map[string]any {
+			answer["clientExtensionResults"] = map[string]any{"appid": true}
+			return answer
+		}
 		sign := func(client map[string]any, rpID string, flags byte) map[string]any {
 			o := options()
 			o.Options.RPID = rpID
@@ -92,6 +96,7 @@ func TestPasskeyAttacks(t *testing.T) {
 		}
 		for name, answer := range map[string]any{
 			"host name of another site": sign(nil, "evil.test", keyUP|keyUV),
+			"another site as app ID":    viaAppID(sign(nil, "https://evil.test", keyUP|keyUV)),
 			"parent domain":             sign(nil, "test", keyUP|keyUV),
 			"frame of another site":     sign(map[string]any{"crossOrigin": true, "topOrigin": "https://evil.test"}, "standblatt.test", keyUP|keyUV),
 			"registration as login":     sign(map[string]any{"type": "webauthn.create"}, "standblatt.test", keyUP|keyUV),

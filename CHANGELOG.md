@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Security keys such as a YubiKey work on iPhones, whose login was refused because iOS sends an unrequested extra field (by @HB9HIL)
+
 ## [0.41.1] - 2027-01-02
 
 ### Added

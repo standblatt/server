@@ -39,6 +39,7 @@ type softKey struct {
 	user   string
 	count  uint32
 	flags  byte
+	appID  bool           // iOS answers the appid extension although nobody asked for it
 	client map[string]any // overrides what the browser would say
 }
 
@@ -96,7 +97,7 @@ func (k *softKey) create(o keyOptions) map[string]any {
 	}
 	return map[string]any{"id": b64.EncodeToString(k.id), "rawId": b64.EncodeToString(k.id), "type": "public-key", "response": map[string]any{
 		"clientDataJSON": b64.EncodeToString(k.clientData("webauthn.create", o.Options.Challenge)), "attestationObject": b64.EncodeToString(att),
-	}}
+	}, "clientExtensionResults": map[string]any{"credProps": map[string]any{"rk": true}}}
 }
 
 // get answers login options like navigator.credentials.get.
@@ -110,7 +111,7 @@ func (k *softKey) get(o keyOptions) map[string]any {
 	}
 	return map[string]any{"id": b64.EncodeToString(k.id), "rawId": b64.EncodeToString(k.id), "type": "public-key", "response": map[string]any{
 		"clientDataJSON": b64.EncodeToString(client), "authenticatorData": b64.EncodeToString(auth), "signature": b64.EncodeToString(sig), "userHandle": k.user,
-	}}
+	}, "clientExtensionResults": map[string]any{"appid": k.appID}}
 }
 
 // passkeyOrigin is the address the test servers for passkeys think they have.

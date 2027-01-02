@@ -68,6 +68,8 @@ func (s *Server) webAuthn(ctx context.Context) (*webauthn.WebAuthn, error) {
 	w, err := webauthn.New(&webauthn.Config{
 		RPID: u.Hostname(), RPDisplayName: "Standblatt", RPOrigins: []string{u.Scheme + "://" + u.Host},
 		AttestationPreference: protocol.PreferNoAttestation,
+		// iOS answers the appid extension for security keys although it was not requested
+		ExtensionsUnsolicitedOutputPolicy: protocol.UnsolicitedOutputPolicyIgnore,
 	})
 	if err != nil {
 		s.Log.Warn("passkeys", "err", err)
