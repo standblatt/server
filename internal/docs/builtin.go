@@ -1,6 +1,8 @@
 package docs
 
 import (
+	"math"
+
 	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/i18n"
 )
@@ -66,11 +68,15 @@ func Builtin(key string, lang i18n.Lang) (domain.Layout, bool) {
 	return domain.Layout{}, false
 }
 
-// sheetHead is the top of the built-in A5 sheets: title, event and the shooter's data in rows w wide.
+// sheetHead is the top of the built-in A5 sheets: title, event and the shooter's data in rows w wide. The event name
+// gets the room the title leaves.
 func sheetHead(title, name string, w float64, lang i18n.Lang) []domain.Element {
+	d := newDoc("P", "A5", 0, 0)
+	d.SetFont("Helvetica", "B", 16)
+	nameW := max(58, math.Floor(124-d.GetStringWidth(d.tr(title))))
 	els := []domain.Element{
-		{Type: "text", X: 10, Y: 10, W: 70, H: 9, Size: 16, Bold: true, Value: title},
-		{Type: "text", X: 80, Y: 10, W: 58, H: 6, Size: 11, Bold: true, Align: "R", Value: "{{event.name}}"},
+		{Type: "text", X: 10, Y: 10, W: 128 - nameW, H: 9, Size: 16, Bold: true, Value: title},
+		{Type: "text", X: 138 - nameW, Y: 10, W: nameW, H: 6, Size: 11, Bold: true, Align: "R", Value: "{{event.name}}"},
 		{Type: "text", X: 80, Y: 16, W: 58, H: 5, Size: 9, Align: "R", Value: "{{event.date}}"},
 		{Type: "text", X: 80, Y: 21, W: 58, H: 5, Size: 9, Align: "R", Value: "{{event.organizer}}"},
 		{Type: "line", X: 10, Y: 28, W: 128},

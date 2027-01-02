@@ -115,6 +115,16 @@ func TestLaneSheet(t *testing.T) {
 	expectText(t, pdfText(t, renderBuiltin(t, BuiltinLaneSheet, sheetValues(8), 2)), "Main 1 –", "Main 5 –", "Main 6 –", "Main 8 –")
 }
 
+// TestSheetEventName checks that a long event name is not shortened on the built-in sheets.
+func TestSheetEventName(t *testing.T) {
+	const name = "42. Cantonal Airgun Championship 2027"
+	for _, key := range []string{BuiltinLaneSheet, BuiltinResultSheet} {
+		v := sheetValues(1)
+		v["event.name"] = name
+		expectText(t, pdfText(t, renderBuiltin(t, key, v, 1)), name)
+	}
+}
+
 func TestControlStrip(t *testing.T) {
 	l, _ := Builtin(BuiltinControlStrip, i18n.Get("en"))
 	pdf, err := RenderLayout(i18n.Get("en"), l, []map[string]string{{"event.name": "Indoor 2026", "shooter.lastname": "Böckli", "shooter.firstname": "Fritz",
