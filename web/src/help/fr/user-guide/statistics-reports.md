@@ -11,6 +11,11 @@
   résultats** par programme avec la moyenne et la limite de carte-couronne
   la plus basse de l'Élite, et **Recettes par programme**. Pointez un
   graphique pour lire les chiffres exacts.
+- **Tireurs par société** : combien de tireurs différents se sont inscrits,
+  de combien de sociétés, et combien par société. Un tireur inscrit
+  plusieurs fois compte une fois. Si une société est exclue du concours de
+  sections, en général l’organisatrice, le panneau indique aussi le nombre
+  de tireurs sans elle.
 - Participation et recettes par programme, inscriptions par catégorie d’âge,
   distinctions remises.
 - Pour les manifestations sur plusieurs **jours de tir**, les inscriptions,

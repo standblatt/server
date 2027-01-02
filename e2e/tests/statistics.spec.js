@@ -46,6 +46,9 @@ test.describe("statistics and exports", () => {
     const figures = page.locator("[aria-label='Key figures']");
     await expect(figures).toContainText("100%");
     await expect(figures).toContainText("CHF 100.00");
+    const byClub = page.locator("[aria-label='Shooters by club']");
+    await expect(byClub).toContainText("5 shooters from 1 club");
+    await expect(byClub.locator("tbody tr")).toHaveText(/Home\s*5/);
     const first = page.locator("[aria-label='Club competition'] tbody tr").first();
     await expect(first).toContainText("1");
     await expect(first).toContainText("Home");

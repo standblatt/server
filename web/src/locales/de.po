@@ -49,6 +49,14 @@ msgstr "«{name}» ist noch nicht in der Vereinsliste."
 msgid "“{name}” will be added as a new club."
 msgstr "«{name}» wird als neuer Verein erfasst."
 
+#. placeholder {0}: s.clubs.filter(c => c.clubId).length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+club%7D+other+%7B%23+clubs%7D%7D&pluralize_on=0
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "# club"
+msgid_plural "# clubs"
+msgstr[0] "# Verein"
+msgstr[1] "# Vereine"
+
 #. placeholder {0}: rejected.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+declined+or+cancelled+request%7D+other+%7B%23+declined+or+cancelled+requests%7D%7D&pluralize_on=0
 #: src/lib/modules/reservations/Page.svelte
@@ -158,8 +166,10 @@ msgstr[1] "# Schützen erkannt"
 
 #. placeholder {0}: Number(ranking.count)
 #. placeholder {0}: results.data.total
+#. placeholder {0}: s.shooters
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+shooter%7D+other+%7B%23+shooters%7D%7D&pluralize_on=0
 #: src/lib/RankingTable.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 #: src/routes/t/[tenantId]/shooters/+page.svelte
 msgid "# shooter"
 msgid_plural "# shooters"
@@ -515,6 +525,16 @@ msgid "# open request"
 msgid_plural "# open requests"
 msgstr[0] "# offene Anfrage"
 msgstr[1] "# offene Anfragen"
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "{shooters} from {clubs}"
+msgstr "{shooters} aus {clubs}"
+
+#. placeholder {0}: s.shooters - host.shooters
+#. placeholder {1}: host.name
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "{shooters} from {clubs}, {0} without {1}"
+msgstr "{shooters} aus {clubs}, {0} ohne {1}"
 
 #: src/lib/forms/Palette.svelte
 msgid "{shots} boxes"
@@ -3580,6 +3600,10 @@ msgstr "Noch keine Wertungen. Für Programm-Ranglisten braucht es keine."
 msgid "no club"
 msgstr "kein Verein"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "No club"
+msgstr "Kein Verein"
+
 #: src/lib/ShooterSheet.svelte
 msgid "No club assigned."
 msgstr "Kein Verein zugewiesen."
@@ -5326,6 +5350,10 @@ msgstr "Schütze"
 msgid "Shooter saved"
 msgstr "Schütze gespeichert"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "shooters"
+msgstr "Schützen"
+
 #: src/lib/AppSidebar.svelte
 #: src/lib/modules/reservations/booking/parts/BookingForm.svelte
 #: src/lib/SetupChecklist.svelte
@@ -5343,6 +5371,10 @@ msgstr "Für dieses Programm sind Schützen angemeldet: Die Passen bleiben wie s
 #: src/lib/modules/lanes/index.ts
 msgid "Shooters are registered on lanes: lane grid on the dashboard, lane status on kiosk displays and scorer links."
 msgstr "Schützen werden auf Scheiben angemeldet: Scheibenraster im Dashboard, Scheibenstatus auf Kiosk-Anzeigen und Warner-Links."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Shooters by club"
+msgstr "Schützen nach Verein"
 
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "Shooters found"

@@ -2824,6 +2824,18 @@ export interface components {
             id: number;
             name: string;
         };
+        ClubStat: {
+            /**
+             * Format: int64
+             * @description Left out for shooters without a club
+             */
+            clubId?: number;
+            /** @description The club excluded from the club competition, usually the host */
+            excluded: boolean;
+            name: string;
+            /** Format: int64 */
+            shooters: number;
+        };
         CombinationInBody: {
             /**
              * Format: int64
@@ -4334,6 +4346,8 @@ export interface components {
             /** Format: double */
             awardsValue: number;
             categories: components["schemas"]["CategoryStat"][];
+            /** @description Shooters per club they registered for, the largest first */
+            clubs: components["schemas"]["ClubStat"][];
             /** Format: int64 */
             completed: number;
             /**
@@ -4353,6 +4367,11 @@ export interface components {
             registered: number;
             /** Format: double */
             revenue: number;
+            /**
+             * Format: int64
+             * @description Different shooters with a registration
+             */
+            shooters: number;
             /** Format: int64 */
             shooting: number;
         };

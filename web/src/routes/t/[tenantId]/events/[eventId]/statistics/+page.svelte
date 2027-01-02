@@ -51,6 +51,7 @@
 	const reportUrl = (id: string, format: string) => `/api/tenants/${tenantId}/events/${eventId}/reports/${id}?format=${format}`;
 	/** Key figures as [value, label] pairs. */
 	const figures = (s: NonNullable<typeof stats.data>) => [
+		[String(s.shooters), $t`shooters`],
 		[String(s.registered + s.shooting + s.completed), $t`registrations`],
 		[`${s.completionRate}%`, $t`completed`],
 		[String(s.entries), $t`programmes sold`],
@@ -62,6 +63,14 @@
 				]
 			: [])
 	];
+
+	/** Shooters and clubs in words, with the shooters left without the club excluded from the club competition. */
+	function clubsHint(s: NonNullable<typeof stats.data>): string {
+		const shooters = $plural(s.shooters, { one: '# shooter', other: '# shooters' });
+		const clubs = $plural(s.clubs.filter((c) => c.clubId).length, { one: '# club', other: '# clubs' });
+		const host = s.clubs.find((c) => c.excluded);
+		return host ? $t`${shooters} from ${clubs}, ${s.shooters - host.shooters} without ${host.name}` : $t`${shooters} from ${clubs}`;
+	}
 
 	let chosenDay = $state('');
 	let chosenProgramme = $state(0);
@@ -119,7 +128,7 @@
 <div class="space-y-4">
 	{#if stats.data}
 		{const s = $derived(stats.data)}
-		<section class="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-3 sm:divide-y-0 xl:grid-cols-6" aria-label={$t`Key figures`}>
+		<section class="grid grid-cols-2 divide-x divide-y overflow-hidden rounded-lg border bg-card sm:grid-cols-4 sm:divide-y-0 xl:grid-cols-7" aria-label={$t`Key figures`}>
 			{#each figures(s) as [value, label] (label)}
 				<div class="px-4 py-3"><div class="text-xl font-semibold tabular-nums">{value}</div><div class="text-xs text-muted-foreground first-letter:uppercase">{label}</div>{#if label === $t`completed`}<ShareBar value={s.completionRate} max={100} class="mt-2" />{/if}</div>
 			{/each}
@@ -195,6 +204,19 @@
 					</Table.Body>
 				</Table.Root>
 			</section>
+
+			{#if s.clubs.length}
+				<section class="overflow-hidden rounded-lg border bg-card" aria-label={$t`Shooters by club`}>
+					<PanelHead title={$t`Shooters by club`} hint={clubsHint(s)} />
+					<Table.Root>
+						<Table.Body>
+							{#each s.clubs as c (c.clubId ?? 0)}
+								<Table.Row><Table.Cell class="whitespace-normal">{c.clubId ? c.name : $t`No club`}</Table.Cell><Table.Cell class="w-1/3"><ShareBar value={c.shooters} max={Math.max(...s.clubs.map((x) => x.shooters))} /></Table.Cell><Table.Cell class="w-12 text-right tabular-nums">{c.shooters}</Table.Cell></Table.Row>
+							{/each}
+						</Table.Body>
+					</Table.Root>
+				</section>
+			{/if}
 
 			{#if s.days.length > 1}
 				<section class="overflow-hidden rounded-lg border bg-card">

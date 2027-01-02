@@ -48,6 +48,14 @@ msgstr "“{name}” is not in the club list yet."
 msgid "“{name}” will be added as a new club."
 msgstr "“{name}” will be added as a new club."
 
+#. placeholder {0}: s.clubs.filter(c => c.clubId).length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+club%7D+other+%7B%23+clubs%7D%7D&pluralize_on=0
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "# club"
+msgid_plural "# clubs"
+msgstr[0] "# club"
+msgstr[1] "# clubs"
+
 #. placeholder {0}: rejected.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+declined+or+cancelled+request%7D+other+%7B%23+declined+or+cancelled+requests%7D%7D&pluralize_on=0
 #: src/lib/modules/reservations/Page.svelte
@@ -157,8 +165,10 @@ msgstr[1] "# shooters recognised"
 
 #. placeholder {0}: Number(ranking.count)
 #. placeholder {0}: results.data.total
+#. placeholder {0}: s.shooters
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+shooter%7D+other+%7B%23+shooters%7D%7D&pluralize_on=0
 #: src/lib/RankingTable.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 #: src/routes/t/[tenantId]/shooters/+page.svelte
 msgid "# shooter"
 msgid_plural "# shooters"
@@ -514,6 +524,16 @@ msgid "# open request"
 msgid_plural "# open requests"
 msgstr[0] "# open request"
 msgstr[1] "# open requests"
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "{shooters} from {clubs}"
+msgstr "{shooters} from {clubs}"
+
+#. placeholder {0}: s.shooters - host.shooters
+#. placeholder {1}: host.name
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "{shooters} from {clubs}, {0} without {1}"
+msgstr "{shooters} from {clubs}, {0} without {1}"
 
 #: src/lib/forms/Palette.svelte
 msgid "{shots} boxes"
@@ -3579,6 +3599,10 @@ msgstr "No classifications yet. Programme rankings need none."
 msgid "no club"
 msgstr "no club"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "No club"
+msgstr "No club"
+
 #: src/lib/ShooterSheet.svelte
 msgid "No club assigned."
 msgstr "No club assigned."
@@ -5325,6 +5349,10 @@ msgstr "Shooter"
 msgid "Shooter saved"
 msgstr "Shooter saved"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "shooters"
+msgstr "shooters"
+
 #: src/lib/AppSidebar.svelte
 #: src/lib/modules/reservations/booking/parts/BookingForm.svelte
 #: src/lib/SetupChecklist.svelte
@@ -5342,6 +5370,10 @@ msgstr "Shooters are registered for this programme: the series stay as they are,
 #: src/lib/modules/lanes/index.ts
 msgid "Shooters are registered on lanes: lane grid on the dashboard, lane status on kiosk displays and scorer links."
 msgstr "Shooters are registered on lanes: lane grid on the dashboard, lane status on kiosk displays and scorer links."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Shooters by club"
+msgstr "Shooters by club"
 
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "Shooters found"

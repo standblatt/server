@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 15:48+0000\n"
+"POT-Creation-Date: 2027-01-02 16:02+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -11592,7 +11592,7 @@ msgid "![Statistics](../images/screenshots/statistics.png){ .screenshot }"
 msgstr "![Statistik](../images/screenshots/statistics.png){ .screenshot }"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:12
+#: ../src/help/en/user-guide/statistics-reports.md:13
 msgid ""
 "Registrations, completion rate, programmes sold, revenue, awards and their "
 "value."
@@ -11601,7 +11601,7 @@ msgstr ""
 "und ihr Wert."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:12
+#: ../src/help/en/user-guide/statistics-reports.md:13
 msgid ""
 "Charts: **Shooters per day** (from two days on), **Registrations by time of "
 "day** with the chosen day in front of the others, **Distribution of the "
@@ -11616,7 +11616,21 @@ msgstr ""
 "Diagramm, um die genauen Zahlen zu lesen."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:12
+#: ../src/help/en/user-guide/statistics-reports.md:13
+msgid ""
+"**Shooters by club**: how many different shooters registered, from how many "
+"clubs, and how many per club. A shooter with several registrations counts "
+"once. If a club is excluded from the club competition, usually the host, the "
+"panel also says how many shooters there are without it."
+msgstr ""
+"**Schützen nach Verein**: wie viele verschiedene Schützen sich angemeldet "
+"haben, aus wie vielen Vereinen, und wie viele pro Verein. Ein Schütze mit "
+"mehreren Anmeldungen zählt einmal. Ist ein Verein von der Vereinskonkurrenz "
+"ausgeschlossen, meistens der Gastgeber, steht dort auch, wie viele Schützen "
+"es ohne ihn sind."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/statistics-reports.md:13
 msgid ""
 "Participation and revenue per programme, registrations per age category, "
 "awards given."
@@ -11625,7 +11639,7 @@ msgstr ""
 "vergebene Auszeichnungen."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:12
+#: ../src/help/en/user-guide/statistics-reports.md:13
 msgid ""
 "On events with several **shooting days**, the registrations, shooters and "
 "revenue per day. Registrations and revenue count on the day of registration, "
@@ -11638,7 +11652,7 @@ msgstr ""
 "Resultate zählen am Tag der Erfassung."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/statistics-reports.md:12
+#: ../src/help/en/user-guide/statistics-reports.md:13
 msgid ""
 "The **club competition** with ranked, out-of-competition and not ranked "
 "clubs (rules: [Club competition](../reference/rules.md#club-competition))."
@@ -11648,13 +11662,13 @@ msgstr ""
 "rules.md#club-competition))."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/statistics-reports.md:13
+#: ../src/help/en/user-guide/statistics-reports.md:14
 #, no-wrap
 msgid "Reports"
 msgstr "Berichte"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:16
+#: ../src/help/en/user-guide/statistics-reports.md:17
 msgid ""
 "Every report is available as **PDF** and **CSV**; which reports there are "
 "and what they contain: [Reports](../reference/documents.md#reports). Awards "
@@ -11667,7 +11681,7 @@ msgstr ""
 "offen ist](../how-to/hand-out-awards.md#open)."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:18
+#: ../src/help/en/user-guide/statistics-reports.md:19
 msgid ""
 "Below the reports, the ranking of every programme can be downloaded as PDF "
 "or CSV."
@@ -11676,13 +11690,13 @@ msgstr ""
 "CSV herunterladen."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/statistics-reports.md:19
+#: ../src/help/en/user-guide/statistics-reports.md:20
 #, no-wrap
 msgid "Download everything {#export}"
 msgstr "Alles herunterladen {#export}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/statistics-reports.md:21
+#: ../src/help/en/user-guide/statistics-reports.md:22
 #, no-wrap
 msgid "**Download everything** saves a ZIP with the data of the event as CSV files, for your own archive or for Excel. It needs the permissions *Statistics and reports* and *See shooters and clubs*. What is in it: [Export of an event](../reference/documents.md#export).\n"
 msgstr "**Alles herunterladen** speichert eine ZIP mit den Daten des Anlasses als CSV-Dateien, für dein eigenes Archiv oder für Excel. Dafür braucht es die Rechte *Statistik und Berichte* und *Schützen und Vereine sehen*. Was drin ist: [Export eines Anlasses](../reference/documents.md#export).\n"

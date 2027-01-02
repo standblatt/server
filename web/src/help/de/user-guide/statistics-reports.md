@@ -11,6 +11,11 @@
   Resultate** pro Programm mit dem Durchschnitt und der tiefsten
   Kranzkartenlimite der Elite, und **Einnahmen nach Programm**. Zeige auf
   ein Diagramm, um die genauen Zahlen zu lesen.
+- **Schützen nach Verein**: wie viele verschiedene Schützen sich angemeldet
+  haben, aus wie vielen Vereinen, und wie viele pro Verein. Ein Schütze mit
+  mehreren Anmeldungen zählt einmal. Ist ein Verein von der
+  Vereinskonkurrenz ausgeschlossen, meistens der Gastgeber, steht dort auch,
+  wie viele Schützen es ohne ihn sind.
 - Beteiligung und Einnahmen pro Programm, Anmeldungen pro Alterskategorie,
   vergebene Auszeichnungen.
 - An Anlässen mit mehreren **Schiesstagen** die Anmeldungen, Schützen und

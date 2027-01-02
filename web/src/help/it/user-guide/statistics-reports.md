@@ -11,6 +11,11 @@
   risultati** per programma con la media e il limite più basso della carta
   corona dell'Élite, e **Incassi per programma**. Indica un grafico per
   leggere i numeri esatti.
+- **Tiratori per società**: quanti tiratori diversi si sono iscritti, da
+  quante società, e quanti per società. Un tiratore con più iscrizioni conta
+  una volta. Se una società è esclusa dal concorso di sezione, di solito
+  l’organizzatrice, il pannello indica anche quanti tiratori ci sono senza
+  di essa.
 - Partecipazione ed entrate per programma, iscrizioni per categoria d’età,
   distinzioni assegnate.
 - Per gli eventi con più **giorni di tiro**, iscrizioni, tiratori e incassi

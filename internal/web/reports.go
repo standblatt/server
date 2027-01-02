@@ -1,6 +1,7 @@
 package web
 
 import (
+	"cmp"
 	"context"
 	"maps"
 	"math"
@@ -27,6 +28,8 @@ type Statistics struct {
 	Shooting       int             `json:"shooting"`
 	Completed      int             `json:"completed"`
 	CompletionRate float64         `json:"completionRate" doc:"Completed registrations in percent"`
+	Shooters       int             `json:"shooters" doc:"Different shooters with a registration"`
+	Clubs          []ClubStat      `json:"clubs" doc:"Shooters per club they registered for, the largest first"`
 	Entries        int             `json:"entries" doc:"Programmes sold"`
 	Revenue        float64         `json:"revenue"`
 	Programmes     []ProgrammeStat `json:"programmes"`
@@ -59,6 +62,14 @@ type ProgrammeStat struct {
 type CategoryStat struct {
 	Category domain.AgeCategory `json:"category" enum:"u10,u13,u15,u17,u19,u21,elite,senior,veteran,senior_veteran"`
 	Count    int                `json:"count"`
+}
+
+// ClubStat counts the different shooters registered for a club; a shooter registered for two clubs counts in both.
+type ClubStat struct {
+	ClubID   *int64 `json:"clubId,omitempty" required:"false" doc:"Left out for shooters without a club"`
+	Name     string `json:"name"`
+	Shooters int    `json:"shooters"`
+	Excluded bool   `json:"excluded" doc:"The club excluded from the club competition, usually the host"`
 }
 
 // AwardStat counts how often an award tier was given.
@@ -146,7 +157,7 @@ func (d eventData) title(id int64) string {
 
 // statistics derives the event statistics from the entry facts: revenue, entries, days, categories and awards.
 func (d eventData) statistics() Statistics {
-	st := Statistics{Programmes: []ProgrammeStat{}, Categories: []CategoryStat{}, Days: []DayStat{}, Awards: []AwardStat{}}
+	st := Statistics{Clubs: d.clubStats(), Programmes: []ProgrammeStat{}, Categories: []CategoryStat{}, Days: []DayStat{}, Awards: []AwardStat{}}
 	loc := eventLoc(d.event.Timezone)
 	days := map[string]*DayStat{}
 	dayOf := func(t time.Time) *DayStat {
@@ -210,7 +221,9 @@ func (d eventData) statistics() Statistics {
 		}
 	}
 	categories := map[domain.AgeCategory]int{}
+	shooters := map[int64]bool{}
 	for _, f := range regs {
+		shooters[f.ShooterID] = true
 		switch f.RegistrationStatus {
 		case store.StatusRegistered:
 			st.Registered++
@@ -221,6 +234,7 @@ func (d eventData) statistics() Statistics {
 		}
 		categories[f.Category]++
 	}
+	st.Shooters = len(shooters)
 	if n := len(regs); n > 0 {
 		st.CompletionRate = math.Round(float64(st.Completed)/float64(n)*1000) / 10
 	}
@@ -247,6 +261,42 @@ func (d eventData) statistics() Statistics {
 	}
 	st.Revenue, st.AwardsValue = domain.Round2(st.Revenue), domain.Round2(st.AwardsValue)
 	return st
+}
+
+// clubStats counts the different shooters per club, the largest club first and shooters without a club last.
+func (d eventData) clubStats() []ClubStat {
+	type member struct{ club, shooter int64 }
+	seen := map[member]bool{}
+	clubs := map[int64]*ClubStat{}
+	for _, f := range d.facts {
+		var id int64
+		if f.ClubID != nil {
+			id = *f.ClubID
+		}
+		if seen[member{id, f.ShooterID}] {
+			continue
+		}
+		seen[member{id, f.ShooterID}] = true
+		if clubs[id] == nil {
+			excluded := d.event.Settings.ExcludedClubID
+			clubs[id] = &ClubStat{ClubID: f.ClubID, Name: f.ClubName, Excluded: id != 0 && excluded != nil && *excluded == id}
+		}
+		clubs[id].Shooters++
+	}
+	out := []ClubStat{}
+	for _, c := range clubs {
+		out = append(out, *c)
+	}
+	slices.SortFunc(out, func(a, b ClubStat) int {
+		if (a.ClubID == nil) != (b.ClubID == nil) {
+			if a.ClubID == nil {
+				return 1
+			}
+			return -1
+		}
+		return cmp.Or(b.Shooters-a.Shooters, strings.Compare(a.Name, b.Name))
+	})
+	return out
 }
 
 // clubCompetition ranks the clubs by the first two series of the counting attempts in programmes that count for it.

@@ -6,6 +6,7 @@
 
 - Registrations, completion rate, programmes sold, revenue, awards and their value.
 - Charts: **Shooters per day** (from two days on), **Registrations by time of day** with the chosen day in front of the others, **Distribution of the results** per programme with the average and the lowest wreath card limit of the Elite, and **Revenue by programme**. Point at a chart to read the exact numbers.
+- **Shooters by club**: how many different shooters registered, from how many clubs, and how many per club. A shooter with several registrations counts once. If a club is excluded from the club competition, usually the host, the panel also says how many shooters there are without it.
 - Participation and revenue per programme, registrations per age category, awards given.
 - On events with several **shooting days**, the registrations, shooters and revenue per day. Registrations and revenue count on the day of registration, shooters on the day they finish shooting; results entered later count on the day they are entered.
 - The **club competition** with ranked, out-of-competition and not ranked clubs (rules: [Club competition](../reference/rules.md#club-competition)).

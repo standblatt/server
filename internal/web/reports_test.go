@@ -77,6 +77,9 @@ func TestReports(t *testing.T) {
 	if len(st.Awards) != 1 || st.Awards[0].Count != 7 || st.AwardsValue != 105 || len(st.Categories) != 2 || st.Categories[0].Category != domain.U21 {
 		t.Fatalf("awards and categories: %+v", st)
 	}
+	if c := st.Clubs; st.Shooters != 8 || len(c) != 2 || c[0].Name != "Home" || c[0].Shooters != 6 || c[0].Excluded || c[1].Name != "Small" || c[1].Shooters != 2 {
+		t.Fatalf("shooters and clubs: %d %+v", st.Shooters, c)
+	}
 	registrations, shooters := 0, 0
 	for _, d := range st.Days {
 		registrations, shooters = registrations+d.Registrations, shooters+d.Shooters
@@ -109,6 +112,13 @@ func TestReports(t *testing.T) {
 	json.Unmarshal(b, &cc)
 	if !cc.Ranked[0].Excluded || cc.Ranked[0].Rank != 0 || cc.Ranked[0].Prize != 0 {
 		t.Fatalf("excluded club: %+v", cc.Ranked)
+	}
+	code, b = e.do(staff, "GET", base+"/statistics", nil)
+	expect(t, "statistics with an excluded club", code, 200, b)
+	st = web.Statistics{}
+	json.Unmarshal(b, &st)
+	if !st.Clubs[0].Excluded || st.Clubs[1].Excluded {
+		t.Fatalf("excluded club: %+v", st.Clubs)
 	}
 	code, b = e.do(e.login("boss"), "PUT", base, map[string]any{"name": evData.Name, "startsOn": evData.StartsOn, "rangeIds": []int64{evData.Ranges[0].ID},
 		"timezone": evData.Timezone, "settings": map[string]any{"clubCompetitionPrizes": []float64{-40}}})

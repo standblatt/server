@@ -49,6 +49,14 @@ msgstr "« {name} » n’est pas encore dans la liste des sociétés."
 msgid "“{name}” will be added as a new club."
 msgstr "« {name} » sera ajoutée comme nouvelle société."
 
+#. placeholder {0}: s.clubs.filter(c => c.clubId).length
+#. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+club%7D+other+%7B%23+clubs%7D%7D&pluralize_on=0
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "# club"
+msgid_plural "# clubs"
+msgstr[0] "# société"
+msgstr[1] "# sociétés"
+
 #. placeholder {0}: rejected.length
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+declined+or+cancelled+request%7D+other+%7B%23+declined+or+cancelled+requests%7D%7D&pluralize_on=0
 #: src/lib/modules/reservations/Page.svelte
@@ -158,8 +166,10 @@ msgstr[1] "# tireurs reconnus"
 
 #. placeholder {0}: Number(ranking.count)
 #. placeholder {0}: results.data.total
+#. placeholder {0}: s.shooters
 #. js-lingui:icu=%7B0%2C+plural%2C+one+%7B%23+shooter%7D+other+%7B%23+shooters%7D%7D&pluralize_on=0
 #: src/lib/RankingTable.svelte
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
 #: src/routes/t/[tenantId]/shooters/+page.svelte
 msgid "# shooter"
 msgid_plural "# shooters"
@@ -515,6 +525,16 @@ msgid "# open request"
 msgid_plural "# open requests"
 msgstr[0] "# demande ouverte"
 msgstr[1] "# demandes ouvertes"
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "{shooters} from {clubs}"
+msgstr "{shooters} de {clubs}"
+
+#. placeholder {0}: s.shooters - host.shooters
+#. placeholder {1}: host.name
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "{shooters} from {clubs}, {0} without {1}"
+msgstr "{shooters} de {clubs}, {0} sans {1}"
 
 #: src/lib/forms/Palette.svelte
 msgid "{shots} boxes"
@@ -3580,6 +3600,10 @@ msgstr "Pas encore de classements généraux. Les classements des programmes n�
 msgid "no club"
 msgstr "sans société"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "No club"
+msgstr "Aucune société"
+
 #: src/lib/ShooterSheet.svelte
 msgid "No club assigned."
 msgstr "Aucune société attribuée."
@@ -5326,6 +5350,10 @@ msgstr "Tireur"
 msgid "Shooter saved"
 msgstr "Tireur enregistré"
 
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "shooters"
+msgstr "tireurs"
+
 #: src/lib/AppSidebar.svelte
 #: src/lib/modules/reservations/booking/parts/BookingForm.svelte
 #: src/lib/SetupChecklist.svelte
@@ -5343,6 +5371,10 @@ msgstr "Des tireurs sont inscrits à ce programme : les passes restent telles qu
 #: src/lib/modules/lanes/index.ts
 msgid "Shooters are registered on lanes: lane grid on the dashboard, lane status on kiosk displays and scorer links."
 msgstr "Les tireurs sont inscrits sur des cibles : grille des cibles sur le tableau de bord, état des cibles sur les écrans kiosque et liens de cibarre."
+
+#: src/routes/t/[tenantId]/events/[eventId]/statistics/+page.svelte
+msgid "Shooters by club"
+msgstr "Tireurs par société"
 
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "Shooters found"
