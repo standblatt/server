@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.41.1] - 2027-01-02
+
 ### Added
 - Kiosk links: *Scroll whole rankings* shows all lines instead of the first 50 and lets large screens scroll, e.g. for a public live page; for existing links add `&scroll=on` (by @HB9HIL)
 
