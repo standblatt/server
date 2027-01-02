@@ -129,7 +129,7 @@ func (s *Server) withSession(next http.Handler) http.Handler {
 		}
 		h, err := s.helperFromRequest(ctx, r)
 		if err != nil {
-			s.Log.Error("helper lookup", "err", err)
+			s.lookupError(ctx, "helper lookup", err)
 			http.Error(w, "internal error", http.StatusInternalServerError)
 			return
 		}
@@ -144,13 +144,25 @@ func (s *Server) withSession(next http.Handler) http.Handler {
 			case err == nil:
 				ctx = context.WithValue(ctx, userKey, u)
 			case !errors.Is(err, store.ErrNotFound):
-				s.Log.Error("session lookup", "err", err)
+				s.lookupError(ctx, "session lookup", err)
 				http.Error(w, "internal error", http.StatusInternalServerError)
 				return
 			}
 		}
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
+}
+
+// lookupError logs why the caller of a request could not be found out, unless the client closed the connection.
+func (s *Server) lookupError(ctx context.Context, msg string, err error) {
+	if !clientGone(ctx) {
+		s.Log.Error(msg, "err", err)
+	}
+}
+
+// clientGone reports whether the client closed the connection before it got its answer.
+func clientGone(ctx context.Context) bool {
+	return errors.Is(ctx.Err(), context.Canceled)
 }
 
 // reqInfo returns the request info that withSession stored in ctx.

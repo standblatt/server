@@ -41,6 +41,10 @@ var auditQuietOps = []string{
 	"agent-hello", "agent-next-job", "agent-pair-status", "kiosk-event", "kiosk-rankings", "kiosk-lanes", "kiosk-classifications", "public-ranking",
 }
 
+// statusClientClosed is what the audit log says, like nginx and Traefik, for a request that failed only because the
+// client closed the connection.
+const statusClientClosed = 499
+
 // auditRecord collects what the audit log says about one request besides the operation and its path.
 type auditRecord struct {
 	actor   *slog.Attr
@@ -142,8 +146,12 @@ func (s *Server) audit(ctx huma.Context, next func(huma.Context)) {
 	if !s.Log.Enabled(c, level) {
 		return
 	}
+	status := ctx.Status()
+	if status == http.StatusInternalServerError && clientGone(c) {
+		status = statusClientClosed
+	}
 	rec := auditOf(c)
-	attrs := []slog.Attr{slog.String("op", op.OperationID), slog.Int("status", ctx.Status()), callerAttr(c, rec), slog.String("remote", reqInfo(c).ip)}
+	attrs := []slog.Attr{slog.String("op", op.OperationID), slog.Int("status", status), callerAttr(c, rec), slog.String("remote", reqInfo(c).ip)}
 	if t := tokenOf(c); t != nil {
 		attrs = append(attrs, slog.Int64("apiToken", t.ID))
 	}

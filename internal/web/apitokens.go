@@ -113,7 +113,7 @@ func (s *Server) tokenRequest(ctx context.Context, w http.ResponseWriter, r *htt
 		refuse(http.StatusUnauthorized, "Invalid or revoked API token")
 		return a, false
 	case err != nil:
-		s.Log.Error("api token lookup", "err", err)
+		s.lookupError(ctx, "api token lookup", err)
 		refuse(http.StatusInternalServerError, "internal error")
 		return a, false
 	case a.ExpiresAt != nil && a.ExpiresAt.Before(time.Now()):

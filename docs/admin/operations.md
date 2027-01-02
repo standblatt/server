@@ -10,7 +10,7 @@ Lines with `"msg":"audit"` tell who did what. Every API operation writes one, re
 
 | Field | Content |
 | --- | --- |
-| `op`, `status` | the API operation (as in `/api/docs`) and the HTTP status; `admin: …` for the admin panel |
+| `op`, `status` | the API operation (as in `/api/docs`) and the HTTP status (499: the client closed the connection before the answer); `admin: …` for the admin panel |
 | `actor` | `type` (`user`, `helper`, `agent`, `booking`, `operator`, `anonymous`), `id` and `name` |
 | `apiToken` | ID of the API token, when one was used |
 | `remote` | client address (needs `STANDBLATT_TRUST_PROXY` behind an ingress) |

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"net/http/httptest"
 	"slices"
 	"strings"
 	"sync"
@@ -225,5 +226,39 @@ func TestAuditBodies(t *testing.T) {
 				t.Errorf("%s logs %q", op, f)
 			}
 		}
+	}
+}
+
+// TestAuditClientGone checks that a request the client gave up is no server error in the log.
+func TestAuditClientGone(t *testing.T) {
+	t.Parallel()
+	log := &auditLog{}
+	var server *web.Server
+	e := newEnvWith(t, func(s *web.Server) {
+		s.Log, server = slog.New(slog.NewJSONHandler(log, &slog.HandlerOptions{Level: slog.LevelDebug})), s
+	})
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	for name, header := range map[string][2]string{
+		"helper":  {"Authorization", "Bearer sh_x"},
+		"token":   {"Authorization", "Bearer sb_x"},
+		"session": {"Cookie", "standblatt_session=x"},
+	} {
+		r := httptest.NewRequestWithContext(ctx, "GET", "/api/helper", nil)
+		r.Header.Set(header[0], header[1])
+		server.Handler().ServeHTTP(httptest.NewRecorder(), r)
+		if _, text := log.take(t, ""); strings.Contains(text, `"ERROR"`) {
+			t.Errorf("%s: %s", name, text)
+		}
+	}
+	code, b := e.do(e.client(), "POST", "/api/agent/pair", map[string]any{"name": "PC", "os": "linux", "version": "v1"})
+	expect(t, "pair", code, 201, b)
+	var pair struct{ Secret string }
+	json.Unmarshal(b, &pair)
+	r := httptest.NewRequestWithContext(ctx, "POST", "/api/agent/pair/status", strings.NewReader(`{"secret":"`+pair.Secret+`"}`))
+	r.Header.Set("Content-Type", "application/json")
+	server.Handler().ServeHTTP(httptest.NewRecorder(), r)
+	if line, text := log.one(t, "agent-pair-status"); at(line, "status") != "499" {
+		t.Errorf("status of a request the client gave up: %s", text)
 	}
 }
