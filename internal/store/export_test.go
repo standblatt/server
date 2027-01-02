@@ -14,4 +14,4 @@ func (s *Store) MigrateUntil(ctx context.Context, until string) error {
 }
 
 // Pool exposes the connection pool for raw fixtures and checks.
-func (s *Store) Pool() *pgxpool.Pool { return s.pool }
+func (s *Store) Pool() *pgxpool.Pool { return s.conns }

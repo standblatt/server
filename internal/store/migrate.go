@@ -36,7 +36,7 @@ func (s *Store) Migrate(ctx context.Context, log *slog.Logger) error {
 
 // migrate applies the pending migrations up to and including until, or all of them when until is empty.
 func (s *Store) migrate(ctx context.Context, log *slog.Logger, until string) error {
-	conn, err := s.pool.Acquire(ctx)
+	conn, err := s.conns.Acquire(ctx)
 	if err != nil {
 		return fmt.Errorf("migrate: %w", err)
 	}

@@ -57,7 +57,7 @@ func (s *Server) registrationValues(ctx context.Context, tenantID int64, ev stor
 	if err != nil {
 		return nil, err
 	}
-	sheet, err := s.resultSheet(ctx, tenantID, reg.ID)
+	sheet, err := resultSheet(ctx, s.Store, tenantID, reg.ID)
 	if err != nil {
 		return nil, err
 	}
@@ -226,7 +226,7 @@ func (s *Server) entryFormValues(ctx context.Context, tenantID, entryID int64) (
 	if err != nil {
 		return f, notFound(err, "Programme of the registration not found")
 	}
-	sheet, err := s.resultSheet(ctx, tenantID, e.RegistrationID)
+	sheet, err := resultSheet(ctx, s.Store, tenantID, e.RegistrationID)
 	if err != nil {
 		return f, err
 	}

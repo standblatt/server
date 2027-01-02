@@ -123,6 +123,19 @@ func replaceResults(ctx context.Context, tx pgx.Tx, entryID int64, results []dom
 	return err
 }
 
+// LockShooter makes saves of the shooter of a registration at its event run one after the other until the end of the
+// transaction, across registrations: they change the awards of each other's attempts. Only useful inside InTx.
+func (s *Store) LockShooter(ctx context.Context, tenantID, registrationID int64) error {
+	return lockShooter(ctx, s.pool, tenantID, registrationID)
+}
+
+// lockShooter is LockShooter on a transaction; the order of the IDs keeps two saves from waiting for each other.
+func lockShooter(ctx context.Context, q querier, tenantID, registrationID int64) error {
+	_, err := q.Exec(ctx, `SELECT 1 FROM registrations o JOIN registrations r ON o.event_id = r.event_id AND o.shooter_id = r.shooter_id
+		WHERE r.tenant_id = $1 AND r.id = $2 AND o.tenant_id = $1 ORDER BY o.id FOR UPDATE OF o`, tenantID, registrationID)
+	return err
+}
+
 // SaveResults replaces the results of an entry, clears its award and marks it completed. Entries of the same
 // registration that take series from this programme get the picked series copied and their award cleared.
 // When every entry of the registration is completed, the registration completes too. It returns whether
@@ -131,8 +144,7 @@ func replaceResults(ctx context.Context, tx pgx.Tx, entryID int64, results []dom
 func (s *Store) SaveResults(ctx context.Context, tenantID int64, e EntryRef, results []domain.SeriesResult, multiplier *int) (bool, error) {
 	var completed bool
 	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
-		// Saves of the same registration run one after the other: two at once would both delete and then both insert.
-		if _, err := tx.Exec(ctx, `SELECT 1 FROM registrations WHERE id = $1 AND tenant_id = $2 FOR UPDATE`, e.RegistrationID, tenantID); err != nil {
+		if err := lockShooter(ctx, tx, tenantID, e.RegistrationID); err != nil {
 			return err
 		}
 		if err := replaceResults(ctx, tx, e.ID, results); err != nil {

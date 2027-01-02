@@ -57,12 +57,12 @@ func programmeTitle(name, variant string) string {
 }
 
 // resultSheet builds the results of every entry of a registration with totals, awards and the awards it can choose from.
-func (s *Server) resultSheet(ctx context.Context, tenantID, registrationID int64) (ResultSheet, error) {
-	reg, err := s.Store.GetRegistration(ctx, tenantID, registrationID)
+func resultSheet(ctx context.Context, st *store.Store, tenantID, registrationID int64) (ResultSheet, error) {
+	reg, err := st.GetRegistration(ctx, tenantID, registrationID)
 	if err != nil {
 		return ResultSheet{}, notFound(err, "Registration not found")
 	}
-	programmes, err := s.Store.ListProgrammes(ctx, tenantID, reg.EventID)
+	programmes, err := st.ListProgrammes(ctx, tenantID, reg.EventID)
 	if err != nil {
 		return ResultSheet{}, err
 	}
@@ -72,18 +72,18 @@ func (s *Server) resultSheet(ctx context.Context, tenantID, registrationID int64
 		byID[p.ID] = p
 		ids = append(ids, p.ID)
 	}
-	tiers, err := s.Store.ProgrammeTiers(ctx, tenantID, ids)
+	tiers, err := st.ProgrammeTiers(ctx, tenantID, ids)
 	if err != nil {
 		return ResultSheet{}, err
 	}
-	results, err := s.Store.ListResults(ctx, tenantID, reg.ID)
+	results, err := st.ListResults(ctx, tenantID, reg.ID)
 	if err != nil {
 		return ResultSheet{}, err
 	}
 	var counting map[int64]bool
 	for _, e := range reg.Entries {
 		if byID[e.ProgrammeID].AwardCountingOnly && counting == nil {
-			if counting, err = s.Store.CountingEntries(ctx, tenantID, reg.EventID); err != nil {
+			if counting, err = st.CountingEntries(ctx, tenantID, reg.EventID); err != nil {
 				return ResultSheet{}, err
 			}
 		}
@@ -218,61 +218,69 @@ func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryR
 	if errs := append(domain.ValidateResults(p.Series, series), p.Multiplier.Check(multiplier)...); len(errs) > 0 {
 		return ResultSheet{}, invalidList(errs)
 	}
-	before, err := s.resultSheet(ctx, tenantID, e.RegistrationID)
-	if err != nil {
-		return ResultSheet{}, err
-	}
-	completed, err := s.Store.SaveResults(ctx, tenantID, e, series, multiplier)
+	var before, sheet ResultSheet
+	var completed bool
+	err = s.Store.InTx(ctx, func(st *store.Store) error {
+		if err := st.LockShooter(ctx, tenantID, e.RegistrationID); err != nil {
+			return err
+		}
+		var err error
+		if before, err = resultSheet(ctx, st, tenantID, e.RegistrationID); err != nil {
+			return err
+		}
+		if completed, err = st.SaveResults(ctx, tenantID, e, series, multiplier); err != nil {
+			return err
+		}
+		if err := defaultAwards(ctx, st, tenantID, e, before); err != nil {
+			return err
+		}
+		if p.Multiplier != nil && !p.AwardCountingOnly {
+			attempts, err := st.Attempts(ctx, tenantID, e.ID)
+			if err != nil {
+				return err
+			}
+			for _, a := range attempts {
+				if a.ID == e.ID {
+					continue
+				}
+				if err := defaultAwards(ctx, st, tenantID, a, ResultSheet{}); err != nil {
+					return err
+				}
+			}
+		}
+		if p.AwardCountingOnly {
+			if err := moveAward(ctx, st, tenantID, e); err != nil {
+				return err
+			}
+		}
+		sheet, err = resultSheet(ctx, st, tenantID, e.RegistrationID)
+		return err
+	})
 	if err != nil {
 		return ResultSheet{}, err
 	}
 	change := sheetChange(before)
+	change["after"] = auditSheet(sheet)
 	auditChange(ctx, change)
-	if err := s.defaultAwards(ctx, tenantID, e, before); err != nil {
-		return ResultSheet{}, err
-	}
-	if p.Multiplier != nil && !p.AwardCountingOnly {
-		attempts, err := s.Store.Attempts(ctx, tenantID, e.ID)
-		if err != nil {
-			return ResultSheet{}, err
-		}
-		for _, a := range attempts {
-			if a.ID == e.ID {
-				continue
-			}
-			if err := s.defaultAwards(ctx, tenantID, a, ResultSheet{}); err != nil {
-				return ResultSheet{}, err
-			}
-		}
-	}
-	if p.AwardCountingOnly {
-		if err := s.moveAward(ctx, tenantID, e); err != nil {
-			return ResultSheet{}, err
-		}
-	}
 	topics := []string{realtime.TopicResults, realtime.TopicRegistrations}
 	if completed {
 		topics = append(topics, realtime.TopicLanes)
 		s.releaseFinished(ctx, tenantID, e.RegistrationID)
 	}
 	s.notify(ctx, tenantID, e.EventID, topics...)
-	sheet, err := s.resultSheet(ctx, tenantID, e.RegistrationID)
-	if err == nil {
-		change["after"] = auditSheet(sheet)
-	}
-	return sheet, err
+	return sheet, nil
 }
 
 // defaultAwards gives the saved entry and the entries that take series from it an award again: the one
 // they had before if it is still reached, otherwise the most valuable one.
-func (s *Server) defaultAwards(ctx context.Context, tenantID int64, e store.EntryRef, before ResultSheet) error {
+func defaultAwards(ctx context.Context, st *store.Store, tenantID int64, e store.EntryRef, before ResultSheet) error {
 	prior := map[int64]int64{}
 	for _, er := range before.Entries {
 		if er.Award != nil {
 			prior[er.EntryID] = er.Award.ID
 		}
 	}
-	sheet, err := s.resultSheet(ctx, tenantID, e.RegistrationID)
+	sheet, err := resultSheet(ctx, st, tenantID, e.RegistrationID)
 	if err != nil {
 		return err
 	}
@@ -286,7 +294,7 @@ func (s *Server) defaultAwards(ctx context.Context, tenantID int64, e store.Entr
 				tier = t.ID
 			}
 		}
-		if err := s.Store.SetAward(ctx, tenantID, er.EntryID, &tier); err != nil {
+		if err := st.SetAward(ctx, tenantID, er.EntryID, &tier); err != nil {
 			return err
 		}
 	}
@@ -295,27 +303,27 @@ func (s *Server) defaultAwards(ctx context.Context, tenantID int64, e store.Entr
 
 // moveAward keeps the award of a programme that awards only the counting attempt on that attempt: the shooter's
 // other attempts lose theirs, and the counting one in another registration gets the default award.
-func (s *Server) moveAward(ctx context.Context, tenantID int64, e store.EntryRef) error {
-	attempts, err := s.Store.Attempts(ctx, tenantID, e.ID)
+func moveAward(ctx context.Context, st *store.Store, tenantID int64, e store.EntryRef) error {
+	attempts, err := st.Attempts(ctx, tenantID, e.ID)
 	if err != nil {
 		return err
 	}
-	counting, err := s.Store.CountingEntries(ctx, tenantID, e.EventID)
+	counting, err := st.CountingEntries(ctx, tenantID, e.EventID)
 	if err != nil {
 		return err
 	}
 	for _, a := range attempts {
 		switch {
 		case counting[a.ID] && a.RegistrationID != e.RegistrationID:
-			before, err := s.resultSheet(ctx, tenantID, a.RegistrationID)
+			before, err := resultSheet(ctx, st, tenantID, a.RegistrationID)
 			if err != nil {
 				return err
 			}
-			if err := s.defaultAwards(ctx, tenantID, a, before); err != nil {
+			if err := defaultAwards(ctx, st, tenantID, a, before); err != nil {
 				return err
 			}
 		case !counting[a.ID]:
-			if err := s.Store.SetAward(ctx, tenantID, a.ID, nil); err != nil {
+			if err := st.SetAward(ctx, tenantID, a.ID, nil); err != nil {
 				return err
 			}
 		}
@@ -332,7 +340,7 @@ func (s *Server) registerResults(api huma.API) {
 		if _, _, err := s.access(ctx, in.TenantID); err != nil {
 			return nil, err
 		}
-		sheet, err := s.resultSheet(ctx, in.TenantID, in.RegistrationID)
+		sheet, err := resultSheet(ctx, s.Store, in.TenantID, in.RegistrationID)
 		return &sheetOut{Body: sheet}, err
 	})
 
@@ -391,34 +399,42 @@ func (s *Server) registerResults(api huma.API) {
 		if err != nil {
 			return nil, notFound(err, "Programme of the registration not found")
 		}
-		before, err := s.resultSheet(ctx, in.TenantID, e.RegistrationID)
+		var before, sheet ResultSheet
+		err = s.Store.InTx(ctx, func(st *store.Store) error {
+			if err := st.LockShooter(ctx, in.TenantID, e.RegistrationID); err != nil {
+				return err
+			}
+			var err error
+			if before, err = resultSheet(ctx, st, in.TenantID, e.RegistrationID); err != nil {
+				return err
+			}
+			if in.Body.TierID != nil {
+				ok := false
+				for _, er := range before.Entries {
+					if er.EntryID != e.ID {
+						continue
+					}
+					for _, t := range er.EligibleAwards {
+						ok = ok || t.ID == *in.Body.TierID
+					}
+				}
+				if !ok {
+					return invalid("This award has not been reached")
+				}
+			}
+			if err := st.SetAward(ctx, in.TenantID, e.ID, in.Body.TierID); err != nil {
+				return err
+			}
+			sheet, err = resultSheet(ctx, st, in.TenantID, e.RegistrationID)
+			return err
+		})
 		if err != nil {
 			return nil, err
 		}
-		if in.Body.TierID != nil {
-			ok := false
-			for _, er := range before.Entries {
-				if er.EntryID != e.ID {
-					continue
-				}
-				for _, t := range er.EligibleAwards {
-					ok = ok || t.ID == *in.Body.TierID
-				}
-			}
-			if !ok {
-				return nil, invalid("This award has not been reached")
-			}
-		}
-		if err := s.Store.SetAward(ctx, in.TenantID, e.ID, in.Body.TierID); err != nil {
-			return nil, err
-		}
 		change := sheetChange(before)
+		change["after"] = auditSheet(sheet)
 		auditChange(ctx, change)
 		s.notify(ctx, in.TenantID, e.EventID, realtime.TopicResults)
-		sheet, err := s.resultSheet(ctx, in.TenantID, e.RegistrationID)
-		if err == nil {
-			change["after"] = auditSheet(sheet)
-		}
-		return &sheetOut{Body: sheet}, err
+		return &sheetOut{Body: sheet}, nil
 	})
 }
