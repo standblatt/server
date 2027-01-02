@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 19:14+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 19:58+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -4754,7 +4754,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/reference/rules.md:40
 #, markdown-text
-msgid "Every series must be entered. Points lie between 0 and the series maximum (by default shots × 10), mouches between 0 and the number of shots, and only on series that track mouches. Saving results gives the most valuable award the total reaches; saving them again keeps the chosen award as long as the new total still reaches it, otherwise the most valuable one reached. Once every programme of a registration has results, the registration is completed and its lane becomes free."
+msgid "Every series must be entered. Points lie between 0 and the series maximum (by default shots × 10), mouches between 0 and the number of shots, and only on series that track mouches. Saving results gives the most valuable award the total reaches; saving them again does the same, except that an award somebody chose or that was already handed out stays as long as the new total still reaches it. Once every programme of a registration has results, the registration is completed and its lane becomes free."
 msgstr ""
 
 #. type: Title ###
@@ -7114,7 +7114,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/results.md:14
 #, markdown-text
-msgid "Saving again replaces the results; the chosen award stays as long as the new total still reaches it."
+msgid "Saving again replaces the results; the award follows the new total (see *Awards* below)."
 msgstr ""
 
 #. type: Plain text
@@ -7138,7 +7138,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/results.md:24
 #, markdown-text
-msgid "Once a programme is complete, the awards the total reaches in the shooter's age category are listed, the most valuable first; of several wreath cards (or several prizes in kind) only the most valuable one reached is offered. Saving the results already gives the most valuable one; picking another one saves it at once. For a wreath card, **Print wreath card** prints the shooter's data onto a pre-printed A6 card; the value is printed only if the event setting *Print the award value on wreath cards* is on (in figures and in words)."
+msgid "Once a programme is complete, the awards the total reaches in the shooter's age category are listed, the most valuable first; of several wreath cards (or several prizes in kind) only the most valuable one reached is offered. Saving the results already gives the most valuable one; picking another one saves it at once. After a correction the most valuable one is given again, unless somebody picked another one or the awards are already marked as handed out: that award stays as long as the new total reaches it. If the shooter reached a better one meanwhile, exchange it at the desk and pick it here. For a wreath card, **Print wreath card** prints the shooter's data onto a pre-printed A6 card; the value is printed only if the event setting *Print the award value on wreath cards* is on (in figures and in words)."
 msgstr ""
 
 #. type: Plain text

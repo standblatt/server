@@ -48,9 +48,9 @@ Un bersaglio prenotato si può comunque usare dopo una conferma.
 Ogni serie deve essere registrata. I punti sono tra 0 e il massimo della
 serie (per default colpi × 10), le mouche tra 0 e il numero di colpi, e solo
 sulle serie che contano le mouche. Il salvataggio dei risultati assegna la
-distinzione più preziosa raggiunta; un nuovo salvataggio mantiene la
-distinzione scelta finché il nuovo totale la raggiunge ancora, altrimenti la
-più preziosa raggiunta. Appena ogni programma di un’iscrizione ha risultati,
+distinzione più preziosa raggiunta; un nuovo salvataggio fa lo stesso, salvo
+che una distinzione scelta o già consegnata resta finché il nuovo totale la
+raggiunge ancora. Appena ogni programma di un’iscrizione ha risultati,
 l’iscrizione è conclusa e il suo bersaglio si libera.
 
 ### Combinazioni

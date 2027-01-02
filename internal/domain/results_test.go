@@ -129,3 +129,38 @@ func TestMultiplier(t *testing.T) {
 		t.Fatal("max below min accepted")
 	}
 }
+
+// TestNextAward checks which award a shooter has after a correction.
+func TestNextAward(t *testing.T) {
+	tier := func(id int64, kind AwardKind, value, points float64) Tier {
+		return Tier{ID: id, Position: int(id), Kind: kind, Value: value, Limits: []AwardLimit{{AgeCategory: Elite, Points: points}}}
+	}
+	badge, card, bigCard, prize := tier(1, AwardNatural, 5, 140), tier(2, AwardCard, 12, 150), tier(3, AwardCard, 20, 170), tier(4, AwardCash, 30, 180)
+	twin := tier(5, AwardCard, 20, 170)
+	tiers := []Tier{badge, card, bigCard, prize, twin}
+	cases := map[string]struct {
+		prior     *Tier
+		was, now  float64
+		handedOut bool
+		want      int64
+	}{
+		"first results":                            {nil, 0, 162, false, 2},
+		"automatic, corrected upwards":             {&badge, 140, 162, false, 2},
+		"automatic, corrected downwards":           {&card, 162, 140, false, 1},
+		"chosen, corrected upwards":                {&badge, 162, 185, false, 1},
+		"chosen, no longer reached":                {&card, 185, 145, false, 1},
+		"chosen card, a better card replaces it":   {&card, 0, 185, false, 3},
+		"chosen card, falls back to a lesser card": {&bigCard, 185, 155, false, 2},
+		"chosen of two equal cards":                {&twin, 185, 190, false, 5},
+		"handed out, corrected upwards":            {&badge, 140, 162, true, 1},
+		"handed out, a better card replaces it":    {&card, 155, 185, true, 2},
+		"handed out, no longer reached":            {&card, 162, 145, true, 1},
+		"handed out without an award":              {nil, 100, 145, true, 1},
+	}
+	for name, c := range cases {
+		got := NextAward(c.prior, EligibleAwards(tiers, Elite, c.was), EligibleAwards(tiers, Elite, c.now), c.handedOut, Elite, c.now)
+		if got.ID != c.want {
+			t.Errorf("%s: award %d, want %d", name, got.ID, c.want)
+		}
+	}
+}

@@ -141,3 +141,29 @@ func EligibleAwards(tiers []Tier, category AgeCategory, total float64) []Tier {
 	})
 	return out
 }
+
+// NextAward picks the award after results were saved again, from the tiers now reached (at least one). One that was
+// handed out stays while the total reaches it. One that somebody chose, because it was not the most valuable of the
+// tiers reached before, stays too, or the one of its kind that replaces it. Otherwise it is the most valuable.
+func NextAward(prior *Tier, before, now []Tier, handedOut bool, category AgeCategory, total float64) Tier {
+	if prior == nil {
+		return now[0]
+	}
+	if handedOut && len(EligibleAwards([]Tier{*prior}, category, total)) > 0 {
+		return *prior
+	}
+	if len(before) > 0 && before[0].ID == prior.ID {
+		return now[0]
+	}
+	for _, t := range now {
+		if t.ID == prior.ID {
+			return t
+		}
+	}
+	for _, t := range now {
+		if t.Kind == prior.Kind {
+			return t
+		}
+	}
+	return now[0]
+}

@@ -36,7 +36,7 @@ A reserved lane can still be used after a confirmation.
 
 ## Results
 
-Every series must be entered. Points lie between 0 and the series maximum (by default shots × 10), mouches between 0 and the number of shots, and only on series that track mouches. Saving results gives the most valuable award the total reaches; saving them again keeps the chosen award as long as the new total still reaches it, otherwise the most valuable one reached. Once every programme of a registration has results, the registration is completed and its lane becomes free.
+Every series must be entered. Points lie between 0 and the series maximum (by default shots × 10), mouches between 0 and the number of shots, and only on series that track mouches. Saving results gives the most valuable award the total reaches; saving them again does the same, except that an award somebody chose or that was already handed out stays as long as the new total still reaches it. Once every programme of a registration has results, the registration is completed and its lane becomes free.
 
 ### Combinations
 

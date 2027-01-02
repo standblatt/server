@@ -15,8 +15,8 @@ dashboard o scansionando il codice sul foglio di stand.
   il totale della serie si digita come di consueto.
 - ++enter++ o **Salva** salva il programma. I valori sopra il massimo
   vengono segnati e non si possono salvare.
-- Salvare di nuovo sostituisce i risultati; la distinzione scelta resta
-  finché il nuovo totale la raggiunge ancora.
+- Salvare di nuovo sostituisce i risultati; la distinzione segue il nuovo
+  totale (vedi *Distinzioni* più sotto).
 
 Un programma combinato mostra quali serie prende dal suo programma sorgente
 e si riempie automaticamente appena la sorgente ha risultati.
@@ -34,11 +34,15 @@ Appena un programma è completo, vengono elencate le distinzioni che il
 totale raggiunge nella categoria d’età del tiratore, la più preziosa per
 prima; di più carte corona (o più premi in natura) viene offerta solo la più
 preziosa raggiunta. Già il salvataggio dei risultati assegna la più
-preziosa; se ne scegli un’altra, viene salvata subito. Per una carta corona,
-**Stampa carta corona** stampa i dati del tiratore su una carta A6
-prestampata; il valore viene stampato solo se l’impostazione *Stampa il
-valore della distinzione sulle carte corona* della manifestazione è attiva
-(in cifre e in lettere).
+preziosa; se ne scegli un’altra, viene salvata subito. Dopo una correzione
+viene assegnata di nuovo la più preziosa, a meno che qualcuno ne abbia
+scelta un’altra o che le distinzioni siano già segnate come consegnate:
+allora quella precedente resta finché il nuovo totale la raggiunge. Se nel
+frattempo il tiratore ne ha raggiunta una migliore, cambiala allo sportello
+e scegli qui quella nuova. Per una carta corona, **Stampa carta corona**
+stampa i dati del tiratore su una carta A6 prestampata; il valore viene
+stampato solo se l’impostazione *Stampa il valore della distinzione sulle
+carte corona* della manifestazione è attiva (in cifre e in lettere).
 
 Una carta corona già inviata alla stampante non viene stampata una seconda
 volta per sbaglio: Standblatt indica quando è stata stampata e chiede

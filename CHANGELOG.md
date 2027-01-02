@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Results and their awards are saved together: a failure in between no longer loses the chosen award, and two attempts of a shooter saved at the same time get their awards right (by @HB9HIL)
 - The CSV import of results saves all lines or none: a failure halfway no longer leaves a part behind, and lines that cannot be saved, such as an age category without a price, are listed with their number (by @HB9HIL)
 - Mails wait in the database until they are sent: a restart no longer loses them, and when the mail server fails they are tried again for a day (by @HB9HIL)
+- After a correction upwards the shooter gets the better award: the previous one stays only when somebody chose it or it was already handed out (by @HB9HIL)
 
 ### Chore
 - Access to a club is checked in one place, which now refuses operations that declare no permission; the repeated checks in the handlers, which never refused anything, are gone and `docs/developer/architecture.md` tells who checks what (by @HB9HIL)

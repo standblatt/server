@@ -49,8 +49,8 @@ Chaque passe doit être saisie. Les points sont entre 0 et le maximum de la
 passe (par défaut coups × 10), les mouches entre 0 et le nombre de coups, et
 seulement sur les passes qui comptent les mouches. L’enregistrement des
 résultats attribue la distinction la plus précieuse atteinte ; un nouvel
-enregistrement garde la distinction choisie tant que le nouveau total
-l’atteint encore, sinon la plus précieuse atteinte. Dès que chaque programme
+enregistrement fait de même, sauf qu’une distinction choisie ou déjà remise
+reste tant que le nouveau total l’atteint encore. Dès que chaque programme
 d’une inscription a des résultats, l’inscription est terminée et sa cible se
 libère.
 

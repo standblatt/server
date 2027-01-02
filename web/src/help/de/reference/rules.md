@@ -50,10 +50,11 @@ verwenden.
 Jede Passe muss erfasst sein. Punkte liegen zwischen 0 und dem Passenmaximum
 (standardmässig Schüsse × 10), Mouchen zwischen 0 und der Anzahl Schüsse,
 und nur bei Passen, die Mouchen erfassen. Beim Speichern der Resultate wird
-die wertvollste erreichte Auszeichnung vergeben; erneutes Speichern behält
-die gewählte Auszeichnung, solange das neue Total sie noch erreicht, sonst
-die wertvollste erreichte. Sobald jedes Programm einer Anmeldung Resultate
-hat, ist die Anmeldung abgeschlossen und ihre Scheibe wird frei.
+die wertvollste erreichte Auszeichnung vergeben; erneutes Speichern macht
+dasselbe, ausser dass eine gewählte oder bereits abgegebene Auszeichnung
+bleibt, solange das neue Total sie noch erreicht. Sobald jedes Programm
+einer Anmeldung Resultate hat, ist die Anmeldung abgeschlossen und ihre
+Scheibe wird frei.
 
 ### Kombinationen
 

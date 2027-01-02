@@ -15,8 +15,8 @@ tableau de bord ou en scannant le code de la feuille de stand.
   coups, le total de la passe se tape comme d’habitude.
 - ++enter++ ou **Enregistrer** enregistre le programme. Les valeurs
   au-dessus du maximum sont marquées et ne peuvent pas être enregistrées.
-- Enregistrer à nouveau remplace les résultats ; la distinction choisie
-  reste tant que le nouveau total l’atteint encore.
+- Enregistrer à nouveau remplace les résultats ; la distinction suit le
+  nouveau total (voir *Distinctions* plus bas).
 
 Un programme combiné montre quelles passes il reprend de son programme
 source et se remplit automatiquement dès que la source a des résultats.
@@ -36,11 +36,15 @@ la catégorie d’âge du tireur sont listées, la plus précieuse d’abord ; d
 plusieurs cartes-couronnes (ou plusieurs prix en nature), seule la plus
 précieuse atteinte est proposée. L’enregistrement des résultats attribue
 déjà la plus précieuse ; si tu en choisis une autre, elle est enregistrée
-aussitôt. Pour une carte-couronne, **Imprimer la carte-couronne** imprime
-les données du tireur sur une carte A6 préimprimée ; la valeur n’est
-imprimée que si le réglage *Imprimer la valeur de la distinction sur les
-cartes-couronnes* de la manifestation est activé (en chiffres et en
-lettres).
+aussitôt. Après une correction, la plus précieuse est de nouveau attribuée,
+sauf si quelqu’un en a choisi une autre ou si les distinctions sont déjà
+marquées comme remises : la distinction précédente reste alors tant que le
+nouveau total l’atteint. Si le tireur en a atteint une meilleure
+entre-temps, échange-la au guichet et choisis-la ici. Pour une
+carte-couronne, **Imprimer la carte-couronne** imprime les données du tireur
+sur une carte A6 préimprimée ; la valeur n’est imprimée que si le réglage
+*Imprimer la valeur de la distinction sur les cartes-couronnes* de la
+manifestation est activé (en chiffres et en lettres).
 
 Une carte-couronne déjà envoyée à l’imprimante ne s’imprime pas une deuxième
 fois par erreur : Standblatt indique quand elle a été imprimée et demande

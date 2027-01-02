@@ -203,7 +203,7 @@ func attemptsLeft(p store.Programme, n int) error {
 	return nil
 }
 
-// saveResults replaces the results and the multiplier of an entry, keeps or picks the default award, also for the
+// saveResults replaces the results and the multiplier of an entry, picks the award (see defaultAwards), also for the
 // shooter's other attempts when the multiplier changed their totals, and tells the event's clients; it returns the
 // result sheet of the registration.
 func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryRef, series []domain.SeriesResult, multiplier *int) (ResultSheet, error) {
@@ -228,29 +228,39 @@ func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryR
 		if before, err = resultSheet(ctx, st, tenantID, e.RegistrationID); err != nil {
 			return err
 		}
+		var attempts []store.EntryRef
+		if p.Multiplier != nil || p.AwardCountingOnly {
+			if attempts, err = st.Attempts(ctx, tenantID, e.ID); err != nil {
+				return err
+			}
+		}
+		sheets := map[int64]ResultSheet{e.RegistrationID: before}
+		for _, a := range attempts {
+			if _, ok := sheets[a.RegistrationID]; ok {
+				continue
+			}
+			if sheets[a.RegistrationID], err = resultSheet(ctx, st, tenantID, a.RegistrationID); err != nil {
+				return err
+			}
+		}
 		if completed, err = st.SaveResults(ctx, tenantID, e, series, multiplier); err != nil {
 			return err
 		}
 		if err := defaultAwards(ctx, st, tenantID, e, before); err != nil {
 			return err
 		}
-		if p.Multiplier != nil && !p.AwardCountingOnly {
-			attempts, err := st.Attempts(ctx, tenantID, e.ID)
-			if err != nil {
+		if p.AwardCountingOnly {
+			if err := moveAward(ctx, st, tenantID, e, attempts, sheets); err != nil {
 				return err
 			}
+		} else {
 			for _, a := range attempts {
 				if a.ID == e.ID {
 					continue
 				}
-				if err := defaultAwards(ctx, st, tenantID, a, ResultSheet{}); err != nil {
+				if err := defaultAwards(ctx, st, tenantID, a, sheets[a.RegistrationID]); err != nil {
 					return err
 				}
-			}
-		}
-		if p.AwardCountingOnly {
-			if err := moveAward(ctx, st, tenantID, e); err != nil {
-				return err
 			}
 		}
 		sheet, err = resultSheet(ctx, st, tenantID, e.RegistrationID)
@@ -271,14 +281,12 @@ func (s *Server) saveResults(ctx context.Context, tenantID int64, e store.EntryR
 	return sheet, nil
 }
 
-// defaultAwards gives the saved entry and the entries that take series from it an award again: the one
-// they had before if it is still reached, otherwise the most valuable one.
+// defaultAwards gives the saved entry and the entries that take series from it an award again, see domain.NextAward;
+// before is the sheet of the registration from before the results were saved.
 func defaultAwards(ctx context.Context, st *store.Store, tenantID int64, e store.EntryRef, before ResultSheet) error {
-	prior := map[int64]int64{}
+	prior := map[int64]EntryResult{}
 	for _, er := range before.Entries {
-		if er.Award != nil {
-			prior[er.EntryID] = er.Award.ID
-		}
+		prior[er.EntryID] = er
 	}
 	sheet, err := resultSheet(ctx, st, tenantID, e.RegistrationID)
 	if err != nil {
@@ -288,13 +296,9 @@ func defaultAwards(ctx context.Context, st *store.Store, tenantID int64, e store
 		if (er.EntryID != e.ID && len(er.CombinedSeries) == 0) || er.Award != nil || len(er.EligibleAwards) == 0 {
 			continue
 		}
-		tier := er.EligibleAwards[0].ID
-		for _, t := range er.EligibleAwards {
-			if t.ID == prior[er.EntryID] {
-				tier = t.ID
-			}
-		}
-		if err := st.SetAward(ctx, tenantID, er.EntryID, &tier); err != nil {
+		was := prior[er.EntryID]
+		tier := domain.NextAward(was.Award, was.EligibleAwards, er.EligibleAwards, before.Registration.AwardsIssuedAt != nil, sheet.Registration.AgeCategory, er.Total)
+		if err := st.SetAward(ctx, tenantID, er.EntryID, &tier.ID); err != nil {
 			return err
 		}
 	}
@@ -302,12 +306,9 @@ func defaultAwards(ctx context.Context, st *store.Store, tenantID int64, e store
 }
 
 // moveAward keeps the award of a programme that awards only the counting attempt on that attempt: the shooter's
-// other attempts lose theirs, and the counting one in another registration gets the default award.
-func moveAward(ctx context.Context, st *store.Store, tenantID int64, e store.EntryRef) error {
-	attempts, err := st.Attempts(ctx, tenantID, e.ID)
-	if err != nil {
-		return err
-	}
+// other attempts lose theirs, and the counting one in another registration gets the default award. sheets are the
+// registrations of the attempts from before the results were saved.
+func moveAward(ctx context.Context, st *store.Store, tenantID int64, e store.EntryRef, attempts []store.EntryRef, sheets map[int64]ResultSheet) error {
 	counting, err := st.CountingEntries(ctx, tenantID, e.EventID)
 	if err != nil {
 		return err
@@ -315,11 +316,7 @@ func moveAward(ctx context.Context, st *store.Store, tenantID int64, e store.Ent
 	for _, a := range attempts {
 		switch {
 		case counting[a.ID] && a.RegistrationID != e.RegistrationID:
-			before, err := resultSheet(ctx, st, tenantID, a.RegistrationID)
-			if err != nil {
-				return err
-			}
-			if err := defaultAwards(ctx, st, tenantID, a, before); err != nil {
+			if err := defaultAwards(ctx, st, tenantID, a, sheets[a.RegistrationID]); err != nil {
 				return err
 			}
 		case !counting[a.ID]:
