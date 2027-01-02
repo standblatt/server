@@ -702,6 +702,10 @@ msgstr "Actual size"
 msgid "Add"
 msgstr "Add"
 
+#: src/lib/Passkeys.svelte
+msgid "Add a passkey or security key"
+msgstr "Add a passkey or security key"
+
 #: src/lib/SetupChecklist.svelte
 msgid "Add a range"
 msgstr "Add a range"
@@ -742,6 +746,10 @@ msgstr "Add from library"
 msgid "Add from the library"
 msgstr "Add from the library"
 
+#: src/lib/Passkeys.svelte
+msgid "Add passkey"
+msgstr "Add passkey"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Add print agent"
 msgstr "Add print agent"
@@ -779,6 +787,11 @@ msgstr "Add user"
 #: src/routes/my/settings/+page.svelte
 msgid "Add weapon"
 msgstr "Add weapon"
+
+#. placeholder {0}: formatDate(p.createdAt.slice(0, 10))
+#: src/lib/Passkeys.svelte
+msgid "added {0}"
+msgstr "added {0}"
 
 #. placeholder {0}: programmeTitle(p)
 #: src/lib/ProgrammeList.svelte
@@ -1640,6 +1653,10 @@ msgstr "Contact person"
 msgid "Contents"
 msgstr "Contents"
 
+#: src/lib/Passkeys.svelte
+msgid "Continue"
+msgstr "Continue"
+
 #: src/lib/modules/control_strip/index.ts
 #: src/routes/t/[tenantId]/events/[eventId]/config/forms/+page.svelte
 #: src/routes/t/[tenantId]/forms/+page.svelte
@@ -2131,6 +2148,10 @@ msgstr "e.g. Steyr EVO 10"
 #: src/lib/programme/Basics.svelte
 msgid "e.g. Stgw 90"
 msgstr "e.g. Stgw 90"
+
+#: src/lib/Passkeys.svelte
+msgid "e.g. YubiKey on my key ring"
+msgstr "e.g. YubiKey on my key ring"
 
 #: src/lib/modules/classifications/Classifications.svelte
 msgid "Each programme counts the given number of its best (or first or last, as set on the programme) attempts."
@@ -3033,8 +3054,10 @@ msgstr "Last name of shooter {0}"
 msgid "last seen {0}"
 msgstr "last seen {0}"
 
+#. placeholder {0}: formatDate(p.lastUsedAt.slice(0, 10))
 #. placeholder {0}: formatDate(tok.lastUsedAt.slice(0, 10))
 #: src/lib/ApiTokens.svelte
+#: src/lib/Passkeys.svelte
 msgid "last used {0}"
 msgstr "last used {0}"
 
@@ -3197,6 +3220,10 @@ msgstr "Log in"
 #: src/routes/connect/+page.svelte
 msgid "Log in to connect the computer with the code to a range of your club."
 msgstr "Log in to connect the computer with the code to a range of your club."
+
+#: src/lib/Passkeys.svelte
+msgid "Log in without a password: with a security key such as a YubiKey, or with your phone or computer."
+msgstr "Log in without a password: with a security key such as a YubiKey, or with your phone or computer."
 
 #: src/routes/my/+page.svelte
 msgid "Log my first training"
@@ -3402,6 +3429,7 @@ msgstr "My training"
 #: src/lib/modules/awards/ProgrammeSection.svelte
 #: src/lib/modules/classifications/Classifications.svelte
 #: src/lib/modules/classifications/ClassificationTable.svelte
+#: src/lib/Passkeys.svelte
 #: src/lib/programme/Basics.svelte
 #: src/lib/programme/Series.svelte
 #: src/lib/RankingTable.svelte
@@ -3464,6 +3492,7 @@ msgstr "never connected"
 #: src/lib/ApiTokens.svelte
 #: src/lib/modules/helpers/HelperCodes.svelte
 #: src/lib/modules/kiosk/KioskTokens.svelte
+#: src/lib/Passkeys.svelte
 msgid "never used"
 msgstr "never used"
 
@@ -3647,6 +3676,10 @@ msgstr "No lane; the results are sent in and marked in the rankings."
 #: src/lib/RegistrationForm.svelte
 msgid "No lane: the shooter waits."
 msgstr "No lane: the shooter waits."
+
+#: src/routes/login/+page.svelte
+msgid "No passkey was used. Try again or log in with your password."
+msgstr "No passkey was used. Try again or log in with your password."
 
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "No print agent yet."
@@ -4018,6 +4051,18 @@ msgstr "Participants"
 #: src/lib/forms/Palette.svelte
 msgid "Passes"
 msgstr "Passes"
+
+#: src/lib/Passkeys.svelte
+msgid "Passkey added"
+msgstr "Passkey added"
+
+#: src/lib/Passkeys.svelte
+msgid "Passkey removed. Other devices were logged out."
+msgstr "Passkey removed. Other devices were logged out."
+
+#: src/lib/Passkeys.svelte
+msgid "Passkeys and security keys"
+msgstr "Passkeys and security keys"
 
 #: src/lib/AccountSettings.svelte
 #: src/routes/login/+page.svelte
@@ -4710,12 +4755,19 @@ msgstr "Remote = shot elsewhere"
 msgid "Remote shooters"
 msgstr "Remote shooters"
 
+#: src/lib/Passkeys.svelte
 #: src/routes/my/progress/+page.svelte
 #: src/routes/t/[tenantId]/users/+page.svelte
 msgid "Remove"
 msgstr "Remove"
 
+#: src/lib/Passkeys.svelte
+msgid "Remove \"{passkey}\"?"
+msgstr "Remove \"{passkey}\"?"
+
 #. placeholder {0}: c.name
+#. placeholder {0}: p.name
+#: src/lib/Passkeys.svelte
 #: src/lib/ShooterSheet.svelte
 msgid "Remove {0}"
 msgstr "Remove {0}"
@@ -5784,6 +5836,10 @@ msgstr "The best ranks of every age category get a special prize."
 msgid "The best ranks of every age category get a special prize. Shooters whose club has too few participants in the programmes with special prizes are skipped. Can be changed while shooters are registered."
 msgstr "The best ranks of every age category get a special prize. Shooters whose club has too few participants in the programmes with special prizes are skipped. Can be changed while shooters are registered."
 
+#: src/lib/Passkeys.svelte
+msgid "The browser did not add a passkey. Try again."
+msgstr "The browser did not add a passkey. Try again."
+
 #. placeholder {0}: group.shots
 #. placeholder {1}: [horizontal, vertical].filter(Boolean).join(', ')
 #: src/lib/my/GroupInfo.svelte
@@ -5985,6 +6041,10 @@ msgstr "This help page does not exist."
 msgid "This helper link is not valid (anymore)."
 msgstr "This helper link is not valid (anymore)."
 
+#: src/lib/Passkeys.svelte
+msgid "This key is already in your account."
+msgstr "This key is already in your account."
+
 #: src/routes/kiosk/[token]/+page.svelte
 msgid "This kiosk link is not valid (anymore)."
 msgstr "This kiosk link is not valid (anymore)."
@@ -6178,6 +6238,10 @@ msgstr "Upload images"
 #: src/lib/ProgrammeEditor.svelte
 msgid "Use"
 msgstr "Use"
+
+#: src/routes/login/+page.svelte
+msgid "Use a passkey or security key"
+msgstr "Use a passkey or security key"
 
 #: src/lib/RegistrationForm.svelte
 msgid "Use lane"
@@ -6447,6 +6511,10 @@ msgstr "You are offline. The session is uploaded automatically as soon as you ar
 msgid "You can change or cancel the request until {0}."
 msgstr "You can change or cancel the request until {0}."
 
+#: src/lib/Passkeys.svelte
+msgid "You can no longer log in with it, and your other devices are logged out."
+msgstr "You can no longer log in with it, and your other devices are logged out."
+
 #. placeholder {0}: me.data.user.name
 #: src/routes/invite/[token]/+page.svelte
 msgid "You join as {0}."
@@ -6455,6 +6523,10 @@ msgstr "You join as {0}."
 #: src/routes/connect/+page.svelte
 msgid "You need the permission to manage ranges in a club to connect a print agent."
 msgstr "You need the permission to manage ranges in a club to connect a print agent."
+
+#: src/lib/Passkeys.svelte
+msgid "Your browser then asks for the key and its PIN, or for your fingerprint or face."
+msgstr "Your browser then asks for the key and its PIN, or for your fingerprint or face."
 
 #: src/lib/modules/reservations/booking/parts/BookingForm.svelte
 msgid "your choice"
@@ -6504,6 +6576,7 @@ msgid "Your log is empty — let's change that."
 msgstr "Your log is empty — let's change that."
 
 #: src/lib/AccountSettings.svelte
+#: src/lib/Passkeys.svelte
 #: src/lib/TwoFactor.svelte
 msgid "Your password"
 msgstr "Your password"

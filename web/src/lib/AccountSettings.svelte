@@ -15,6 +15,7 @@
 	import { meKey, meQuery, setMyLocale } from './me';
 	import { myKey } from './my.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
+	import Passkeys from './Passkeys.svelte';
 	import TwoFactor from './TwoFactor.svelte';
 
 	const queryClient = useQueryClient();
@@ -127,6 +128,7 @@
 		<div class="flex items-center gap-3"><span class="flex-1">{$t`Theme`}</span><ThemeToggle /></div>
 	</section>
 
+	<Passkeys />
 	<TwoFactor />
 	<ApiTokens />
 

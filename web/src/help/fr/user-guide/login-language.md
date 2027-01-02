@@ -52,6 +52,8 @@ panneau d’administration.
   utilises reste connecté.
 - **Langue et apparence** : la langue de l’interface de ton compte et le
   mode clair ou sombre.
+- **Clés d’accès et de sécurité** : se connecter sans mot de passe, voir
+  ci-dessous.
 - **Deuxième facteur** : voir ci-dessous.
 - **Jetons API** : voir ci-dessous.
 - **Supprimer le compte** : seulement pour les comptes sans société ; le
@@ -86,6 +88,12 @@ jetons. La liste montre quand chaque jeton a été utilisé pour la dernière
 fois ; le révoquer l’arrête aussitôt. Comment les scripts l’envoient, ce
 qu’il atteint et ses limites : [Utiliser un
 jeton](../reference/permissions.md#token-use).
+
+## Clés d’accès et de sécurité {#passkeys}
+
+Une clé de sécurité comme une YubiKey, ou une clé d’accès sur ton téléphone
+ou ton ordinateur, te connecte sans mot de passe et sans code ; voir [Se
+connecter avec une clé d’accès ou de sécurité](../how-to/passkey.md).
 
 ## Deuxième facteur {#totp}
 

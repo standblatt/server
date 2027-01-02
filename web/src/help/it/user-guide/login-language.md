@@ -48,6 +48,7 @@ password nel pannello di amministrazione.
   usando resta connesso.
 - **Lingua e aspetto**: la lingua dell’interfaccia del tuo account e la
   modalità chiara o scura.
+- **Passkey e chiavi di sicurezza**: accedere senza password, vedi sotto.
 - **Secondo fattore**: vedi sotto.
 - **Token API**: vedi sotto.
 - **Elimina account**: solo per account senza società; diario di
@@ -80,6 +81,12 @@ raggiunge mai la tua password, la tua e-mail, il tuo account o altri
 token. L’elenco mostra quando ogni token è stato usato l’ultima volta;
 revocarlo lo ferma subito. Come lo inviano gli script, cosa raggiunge e i
 suoi limiti: [Usare un token](../reference/permissions.md#token-use).
+
+## Passkey e chiavi di sicurezza {#passkeys}
+
+Una chiave di sicurezza come una YubiKey, o una passkey sul telefono o sul
+computer, ti fa accedere senza password e senza codice; vedi [Accedere con
+una passkey o una chiave di sicurezza](../how-to/passkey.md).
 
 ## Secondo fattore {#totp}
 

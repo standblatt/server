@@ -523,6 +523,8 @@ func TestAnonymousAccess(t *testing.T) {
 		"create-api-token":      obj{"name": "x", "scopes": []string{"training:read"}},
 		"totp-enable":           obj{"code": "123456", "secret": "ABCDEFGHIJKLMNOP"},
 		"totp-disable":          obj{"password": "x"},
+		"passkey-options":       obj{"password": "x"},
+		"create-passkey":        obj{"name": "x", "credential": obj{}},
 		"delete-my-account":     obj{"password": "x"},
 		"import-my-competition": obj{"disciplineId": 1},
 		"create-my-discipline":  discipline,
@@ -535,7 +537,7 @@ func TestAnonymousAccess(t *testing.T) {
 		"create-my-weapon":      obj{"name": "x"},
 		"rename-my-weapon":      obj{"name": "x"},
 	}
-	public := []string{"list-modules", "login", "logout", "signup", "verify-email", "forgot-password", "reset-password", "get-auth-options", "get-version",
+	public := []string{"list-modules", "login", "logout", "signup", "verify-email", "forgot-password", "reset-password", "get-auth-options", "get-version", "passkey-login-options", "passkey-login",
 		"get-booking", "create-booking-request", "get-invitation", "accept-invitation", "public-ranking", "agent-pair", "agent-pair-status"}
 	for _, op := range web.OperationsForTest() {
 		path := pathParam.ReplaceAllStringFunc(op.Path, func(p string) string {

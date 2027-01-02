@@ -2,7 +2,8 @@
 	import { t } from 'lingui-for-svelte/macro';
 	import { page } from '$app/state';
 	import { useQueryClient } from '@tanstack/svelte-query';
-	import { api, call } from '#lib/api';
+	import Fingerprint from '@lucide/svelte/icons/fingerprint-pattern';
+	import { api, call, type Me } from '#lib/api';
 	import AuthShell from '#lib/AuthShell.svelte';
 	import { Button } from '#lib/components/ui/button';
 	import { Checkbox } from '#lib/components/ui/checkbox';
@@ -12,6 +13,7 @@
 	import { ApiError } from '#lib/api';
 	import { authOptionsQuery, meKey } from '#lib/me';
 	import { forgetMy, myKey } from '#lib/my.svelte';
+	import { passkeySupport } from '#lib/passkey';
 
 	const queryClient = useQueryClient();
 	const options = authOptionsQuery();
@@ -23,18 +25,38 @@
 	let error = $state('');
 	let busy = $state(false);
 
+	/** Takes over the new session and opens the page the login was asked for. */
+	function enter(me: Me) {
+		forgetMy();
+		queryClient.removeQueries({ queryKey: myKey });
+		queryClient.setQueryData(meKey, me);
+		const next = page.url.searchParams.get('next') ?? '';
+		location.assign(next.startsWith('/') && !next.startsWith('//') ? next : '/');
+	}
+
+	/** Logs in with a passkey or security key; the key tells who the user is. */
+	async function withPasskey() {
+		busy = true;
+		error = '';
+		try {
+			const { options } = await call(api.POST('/api/auth/passkey/options'));
+			const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(options as PublicKeyCredentialRequestOptionsJSON);
+			const credential = (await navigator.credentials.get({ publicKey })) as PublicKeyCredential;
+			enter(await call(api.POST('/api/auth/passkey', { body: { credential: credential.toJSON(), remember } })));
+		} catch (err) {
+			error = err instanceof DOMException ? $t`No passkey was used. Try again or log in with your password.` : (err as Error).message;
+		} finally {
+			busy = false;
+		}
+	}
+
 	/** Logs in; asks for the two-factor code when the server requires it. */
 	async function submit(e: SubmitEvent) {
 		e.preventDefault();
 		busy = true;
 		error = '';
 		try {
-			const me = await call(api.POST('/api/auth/login', { body: { name, password, code: needCode ? code : undefined, remember } }));
-			forgetMy();
-			queryClient.removeQueries({ queryKey: myKey });
-			queryClient.setQueryData(meKey, me);
-			const next = page.url.searchParams.get('next') ?? '';
-			location.assign(next.startsWith('/') && !next.startsWith('//') ? next : '/');
+			enter(await call(api.POST('/api/auth/login', { body: { name, password, code: needCode ? code : undefined, remember } })));
 		} catch (err) {
 			if (err instanceof ApiError && err.status === 428) {
 				needCode = true;
@@ -62,6 +84,9 @@
 		<label class="flex items-center gap-2 text-sm"><Checkbox bind:checked={remember} name="remember" />{$t`Stay logged in for 90 days`}</label>
 		<FormError message={error} />
 		<Button type="submit" class="w-full" disabled={busy}>{$t`Log in`}</Button>
+		{#if passkeySupport()}
+			<Button variant="outline" class="w-full" disabled={busy} onclick={withPasskey}><Fingerprint />{$t`Use a passkey or security key`}</Button>
+		{/if}
 	</form>
 	<div class="mt-6 flex flex-wrap justify-between gap-2 text-sm">
 		<a href="/forgot-password" class="text-muted-foreground hover:text-foreground">{$t`Forgot your password?`}</a>

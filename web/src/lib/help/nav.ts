@@ -21,6 +21,7 @@ export const nav: { label: MessageDescriptor; pages: string[] }[] = [
 			'how-to/army-sheet',
 			'how-to/certificates',
 			'how-to/hand-out-awards',
+			'how-to/passkey',
 			'how-to/two-factor'
 		]
 	},

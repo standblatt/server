@@ -154,6 +154,7 @@ func (s *Server) registerAPI(api huma.API) {
 	s.registerHelpers(api)
 	s.registerInvites(api)
 	s.registerTOTP(api)
+	s.registerPasskeys(api)
 	s.registerBooking(api)
 }
 

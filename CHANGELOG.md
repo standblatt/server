@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Log in with a passkey or a FIDO2 security key such as a YubiKey instead of password and code; add and remove keys under *Account*. A new key is announced by mail, removing one logs out the other devices (by @HB9HIL)
+
 ## [0.40.2] - 2027-01-02
 
 ### Added

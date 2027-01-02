@@ -295,12 +295,8 @@ func (s *Server) login(ctx context.Context, in *LoginInput) (*LoginOutput, error
 	name := strings.ToLower(strings.TrimSpace(in.Body.Name))
 	ip := reqInfo(ctx).ip
 
-	on, err := s.Store.Maintenance(ctx)
-	if err != nil {
+	if err := s.checkMaintenance(ctx); err != nil {
 		return nil, err
-	}
-	if on {
-		return nil, &apiError{http.StatusServiceUnavailable, []domain.Problem{domain.Problemf("Maintenance: logging in is not possible right now.")}}
 	}
 
 	// few attempts per name and address, many per name from everywhere, so nobody can lock out somebody else alone
@@ -347,8 +343,22 @@ func (s *Server) login(ctx context.Context, in *LoginInput) (*LoginOutput, error
 		return nil, err
 	}
 
+	return s.startSession(ctx, u, in.Body.Remember, "password")
+}
+
+// checkMaintenance refuses logins with 503 while maintenance mode is on.
+func (s *Server) checkMaintenance(ctx context.Context) error {
+	on, err := s.Store.Maintenance(ctx)
+	if err == nil && on {
+		err = &apiError{http.StatusServiceUnavailable, []domain.Problem{domain.Problemf("Maintenance: logging in is not possible right now.")}}
+	}
+	return err
+}
+
+// startSession starts a session for a user whose login was checked (method: password or passkey) and sets its cookie.
+func (s *Server) startSession(ctx context.Context, u store.User, remember bool, method string) (*LoginOutput, error) {
 	idle, ttl := sessionIdle, sessionTTL
-	if in.Body.Remember {
+	if remember {
 		idle, ttl = rememberTTL, rememberTTL
 	}
 	token := randomToken()
@@ -356,7 +366,7 @@ func (s *Server) login(ctx context.Context, in *LoginInput) (*LoginOutput, error
 		return nil, err
 	}
 	auditActor(ctx, "user", u.ID, u.Name)
-	s.Log.Info("login", "user", name, "remote", ip, "remember", in.Body.Remember)
+	s.Log.Info("login", "user", u.Name, "remote", reqInfo(ctx).ip, "remember", remember, "method", method)
 	me, err := s.me(ctx, u)
 	if err != nil {
 		return nil, err

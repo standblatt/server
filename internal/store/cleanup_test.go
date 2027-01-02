@@ -2,6 +2,7 @@ package store_test
 
 import (
 	"context"
+	"errors"
 	"slices"
 	"testing"
 	"time"
@@ -74,6 +75,7 @@ func TestCleanup(t *testing.T) {
 	for id, expires := range map[string]string{"expired": "-1 minute", "live": "1 minute"} {
 		f.exec(`INSERT INTO sessions (id, user_id, expires_at, idle, ttl) VALUES ($1, $2, now() + $3::interval, '7 days', '30 days')`, id, f.user, expires)
 		f.exec(`INSERT INTO user_tokens (id, user_id, kind, expires_at) VALUES ($1, $2, 'reset', now() + $3::interval)`, id, f.user, expires)
+		f.exec(`INSERT INTO passkey_challenges (challenge, data, expires_at) VALUES ($1, '{}', now() + $2::interval)`, id, expires)
 	}
 	if n, err := f.st.DeleteExpiredSessions(ctx); err != nil || n != 1 {
 		t.Errorf("sessions removed: %d %v", n, err)
@@ -83,6 +85,13 @@ func TestCleanup(t *testing.T) {
 		t.Errorf("user tokens removed: %d %v", n, err)
 	}
 	f.left(`SELECT id FROM user_tokens ORDER BY id`, "live")
+	if _, err := f.st.TakePasskeyChallenge(ctx, "expired"); !errors.Is(err, store.ErrNotFound) {
+		t.Errorf("expired challenge: %v", err)
+	}
+	if err := f.st.DeleteExpiredPasskeyChallenges(ctx); err != nil {
+		t.Error(err)
+	}
+	f.left(`SELECT challenge FROM passkey_challenges ORDER BY challenge`, "live")
 
 	for key, age := range map[string]string{"old": "25 hours", "recent": "23 hours"} {
 		f.exec(`INSERT INTO rate_limits (key, count, window_start) VALUES ($1, 5, now() - $2::interval)`, key, age)

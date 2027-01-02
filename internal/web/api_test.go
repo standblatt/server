@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -487,8 +488,18 @@ func TestAdminPanel(t *testing.T) {
 	if m.To != "xaver@example.org" || !strings.Contains(m.Text(), "/reset-password?token=") {
 		t.Fatalf("password link mail: %+v", m)
 	}
+	xaver, _, err := e.st.Credentials(t.Context(), "xaver")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.st.CreatePasskey(t.Context(), xaver.ID, "key", []byte("key"), []byte("{}")); err != nil {
+		t.Fatal(err)
+	}
 	code, b2 := e.do(e.client(), "POST", "/api/auth/reset", map[string]string{"token": tokenRe.FindStringSubmatch(m.Text())[1], "password": "xaver-new-password"})
 	expect(t, "reset with the admin link", code, 204, b2)
+	if _, _, err := e.st.PasskeyOwner(t.Context(), []byte("key")); !errors.Is(err, store.ErrNotFound) {
+		t.Errorf("the passkey survived the reset: %v", err)
+	}
 
 	code, b2 = e.do(e.client(), "POST", "/api/auth/login", map[string]string{"name": "xaver", "password": "xaver-new-password"})
 	expect(t, "login of admin-created user", code, 200, b2)

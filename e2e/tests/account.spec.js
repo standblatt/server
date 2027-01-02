@@ -64,6 +64,42 @@ test.describe("account page", () => {
     await expect(c(page, "button", "Delete account")).toHaveCount(0);
   });
 
+  test("adds a security key and logs in with it", async ({ page }) => {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("WebAuthn.enable");
+    await cdp.send("WebAuthn.addVirtualAuthenticator", {
+      options: { protocol: "ctap2", transport: "usb", hasResidentKey: true, hasUserVerification: true, isUserVerified: true },
+    });
+    await login(page, admin, newPassword);
+    await page.goto("/account");
+    /** Fills in the dialog for a new passkey. */
+    const add = async () => {
+      await c(page, "button", "Add passkey").click();
+      await page.locator("[role=dialog] input[name=passkeyName]").fill("YubiKey");
+      await page.locator("[role=dialog] input[name=password]").fill(newPassword);
+      await c(page, "[role=dialog] button", "Continue").click();
+    };
+    await add();
+    await expect(c(page, "[data-sonner-toast]", "Passkey added")).toBeVisible();
+    await expect(page.getByTestId("passkey")).toContainText("never used");
+    await add();
+    await expect(c(page, "[role=dialog]", "This key is already in your account.")).toBeVisible();
+
+    await page.context().clearCookies();
+    await page.goto("/login?next=/account");
+    await c(page, "button", "Use a passkey or security key").click();
+    await expect(page).toHaveURL((u) => u.pathname === "/account");
+    await expect(page.getByTestId("passkey")).toContainText("last used");
+
+    await page.getByLabel("Remove YubiKey").click();
+    await c(page, "[role=alertdialog] button", "Remove").click();
+    await expect(page.getByTestId("passkey")).toHaveCount(0);
+    await page.context().clearCookies();
+    await page.goto("/login");
+    await c(page, "button", "Use a passkey or security key").click();
+    await expect(page.getByText("The passkey was not accepted.")).toBeVisible();
+  });
+
   test("switches the second factor on and logs in with a code", async ({ page }) => {
     test.setTimeout(90000);
     await login(page, admin, newPassword);

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 16:02+0000\n"
+"POT-Creation-Date: 2027-01-02 16:53+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4296,6 +4296,159 @@ msgstr ""
 "zusammenhängen](../explanation/rankings.md)."
 
 #. type: Title #
+#: ../src/help/en/how-to/passkey.md:1
+#, no-wrap
+msgid "Log in with a passkey or security key"
+msgstr "Mit Passkey oder Sicherheitsschlüssel anmelden"
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:4
+msgid ""
+"You need this when you want to log in without typing a password, with a "
+"security key such as a YubiKey or with your phone or computer. The key "
+"checks your PIN, fingerprint or face, so it replaces both the password and "
+"the [second factor](two-factor.md). It only works at the real address of "
+"Standblatt, never on a copied login page."
+msgstr ""
+"Das brauchst du, wenn du dich ohne Passwort anmelden willst, mit einem "
+"Sicherheitsschlüssel wie einem YubiKey oder mit deinem Handy oder Computer. "
+"Der Schlüssel prüft deine PIN, deinen Fingerabdruck oder dein Gesicht und "
+"ersetzt damit das Passwort und den [zweiten Faktor](two-factor.md). Er "
+"funktioniert nur unter der echten Adresse von Standblatt, nie auf einer "
+"nachgemachten Anmeldeseite."
+
+#. type: Title ##
+#: ../src/help/en/how-to/passkey.md:5
+#, no-wrap
+msgid "Add a key {#add}"
+msgstr "Schlüssel hinzufügen {#add}"
+
+#. type: Bullet: '2. '
+#: ../src/help/en/how-to/passkey.md:11 ../src/help/en/how-to/two-factor.md:12
+msgid ""
+"Open **Account** (in the user menu at the bottom of the sidebar, on the "
+"start page or in My training's sidebar)."
+msgstr ""
+"Öffne **Konto** (im Benutzermenü unten in der Seitenleiste, auf der "
+"Startseite oder in der Seitenleiste von Mein Training)."
+
+#
+#. type: Bullet: '2. '
+#: ../src/help/en/how-to/passkey.md:11
+msgid "Under **Passkeys and security keys**, click **Add passkey**."
+msgstr ""
+"Klicke unter **Passkeys und Sicherheitsschlüssel** auf **Passkey "
+"hinzufügen**."
+
+#. type: Bullet: '3. '
+#: ../src/help/en/how-to/passkey.md:11
+msgid ""
+"Enter a **Name** that tells you later which key it is, and your password, "
+"then click **Continue**."
+msgstr ""
+"Gib einen **Namen** ein, an dem du den Schlüssel später erkennst, und dein "
+"Passwort. Klicke dann auf **Weiter**."
+
+#. type: Bullet: '4. '
+#: ../src/help/en/how-to/passkey.md:11
+msgid ""
+"Follow your browser: plug in the security key, enter its PIN and touch it. "
+"For a passkey on your phone or computer, use your fingerprint, face or "
+"device PIN."
+msgstr ""
+"Folge deinem Browser: Stecke den Sicherheitsschlüssel ein, gib seine PIN ein "
+"und berühre ihn. Für einen Passkey auf dem Handy oder Computer nimmst du "
+"Fingerabdruck, Gesicht oder die PIN des Geräts."
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:13
+msgid ""
+"A security key without a PIN gets one in this step; your browser asks for it."
+msgstr ""
+"Ein Sicherheitsschlüssel ohne PIN bekommt in diesem Schritt eine; dein "
+"Browser fragt danach."
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:15
+msgid ""
+"If your account has a confirmed email address, Standblatt tells you by mail "
+"about every new key."
+msgstr ""
+"Hat dein Konto eine bestätigte E-Mail-Adresse, meldet dir Standblatt jeden "
+"neuen Schlüssel per Mail."
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:17
+msgid ""
+"Add a second key and keep it in a safe place, in case you lose the first one."
+msgstr ""
+"Füge einen zweiten Schlüssel hinzu und bewahre ihn an einem sicheren Ort "
+"auf, falls du den ersten verlierst."
+
+#. type: Title ##
+#: ../src/help/en/how-to/passkey.md:18
+#, no-wrap
+msgid "Log in {#login}"
+msgstr "Anmelden {#login}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:21
+msgid ""
+"On the login page, click **Use a passkey or security key** and follow your "
+"browser. You do not enter a user name, the key knows your account. **Stay "
+"logged in for 90 days** works here too."
+msgstr ""
+"Klicke auf der Anmeldeseite auf **Passkey oder Sicherheitsschlüssel "
+"verwenden** und folge deinem Browser. Einen Benutzernamen gibst du nicht "
+"ein, der Schlüssel kennt dein Konto. **90 Tage angemeldet bleiben** "
+"funktioniert auch hier."
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:23
+msgid ""
+"Your password still works, and with a second factor the login with the "
+"password still asks for its code."
+msgstr ""
+"Dein Passwort funktioniert weiterhin. Mit einem zweiten Faktor fragt die "
+"Anmeldung mit Passwort auch weiterhin nach dem Code."
+
+#. type: Title ##
+#: ../src/help/en/how-to/passkey.md:24
+#, no-wrap
+msgid "Remove a key {#remove}"
+msgstr "Schlüssel entfernen {#remove}"
+
+#
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:27
+msgid ""
+"Under **Passkeys and security keys**, click the bin next to the key. Do this "
+"at once when you lose one: your other devices are logged out too. If you set "
+"a new password with the link from **Forgot your password?**, or the operator "
+"sets one, all your keys are removed; add them again afterwards."
+msgstr ""
+"Klicke unter **Passkeys und Sicherheitsschlüssel** auf den Papierkorb neben "
+"dem Schlüssel. Mach das sofort, wenn du einen verlierst: Deine anderen "
+"Geräte werden dabei auch abgemeldet. Setzt du über den Link von **Passwort "
+"vergessen?** ein neues Passwort oder setzt der Betreiber eines, werden alle "
+"deine Schlüssel entfernt; füge sie danach wieder hinzu."
+
+#. type: Title ##
+#: ../src/help/en/how-to/passkey.md:28
+#, no-wrap
+msgid "The button is missing {#missing}"
+msgstr "Der Knopf fehlt {#missing}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:30
+msgid ""
+"Passkeys need an up-to-date browser and an address with HTTPS. Update your "
+"browser, or log in with your password."
+msgstr ""
+"Passkeys brauchen einen aktuellen Browser und eine Adresse mit HTTPS. "
+"Aktualisiere deinen Browser oder melde dich mit deinem Passwort an."
+
+#. type: Title #
 #: ../src/help/en/how-to/two-factor.md:1
 #, no-wrap
 msgid "Protect your login with a second factor"
@@ -4324,15 +4477,6 @@ msgstr "Einschalten {#on}"
 #: ../src/help/en/how-to/two-factor.md:12
 msgid "Install an authenticator app on your phone."
 msgstr "Installiere eine Authenticator-App auf deinem Handy."
-
-#. type: Bullet: '2. '
-#: ../src/help/en/how-to/two-factor.md:12
-msgid ""
-"Open **Account** (in the user menu at the bottom of the sidebar, on the "
-"start page or in My training's sidebar)."
-msgstr ""
-"Öffne **Konto** (im Benutzermenü unten in der Seitenleiste, auf der "
-"Startseite oder in der Seitenleiste von Mein Training)."
 
 #. type: Bullet: '3. '
 #: ../src/help/en/how-to/two-factor.md:12
@@ -4368,7 +4512,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/how-to/two-factor.md:16
-#: ../src/help/en/user-guide/login-language.md:33
+#: ../src/help/en/user-guide/login-language.md:34
 msgid "![Account](../images/screenshots/account.png){ .screenshot }"
 msgstr "![Konto](../images/screenshots/account.png){ .screenshot }"
 
@@ -8964,7 +9108,7 @@ msgid "**Account** in the user menu (bottom of the sidebar), on the start page a
 msgstr "**Konto** im Benutzermenü (unten in der Seitenleiste), auf der Startseite und in der Seitenleiste von Mein Training öffnet deine Kontoeinstellungen:\n"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:31
+#: ../src/help/en/user-guide/login-language.md:32
 msgid ""
 "**Login**: your user name (it cannot be changed) and your email address. "
 "**Add** or **Change** asks for your password and sends a confirmation link; "
@@ -8979,7 +9123,7 @@ msgstr ""
 "bestätigten Adresse kannst du ein vergessenes Passwort selbst zurücksetzen."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:31
+#: ../src/help/en/user-guide/login-language.md:32
 msgid ""
 "**Password**: enter the current and the new password (at least 10 "
 "characters). Other devices are logged out, the one you are on stays."
@@ -8988,7 +9132,7 @@ msgstr ""
 "Andere Geräte werden abgemeldet, das aktuelle bleibt angemeldet."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:31
+#: ../src/help/en/user-guide/login-language.md:32
 msgid ""
 "**Language and theme**: the interface language of your account and light or "
 "dark mode."
@@ -8997,17 +9141,23 @@ msgstr ""
 "oder dunkler Modus."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:31
+#: ../src/help/en/user-guide/login-language.md:32
+msgid "**Passkeys and security keys**: log in without a password, see below."
+msgstr ""
+"**Passkeys und Sicherheitsschlüssel**: ohne Passwort anmelden, siehe unten."
+
+#. type: Bullet: '- '
+#: ../src/help/en/user-guide/login-language.md:32
 msgid "**Second factor**: see below."
 msgstr "**Zweiter Faktor**: siehe unten."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:31
+#: ../src/help/en/user-guide/login-language.md:32
 msgid "**API tokens**: see below."
 msgstr "**API-Tokens**: siehe unten."
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:31
+#: ../src/help/en/user-guide/login-language.md:32
 msgid ""
 "**Delete account**: only for accounts that belong to no club; the training "
 "log, goals and settings are deleted for good. Club accounts are removed by "
@@ -9018,13 +9168,13 @@ msgstr ""
 "Admin."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/login-language.md:34
+#: ../src/help/en/user-guide/login-language.md:35
 #, no-wrap
 msgid "API tokens {#api-tokens}"
 msgstr "API-Tokens {#api-tokens}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/login-language.md:37
+#: ../src/help/en/user-guide/login-language.md:38
 msgid ""
 "Want to show the rankings on the club website, import sessions from another "
 "app or analyse data with your own script? Create a token under **Account → "
@@ -9035,12 +9185,12 @@ msgstr ""
 "Erstelle ein Token unter **Konto → API-Tokens** mit **Neues Token**:"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:43
+#: ../src/help/en/user-guide/login-language.md:44
 msgid "a **name** that tells you later what uses it,"
 msgstr "einen **Namen**, an dem du später erkennst, was es verwendet,"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:43
+#: ../src/help/en/user-guide/login-language.md:44
 msgid ""
 "a **preset** fills in the permissions for a common use: **Rankings for a "
 "website**, **Training app** or **Read only** (see [Presets](../reference/"
@@ -9051,13 +9201,13 @@ msgstr ""
 "reference/permissions.md#presets)),"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:43
+#: ../src/help/en/user-guide/login-language.md:44
 msgid "the **clubs** the token may use (none: only your training log),"
 msgstr ""
 "die **Vereine**, die das Token nutzen darf (keiner: nur dein Trainingslog),"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:43
+#: ../src/help/en/user-guide/login-language.md:44
 msgid ""
 "the **permissions**: *Read my training log*, *Log and change my training "
 "sessions* and, for the chosen clubs, the [permissions of roles]"
@@ -9068,12 +9218,12 @@ msgstr ""
 "(users.md#roles), die deine eigene Rolle dort hat,"
 
 #. type: Bullet: '- '
-#: ../src/help/en/user-guide/login-language.md:43
+#: ../src/help/en/user-guide/login-language.md:44
 msgid "when it **expires**: in 30 or 90 days, in a year, or never."
 msgstr "wann es **abläuft**: in 30 oder 90 Tagen, in einem Jahr oder nie."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/login-language.md:45
+#: ../src/help/en/user-guide/login-language.md:46
 msgid ""
 "The token (`sb_…`) is shown only once; copy it right away. It may do what "
 "you chose and never more than your role in the club: if you lose a "
@@ -9092,13 +9242,30 @@ msgstr ""
 "verwenden](../reference/permissions.md#token-use)."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/login-language.md:46
+#: ../src/help/en/user-guide/login-language.md:47
+#, no-wrap
+msgid "Passkeys and security keys {#passkeys}"
+msgstr "Passkeys und Sicherheitsschlüssel {#passkeys}"
+
+#. type: Plain text
+#: ../src/help/en/user-guide/login-language.md:50
+msgid ""
+"A security key such as a YubiKey, or a passkey on your phone or computer, "
+"logs you in without a password and without a code; see [Log in with a "
+"passkey or security key](../how-to/passkey.md)."
+msgstr ""
+"Ein Sicherheitsschlüssel wie ein YubiKey oder ein Passkey auf deinem Handy "
+"oder Computer meldet dich ohne Passwort und ohne Code an; siehe [Mit Passkey "
+"oder Sicherheitsschlüssel anmelden](../how-to/passkey.md)."
+
+#. type: Title ##
+#: ../src/help/en/user-guide/login-language.md:51
 #, no-wrap
 msgid "Second factor {#totp}"
 msgstr "Zweiter Faktor {#totp}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/login-language.md:49
+#: ../src/help/en/user-guide/login-language.md:54
 msgid ""
 "An authenticator app can protect your login with a six-digit code after the "
 "password; to set it up, switch it off or recover from a lost phone see "
@@ -9112,13 +9279,13 @@ msgstr ""
 "ganzen Server ausschalten."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/login-language.md:50
+#: ../src/help/en/user-guide/login-language.md:55
 #, no-wrap
 msgid "Language"
 msgstr "Sprache"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/login-language.md:53
+#: ../src/help/en/user-guide/login-language.md:58
 msgid ""
 "The interface is available in English, German, French and Italian. Without a "
 "choice, Standblatt follows the browser's language. **Language** in the user "
@@ -9130,7 +9297,7 @@ msgstr ""
 "Gerät."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/login-language.md:55
+#: ../src/help/en/user-guide/login-language.md:60
 msgid ""
 "Printed documents, CSV exports and kiosk screens do not follow your choice "
 "but the language of the event, so that every printout of an event looks the "
@@ -9141,13 +9308,13 @@ msgstr ""
 "gleich aussieht (siehe [Anlässe](events.md#settings))."
 
 #. type: Title ##
-#: ../src/help/en/user-guide/login-language.md:56
+#: ../src/help/en/user-guide/login-language.md:61
 #, no-wrap
 msgid "Dark mode"
 msgstr "Dunkles Design"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/login-language.md:59
+#: ../src/help/en/user-guide/login-language.md:64
 msgid ""
 "The sun/moon button in the header switches between light and dark mode; the "
 "choice is kept in the browser."
@@ -9156,7 +9323,7 @@ msgstr ""
 "Design; die Wahl bleibt im Browser gespeichert."
 
 #. type: Plain text
-#: ../src/help/en/user-guide/login-language.md:61
+#: ../src/help/en/user-guide/login-language.md:66
 msgid ""
 "![Dashboard in dark mode](../images/screenshots/dashboard-dark.png)"
 "{ .screenshot }"
@@ -9165,13 +9332,13 @@ msgstr ""
 "{ .screenshot }"
 
 #. type: Title ##
-#: ../src/help/en/user-guide/login-language.md:62
+#: ../src/help/en/user-guide/login-language.md:67
 #, no-wrap
 msgid "Version"
 msgstr "Version"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/login-language.md:64
+#: ../src/help/en/user-guide/login-language.md:69
 msgid ""
 "The bottom of the sidebar shows the version of the server, which helps when "
 "reporting a problem; in My training on a phone it is under **Settings**. "

@@ -201,13 +201,16 @@ func (s *Server) registerAccount(api huma.API) {
 	})
 }
 
-// replacePassword sets a user's password hash without the old password, ends all sessions and revokes the API tokens,
+// replacePassword sets a user's password hash without the old password, ends all sessions, revokes the API tokens and removes the passkeys,
 // so nobody who knew the old password stays in.
 func (s *Server) replacePassword(ctx context.Context, userID int64, hash string) error {
 	if err := s.Store.SetPassword(ctx, userID, hash); err != nil {
 		return err
 	}
 	if _, err := s.Store.DeleteUserSessions(ctx, userID); err != nil {
+		return err
+	}
+	if err := s.Store.DeleteUserPasskeys(ctx, userID); err != nil {
 		return err
 	}
 	return s.Store.DeleteUserAPITokens(ctx, userID)
@@ -237,15 +240,21 @@ func (s *Server) changePassword(ctx context.Context, in *PasswordInput) (*struct
 	if err := s.Store.SetPassword(ctx, u.ID, hash); err != nil {
 		return nil, err
 	}
-	keep := ""
-	if c, ok := ctx.Value(cookieKey).(string); ok {
-		keep = sessionID(c)
-	}
-	if _, err := s.Store.DeleteOtherSessions(ctx, u.ID, keep); err != nil {
+	if err := s.endOtherSessions(ctx, u.ID); err != nil {
 		return nil, err
 	}
 	s.Log.Info("password changed", "user", u.Name)
 	return nil, nil
+}
+
+// endOtherSessions logs the user out everywhere but in the session of the request.
+func (s *Server) endOtherSessions(ctx context.Context, userID int64) error {
+	keep := ""
+	if c, ok := ctx.Value(cookieKey).(string); ok {
+		keep = sessionID(c)
+	}
+	_, err := s.Store.DeleteOtherSessions(ctx, userID, keep)
+	return err
 }
 
 // signup creates a personal account with profile, mails the verification link and logs the new user in.

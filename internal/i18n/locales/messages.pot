@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 16:47+0100\n"
+"POT-Creation-Date: 2027-01-02 17:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -233,7 +233,7 @@ msgid "Class %d: unknown age category %q"
 msgstr ""
 
 #: internal/domain/classification.go internal/domain/programme.go
-#: internal/web/tenants.go
+#: internal/web/passkeys.go internal/web/tenants.go
 msgid "Name is required"
 msgstr ""
 
@@ -519,7 +519,7 @@ msgstr ""
 msgid "An account with this email exists already. Log in or reset your password."
 msgstr ""
 
-#: internal/web/account.go
+#: internal/web/account.go internal/web/passkeys.go
 msgid "Choose a new password"
 msgstr ""
 
@@ -1258,6 +1258,43 @@ msgstr ""
 
 #: internal/web/pairing.go
 msgid "Unknown pairing"
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "New passkey in your Standblatt account"
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "Not an answer of a passkey"
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "Passkey not found"
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "Passkeys do not work at the address of this server"
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "The passkey could not be added"
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "The passkey was not accepted. Try again or log in with your password."
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "This took too long. Start again."
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
+msgstr ""
+
+#: internal/web/passkeys.go
+#, go-format
+msgid "the passkey or security key “%s” was added to your account. It can log in without your password."
 msgstr ""
 
 #: internal/web/printing.go

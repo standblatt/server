@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 16:47+0100\n"
+"POT-Creation-Date: 2027-01-02 17:51+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -233,7 +233,7 @@ msgid "Class %d: unknown age category %q"
 msgstr "Classe %d : catégorie d’âge inconnue %q"
 
 #: internal/domain/classification.go internal/domain/programme.go
-#: internal/web/tenants.go
+#: internal/web/passkeys.go internal/web/tenants.go
 msgid "Name is required"
 msgstr "Le nom est requis"
 
@@ -519,7 +519,7 @@ msgstr "Passe %d : le total %g n'est pas possible avec %d coups"
 msgid "An account with this email exists already. Log in or reset your password."
 msgstr "Un compte existe déjà avec cette adresse e-mail. Connectez-vous ou réinitialisez votre mot de passe."
 
-#: internal/web/account.go
+#: internal/web/account.go internal/web/passkeys.go
 msgid "Choose a new password"
 msgstr "Choisir un nouveau mot de passe"
 
@@ -1259,6 +1259,43 @@ msgstr "Code inconnu ou expiré"
 #: internal/web/pairing.go
 msgid "Unknown pairing"
 msgstr "Connexion inconnue"
+
+#: internal/web/passkeys.go
+msgid "New passkey in your Standblatt account"
+msgstr "Nouvelle clé d’accès dans ton compte Standblatt"
+
+#: internal/web/passkeys.go
+msgid "Not an answer of a passkey"
+msgstr "Ce n’est pas une réponse de clé d’accès"
+
+#: internal/web/passkeys.go
+msgid "Passkey not found"
+msgstr "Clé d’accès introuvable"
+
+#: internal/web/passkeys.go
+msgid "Passkeys do not work at the address of this server"
+msgstr "Les clés d’accès ne fonctionnent pas à l’adresse de ce serveur"
+
+#: internal/web/passkeys.go
+msgid "The passkey could not be added"
+msgstr "La clé d’accès n’a pas pu être ajoutée"
+
+#: internal/web/passkeys.go
+msgid "The passkey was not accepted. Try again or log in with your password."
+msgstr "La clé d’accès n’a pas été acceptée. Réessaie ou connecte-toi avec ton mot de passe."
+
+#: internal/web/passkeys.go
+msgid "This took too long. Start again."
+msgstr "Cela a pris trop de temps. Recommence."
+
+#: internal/web/passkeys.go
+msgid "Was it not you? Set a new password with this link; that also removes all passkeys and logs out every device:"
+msgstr "Ce n’était pas toi ? Définis un nouveau mot de passe avec ce lien ; cela supprime aussi toutes les clés d’accès et déconnecte tous les appareils :"
+
+#: internal/web/passkeys.go
+#, go-format
+msgid "the passkey or security key “%s” was added to your account. It can log in without your password."
+msgstr "la clé d’accès ou de sécurité « %s » a été ajoutée à ton compte. Elle permet de se connecter sans ton mot de passe."
 
 #: internal/web/printing.go
 msgid "Agent token missing"
