@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Helper links no longer ask for an event before they know which one, and show the staging banner (by @HB9HIL)
 - Requests a browser gives up no longer count as server errors: no `ERROR` line, and status 499 in the audit log (by @HB9HIL)
 - Pages opened during an update no longer miss scripts: the Helm chart keeps a browser on one pod (Traefik cookie `standblatt_pod`), and a missing script offers the reload at once (by @HB9HIL)
+- A release no longer restarts the pods twice: the pod labels of the Helm chart leave out the chart version (by @HB9HIL)
 
 ## [0.40.1] - 2027-01-02
 

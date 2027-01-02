@@ -17,7 +17,7 @@ The repository contains a Helm chart in `helm/`. It deploys the app as a Deploym
 | `ingress.tls.clusterIssuer` | `letsencrypt` | cert-manager ClusterIssuer |
 | `priorityClassName` | empty | e.g. `production` or `staging` |
 
-Traefik keeps a browser on one pod with the cookie `standblatt_pod`, so that during an update a page does not load its scripts from a pod of another version.
+Traefik keeps a browser on one pod with the cookie `standblatt_pod`, so that during an update a page does not load its scripts from a pod of another version. The pods carry no chart version in their labels: a new chart restarts them only when it changes the pods themselves, a new image does it through Keel (or `kubectl rollout restart`).
 
 The pods run as non-root with a read-only root filesystem and all capabilities dropped.
 

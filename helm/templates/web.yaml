@@ -15,9 +15,9 @@ spec:
       {{- include "standblatt.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      # Without the chart version: a new chart alone must not restart the pods, Keel already does for the new image.
       labels:
-        {{- include "standblatt.labels" . | nindent 8 }}
-        app.kubernetes.io/component: web
+        {{- include "standblatt.selectorLabels" . | nindent 8 }}
     spec:
       {{- with .Values.priorityClassName }}
       priorityClassName: {{ . }}
