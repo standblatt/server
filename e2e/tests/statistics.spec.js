@@ -88,6 +88,24 @@ test.describe("statistics and exports", () => {
     await expect.poll(last).toBe(before + 1);
   });
 
+  test("ends today's curve at the current hour just after midnight", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-11-20T00:30:00+01:00"));
+    await page.route("**/stats", async (route) => {
+      const response = await route.fetch();
+      const hours = Array(24).fill(0);
+      hours[0] = 3;
+      await route.fulfill({ response, json: { ...(await response.json()), hours } });
+    });
+    await login(page, admin);
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}`);
+    const today = page.locator("[aria-label='Registrations today']").first();
+    const chart = today.getByRole("img");
+    await expect(chart).toBeVisible();
+    const box = await chart.boundingBox();
+    await chart.hover({ position: { x: box.width - 2, y: box.height / 2 } });
+    await expect(today.getByText("3 registrations")).toBeVisible();
+  });
+
   test("pays prize money per rank of the club competition", async ({ page }) => {
     await login(page, admin);
     await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/modules`);

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Today's curve on the dashboard ends at the current hour between midnight and one o'clock too, instead of dropping to zero an hour ahead (by @HB9HIL)
+
 ## [0.38.0] - 2027-01-01
 
 ### Added
