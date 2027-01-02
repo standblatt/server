@@ -13,9 +13,15 @@
 	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { toast } from 'svelte-sonner';
+	import { IsMobile } from '#lib/hooks/is-mobile.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	/** Phones, at the width where svelte-sonner uses its mobile layout. */
+	const phone = new IsMobile(601);
+	const { success } = toast;
+	/** Success toasts: on a phone they cover the page, so they leave after two seconds. */
+	toast.success = (message, options) => success(message, { ...(phone.current && { duration: 2000 }), ...options });
 	/** Deployment label (STAGING …) from the server; empty on production. */
 	let environment = $state('');
 	onMount(() => {
@@ -66,7 +72,7 @@
 {#if environment}
 	<div class="pointer-events-none fixed top-[env(safe-area-inset-top)] left-1/2 z-[60] -translate-x-1/2 rounded-b-md bg-red-600 px-3 py-0.5 text-xs font-bold tracking-widest text-white shadow" role="status" data-testid="environment">{environment}</div>
 {/if}
-<Toaster position="bottom-right" richColors />
+<Toaster position={phone.current ? 'top-center' : 'bottom-right'} mobileOffset={{ top: 'calc(env(safe-area-inset-top) + 8px)' }} richColors />
 <ConfirmHost />
 <UpdateNotice />
 <QueryClientProvider client={queryClient}>

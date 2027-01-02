@@ -170,6 +170,8 @@ test.describe("phone", () => {
     await page.goto(`/t/${ids.tenant}/events/${ids.event}/statistics`);
     await c(page.locator("section[aria-label=Exports]"), "a", "PDF").click();
     const toast = page.locator("[data-sonner-toast]", { hasText: "The PDF is ready." });
+    await expect(toast).toBeVisible();
+    await expect.poll(() => top(toast)).toBeLessThan(100);
     await c(toast, "button", "Share").click();
     await expect.poll(() => page.evaluate(() => window.shared)).toHaveLength(1);
   });
