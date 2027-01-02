@@ -162,10 +162,10 @@
 	function laneClass(r: RangeLanes, l: LaneState) {
 		if (lane === l.lane && rangeId === r.rangeId) return 'border-amber-500 bg-amber-400 text-brand-950 ring-2 ring-amber-400/40';
 		if (l.state === 'disabled') return 'lane-disabled';
-		if (l.state === 'occupied' && l.registrationId !== initial?.id) return 'lane-occupied opacity-50';
-		if (l.state === 'reserved' && ownReservation(l)) return 'lane-reserved border-2 border-amber-500 dark:border-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900';
-		if (l.state === 'reserved') return 'lane-reserved hover:border-amber-400';
-		return 'lane-free hover:border-emerald-400';
+		if (l.state === 'occupied' && l.registrationId !== initial?.id) return 'lane-occupied opacity-70 dark:opacity-50';
+		if (l.state === 'reserved' && ownReservation(l)) return 'lane-reserved border-2 border-amber-800 dark:border-amber-400 hover:bg-amber-300 dark:hover:bg-amber-900';
+		if (l.state === 'reserved') return 'lane-reserved hover:border-amber-800 dark:hover:border-amber-400';
+		return 'lane-free hover:border-emerald-800 dark:hover:border-emerald-400';
 	}
 
 	/** Selects combination targets of combined programmes and passes club, lane and programmes to onsubmit. */

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - On phones messages appear at the top instead of over the buttons at the bottom, and success messages leave after two seconds (by @HB9HIL)
+- Light mode has more contrast: free, occupied and reserved lanes in clear colours, darker borders, checkboxes, switches and secondary text, and stronger chart colours (by @HB9HIL)
 
 ### Fixed
 - A double click on a print button no longer prints twice (by @HB9HIL)

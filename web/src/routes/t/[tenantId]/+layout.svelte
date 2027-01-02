@@ -108,7 +108,7 @@
 				<div class="ml-auto flex items-center gap-2">
 					{#if routeEventId}
 						<span
-							class="flex items-center gap-1.5 text-xs {live?.connected ? 'text-emerald-600 dark:text-emerald-400' : 'text-destructive'}"
+							class="flex items-center gap-1.5 text-xs {live?.connected ? 'text-emerald-700 dark:text-emerald-400' : 'text-destructive'}"
 							role="status"
 							aria-label={$t`Live updates`}
 						>

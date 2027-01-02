@@ -124,7 +124,7 @@
 			<div class="text-xs text-muted-foreground">{$t`Last 30 days`}</div>
 			<div class="text-2xl font-semibold tabular-nums">{fmt(recent, 2)}</div>
 			{#if delta != null}
-				<div class="flex items-center gap-0.5 text-xs {delta >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}">
+				<div class="flex items-center gap-0.5 text-xs {delta >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}">
 					{#if delta >= 0}<ArrowUpRight class="size-3" />{:else}<ArrowDownRight class="size-3" />{/if}{delta >= 0 ? '+' : ''}{fmt(delta, 2)}
 				</div>
 			{:else}
@@ -178,7 +178,7 @@
 							<span class="block truncate font-medium">{weaponName(w.weaponId)}</span>
 							<span class="block text-xs text-muted-foreground">{$t`${w.sessions} sessions`}</span>
 						</span>
-						<span class="text-right font-semibold tabular-nums {i === 0 ? 'text-emerald-600 dark:text-emerald-400' : ''}">{fmt(w.perShot, 2)}</span>
+						<span class="text-right font-semibold tabular-nums {i === 0 ? 'text-emerald-700 dark:text-emerald-400' : ''}">{fmt(w.perShot, 2)}</span>
 						<span class="text-right tabular-nums">{w.recent != null ? fmt(w.recent, 2) : '–'}</span>
 						<span class="text-right tabular-nums">{w.best != null ? fmtTotal(w.best) : '–'}</span>
 					</button>
@@ -275,7 +275,7 @@
 						<span class="rounded-full bg-muted px-2.5 py-0.5 text-xs">{tag.tag}</span>
 						<span class="text-xs text-muted-foreground">{$t`${tag.sessions} sessions`}</span>
 						<span class="ml-auto tabular-nums">{fmt(tag.perShot, 2)}</span>
-						<span class="w-14 text-right font-semibold tabular-nums {tag.delta >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}">
+						<span class="w-14 text-right font-semibold tabular-nums {tag.delta >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}">
 							{tag.delta >= 0 ? '+' : ''}{fmt(tag.delta, 2)}
 						</span>
 					</li>

@@ -50,7 +50,7 @@
 	<div class="mb-3 flex items-center justify-between gap-2">
 		<h2 class="font-semibold">{$t`Start training`}</h2>
 		{#if data.week.streak > 1}
-			<span class="flex items-center gap-1 text-sm font-medium text-amber-600 dark:text-amber-400" title={$t`Weeks in a row with training`}>
+			<span class="flex items-center gap-1 text-sm font-medium text-amber-700 dark:text-amber-400" title={$t`Weeks in a row with training`}>
 				<Flame class="size-4" />{$plural(data.week.streak, { one: '# week in a row', other: '# weeks in a row' })}
 			</span>
 		{/if}

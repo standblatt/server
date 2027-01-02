@@ -63,7 +63,7 @@
 
 :root {
 	--radius: 0.3rem;
-	--background: #f5f7f9;
+	--background: #eef1f5;
 	--foreground: #101a23;
 	--card: #ffffff;
 	--card-foreground: #101a23;
@@ -71,27 +71,27 @@
 	--popover-foreground: #101a23;
 	--primary: #182633;
 	--primary-foreground: #ffffff;
-	--secondary: #e9eef3;
+	--secondary: #dde5ec;
 	--secondary-foreground: #182633;
-	--muted: #eef2f5;
-	--muted-foreground: #5b6b7a;
-	--accent: #eef2f5;
+	--muted: #e4eaf0;
+	--muted-foreground: #465564;
+	--accent: #e4eaf0;
 	--accent-foreground: #182633;
 	--destructive: #c62828;
-	--border: #dde3e9;
-	--input: #cfd7df;
+	--border: #b4c0cc;
+	--input: #7f8fa0;
 	--ring: #f59e0b;
 	--chart-1: #182633;
 	--chart-2: #f59e0b;
 	--chart-3: #4f7299;
 	--chart-4: #10b981;
 	--chart-5: #a8bcd3;
-	--series-1: #257de0;
-	--series-2: #f47230;
-	--series-3: #00b894;
-	--series-4: #f2a600;
-	--series-5: #ee7fac;
-	--series-6: #8b9cad;
+	--series-1: #1f6fd1;
+	--series-2: #e0571a;
+	--series-3: #009474;
+	--series-4: #c28400;
+	--series-5: #d9488a;
+	--series-6: #5b6b7a;
 	--sidebar: #1e3042;
 	--sidebar-foreground: #e4ebf2;
 	--sidebar-primary: #fbbf24;
@@ -186,13 +186,13 @@ body::before {
 		@apply flex flex-col rounded-md border p-1.5 text-xs;
 	}
 	.lane-free {
-		@apply border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200;
+		@apply border-emerald-600 bg-emerald-100 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200;
 	}
 	.lane-occupied {
-		@apply border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-100;
+		@apply border-sky-600 bg-sky-200 text-sky-950 dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-100;
 	}
 	.lane-reserved {
-		@apply border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-100;
+		@apply border-amber-600 bg-amber-200 text-amber-950 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-100;
 	}
 	.lane-disabled {
 		@apply border-border bg-muted text-muted-foreground;

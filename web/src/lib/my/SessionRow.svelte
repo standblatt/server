@@ -21,7 +21,7 @@
 			<span>·</span>
 			<span class="truncate">{$t(disciplineName(discipline))}{weapon ? ` · ${weapon.name}` : ''}</span>
 			{#if session.kind === 'competition'}<Trophy class="size-3.5 shrink-0 text-amber-500" aria-label={$t`Competition`} />{/if}
-			{#if session.rank}<span class="shrink-0 font-medium text-amber-600 dark:text-amber-400">{$t`Rank ${session.rank} of ${session.participants ?? 0}`}</span>{/if}
+			{#if session.rank}<span class="shrink-0 font-medium text-amber-700 dark:text-amber-400">{$t`Rank ${session.rank} of ${session.participants ?? 0}`}</span>{/if}
 		</div>
 		<div class="truncate text-sm">
 			{session.title || session.place || (session.kind === 'competition' ? $t`Competition` : $t`Training`)}

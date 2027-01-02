@@ -568,7 +568,7 @@
 				<div class="grid grid-cols-4 gap-1.5 p-3 sm:grid-cols-6 xl:grid-cols-4">
 					{#each rl.lanes as l (l.lane)}
 						{#if l.state === 'occupied'}
-							<button class="lane lane-occupied text-left hover:border-sky-400" onclick={() => open(l.registrationId!)} aria-label={$t`Lane ${l.lane}: ${l.shooterName ?? ''}`}>
+							<button class="lane lane-occupied text-left hover:border-sky-800 dark:hover:border-sky-400" onclick={() => open(l.registrationId!)} aria-label={$t`Lane ${l.lane}: ${l.shooterName ?? ''}`}>
 								<span class="text-base font-bold">{l.lane}</span>
 								<span class="truncate">{l.shooterName}</span>
 								<span class="opacity-70">{since(l.since)}</span>
