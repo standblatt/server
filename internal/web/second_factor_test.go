@@ -229,3 +229,47 @@ func TestFactorEndsOldAccess(t *testing.T) {
 		expect(t, name+": token with a factor", code, 201, b)
 	}
 }
+
+// TestSecondFactorEverywhere calls every operation of a club and the live updates as an admin without a second factor,
+// with a session and with an API token made earlier: all are refused, and none is once the admin has a factor.
+func TestSecondFactorEverywhere(t *testing.T) {
+	t.Parallel()
+	e := newEnvWith(t, func(s *web.Server) { s.Admin2FA = true })
+	ctx := context.Background()
+	tid := e.tenant("Club")
+	uid := e.user("anna", tid, store.RoleAdmin)
+	session := e.login("anna")
+	session.Transport = nil
+	const secret = "sb_made_before_the_requirement"
+	if _, err := e.st.CreateAPIToken(ctx, uid, "old", web.SessionIDForTest(secret), permissions.Scopes(), []int64{tid}, nil); err != nil {
+		t.Fatal(err)
+	}
+	clients := map[string]*http.Client{"session": session, "token": withToken(secret)}
+	ops := append(web.ClubOperationsForTest(), web.OperationForTest{Method: "GET", Path: "/api/tenants/{tenantId}/events/{eventId}/live"})
+	each := func(check func(what string, code int, closed bool)) {
+		t.Helper()
+		for name, c := range clients {
+			for _, op := range ops {
+				var body any
+				if op.Method != "GET" && op.Method != "DELETE" {
+					body = map[string]any{}
+				}
+				code, b := e.do(c, op.Method, clubPath(op.Path, tid), body)
+				check(fmt.Sprintf("%s: %s %s: %d %s", name, op.Method, op.Path, code, b), code, strings.Contains(string(b), "needs a second factor"))
+			}
+		}
+	}
+	each(func(what string, code int, closed bool) {
+		if code != 403 || !closed {
+			t.Errorf("without a factor: %s", what)
+		}
+	})
+	if _, err := e.st.CreatePasskey(ctx, uid, "key", []byte("key"), []byte("{}")); err != nil {
+		t.Fatal(err)
+	}
+	each(func(what string, _ int, closed bool) {
+		if closed {
+			t.Errorf("with a passkey: %s", what)
+		}
+	})
+}
