@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
+	"codeberg.org/go-pdf/fpdf"
+	"codeberg.org/go-pdf/fpdf/contrib/barcode"
 	"github.com/boombuler/barcode/qr"
-	"github.com/go-pdf/fpdf"
-	"github.com/go-pdf/fpdf/contrib/barcode"
 
 	"github.com/standblatt/server/internal/i18n"
 )

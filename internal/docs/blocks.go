@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/go-pdf/fpdf/contrib/barcode"
+	"codeberg.org/go-pdf/fpdf/contrib/barcode"
 
 	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/i18n"

@@ -19,7 +19,7 @@ flowchart LR
 | `internal/domain` | rules without storage or HTTP: age categories, programme definitions, registration rules, results and awards, ranking, club competition, special prizes, lane syntax, amount in words |
 | `internal/store` | handwritten pgx store; `migrations/*.sql` embedded and applied at startup |
 | `internal/web` | HTTP: health checks, huma API under `/api`, admin panel, SPA fallback |
-| `internal/docs` | PDF rendering with go-pdf/fpdf |
+| `internal/docs` | PDF rendering with codeberg.org/go-pdf/fpdf |
 | `internal/i18n` | gettext catalogs for documents and exports |
 | `internal/realtime` | WebSocket hub fed by PostgreSQL `NOTIFY` |
 | `web/` | SvelteKit 2 SPA (Svelte 5, Tailwind, TanStack Query, shadcn-svelte); the help pages in `web/src/help/` |

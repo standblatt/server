@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Chore
 - Access to a club is checked in one place, which now refuses operations that declare no permission; the repeated checks in the handlers, which never refused anything, are gone and `docs/developer/architecture.md` tells who checks what (by @HB9HIL)
+- The PDF library moved from GitHub to Codeberg: `codeberg.org/go-pdf/fpdf` v0.12.0 instead of v0.9.0; all documents look the same (by @HB9HIL)
 - Dependency update (by @dependabot)
 
 ## [0.40.2] - 2027-01-02
