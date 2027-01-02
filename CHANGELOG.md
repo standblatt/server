@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.40.0] - 2027-01-02
+
 ### Added
 - Reservations booked online are released once all announced shooters are finished; without announced shooters, each lane is released when a shooter of the club finishes on it. *Release lanes* in the menu of a reservation does it by hand, and the list shows when it happened (by @HB9HIL)
 
