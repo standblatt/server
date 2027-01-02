@@ -11,7 +11,9 @@ import (
 	"maps"
 	"net/http"
 	"strconv"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/go-webauthn/webauthn/protocol/webauthncbor"
 
@@ -236,9 +238,11 @@ func TestPasskeys(t *testing.T) {
 		t.Errorf("list: %s", b)
 	}
 	path := "/api/me/passkeys/" + strconv.FormatInt(created.ID, 10)
-	code, b = e.do(bert, "DELETE", path, nil)
+	code, b = e.do(bert, "DELETE", path, map[string]string{"password": "password-bert"})
 	expect(t, "delete a foreign passkey", code, 404, b)
-	code, b = e.do(anna, "DELETE", path, nil)
+	code, b = e.do(anna, "DELETE", path, map[string]string{"password": "nope"})
+	expect(t, "delete with a wrong password", code, 403, b)
+	code, b = e.do(anna, "DELETE", path, map[string]string{"password": "password-anna"})
 	expect(t, "delete", code, 204, b)
 	code, b = e.do(c, "GET", "/api/me", nil)
 	expect(t, "session opened with the removed key", code, 401, b)
@@ -246,4 +250,91 @@ func TestPasskeys(t *testing.T) {
 	expect(t, "session that removed the key", code, 200, b)
 	_, code, b = e.answer(key.get(e.loginOptions()))
 	expect(t, "login with a removed key", code, 401, b)
+}
+
+// second logs in with the password and returns the options for the passkey the server then asks for.
+func (e passkeyEnv) second(name string) (o keyOptions) {
+	e.t.Helper()
+	code, b := e.do(e.client(), "POST", "/api/auth/login", map[string]string{"name": name, "password": "password-" + name})
+	expect(e.t, "password of a user with passkeys", code, 428, b)
+	var problem struct {
+		Errors []struct {
+			Location string
+			Value    json.RawMessage
+		}
+	}
+	json.Unmarshal(b, &problem)
+	if len(problem.Errors) != 1 || problem.Errors[0].Location != "passkey" || json.Unmarshal(problem.Errors[0].Value, &o.Options) != nil || o.Options.Challenge == "" {
+		e.t.Fatalf("428 without options: %s", b)
+	}
+	return o
+}
+
+// TestPasskeySecondStep checks that the password alone never logs in a user with passkeys, and that only the own key
+// finishes the login. A user has an authenticator app or passkeys, never both.
+func TestPasskeySecondStep(t *testing.T) {
+	t.Parallel()
+	e := passkeyEnv{newEnvWith(t, func(s *web.Server) { s.PublicURL = passkeyOrigin })}
+	tid := e.tenant("Club")
+	e.user("anna", tid, "admin")
+	e.user("eve", tid, "admin")
+	e.user("otto", tid, "admin")
+	anna, eve, otto := e.login("anna"), e.login("eve"), e.login("otto")
+	key, id := e.added(anna, "anna")
+	foreign, _ := e.added(eve, "eve")
+
+	code, b := e.do(e.client(), "POST", "/api/auth/login", map[string]string{"name": "anna", "password": "wrong"})
+	if expect(t, "wrong password", code, 401, b); strings.Contains(string(b), "challenge") {
+		t.Errorf("a wrong password shows the user's keys: %s", b)
+	}
+	code, b = e.do(e.client(), "POST", "/api/auth/login", map[string]string{"name": "anna", "password": "password-anna", "code": "123456"})
+	expect(t, "a made-up code does not replace the key", code, 428, b)
+
+	touch := *key
+	touch.flags = keyUP
+	o := e.second("anna")
+	c, code, b := e.answer(touch.get(o))
+	expect(t, "password and a touch", code, 200, b)
+	code, b = e.do(c, "GET", "/api/me", nil)
+	expect(t, "me", code, 200, b)
+	key.count = touch.count
+	_, code, b = e.answer(key.get(o))
+	expect(t, "the same challenge again", code, 401, b)
+
+	_, code, b = e.answer(foreign.get(e.second("anna")))
+	expect(t, "key of somebody else", code, 401, b)
+	foreign.user = ""
+	_, code, b = e.answer(foreign.get(e.second("anna")))
+	expect(t, "key of somebody else without a user handle", code, 401, b)
+	foreign.user = key.user
+	_, code, b = e.answer(foreign.get(e.second("anna")))
+	expect(t, "key of somebody else with the own user handle", code, 401, b)
+	untouched := *key
+	untouched.flags = 0
+	_, code, b = e.answer(untouched.get(e.second("anna")))
+	expect(t, "key not touched", code, 401, b)
+
+	o = e.second("anna")
+	o.Options.RP.ID, o.Options.User.ID = o.Options.RPID, key.user
+	code, b = e.add(anna, newSoftKey(t, passkeyOrigin).create(o))
+	expect(t, "add a key with the challenge of a login", code, 422, b)
+
+	secret := "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
+	totp := func() map[string]string {
+		v, _ := web.TOTPCodeForTest(secret, time.Now())
+		return map[string]string{"secret": secret, "code": v}
+	}
+	code, b = e.do(anna, "PUT", "/api/me/totp", totp())
+	expect(t, "authenticator next to a passkey", code, 409, b)
+	started := newSoftKey(t, passkeyOrigin).create(e.start(otto, "otto"))
+	code, b = e.do(otto, "PUT", "/api/me/totp", totp())
+	expect(t, "authenticator", code, 204, b)
+	code, b = e.add(otto, started)
+	expect(t, "passkey started before the authenticator", code, 409, b)
+	code, b = e.do(otto, "POST", "/api/me/passkeys/options", map[string]string{"password": "password-otto"})
+	expect(t, "passkey next to an authenticator", code, 409, b)
+
+	code, b = e.do(anna, "DELETE", "/api/me/passkeys/"+strconv.FormatInt(id, 10), map[string]string{"password": "password-anna"})
+	expect(t, "remove the last key", code, 204, b)
+	e.login("anna")
 }

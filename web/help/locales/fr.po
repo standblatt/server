@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 16:53+0000\n"
+"POT-Creation-Date: 2027-01-02 17:22+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -4353,21 +4353,19 @@ msgstr ""
 msgid "Log in with a passkey or security key"
 msgstr "Se connecter avec une clé d’accès ou de sécurité"
 
+#
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:4
 msgid ""
-"You need this when you want to log in without typing a password, with a "
-"security key such as a YubiKey or with your phone or computer. The key "
-"checks your PIN, fingerprint or face, so it replaces both the password and "
-"the [second factor](two-factor.md). It only works at the real address of "
-"Standblatt, never on a copied login page."
+"You need this when a password alone is not enough for your account, or when "
+"you want to log in without typing one: with a security key such as a "
+"YubiKey, or with your phone or computer. It only works at the real address "
+"of Standblatt, never on a copied login page."
 msgstr ""
-"Tu en as besoin si tu veux te connecter sans saisir de mot de passe, avec "
-"une clé de sécurité comme une YubiKey ou avec ton téléphone ou ton "
-"ordinateur. La clé vérifie ton code PIN, ton empreinte ou ton visage et "
-"remplace ainsi le mot de passe et le [deuxième facteur](two-factor.md). Elle "
-"ne fonctionne qu’à la vraie adresse de Standblatt, jamais sur une fausse "
-"page de connexion."
+"Tu en as besoin si un mot de passe seul ne suffit pas pour ton compte, ou si "
+"tu veux te connecter sans en saisir un : avec une clé de sécurité comme une "
+"YubiKey, ou avec ton téléphone ou ton ordinateur. La clé ne fonctionne qu’à "
+"la vraie adresse de Standblatt, jamais sur une fausse page de connexion."
 
 #. type: Title ##
 #: ../src/help/en/how-to/passkey.md:5
@@ -4376,7 +4374,7 @@ msgid "Add a key {#add}"
 msgstr "Ajouter une clé {#add}"
 
 #. type: Bullet: '2. '
-#: ../src/help/en/how-to/passkey.md:11 ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/passkey.md:11 ../src/help/en/how-to/two-factor.md:14
 msgid ""
 "Open **Account** (in the user menu at the bottom of the sidebar, on the "
 "start page or in My training's sidebar)."
@@ -4414,13 +4412,25 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:13
 msgid ""
+"From now on, your password alone no longer logs you in. An account is "
+"protected either by passkeys or by an [authenticator app](two-factor.md); "
+"switch the app off first if you use one."
+msgstr ""
+"Désormais, ton mot de passe seul ne suffit plus pour te connecter. Un compte "
+"est protégé soit par des clés d’accès, soit par une [application "
+"d’authentification](two-factor.md) ; si tu utilises l’application, désactive-"
+"la d’abord."
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:15
+msgid ""
 "A security key without a PIN gets one in this step; your browser asks for it."
 msgstr ""
 "Une clé de sécurité sans code PIN en reçoit un à cette étape ; ton "
 "navigateur te le demande."
 
 #. type: Plain text
-#: ../src/help/en/how-to/passkey.md:15
+#: ../src/help/en/how-to/passkey.md:17
 msgid ""
 "If your account has a confirmed email address, Standblatt tells you by mail "
 "about every new key."
@@ -4429,7 +4439,7 @@ msgstr ""
 "nouvelle clé par e-mail."
 
 #. type: Plain text
-#: ../src/help/en/how-to/passkey.md:17
+#: ../src/help/en/how-to/passkey.md:19
 msgid ""
 "Add a second key and keep it in a safe place, in case you lose the first one."
 msgstr ""
@@ -4437,66 +4447,102 @@ msgstr ""
 "première."
 
 #. type: Title ##
-#: ../src/help/en/how-to/passkey.md:18
+#: ../src/help/en/how-to/passkey.md:20
 #, no-wrap
 msgid "Log in {#login}"
 msgstr "Se connecter {#login}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/passkey.md:21
-msgid ""
-"On the login page, click **Use a passkey or security key** and follow your "
-"browser. You do not enter a user name, the key knows your account. **Stay "
-"logged in for 90 days** works here too."
-msgstr ""
-"Sur la page de connexion, clique sur **Utiliser une clé d’accès ou de "
-"sécurité** et suis ton navigateur. Tu ne saisis pas de nom d’utilisateur, la "
-"clé connaît ton compte. **Rester connecté 90 jours** fonctionne aussi ici."
-
-#. type: Plain text
 #: ../src/help/en/how-to/passkey.md:23
+msgid "You have two ways on the login page:"
+msgstr "Sur la page de connexion, tu as deux possibilités :"
+
+#
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/passkey.md:26
 msgid ""
-"Your password still works, and with a second factor the login with the "
-"password still asks for its code."
+"**Key only**: click **Use a passkey or security key** and follow your "
+"browser. You do not enter a user name, the key knows your account. The key "
+"asks for its PIN, your fingerprint or your face."
 msgstr ""
-"Ton mot de passe fonctionne toujours, et avec un deuxième facteur, la "
-"connexion par mot de passe demande toujours le code."
+"**Clé seule** : clique sur **Utiliser une clé d’accès ou de sécurité** et "
+"suis ton navigateur. Tu ne saisis pas de nom d’utilisateur, la clé connaît "
+"ton compte. Elle demande son code PIN, ton empreinte ou ton visage."
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/passkey.md:26
+msgid ""
+"**Password and key**: enter your user name and password and click **Log "
+"in**; your browser then asks for the key."
+msgstr ""
+"**Mot de passe et clé** : saisis ton nom d’utilisateur et ton mot de passe, "
+"puis clique sur **Se connecter** ; ton navigateur demande ensuite la clé."
 
 #. type: Title ##
-#: ../src/help/en/how-to/passkey.md:24
+#: ../src/help/en/how-to/passkey.md:27
 #, no-wrap
 msgid "Remove a key {#remove}"
 msgstr "Supprimer une clé {#remove}"
 
 #
+#
 #. type: Plain text
-#: ../src/help/en/how-to/passkey.md:27
+#: ../src/help/en/how-to/passkey.md:30
 msgid ""
-"Under **Passkeys and security keys**, click the bin next to the key. Do this "
-"at once when you lose one: your other devices are logged out too. If you set "
-"a new password with the link from **Forgot your password?**, or the operator "
-"sets one, all your keys are removed; add them again afterwards."
+"Under **Passkeys and security keys**, click the bin next to the key and "
+"enter your password. Your other devices are logged out too. Without any key, "
+"your password alone is enough again."
 msgstr ""
 "Sous **Clés d’accès et de sécurité**, clique sur la corbeille à côté de la "
-"clé. Fais-le tout de suite si tu en perds une : tes autres appareils sont "
-"aussi déconnectés. Si tu définis un nouveau mot de passe avec le lien de "
-"**Mot de passe oublié ?**, ou si l’exploitant en définit un, toutes tes clés "
-"sont supprimées ; ajoute-les de nouveau ensuite."
+"clé et saisis ton mot de passe. Tes autres appareils sont aussi déconnectés. "
+"Sans aucune clé, ton mot de passe seul suffit de nouveau."
 
 #. type: Title ##
-#: ../src/help/en/how-to/passkey.md:28
+#: ../src/help/en/how-to/passkey.md:31
+#, no-wrap
+msgid "Lost the key {#lost}"
+msgstr "Clé perdue {#lost}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:34
+msgid ""
+"If you have a second key, log in with it and remove the lost one at once."
+msgstr ""
+"Si tu as une deuxième clé, connecte-toi avec elle et supprime tout de suite "
+"celle que tu as perdue."
+
+#
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:36
+msgid ""
+"If not, use **Forgot your password?** on the login page: setting a new "
+"password removes all your keys. Without a confirmed email address, ask the "
+"platform operator to reset the second factor in the admin panel. Then log in "
+"with the password and add a new key."
+msgstr ""
+"Sinon, utilise **Mot de passe oublié ?** sur la page de connexion : définir "
+"un nouveau mot de passe supprime toutes tes clés. Sans adresse e-mail "
+"confirmée, demande à l’exploitant de réinitialiser le deuxième facteur dans "
+"le panneau d’administration. Connecte-toi ensuite avec le mot de passe et "
+"ajoute une nouvelle clé."
+
+#. type: Title ##
+#: ../src/help/en/how-to/passkey.md:37
 #, no-wrap
 msgid "The button is missing {#missing}"
 msgstr "Le bouton manque {#missing}"
 
+#
 #. type: Plain text
-#: ../src/help/en/how-to/passkey.md:30
+#: ../src/help/en/how-to/passkey.md:39
 msgid ""
 "Passkeys need an up-to-date browser and an address with HTTPS. Update your "
-"browser, or log in with your password."
+"browser. If the button to add a key is missing, an authenticator app "
+"protects your account."
 msgstr ""
 "Les clés d’accès demandent un navigateur à jour et une adresse en HTTPS. "
-"Mets ton navigateur à jour ou connecte-toi avec ton mot de passe."
+"Mets ton navigateur à jour. Si le bouton pour ajouter une clé manque, une "
+"application d’authentification protège ton compte."
 
 #. type: Title #
 #: ../src/help/en/how-to/two-factor.md:1
@@ -4517,24 +4563,34 @@ msgstr ""
 "demande alors le code à six chiffres d’une app d’authentification (Google "
 "Authenticator, Aegis, 1Password et autres)."
 
+#. type: Plain text
+#: ../src/help/en/how-to/two-factor.md:6
+msgid ""
+"Do you have a security key such as a YubiKey? Then use [passkeys]"
+"(passkey.md) instead; an account has either passkeys or an authenticator app."
+msgstr ""
+"Tu as une clé de sécurité comme une YubiKey ? Utilise plutôt les [clés "
+"d’accès](passkey.md) ; un compte a soit des clés d’accès, soit une "
+"application d’authentification."
+
 #. type: Title ##
-#: ../src/help/en/how-to/two-factor.md:5
+#: ../src/help/en/how-to/two-factor.md:7
 #, no-wrap
 msgid "Switch it on {#on}"
 msgstr "L’activer {#on}"
 
 #. type: Bullet: '1. '
-#: ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/two-factor.md:14
 msgid "Install an authenticator app on your phone."
 msgstr "Installe une app d’authentification sur ton téléphone."
 
 #. type: Bullet: '3. '
-#: ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/two-factor.md:14
 msgid "Under **Second factor**, click **Set up**."
 msgstr "Sous **Deuxième facteur**, clique sur **Configurer**."
 
 #. type: Bullet: '4. '
-#: ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/two-factor.md:14
 msgid ""
 "Scan the QR code with the app. If it cannot scan, type the key shown below "
 "the code into the app."
@@ -4543,7 +4599,7 @@ msgstr ""
 "l’app la clé affichée sous le code."
 
 #. type: Bullet: '5. '
-#: ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/two-factor.md:14
 msgid ""
 "Enter the code the app shows in **Code from the app** and click **Switch "
 "on**."
@@ -4552,7 +4608,7 @@ msgstr ""
 "**Activer**."
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:14
+#: ../src/help/en/how-to/two-factor.md:16
 msgid ""
 "From now on, the login asks for **Code from your authenticator app** after "
 "the password. Each code works once."
@@ -4561,13 +4617,13 @@ msgstr ""
 "après le mot de passe. Chaque code ne fonctionne qu’une fois."
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:16
+#: ../src/help/en/how-to/two-factor.md:18
 #: ../src/help/en/user-guide/login-language.md:34
 msgid "![Account](../images/screenshots/account.png){ .screenshot }"
 msgstr "![Compte](../images/screenshots/account.png){ .screenshot }"
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:18
+#: ../src/help/en/how-to/two-factor.md:20
 msgid ""
 "If **Second factor** is missing on the page, the operator has switched the "
 "feature off for the whole server."
@@ -4576,18 +4632,18 @@ msgstr ""
 "fonction pour tout le serveur."
 
 #. type: Title ##
-#: ../src/help/en/how-to/two-factor.md:19
+#: ../src/help/en/how-to/two-factor.md:21
 #, no-wrap
 msgid "Switch it off {#off}"
 msgstr "Le désactiver {#off}"
 
 #. type: Bullet: '1. '
-#: ../src/help/en/how-to/two-factor.md:23
+#: ../src/help/en/how-to/two-factor.md:25
 msgid "Open **Account**."
 msgstr "Ouvre **Compte**."
 
 #. type: Bullet: '2. '
-#: ../src/help/en/how-to/two-factor.md:23
+#: ../src/help/en/how-to/two-factor.md:25
 msgid ""
 "Under **Second factor**, click **Switch off**, enter your password and "
 "confirm with **Switch off**."
@@ -4596,13 +4652,13 @@ msgstr ""
 "passe et confirme avec **Désactiver**."
 
 #. type: Title ##
-#: ../src/help/en/how-to/two-factor.md:24
+#: ../src/help/en/how-to/two-factor.md:26
 #, no-wrap
 msgid "Lost the phone {#lost}"
 msgstr "Téléphone perdu {#lost}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:26
+#: ../src/help/en/how-to/two-factor.md:28
 msgid ""
 "Without the app you cannot log in. Ask the platform operator to reset the "
 "second factor in the admin panel (**Reset second factor** on your user), "
@@ -9220,12 +9276,15 @@ msgstr ""
 "**Langue et apparence** : la langue de l’interface de ton compte et le mode "
 "clair ou sombre."
 
+#
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/login-language.md:32
-msgid "**Passkeys and security keys**: log in without a password, see below."
+msgid ""
+"**Passkeys and security keys**: log in with a key instead of or after the "
+"password, see below."
 msgstr ""
-"**Clés d’accès et de sécurité** : se connecter sans mot de passe, voir ci-"
-"dessous."
+"**Clés d’accès et de sécurité** : se connecter avec une clé à la place ou à "
+"la suite du mot de passe, voir ci-dessous."
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/login-language.md:32
@@ -9331,16 +9390,22 @@ msgstr ""
 msgid "Passkeys and security keys {#passkeys}"
 msgstr "Clés d’accès et de sécurité {#passkeys}"
 
+#
 #. type: Plain text
 #: ../src/help/en/user-guide/login-language.md:50
 msgid ""
 "A security key such as a YubiKey, or a passkey on your phone or computer, "
-"logs you in without a password and without a code; see [Log in with a "
-"passkey or security key](../how-to/passkey.md)."
+"logs you in without a password, or confirms the login after it. With a "
+"passkey in your account, the password alone is no longer enough, and there "
+"is no authenticator app next to it; see [Log in with a passkey or security "
+"key](../how-to/passkey.md)."
 msgstr ""
 "Une clé de sécurité comme une YubiKey, ou une clé d’accès sur ton téléphone "
-"ou ton ordinateur, te connecte sans mot de passe et sans code ; voir [Se "
-"connecter avec une clé d’accès ou de sécurité](../how-to/passkey.md)."
+"ou ton ordinateur, te connecte sans mot de passe ou confirme la connexion "
+"après celui-ci. Avec une clé d’accès dans ton compte, le mot de passe seul "
+"ne suffit plus, et il n’y a pas d’application d’authentification à côté ; "
+"voir [Se connecter avec une clé d’accès ou de sécurité](../how-to/"
+"passkey.md)."
 
 #. type: Title ##
 #: ../src/help/en/user-guide/login-language.md:51
@@ -12134,6 +12199,13 @@ msgstr ""
 "explanation/data.md#accounts)) : un compte est supprimé par l’exploitant de "
 "la plateforme dans le panneau d’administration. Pour un mot de passe oublié, "
 "voir [Mot de passe oublié](login-language.md#password)."
+
+#~ msgid ""
+#~ "Your password still works, and with a second factor the login with the "
+#~ "password still asks for its code."
+#~ msgstr ""
+#~ "Ton mot de passe fonctionne toujours, et avec un deuxième facteur, la "
+#~ "connexion par mot de passe demande toujours le code."
 
 #, no-wrap
 #~ msgid ""

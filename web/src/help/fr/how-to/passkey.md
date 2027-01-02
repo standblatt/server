@@ -1,11 +1,9 @@
 # Se connecter avec une clé d’accès ou de sécurité
 
-Tu en as besoin si tu veux te connecter sans saisir de mot de passe, avec
-une clé de sécurité comme une YubiKey ou avec ton téléphone ou ton
-ordinateur. La clé vérifie ton code PIN, ton empreinte ou ton visage et
-remplace ainsi le mot de passe et le [deuxième facteur](two-factor.md). Elle
-ne fonctionne qu’à la vraie adresse de Standblatt, jamais sur une fausse
-page de connexion.
+Tu en as besoin si un mot de passe seul ne suffit pas pour ton compte, ou si
+tu veux te connecter sans en saisir un : avec une clé de sécurité comme une
+YubiKey, ou avec ton téléphone ou ton ordinateur. La clé ne fonctionne qu’à
+la vraie adresse de Standblatt, jamais sur une fausse page de connexion.
 
 ## Ajouter une clé {#add}
 
@@ -19,6 +17,11 @@ page de connexion.
    touche-la. Pour une clé d’accès sur ton téléphone ou ton ordinateur,
    utilise ton empreinte, ton visage ou le code PIN de l’appareil.
 
+Désormais, ton mot de passe seul ne suffit plus pour te connecter. Un compte
+est protégé soit par des clés d’accès, soit par une [application
+d’authentification](two-factor.md) ; si tu utilises l’application,
+désactive-la d’abord.
+
 Une clé de sécurité sans code PIN en reçoit un à cette étape ; ton
 navigateur te le demande.
 
@@ -30,22 +33,34 @@ première.
 
 ## Se connecter {#login}
 
-Sur la page de connexion, clique sur **Utiliser une clé d’accès ou de
-sécurité** et suis ton navigateur. Tu ne saisis pas de nom d’utilisateur, la
-clé connaît ton compte. **Rester connecté 90 jours** fonctionne aussi ici.
+Sur la page de connexion, tu as deux possibilités :
 
-Ton mot de passe fonctionne toujours, et avec un deuxième facteur, la
-connexion par mot de passe demande toujours le code.
+- **Clé seule** : clique sur **Utiliser une clé d’accès ou de sécurité** et
+  suis ton navigateur. Tu ne saisis pas de nom d’utilisateur, la clé connaît
+  ton compte. Elle demande son code PIN, ton empreinte ou ton visage.
+- **Mot de passe et clé** : saisis ton nom d’utilisateur et ton mot de
+  passe, puis clique sur **Se connecter** ; ton navigateur demande ensuite
+  la clé.
 
 ## Supprimer une clé {#remove}
 
 Sous **Clés d’accès et de sécurité**, clique sur la corbeille à côté de la
-clé. Fais-le tout de suite si tu en perds une : tes autres appareils sont
-aussi déconnectés. Si tu définis un nouveau mot de passe avec le lien de
-**Mot de passe oublié ?**, ou si l’exploitant en définit un, toutes tes clés
-sont supprimées ; ajoute-les de nouveau ensuite.
+clé et saisis ton mot de passe. Tes autres appareils sont aussi
+déconnectés. Sans aucune clé, ton mot de passe seul suffit de nouveau.
+
+## Clé perdue {#lost}
+
+Si tu as une deuxième clé, connecte-toi avec elle et supprime tout de suite
+celle que tu as perdue.
+
+Sinon, utilise **Mot de passe oublié ?** sur la page de connexion : définir
+un nouveau mot de passe supprime toutes tes clés. Sans adresse e-mail
+confirmée, demande à l’exploitant de réinitialiser le deuxième facteur dans
+le panneau d’administration. Connecte-toi ensuite avec le mot de passe et
+ajoute une nouvelle clé.
 
 ## Le bouton manque {#missing}
 
 Les clés d’accès demandent un navigateur à jour et une adresse en
-HTTPS. Mets ton navigateur à jour ou connecte-toi avec ton mot de passe.
+HTTPS. Mets ton navigateur à jour. Si le bouton pour ajouter une clé manque,
+une application d’authentification protège ton compte.

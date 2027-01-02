@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 17:51+0100\n"
+"POT-Creation-Date: 2027-01-02 18:20+0100\n"
 "PO-Revision-Date: 2026-10-14 19:21+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1261,6 +1261,14 @@ msgid "Unknown pairing"
 msgstr "Connexion inconnue"
 
 #: internal/web/passkeys.go
+msgid "An authenticator app already protects the login; switch it off first"
+msgstr "Une application d’authentification protège déjà la connexion ; désactive-la d’abord"
+
+#: internal/web/passkeys.go
+msgid "Confirm the login with your passkey."
+msgstr "Confirme la connexion avec ta clé d’accès."
+
+#: internal/web/passkeys.go
 msgid "New passkey in your Standblatt account"
 msgstr "Nouvelle clé d’accès dans ton compte Standblatt"
 
@@ -1281,8 +1289,8 @@ msgid "The passkey could not be added"
 msgstr "La clé d’accès n’a pas pu être ajoutée"
 
 #: internal/web/passkeys.go
-msgid "The passkey was not accepted. Try again or log in with your password."
-msgstr "La clé d’accès n’a pas été acceptée. Réessaie ou connecte-toi avec ton mot de passe."
+msgid "The passkey was not accepted. Try again."
+msgstr "La clé d’accès n’a pas été acceptée. Réessaie."
 
 #: internal/web/passkeys.go
 msgid "This took too long. Start again."
@@ -2269,6 +2277,13 @@ msgstr "Ce code a déjà été utilisé ; attends le prochain."
 #: internal/web/totp.go
 msgid "Wrong code."
 msgstr "Code erroné."
+
+#: internal/web/totp.go
+msgid "Your passkeys already protect the login; remove them first"
+msgstr "Tes clés d’accès protègent déjà la connexion ; supprime-les d’abord"
+
+#~ msgid "The passkey was not accepted. Try again or log in with your password."
+#~ msgstr "La clé d’accès n’a pas été acceptée. Réessaie ou connecte-toi avec ton mot de passe."
 
 #~ msgid "remote"
 #~ msgstr "à distance"

@@ -5,7 +5,7 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 16:53+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: standblatt-help VERSION\nPOT-Creation-Date: 2027-01-02 17:22+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nLanguage: \nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: Title #
 #: ../src/help/en/explanation/closing.md:1
@@ -2684,7 +2684,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:4
 #, markdown-text
-msgid "You need this when you want to log in without typing a password, with a security key such as a YubiKey or with your phone or computer. The key checks your PIN, fingerprint or face, so it replaces both the password and the [second factor](two-factor.md). It only works at the real address of Standblatt, never on a copied login page."
+msgid "You need this when a password alone is not enough for your account, or when you want to log in without typing one: with a security key such as a YubiKey, or with your phone or computer. It only works at the real address of Standblatt, never on a copied login page."
 msgstr ""
 
 #. type: Title ##
@@ -2694,7 +2694,7 @@ msgid "Add a key {#add}"
 msgstr ""
 
 #. type: Bullet: '2. '
-#: ../src/help/en/how-to/passkey.md:11 ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/passkey.md:11 ../src/help/en/how-to/two-factor.md:14
 #, markdown-text
 msgid "Open **Account** (in the user menu at the bottom of the sidebar, on the start page or in My training's sidebar)."
 msgstr ""
@@ -2720,61 +2720,91 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:13
 #, markdown-text
-msgid "A security key without a PIN gets one in this step; your browser asks for it."
+msgid "From now on, your password alone no longer logs you in. An account is protected either by passkeys or by an [authenticator app](two-factor.md); switch the app off first if you use one."
 msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:15
 #, markdown-text
-msgid "If your account has a confirmed email address, Standblatt tells you by mail about every new key."
+msgid "A security key without a PIN gets one in this step; your browser asks for it."
 msgstr ""
 
 #. type: Plain text
 #: ../src/help/en/how-to/passkey.md:17
 #, markdown-text
+msgid "If your account has a confirmed email address, Standblatt tells you by mail about every new key."
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:19
+#, markdown-text
 msgid "Add a second key and keep it in a safe place, in case you lose the first one."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/how-to/passkey.md:18
+#: ../src/help/en/how-to/passkey.md:20
 #, markdown-text, no-wrap
 msgid "Log in {#login}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/passkey.md:21
-#, markdown-text
-msgid "On the login page, click **Use a passkey or security key** and follow your browser. You do not enter a user name, the key knows your account. **Stay logged in for 90 days** works here too."
-msgstr ""
-
-#. type: Plain text
 #: ../src/help/en/how-to/passkey.md:23
 #, markdown-text
-msgid "Your password still works, and with a second factor the login with the password still asks for its code."
+msgid "You have two ways on the login page:"
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/passkey.md:26
+#, markdown-text
+msgid "**Key only**: click **Use a passkey or security key** and follow your browser. You do not enter a user name, the key knows your account. The key asks for its PIN, your fingerprint or your face."
+msgstr ""
+
+#. type: Bullet: '- '
+#: ../src/help/en/how-to/passkey.md:26
+#, markdown-text
+msgid "**Password and key**: enter your user name and password and click **Log in**; your browser then asks for the key."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/how-to/passkey.md:24
+#: ../src/help/en/how-to/passkey.md:27
 #, markdown-text, no-wrap
 msgid "Remove a key {#remove}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/passkey.md:27
+#: ../src/help/en/how-to/passkey.md:30
 #, markdown-text
-msgid "Under **Passkeys and security keys**, click the bin next to the key. Do this at once when you lose one: your other devices are logged out too. If you set a new password with the link from **Forgot your password?**, or the operator sets one, all your keys are removed; add them again afterwards."
+msgid "Under **Passkeys and security keys**, click the bin next to the key and enter your password. Your other devices are logged out too. Without any key, your password alone is enough again."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/how-to/passkey.md:28
+#: ../src/help/en/how-to/passkey.md:31
+#, markdown-text, no-wrap
+msgid "Lost the key {#lost}"
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:34
+#, markdown-text
+msgid "If you have a second key, log in with it and remove the lost one at once."
+msgstr ""
+
+#. type: Plain text
+#: ../src/help/en/how-to/passkey.md:36
+#, markdown-text
+msgid "If not, use **Forgot your password?** on the login page: setting a new password removes all your keys. Without a confirmed email address, ask the platform operator to reset the second factor in the admin panel. Then log in with the password and add a new key."
+msgstr ""
+
+#. type: Title ##
+#: ../src/help/en/how-to/passkey.md:37
 #, markdown-text, no-wrap
 msgid "The button is missing {#missing}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/passkey.md:30
+#: ../src/help/en/how-to/passkey.md:39
 #, markdown-text
-msgid "Passkeys need an up-to-date browser and an address with HTTPS. Update your browser, or log in with your password."
+msgid "Passkeys need an up-to-date browser and an address with HTTPS. Update your browser. If the button to add a key is missing, an authenticator app protects your account."
 msgstr ""
 
 #. type: Title #
@@ -2789,81 +2819,87 @@ msgstr ""
 msgid "You need this when a password alone is not enough for your account, e.g. as a club admin. After the password, Standblatt then asks for the six-digit code of an authenticator app (Google Authenticator, Aegis, 1Password and the like)."
 msgstr ""
 
+#. type: Plain text
+#: ../src/help/en/how-to/two-factor.md:6
+#, markdown-text
+msgid "Do you have a security key such as a YubiKey? Then use [passkeys](passkey.md) instead; an account has either passkeys or an authenticator app."
+msgstr ""
+
 #. type: Title ##
-#: ../src/help/en/how-to/two-factor.md:5
+#: ../src/help/en/how-to/two-factor.md:7
 #, markdown-text, no-wrap
 msgid "Switch it on {#on}"
 msgstr ""
 
 #. type: Bullet: '1. '
-#: ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/two-factor.md:14
 #, markdown-text
 msgid "Install an authenticator app on your phone."
 msgstr ""
 
 #. type: Bullet: '3. '
-#: ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/two-factor.md:14
 #, markdown-text
 msgid "Under **Second factor**, click **Set up**."
 msgstr ""
 
 #. type: Bullet: '4. '
-#: ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/two-factor.md:14
 #, markdown-text
 msgid "Scan the QR code with the app. If it cannot scan, type the key shown below the code into the app."
 msgstr ""
 
 #. type: Bullet: '5. '
-#: ../src/help/en/how-to/two-factor.md:12
+#: ../src/help/en/how-to/two-factor.md:14
 #, markdown-text
 msgid "Enter the code the app shows in **Code from the app** and click **Switch on**."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:14
+#: ../src/help/en/how-to/two-factor.md:16
 #, markdown-text
 msgid "From now on, the login asks for **Code from your authenticator app** after the password. Each code works once."
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:16
+#: ../src/help/en/how-to/two-factor.md:18
 #: ../src/help/en/user-guide/login-language.md:34
 #, markdown-text
 msgid "![Account](../images/screenshots/account.png){ .screenshot }"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:18
+#: ../src/help/en/how-to/two-factor.md:20
 #, markdown-text
 msgid "If **Second factor** is missing on the page, the operator has switched the feature off for the whole server."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/how-to/two-factor.md:19
+#: ../src/help/en/how-to/two-factor.md:21
 #, markdown-text, no-wrap
 msgid "Switch it off {#off}"
 msgstr ""
 
 #. type: Bullet: '1. '
-#: ../src/help/en/how-to/two-factor.md:23
+#: ../src/help/en/how-to/two-factor.md:25
 #, markdown-text
 msgid "Open **Account**."
 msgstr ""
 
 #. type: Bullet: '2. '
-#: ../src/help/en/how-to/two-factor.md:23
+#: ../src/help/en/how-to/two-factor.md:25
 #, markdown-text
 msgid "Under **Second factor**, click **Switch off**, enter your password and confirm with **Switch off**."
 msgstr ""
 
 #. type: Title ##
-#: ../src/help/en/how-to/two-factor.md:24
+#: ../src/help/en/how-to/two-factor.md:26
 #, markdown-text, no-wrap
 msgid "Lost the phone {#lost}"
 msgstr ""
 
 #. type: Plain text
-#: ../src/help/en/how-to/two-factor.md:26
+#: ../src/help/en/how-to/two-factor.md:28
 #, markdown-text
 msgid "Without the app you cannot log in. Ask the platform operator to reset the second factor in the admin panel (**Reset second factor** on your user), then log in with the password and set it up again on the new phone."
 msgstr ""
@@ -5570,7 +5606,7 @@ msgstr ""
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/login-language.md:32
 #, markdown-text
-msgid "**Passkeys and security keys**: log in without a password, see below."
+msgid "**Passkeys and security keys**: log in with a key instead of or after the password, see below."
 msgstr ""
 
 #. type: Bullet: '- '
@@ -5648,7 +5684,7 @@ msgstr ""
 #. type: Plain text
 #: ../src/help/en/user-guide/login-language.md:50
 #, markdown-text
-msgid "A security key such as a YubiKey, or a passkey on your phone or computer, logs you in without a password and without a code; see [Log in with a passkey or security key](../how-to/passkey.md)."
+msgid "A security key such as a YubiKey, or a passkey on your phone or computer, logs you in without a password, or confirms the login after it. With a passkey in your account, the password alone is no longer enough, and there is no authenticator app next to it; see [Log in with a passkey or security key](../how-to/passkey.md)."
 msgstr ""
 
 #. type: Title ##

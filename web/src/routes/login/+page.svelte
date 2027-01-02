@@ -13,7 +13,7 @@
 	import { ApiError } from '#lib/api';
 	import { authOptionsQuery, meKey } from '#lib/me';
 	import { forgetMy, myKey } from '#lib/my.svelte';
-	import { passkeySupport } from '#lib/passkey';
+	import { passkeySupport, usePasskey } from '#lib/passkey';
 
 	const queryClient = useQueryClient();
 	const options = authOptionsQuery();
@@ -34,23 +34,22 @@
 		location.assign(next.startsWith('/') && !next.startsWith('//') ? next : '/');
 	}
 
-	/** Logs in with a passkey or security key; the key tells who the user is. */
-	async function withPasskey() {
+	/** Logs in with a passkey; without options of a login with password the key alone tells who the user is. */
+	async function withPasskey(options?: unknown) {
 		busy = true;
 		error = '';
 		try {
-			const { options } = await call(api.POST('/api/auth/passkey/options'));
-			const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(options as PublicKeyCredentialRequestOptionsJSON);
-			const credential = (await navigator.credentials.get({ publicKey })) as PublicKeyCredential;
-			enter(await call(api.POST('/api/auth/passkey', { body: { credential: credential.toJSON(), remember } })));
+			if (!passkeySupport()) throw new Error($t`Your login needs your passkey, but this browser cannot use passkeys here.`);
+			options ??= (await call(api.POST('/api/auth/passkey/options'))).options;
+			enter(await call(api.POST('/api/auth/passkey', { body: { credential: await usePasskey(options), remember } })));
 		} catch (err) {
-			error = err instanceof DOMException ? $t`No passkey was used. Try again or log in with your password.` : (err as Error).message;
+			error = err instanceof DOMException ? $t`No passkey was used. Try again.` : (err as Error).message;
 		} finally {
 			busy = false;
 		}
 	}
 
-	/** Logs in; asks for the two-factor code when the server requires it. */
+	/** Logs in; asks for the passkey or the two-factor code when the server requires it. */
 	async function submit(e: SubmitEvent) {
 		e.preventDefault();
 		busy = true;
@@ -58,6 +57,8 @@
 		try {
 			enter(await call(api.POST('/api/auth/login', { body: { name, password, code: needCode ? code : undefined, remember } })));
 		} catch (err) {
+			const passkey = err instanceof ApiError && err.errors.find((e) => e.location === 'passkey');
+			if (passkey) return await withPasskey(passkey.value);
 			if (err instanceof ApiError && err.status === 428) {
 				needCode = true;
 				return;
@@ -85,7 +86,7 @@
 		<FormError message={error} />
 		<Button type="submit" class="w-full" disabled={busy}>{$t`Log in`}</Button>
 		{#if passkeySupport()}
-			<Button variant="outline" class="w-full" disabled={busy} onclick={withPasskey}><Fingerprint />{$t`Use a passkey or security key`}</Button>
+			<Button variant="outline" class="w-full" disabled={busy} onclick={() => withPasskey()}><Fingerprint />{$t`Use a passkey or security key`}</Button>
 		{/if}
 	</form>
 	<div class="mt-6 flex flex-wrap justify-between gap-2 text-sm">

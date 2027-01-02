@@ -77,7 +77,8 @@ const userStatCols = `u.id, u.name, u.locale, u.created_at,
 	coalesce((SELECT array_agg(t.name || ' (' || coalesce(r.name, r.key) || ')' ORDER BY t.name)
 		FROM memberships m JOIN tenants t ON t.id = m.tenant_id JOIN roles r ON r.id = m.role_id WHERE m.user_id = u.id), '{}'),
 	coalesce(u.email, ''), u.email_verified_at IS NOT NULL,
-	(SELECT count(*) FROM training_sessions ts WHERE ts.user_id = u.id), u.totp_secret IS NOT NULL`
+	(SELECT count(*) FROM training_sessions ts WHERE ts.user_id = u.id),
+	u.totp_secret IS NOT NULL OR EXISTS (SELECT 1 FROM passkeys p WHERE p.user_id = u.id)`
 
 // scanUserStat reads one UserStat row.
 func scanUserStat(row pgx.Row) (UserStat, error) {

@@ -188,7 +188,13 @@ func TestAdminUserActions(t *testing.T) {
 	if code := e.loginStatus("anna", "anna-new-password"); code != http.StatusPreconditionRequired {
 		t.Fatalf("login with a second factor: %d", code)
 	}
+	if _, err := e.st.CreatePasskey(ctx, uid, "key", []byte("key"), []byte("{}")); err != nil {
+		t.Fatal(err)
+	}
 	p.done(user+"/totp/delete", user)
+	if keys, err := e.st.ListPasskeys(ctx, uid); err != nil || len(keys) != 0 {
+		t.Errorf("passkeys after the reset: %v %v", keys, err)
+	}
 	if code := e.loginStatus("anna", "anna-new-password"); code != 200 {
 		t.Errorf("login after the second factor was reset: %d", code)
 	}

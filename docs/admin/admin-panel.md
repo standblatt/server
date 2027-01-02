@@ -18,11 +18,11 @@ The list shows users, events and registrations per club and the creation date. *
 
 ## Users
 
-Search by a part of the name or email. The list shows the email with its status (confirmed or not), the clubs, whether the second factor is on, active sessions and the last login. **Create user** takes a user name, an optional email and a password; without a password the user gets a mail with a link to set one (an email is required then). On the user page:
+Search by a part of the name or email. The list shows the email with its status (confirmed or not), the clubs, whether the second factor (authenticator app or passkeys) is on, active sessions and the last login. **Create user** takes a user name, an optional email and a password; without a password the user gets a mail with a link to set one (an email is required then). On the user page:
 
 ![User page of the admin panel](../../web/static/help/screenshots/admin-user.png)
 
-- **Account**: sessions and last login, second factor, language, number of training sessions; **Log out everywhere** ends all sessions, **Reset second factor** removes the authenticator of a user who lost the phone.
+- **Account**: sessions and last login, second factor, language, number of training sessions; **Log out everywhere** ends all sessions, **Reset second factor** removes the authenticator and the passkeys of a user who lost the phone or key.
 - **Email**: set, change or clear the address and tick *verified* when you know it is right. **Send password link** mails a link valid for seven days to set a new password; prefer it over setting a password by hand.
 - **Password**: **Set password** sets it directly (at least 10 characters), logs the user out everywhere, revokes their API tokens and removes their passkeys.
 - **Clubs**: the memberships with **remove**; assign on the club page.

@@ -2,6 +2,8 @@
 
 You need this when a password alone is not enough for your account, e.g. as a club admin. After the password, Standblatt then asks for the six-digit code of an authenticator app (Google Authenticator, Aegis, 1Password and the like).
 
+Do you have a security key such as a YubiKey? Then use [passkeys](passkey.md) instead; an account has either passkeys or an authenticator app.
+
 ## Switch it on {#on}
 
 1. Install an authenticator app on your phone.

@@ -506,7 +506,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Remove a passkey or security key and end the other sessions */
+        /** Remove a passkey or security key and end the other sessions; needs the password */
         delete: operations["delete-passkey"];
         options?: never;
         head?: never;
@@ -3063,6 +3063,9 @@ export interface components {
         "Delete-my-accountRequest": {
             password: string;
         };
+        DeleteInBody: {
+            password: string;
+        };
         DisableInBody: {
             password: string;
         };
@@ -3605,7 +3608,7 @@ export interface components {
             locale: "en" | "de" | "fr" | "it";
         };
         LoginInputBody: {
-            /** @description Authenticator code; the login answers 428 when it is needed */
+            /** @description Authenticator code; the login answers 428 when it is needed. A user with passkeys gets 428 with the options for the browser in errors[0].value (location passkey) and finishes with POST /api/auth/passkey */
             code?: string;
             name: string;
             password: string;
@@ -5784,7 +5787,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteInBody"];
+            };
+        };
         responses: {
             /** @description No Content */
             204: {

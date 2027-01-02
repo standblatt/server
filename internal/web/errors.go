@@ -15,6 +15,8 @@ import (
 type apiError struct {
 	status int
 	parts  []domain.Problem
+	// passkey are the options for the browser when a login still needs the user's passkey.
+	passkey any
 }
 
 // Error returns the untranslated parts of the error joined with semicolons.
@@ -34,7 +36,7 @@ func (e *apiError) detail(l i18n.Lang) string {
 
 // one returns an apiError with status and a single problem.
 func one(status int, format string, a []any) error {
-	return &apiError{status, []domain.Problem{domain.Problemf(format, a...)}}
+	return &apiError{status: status, parts: []domain.Problem{domain.Problemf(format, a...)}}
 }
 
 // The error constructors of the handlers; `make i18n` extracts their first argument.
@@ -60,7 +62,7 @@ func tooMany(format string, a ...any) error { return one(http.StatusTooManyReque
 
 // invalidList answers 422 with validation problems, each translated on its own.
 func invalidList(errs []domain.Problem) error {
-	return &apiError{http.StatusUnprocessableEntity, errs}
+	return &apiError{status: http.StatusUnprocessableEntity, parts: errs}
 }
 
 // acceptLang is the two-letter language of an Accept-Language header, "" when there is none.
@@ -91,7 +93,11 @@ func translateErrors(ctx huma.Context, _ string, v any) (any, error) {
 	l := requestLang(ctx.Header("Accept-Language"))
 	switch e := v.(type) {
 	case *apiError:
-		return &huma.ErrorModel{Status: e.status, Title: http.StatusText(e.status), Detail: e.detail(l)}, nil
+		m := &huma.ErrorModel{Status: e.status, Title: http.StatusText(e.status), Detail: e.detail(l)}
+		if e.passkey != nil {
+			m.Errors = []*huma.ErrorDetail{{Location: "passkey", Value: e.passkey}}
+		}
+		return m, nil
 	case *huma.ErrorModel:
 		e.Detail = i18n.T(l, e.Detail)
 		for _, d := range e.Errors {

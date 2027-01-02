@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { t } from 'lingui-for-svelte/macro';
-	import { createQuery, useQueryClient } from '@tanstack/svelte-query';
+	import { useQueryClient } from '@tanstack/svelte-query';
 	import { toast } from 'svelte-sonner';
 	import Fingerprint from '@lucide/svelte/icons/fingerprint-pattern';
 	import Plus from '@lucide/svelte/icons/plus';
@@ -9,15 +9,15 @@
 	import { Button } from './components/ui/button';
 	import * as Dialog from './components/ui/dialog';
 	import { Input } from './components/ui/input';
-	import { ask } from './confirm.svelte';
 	import { formatDate } from './format';
 	import FormError from './FormError.svelte';
 	import FormField from './FormField.svelte';
-	import { passkeySupport } from './passkey';
+	import { meQuery } from './me';
+	import { passkeySupport, passkeysKey, passkeysQuery } from './passkey';
 
-	const key = ['me', 'passkeys'];
 	const queryClient = useQueryClient();
-	const passkeys = createQuery(() => ({ queryKey: key, queryFn: () => call(api.GET('/api/me/passkeys')) }));
+	const me = meQuery();
+	const passkeys = passkeysQuery();
 
 	let open = $state(false);
 	let name = $state('');
@@ -43,7 +43,7 @@
 			await call(api.POST('/api/me/passkeys', { body: { name, credential: credential.toJSON() } }));
 			open = false;
 			password = '';
-			await queryClient.invalidateQueries({ queryKey: key });
+			await queryClient.invalidateQueries({ queryKey: passkeysKey });
 			toast.success($t`Passkey added`);
 		} catch (err) {
 			if (!(err instanceof DOMException)) error = (err as Error).message;
@@ -54,12 +54,20 @@
 		}
 	}
 
-	/** Asks for confirmation, then removes a passkey. */
-	async function remove(id: number, passkey: string) {
-		if (!(await ask({ title: $t`Remove "${passkey}"?`, description: $t`You can no longer log in with it, and your other devices are logged out.`, action: $t`Remove`, destructive: true }))) return;
-		await call(api.DELETE('/api/me/passkeys/{id}', { params: { path: { id } } }));
-		await queryClient.invalidateQueries({ queryKey: key });
-		toast.success($t`Passkey removed. Other devices were logged out.`);
+	let removing = $state<{ id: number; name: string }>();
+	/** Removes the chosen passkey after checking the password. */
+	async function remove(e: SubmitEvent) {
+		e.preventDefault();
+		error = '';
+		try {
+			await call(api.DELETE('/api/me/passkeys/{id}', { params: { path: { id: removing!.id } }, body: { password } }));
+			removing = undefined;
+			password = '';
+			await queryClient.invalidateQueries({ queryKey: passkeysKey });
+			toast.success($t`Passkey removed. Other devices were logged out.`);
+		} catch (err) {
+			error = (err as Error).message;
+		}
 	}
 </script>
 
@@ -68,9 +76,13 @@
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<div>
 				<h2 class="flex items-center gap-2 font-semibold"><Fingerprint class="size-4" />{$t`Passkeys and security keys`}</h2>
-				<p class="text-sm text-muted-foreground">{$t`Log in without a password: with a security key such as a YubiKey, or with your phone or computer.`}</p>
+				<p class="text-sm text-muted-foreground">
+					{me.data?.totp
+						? $t`Your login is protected by an authenticator app. Switch that off first to use passkeys instead.`
+						: $t`Log in with a security key such as a YubiKey, or with your phone or computer. The password alone is not enough then.`}
+				</p>
 			</div>
-			{#if passkeySupport()}<Button variant="outline" size="sm" onclick={start}><Plus />{$t`Add passkey`}</Button>{/if}
+			{#if passkeySupport() && !me.data?.totp}<Button variant="outline" size="sm" onclick={start}><Plus />{$t`Add passkey`}</Button>{/if}
 		</div>
 		{#if passkeys.data?.length}
 			<ul class="mt-2 divide-y text-sm">
@@ -82,7 +94,10 @@
 								{$t`added ${formatDate(p.createdAt.slice(0, 10))}`} · {p.lastUsedAt ? $t`last used ${formatDate(p.lastUsedAt.slice(0, 10))}` : $t`never used`}
 							</div>
 						</div>
-						<Button variant="ghost" size="icon-xs" onclick={() => remove(p.id, p.name)} aria-label={$t`Remove ${p.name}`}><Trash /></Button>
+						<Button variant="ghost" size="icon-xs" onclick={() => {
+								password = error = '';
+								removing = p;
+							}} aria-label={$t`Remove ${p.name}`}><Trash /></Button>
 					</li>
 				{/each}
 			</ul>
@@ -101,6 +116,23 @@
 			<FormField label={$t`Your password`}><Input type="password" bind:value={password} required name="password" autocomplete="current-password" /></FormField>
 			<FormError message={error} />
 			<Button type="submit" disabled={busy}>{$t`Continue`}</Button>
+		</form>
+	</Dialog.Content>
+</Dialog.Root>
+
+<Dialog.Root open={!!removing} onOpenChange={(o) => !o && (removing = undefined)}>
+	<Dialog.Content class="sm:max-w-md">
+		<Dialog.Header>
+			<Dialog.Title>{$t`Remove "${removing?.name ?? ''}"?`}</Dialog.Title>
+			<Dialog.Description>
+				{$t`You can no longer log in with it, and your other devices are logged out.`}
+				{#if passkeys.data?.length === 1}{$t`It is your last one: your password alone is enough again.`}{/if}
+			</Dialog.Description>
+		</Dialog.Header>
+		<form class="grid gap-3" onsubmit={remove}>
+			<FormField label={$t`Your password`}><Input type="password" bind:value={password} required name="password" autocomplete="current-password" /></FormField>
+			<FormError message={error} />
+			<Button type="submit" variant="destructive">{$t`Remove`}</Button>
 		</form>
 	</Dialog.Content>
 </Dialog.Root>

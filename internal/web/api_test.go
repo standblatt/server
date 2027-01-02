@@ -497,7 +497,7 @@ func TestAdminPanel(t *testing.T) {
 	}
 	code, b2 := e.do(e.client(), "POST", "/api/auth/reset", map[string]string{"token": tokenRe.FindStringSubmatch(m.Text())[1], "password": "xaver-new-password"})
 	expect(t, "reset with the admin link", code, 204, b2)
-	if _, _, err := e.st.PasskeyOwner(t.Context(), []byte("key")); !errors.Is(err, store.ErrNotFound) {
+	if _, err := e.st.PasskeyOwner(t.Context(), []byte("key")); !errors.Is(err, store.ErrNotFound) {
 		t.Errorf("the passkey survived the reset: %v", err)
 	}
 

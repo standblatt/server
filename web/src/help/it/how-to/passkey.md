@@ -1,10 +1,9 @@
 # Accedere con una passkey o una chiave di sicurezza
 
-Ti serve se vuoi accedere senza digitare la password, con una chiave di
-sicurezza come una YubiKey oppure con il telefono o il computer. La chiave
-verifica il PIN, l’impronta o il volto e sostituisce così sia la password
-sia il [secondo fattore](two-factor.md). Funziona solo al vero indirizzo di
-Standblatt, mai su una pagina di accesso contraffatta.
+Ti serve se per il tuo account la sola password non basta, o se vuoi
+accedere senza digitarla: con una chiave di sicurezza come una YubiKey,
+oppure con il telefono o il computer. La chiave funziona solo al vero
+indirizzo di Standblatt, mai su una pagina di accesso contraffatta.
 
 ## Aggiungere una chiave {#add}
 
@@ -17,6 +16,10 @@ Standblatt, mai su una pagina di accesso contraffatta.
    toccala. Per una passkey sul telefono o sul computer usa l’impronta, il
    volto o il PIN del dispositivo.
 
+Da ora la sola password non basta più per accedere. Un account è protetto o
+dalle passkey o da un’[app di autenticazione](two-factor.md); se usi l’app,
+disattivala prima.
+
 Una chiave di sicurezza senza PIN ne riceve uno in questo passaggio; te lo
 chiede il browser.
 
@@ -28,22 +31,32 @@ perdessi la prima.
 
 ## Accedere {#login}
 
-Nella pagina di accesso fai clic su **Usa una passkey o una chiave di
-sicurezza** e segui il browser. Non inserisci nessun nome utente, la chiave
-conosce il tuo account. **Resta connesso per 90 giorni** funziona anche qui.
+Nella pagina di accesso hai due possibilità:
 
-La password continua a funzionare e, con un secondo fattore, l’accesso con
-la password chiede ancora il codice.
+- **Solo chiave**: fai clic su **Usa una passkey o una chiave di sicurezza**
+  e segui il browser. Non inserisci nessun nome utente, la chiave conosce il
+  tuo account. Ti chiede il suo PIN, l’impronta o il volto.
+- **Password e chiave**: inserisci nome utente e password e fai clic su
+  **Accedi**; il browser chiede poi la chiave.
 
 ## Rimuovere una chiave {#remove}
 
 Sotto **Passkey e chiavi di sicurezza** fai clic sul cestino accanto alla
-chiave. Fallo subito se ne perdi una: anche gli altri dispositivi vengono
-disconnessi. Se imposti una nuova password con il link di **Password
-dimenticata?**, o se la imposta il gestore, tutte le tue chiavi vengono
-rimosse; aggiungile di nuovo in seguito.
+chiave e inserisci la password. Anche gli altri dispositivi vengono
+disconnessi. Senza nessuna chiave basta di nuovo la sola password.
+
+## Chiave persa {#lost}
+
+Se hai una seconda chiave, accedi con quella e rimuovi subito quella persa.
+
+Altrimenti usa **Password dimenticata?** nella pagina di accesso: impostando
+una nuova password vengono rimosse tutte le tue chiavi. Senza un indirizzo
+e-mail confermato, chiedi al gestore di reimpostare il secondo fattore nel
+pannello di amministrazione. Poi accedi con la password e aggiungi una nuova
+chiave.
 
 ## Il pulsante manca {#missing}
 
 Le passkey richiedono un browser aggiornato e un indirizzo HTTPS. Aggiorna
-il browser o accedi con la password.
+il browser. Se manca il pulsante per aggiungere una chiave, il tuo account è
+protetto da un’app di autenticazione.

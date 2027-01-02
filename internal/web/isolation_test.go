@@ -524,6 +524,7 @@ func TestAnonymousAccess(t *testing.T) {
 		"totp-enable":           obj{"code": "123456", "secret": "ABCDEFGHIJKLMNOP"},
 		"totp-disable":          obj{"password": "x"},
 		"passkey-options":       obj{"password": "x"},
+		"delete-passkey":        obj{"password": "x"},
 		"create-passkey":        obj{"name": "x", "credential": obj{}},
 		"delete-my-account":     obj{"password": "x"},
 		"import-my-competition": obj{"disciplineId": 1},

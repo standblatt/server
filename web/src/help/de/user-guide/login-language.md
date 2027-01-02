@@ -50,8 +50,8 @@ den Betreiber, im Admin-Panel ein neues Passwort zu setzen.
   Zeichen). Andere Geräte werden abgemeldet, das aktuelle bleibt angemeldet.
 - **Sprache und Darstellung**: die Oberflächensprache deines Kontos und
   heller oder dunkler Modus.
-- **Passkeys und Sicherheitsschlüssel**: ohne Passwort anmelden, siehe
-  unten.
+- **Passkeys und Sicherheitsschlüssel**: mit einem Schlüssel statt oder nach
+  dem Passwort anmelden, siehe unten.
 - **Zweiter Faktor**: siehe unten.
 - **API-Tokens**: siehe unten.
 - **Konto löschen**: nur für Konten ohne Verein; Trainingslogbuch, Ziele und
@@ -88,8 +88,10 @@ verwenden](../reference/permissions.md#token-use).
 ## Passkeys und Sicherheitsschlüssel {#passkeys}
 
 Ein Sicherheitsschlüssel wie ein YubiKey oder ein Passkey auf deinem Handy
-oder Computer meldet dich ohne Passwort und ohne Code an; siehe [Mit Passkey
-oder Sicherheitsschlüssel anmelden](../how-to/passkey.md).
+oder Computer meldet dich ohne Passwort an oder bestätigt die Anmeldung
+danach. Mit einem Passkey im Konto reicht das Passwort allein nicht mehr,
+und eine Authenticator-App gibt es daneben nicht; siehe [Mit Passkey oder
+Sicherheitsschlüssel anmelden](../how-to/passkey.md).
 
 ## Zweiter Faktor {#totp}
 

@@ -52,8 +52,8 @@ panneau d’administration.
   utilises reste connecté.
 - **Langue et apparence** : la langue de l’interface de ton compte et le
   mode clair ou sombre.
-- **Clés d’accès et de sécurité** : se connecter sans mot de passe, voir
-  ci-dessous.
+- **Clés d’accès et de sécurité** : se connecter avec une clé à la place ou
+  à la suite du mot de passe, voir ci-dessous.
 - **Deuxième facteur** : voir ci-dessous.
 - **Jetons API** : voir ci-dessous.
 - **Supprimer le compte** : seulement pour les comptes sans société ; le
@@ -92,8 +92,11 @@ jeton](../reference/permissions.md#token-use).
 ## Clés d’accès et de sécurité {#passkeys}
 
 Une clé de sécurité comme une YubiKey, ou une clé d’accès sur ton téléphone
-ou ton ordinateur, te connecte sans mot de passe et sans code ; voir [Se
-connecter avec une clé d’accès ou de sécurité](../how-to/passkey.md).
+ou ton ordinateur, te connecte sans mot de passe ou confirme la connexion
+après celui-ci. Avec une clé d’accès dans ton compte, le mot de passe seul
+ne suffit plus, et il n’y a pas d’application d’authentification à côté ;
+voir [Se connecter avec une clé d’accès ou de
+sécurité](../how-to/passkey.md).
 
 ## Deuxième facteur {#totp}
 

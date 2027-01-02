@@ -5,6 +5,10 @@ z. B. als Vereins-Admin. Nach dem Passwort fragt Standblatt dann nach dem
 sechsstelligen Code einer Authenticator-App (Google Authenticator, Aegis,
 1Password und ähnliche).
 
+Hast du einen Sicherheitsschlüssel wie einen YubiKey? Dann verwende
+stattdessen [Passkeys](passkey.md); ein Konto hat entweder Passkeys oder
+eine Authenticator-App.
+
 ## Einschalten {#on}
 
 1. Installiere eine Authenticator-App auf deinem Handy.

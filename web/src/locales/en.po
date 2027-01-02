@@ -2844,6 +2844,10 @@ msgstr "Invite by email"
 msgid "It is shown only this once. Send it as \"Authorization: Bearer <token>\"."
 msgstr "It is shown only this once. Send it as \"Authorization: Bearer <token>\"."
 
+#: src/lib/Passkeys.svelte
+msgid "It is your last one: your password alone is enough again."
+msgstr "It is your last one: your password alone is enough again."
+
 #: src/lib/forms/Properties.svelte
 msgid "Italic"
 msgstr "Italic"
@@ -3222,8 +3226,8 @@ msgid "Log in to connect the computer with the code to a range of your club."
 msgstr "Log in to connect the computer with the code to a range of your club."
 
 #: src/lib/Passkeys.svelte
-msgid "Log in without a password: with a security key such as a YubiKey, or with your phone or computer."
-msgstr "Log in without a password: with a security key such as a YubiKey, or with your phone or computer."
+msgid "Log in with a security key such as a YubiKey, or with your phone or computer. The password alone is not enough then."
+msgstr "Log in with a security key such as a YubiKey, or with your phone or computer. The password alone is not enough then."
 
 #: src/routes/my/+page.svelte
 msgid "Log my first training"
@@ -3678,8 +3682,8 @@ msgid "No lane: the shooter waits."
 msgstr "No lane: the shooter waits."
 
 #: src/routes/login/+page.svelte
-msgid "No passkey was used. Try again or log in with your password."
-msgstr "No passkey was used. Try again or log in with your password."
+msgid "No passkey was used. Try again."
+msgstr "No passkey was used. Try again."
 
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "No print agent yet."
@@ -4761,9 +4765,10 @@ msgstr "Remote shooters"
 msgid "Remove"
 msgstr "Remove"
 
+#. placeholder {0}: removing?.name ?? ''
 #: src/lib/Passkeys.svelte
-msgid "Remove \"{passkey}\"?"
-msgstr "Remove \"{passkey}\"?"
+msgid "Remove \"{0}\"?"
+msgstr "Remove \"{0}\"?"
 
 #. placeholder {0}: c.name
 #. placeholder {0}: p.name
@@ -6574,6 +6579,18 @@ msgstr "Your last 30 days average {0}. {1} more per shot to go."
 #: src/routes/my/+page.svelte
 msgid "Your log is empty — let's change that."
 msgstr "Your log is empty — let's change that."
+
+#: src/lib/Passkeys.svelte
+msgid "Your login is protected by an authenticator app. Switch that off first to use passkeys instead."
+msgstr "Your login is protected by an authenticator app. Switch that off first to use passkeys instead."
+
+#: src/routes/login/+page.svelte
+msgid "Your login needs your passkey, but this browser cannot use passkeys here."
+msgstr "Your login needs your passkey, but this browser cannot use passkeys here."
+
+#: src/lib/TwoFactor.svelte
+msgid "Your passkeys already protect your login. Remove them first to use an authenticator app instead."
+msgstr "Your passkeys already protect your login. Remove them first to use an authenticator app instead."
 
 #: src/lib/AccountSettings.svelte
 #: src/lib/Passkeys.svelte

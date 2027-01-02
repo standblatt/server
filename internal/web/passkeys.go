@@ -14,6 +14,7 @@ import (
 	"github.com/go-webauthn/webauthn/protocol"
 	"github.com/go-webauthn/webauthn/webauthn"
 
+	"github.com/standblatt/server/internal/domain"
 	"github.com/standblatt/server/internal/i18n"
 	"github.com/standblatt/server/internal/mail"
 	"github.com/standblatt/server/internal/store"
@@ -75,9 +76,22 @@ func (s *Server) webAuthn(ctx context.Context) (*webauthn.WebAuthn, error) {
 	return w, nil
 }
 
+// The purposes of a passkey challenge. An answer only counts for what its challenge was made for.
+const (
+	passkeyAdd    = "add"    // adding a key to the account
+	passkeyAlone  = "alone"  // a login with nothing but the key, which must verify the person
+	passkeySecond = "second" // the second step of a login whose password was right
+)
+
+// passkeyChallenge is what the server keeps of a started registration or login.
+type passkeyChallenge struct {
+	Purpose string               `json:"purpose"`
+	Session webauthn.SessionData `json:"session"`
+}
+
 // savePasskeyChallenge keeps a started registration or login until the browser answers.
-func (s *Server) savePasskeyChallenge(ctx context.Context, sess *webauthn.SessionData) error {
-	data, err := json.Marshal(sess)
+func (s *Server) savePasskeyChallenge(ctx context.Context, purpose string, sess *webauthn.SessionData) error {
+	data, err := json.Marshal(passkeyChallenge{purpose, *sess})
 	if err != nil {
 		return err
 	}
@@ -85,13 +99,49 @@ func (s *Server) savePasskeyChallenge(ctx context.Context, sess *webauthn.Sessio
 }
 
 // takePasskeyChallenge returns the started registration or login an answer belongs to; each challenge works once.
-func (s *Server) takePasskeyChallenge(ctx context.Context, challenge string) (webauthn.SessionData, error) {
-	var sess webauthn.SessionData
+func (s *Server) takePasskeyChallenge(ctx context.Context, challenge string) (passkeyChallenge, error) {
+	var c passkeyChallenge
 	data, err := s.Store.TakePasskeyChallenge(ctx, challenge)
 	if err != nil {
-		return sess, err
+		return c, err
 	}
-	return sess, json.Unmarshal(data, &sess)
+	return c, json.Unmarshal(data, &c)
+}
+
+// passkeyUser returns u with the credential records of all their passkeys.
+func (s *Server) passkeyUser(ctx context.Context, u store.User) (passkeyUser, error) {
+	records, err := s.Store.PasskeyCredentials(ctx, u.ID)
+	if err != nil {
+		return passkeyUser{}, err
+	}
+	user := passkeyUser{User: u, credentials: make([]webauthn.Credential, len(records))}
+	for i, r := range records {
+		if err := json.Unmarshal(r, &user.credentials[i]); err != nil {
+			return passkeyUser{}, err
+		}
+	}
+	return user, nil
+}
+
+// askPasskey answers a login whose password was right with 428 and the options for the browser when the user has
+// passkeys; the password alone is not enough then. The key need not verify the person here, the password did.
+func (s *Server) askPasskey(ctx context.Context, u store.User) error {
+	user, err := s.passkeyUser(ctx, u)
+	if err != nil || len(user.credentials) == 0 {
+		return err
+	}
+	w, err := s.webAuthn(ctx)
+	if err != nil {
+		return err
+	}
+	assertion, sess, err := w.BeginLogin(user, webauthn.WithUserVerification(protocol.VerificationPreferred))
+	if err != nil {
+		return err
+	}
+	if err := s.savePasskeyChallenge(ctx, passkeySecond, sess); err != nil {
+		return err
+	}
+	return &apiError{status: http.StatusPreconditionRequired, parts: []domain.Problem{domain.Problemf("Confirm the login with your passkey.")}, passkey: assertion.Response}
 }
 
 // passkeyRefused logs why the answer of a key was not accepted and returns the error for the user.
@@ -102,11 +152,11 @@ func (s *Server) passkeyRefused(ctx context.Context, err error) error {
 		detail += ": " + pe.DevInfo
 	}
 	s.Log.Warn("passkey refused", "err", detail, "remote", reqInfo(ctx).ip)
-	return unauthorized("The passkey was not accepted. Try again or log in with your password.")
+	return unauthorized("The passkey was not accepted. Try again.")
 }
 
-// passkeyLogin checks the answer of a key, which names the user, and starts a session. The key verified the person by
-// PIN or biometrics, so it stands for the password and the second factor.
+// passkeyLogin checks the answer of a key and starts a session. Either the key did everything: it names the user and
+// verified the person by PIN or biometrics. Or it is the second step after the password, for the user askPasskey saw.
 func (s *Server) passkeyLogin(ctx context.Context, in *PasskeyLoginInput) (*LoginOutput, error) {
 	if err := s.checkMaintenance(ctx); err != nil {
 		return nil, err
@@ -126,25 +176,32 @@ func (s *Server) passkeyLogin(ctx context.Context, in *PasskeyLoginInput) (*Logi
 	if err != nil {
 		return nil, invalid("Not an answer of a passkey")
 	}
-	sess, err := s.takePasskeyChallenge(ctx, answer.Response.CollectedClientData.Challenge)
+	challenge, err := s.takePasskeyChallenge(ctx, answer.Response.CollectedClientData.Challenge)
 	if errors.Is(err, store.ErrNotFound) {
 		return nil, s.passkeyRefused(ctx, errors.New("unknown, used or expired challenge"))
 	} else if err != nil {
 		return nil, err
 	}
-	var user passkeyUser
-	var lookupErr error
-	_, cred, err := w.ValidatePasskeyLogin(func(rawID, _ []byte) (webauthn.User, error) {
-		var data []byte
-		if user.User, data, lookupErr = s.Store.PasskeyOwner(ctx, rawID); lookupErr != nil {
-			return nil, lookupErr
-		}
-		user.credentials = make([]webauthn.Credential, 1)
-		lookupErr = json.Unmarshal(data, &user.credentials[0])
-		return user, lookupErr
-	}, sess, answer)
-	if lookupErr != nil && !errors.Is(lookupErr, store.ErrNotFound) {
-		return nil, lookupErr
+	owner, err := s.Store.PasskeyOwner(ctx, answer.RawID)
+	if errors.Is(err, store.ErrNotFound) {
+		return nil, s.passkeyRefused(ctx, errors.New("unknown passkey"))
+	} else if err != nil {
+		return nil, err
+	}
+	user, err := s.passkeyUser(ctx, owner)
+	if err != nil {
+		return nil, err
+	}
+	var cred *webauthn.Credential
+	method := "passkey"
+	switch challenge.Purpose {
+	case passkeyAlone:
+		_, cred, err = w.ValidatePasskeyLogin(func(_, _ []byte) (webauthn.User, error) { return user, nil }, challenge.Session, answer)
+	case passkeySecond:
+		method = "password+passkey"
+		cred, err = w.ValidateLogin(user, challenge.Session, answer)
+	default:
+		err = errors.New("the challenge is not for a login")
 	}
 	if err != nil {
 		return nil, s.passkeyRefused(ctx, err)
@@ -162,7 +219,16 @@ func (s *Server) passkeyLogin(ctx context.Context, in *PasskeyLoginInput) (*Logi
 	} else if err != nil {
 		return nil, err
 	}
-	return s.startSession(ctx, user.User, in.Body.Remember, "passkey")
+	return s.startSession(ctx, user.User, in.Body.Remember, method)
+}
+
+// noAuthenticator refuses passkeys while an authenticator app protects the login; an account has one or the other.
+func (s *Server) noAuthenticator(ctx context.Context, userID int64) error {
+	secret, _, err := s.Store.TOTP(ctx, userID)
+	if err == nil && s.TOTP && secret != "" {
+		err = conflict("An authenticator app already protects the login; switch it off first")
+	}
+	return err
 }
 
 // passkeyAdded tells the user by mail about a new passkey, so a foreign one does not go unnoticed.
@@ -203,7 +269,7 @@ func (s *Server) registerPasskeys(api huma.API) {
 		}
 		out := &PasskeyOptions{}
 		out.Body.Options = assertion.Response
-		return out, s.savePasskeyChallenge(ctx, sess)
+		return out, s.savePasskeyChallenge(ctx, passkeyAlone, sess)
 	})
 
 	huma.Register(api, huma.Operation{
@@ -236,19 +302,16 @@ func (s *Server) registerPasskeys(api huma.API) {
 		if err != nil {
 			return nil, err
 		}
+		if err := s.noAuthenticator(ctx, u.ID); err != nil {
+			return nil, err
+		}
 		w, err := s.webAuthn(ctx)
 		if err != nil {
 			return nil, err
 		}
-		records, err := s.Store.PasskeyCredentials(ctx, u.ID)
+		user, err := s.passkeyUser(ctx, u)
 		if err != nil {
 			return nil, err
-		}
-		user := passkeyUser{User: u, credentials: make([]webauthn.Credential, len(records))}
-		for i, r := range records {
-			if err := json.Unmarshal(r, &user.credentials[i]); err != nil {
-				return nil, err
-			}
 		}
 		creation, sess, err := w.BeginRegistration(user,
 			webauthn.WithAuthenticatorSelection(protocol.AuthenticatorSelection{
@@ -261,7 +324,7 @@ func (s *Server) registerPasskeys(api huma.API) {
 		}
 		out := &PasskeyOptions{}
 		out.Body.Options = creation.Response
-		return out, s.savePasskeyChallenge(ctx, sess)
+		return out, s.savePasskeyChallenge(ctx, passkeyAdd, sess)
 	})
 
 	type createIn struct {
@@ -282,6 +345,9 @@ func (s *Server) registerPasskeys(api huma.API) {
 		if name == "" {
 			return nil, invalid("Name is required")
 		}
+		if err := s.noAuthenticator(ctx, u.ID); err != nil {
+			return nil, err
+		}
 		w, err := s.webAuthn(ctx)
 		if err != nil {
 			return nil, err
@@ -294,14 +360,14 @@ func (s *Server) registerPasskeys(api huma.API) {
 		if err != nil {
 			return nil, invalid("Not an answer of a passkey")
 		}
-		sess, err := s.takePasskeyChallenge(ctx, answer.Response.CollectedClientData.Challenge)
+		challenge, err := s.takePasskeyChallenge(ctx, answer.Response.CollectedClientData.Challenge)
 		if errors.Is(err, store.ErrNotFound) {
 			return nil, gone("This took too long. Start again.")
 		} else if err != nil {
 			return nil, err
 		}
-		cred, err := w.CreateCredential(passkeyUser{User: u}, sess, answer)
-		if err != nil {
+		cred, err := w.CreateCredential(passkeyUser{User: u}, challenge.Session, answer)
+		if err != nil || challenge.Purpose != passkeyAdd {
 			s.Log.Warn("passkey not added", "user", u.Name, "err", err)
 			return nil, invalid("The passkey could not be added")
 		}
@@ -321,13 +387,16 @@ func (s *Server) registerPasskeys(api huma.API) {
 	})
 
 	type deleteIn struct {
-		ID int64 `path:"id"`
+		ID   int64 `path:"id"`
+		Body struct {
+			Password string `json:"password" minLength:"1"`
+		}
 	}
 	huma.Register(api, huma.Operation{
 		OperationID: "delete-passkey", Method: http.MethodDelete, Path: "/api/me/passkeys/{id}", Tags: []string{"auth"},
-		Summary: "Remove a passkey or security key and end the other sessions", DefaultStatus: http.StatusNoContent,
+		Summary: "Remove a passkey or security key and end the other sessions; needs the password", DefaultStatus: http.StatusNoContent,
 	}, func(ctx context.Context, in *deleteIn) (*struct{}, error) {
-		u, err := currentUser(ctx)
+		u, err := s.checkPassword(ctx, in.Body.Password)
 		if err != nil {
 			return nil, err
 		}

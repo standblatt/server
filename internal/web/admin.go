@@ -565,10 +565,13 @@ func (s *Server) sendPasswordLink(r *http.Request, userID int64) error {
 	return nil
 }
 
-// adminResetTOTP switches off the second factor of the user in the path.
+// adminResetTOTP removes the authenticator and the passkeys of the user in the path.
 func (s *Server) adminResetTOTP(w http.ResponseWriter, r *http.Request) {
 	id := pathID(r)
 	err := s.Store.SetTOTP(r.Context(), id, "")
+	if err == nil {
+		err = s.Store.DeleteUserPasskeys(r.Context(), id)
+	}
 	if err == nil {
 		s.adminLog(r, "2fa reset", strconv.FormatInt(id, 10))
 	}

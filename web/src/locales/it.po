@@ -2845,6 +2845,10 @@ msgstr "Invita via e-mail"
 msgid "It is shown only this once. Send it as \"Authorization: Bearer <token>\"."
 msgstr "Viene mostrato solo questa volta. Invialo come «Authorization: Bearer <token>»."
 
+#: src/lib/Passkeys.svelte
+msgid "It is your last one: your password alone is enough again."
+msgstr "È l’ultima: dopo basterà di nuovo la sola password."
+
 #: src/lib/forms/Properties.svelte
 msgid "Italic"
 msgstr "Corsivo"
@@ -3223,8 +3227,8 @@ msgid "Log in to connect the computer with the code to a range of your club."
 msgstr "Accedi per collegare il computer con il codice a uno stand di tiro della tua società."
 
 #: src/lib/Passkeys.svelte
-msgid "Log in without a password: with a security key such as a YubiKey, or with your phone or computer."
-msgstr "Accedi senza password: con una chiave di sicurezza come una YubiKey, oppure con il telefono o il computer."
+msgid "Log in with a security key such as a YubiKey, or with your phone or computer. The password alone is not enough then."
+msgstr "Accedi con una chiave di sicurezza come una YubiKey, oppure con il telefono o il computer. La sola password allora non basta più."
 
 #: src/routes/my/+page.svelte
 msgid "Log my first training"
@@ -3679,8 +3683,8 @@ msgid "No lane: the shooter waits."
 msgstr "Nessun bersaglio: il tiratore attende."
 
 #: src/routes/login/+page.svelte
-msgid "No passkey was used. Try again or log in with your password."
-msgstr "Non è stata usata nessuna passkey. Riprova o accedi con la password."
+msgid "No passkey was used. Try again."
+msgstr "Non è stata usata nessuna passkey. Riprova."
 
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "No print agent yet."
@@ -4762,9 +4766,10 @@ msgstr "Gara a distanza"
 msgid "Remove"
 msgstr "Rimuovi"
 
+#. placeholder {0}: removing?.name ?? ''
 #: src/lib/Passkeys.svelte
-msgid "Remove \"{passkey}\"?"
-msgstr "Rimuovere «{passkey}»?"
+msgid "Remove \"{0}\"?"
+msgstr "Rimuovere «{0}»?"
 
 #. placeholder {0}: c.name
 #. placeholder {0}: p.name
@@ -6575,6 +6580,18 @@ msgstr "La tua media degli ultimi 30 giorni è {0}. Mancano ancora {1} per colpo
 #: src/routes/my/+page.svelte
 msgid "Your log is empty — let's change that."
 msgstr "Il tuo diario è vuoto: cambiamo la cosa."
+
+#: src/lib/Passkeys.svelte
+msgid "Your login is protected by an authenticator app. Switch that off first to use passkeys instead."
+msgstr "Il tuo accesso è protetto da un’app di autenticazione. Disattivala prima, se vuoi usare invece le passkey."
+
+#: src/routes/login/+page.svelte
+msgid "Your login needs your passkey, but this browser cannot use passkeys here."
+msgstr "Il tuo accesso richiede la passkey, ma questo browser qui non può usarla."
+
+#: src/lib/TwoFactor.svelte
+msgid "Your passkeys already protect your login. Remove them first to use an authenticator app instead."
+msgstr "Le tue passkey proteggono già l’accesso. Rimuovile prima, se vuoi usare invece un’app di autenticazione."
 
 #: src/lib/AccountSettings.svelte
 #: src/lib/Passkeys.svelte

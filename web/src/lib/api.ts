@@ -82,7 +82,8 @@ const noConnection = msg`No connection. Nothing was saved.`;
 export class ApiError extends Error {
 	constructor(
 		public status: number,
-		message: string
+		message: string,
+		public errors: Schemas['ErrorDetail'][] = []
 	) {
 		super(message);
 	}
@@ -100,8 +101,8 @@ export async function call<T>(p: Promise<Result<T>>): Promise<T> {
 		if (location.pathname.startsWith('/h/')) window.dispatchEvent(new Event('standblatt:unauthorized'));
 		else await goto('/login');
 	}
-	const detail = (error as { detail?: string } | undefined)?.detail;
-	throw new ApiError(response.status, detail || response.statusText);
+	const problem = error as Partial<Schemas['ErrorModel']> | undefined;
+	throw new ApiError(response.status, problem?.detail || response.statusText, problem?.errors);
 }
 
 /** Fetches a file the API serves (a PDF, a CSV) with the helper code if any, named after its Content-Disposition; throws like call(). */

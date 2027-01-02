@@ -33,7 +33,7 @@ A tenant is a club. Every tenant-scoped store method takes the tenant ID and eve
 
 ## Authentication
 
-Global users with bcrypt passwords; sessions in PostgreSQL keyed by the SHA-256 of the cookie token (`standblatt_session`, sliding 7 days, at most 30). Passkeys and FIDO2 security keys (`web/passkeys.go`, library go-webauthn) log in without a password; the key must verify the person, and the open challenges live in PostgreSQL so any replica can finish a login. Kiosk links and print agents use their own hashed tokens and never create a session; kiosk tokens also keep the secret and the display options, so the club can copy the link and its QR code again. The admin panel uses a stateless HMAC-signed cookie scoped to `/admin`.
+Global users with bcrypt passwords; sessions in PostgreSQL keyed by the SHA-256 of the cookie token (`standblatt_session`, sliding 7 days, at most 30). Passkeys and FIDO2 security keys (`web/passkeys.go`, library go-webauthn) log in without a password, and then the key must verify the person, or as the second step after the password. A user has passkeys or an authenticator app, never both, and with either the password alone is not enough; the open challenges live in PostgreSQL so any replica can finish a login. Kiosk links and print agents use their own hashed tokens and never create a session; kiosk tokens also keep the secret and the display options, so the club can copy the link and its QR code again. The admin panel uses a stateless HMAC-signed cookie scoped to `/admin`.
 
 ### What the login protects {#login-security}
 
@@ -43,10 +43,11 @@ Master data of a club (names, birthdays, addresses, license numbers of its shoot
 |---|---|---|
 | has nothing | bcrypt, limits per name and address in PostgreSQL, same answer for unknown users | `web/auth.go` |
 | runs a copied login page | passkeys are bound to the host name and origin; passwords and authenticator codes are not | `web/passkeys.go` |
-| found a security key | the key checks PIN or biometrics, the server requires that flag on adding and on every login; removing the key ends the other sessions | `web/passkeys.go` |
+| found a security key | the key checks PIN or biometrics, the server requires that flag on adding and on every login without the password; removing the key ends the other sessions | `web/passkeys.go` |
 | copied a key or recorded an answer | challenges work once and for 5 minutes, the signature counter must rise, both checked atomically in PostgreSQL | `store/passkeys.go` |
-| has a stolen session | adding a passkey, changing the password or email and switching off the second factor need the password; a new passkey is announced by mail | `web/my.go` `checkPassword` |
-| knows the password | no protection unless the user has a second factor; a club cannot require one yet | |
+| has a stolen session | adding or removing a passkey, changing the password or email and switching off the second factor need the password; a new passkey is announced by mail | `web/my.go` `checkPassword` |
+| knows the password | needs the passkey or authenticator code as well, if the user has one; a club cannot require it yet | `askPasskey`, `checkTOTP` |
+| reads the mailbox of the user | the reset link replaces the password and removes the passkeys, so a lost key does not lock anybody out; an authenticator app stays | `replacePassword` |
 | is a member of another club | every operation declares its permissions, every query filters by club, foreign IDs answer 404 | `permissionGate`, `TestClubIsolation` |
 | has a helper link, kiosk link or API token | lists of allowed operations and scopes; none of them reaches the account | `helperOps`, `tokenRefusal` |
 | runs another website | `SameSite=Lax` cookies, `http.CrossOriginProtection`, `frame-ancestors 'none'` | `web/server.go` |

@@ -5,6 +5,10 @@ p. es. come admin di una società. Dopo la password, Standblatt chiede allora
 il codice a sei cifre di un’app di autenticazione (Google Authenticator,
 Aegis, 1Password e simili).
 
+Hai una chiave di sicurezza come una YubiKey? Allora usa le
+[passkey](passkey.md); un account ha o le passkey o un’app di
+autenticazione.
+
 ## Attivarlo {#on}
 
 1. Installa un’app di autenticazione sul tuo telefono.

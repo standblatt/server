@@ -91,7 +91,7 @@ func (s *Server) checkTOTP(ctx context.Context, userID int64, code string) (requ
 		return false, err
 	}
 	if code == "" {
-		return true, &apiError{http.StatusPreconditionRequired, []domain.Problem{domain.Problemf("Enter the code from your authenticator app.")}}
+		return true, &apiError{status: http.StatusPreconditionRequired, parts: []domain.Problem{domain.Problemf("Enter the code from your authenticator app.")}}
 	}
 	step := totpStep(secret, code, time.Now())
 	if step == 0 {
@@ -155,6 +155,11 @@ func (s *Server) registerTOTP(api huma.API) {
 			return nil, err
 		} else if current != "" {
 			return nil, conflict("The second factor is already on; switch it off first")
+		}
+		if keys, err := s.Store.ListPasskeys(ctx, u.ID); err != nil {
+			return nil, err
+		} else if len(keys) > 0 {
+			return nil, conflict("Your passkeys already protect the login; remove them first")
 		}
 		if _, err := totpCode(in.Body.Secret, 0); err != nil {
 			return nil, invalid("Secret: not a valid base32 string")

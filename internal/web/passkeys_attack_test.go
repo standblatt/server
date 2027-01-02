@@ -192,7 +192,7 @@ func TestPasskeyAttacks(t *testing.T) {
 			return resp.StatusCode
 		}
 		for _, call := range [][3]string{
-			{"GET", "/api/me/passkeys"}, {"DELETE", "/api/me/passkeys/1"}, {"POST", "/api/auth/passkey/options"},
+			{"GET", "/api/me/passkeys"}, {"DELETE", "/api/me/passkeys/1", `{"password":"password-anna"}`}, {"POST", "/api/auth/passkey/options"},
 			{"POST", "/api/me/passkeys/options", `{"password":"password-anna"}`}, {"POST", "/api/me/passkeys", `{"name":"x","credential":{}}`},
 		} {
 			for _, secret := range []string{tok.Token, "sh_" + strings.Repeat("0", 40)} {
@@ -228,7 +228,7 @@ func TestPasskeyAttacks(t *testing.T) {
 		}
 		c := e.client()
 		code, b := e.do(c, "POST", "/api/auth/login", map[string]string{"name": "anna", "password": "password-anna"})
-		expect(t, "the password login from there still works", code, 200, b)
+		expect(t, "the password login from there still works", code, 428, b)
 	})
 
 	t.Run("log", func(t *testing.T) {

@@ -91,13 +91,26 @@ test.describe("account page", () => {
     await expect(page).toHaveURL((u) => u.pathname === "/account");
     await expect(page.getByTestId("passkey")).toContainText("last used");
 
+    await expect(c(page, "button", "Set up")).toHaveCount(0);
+
+    await page.context().clearCookies();
+    await page.goto("/login?next=/account");
+    await page.locator("input[name=name]").fill(admin);
+    await page.locator("input[name=password]").fill(newPassword);
+    await page.locator("button[type=submit]").click();
+    await expect(page).toHaveURL((u) => u.pathname === "/account");
+    const alone = await page.request.post("/api/auth/login", { data: { name: admin, password: newPassword } });
+    expect(alone.status()).toBe(428);
+
     await page.getByLabel("Remove YubiKey").click();
-    await c(page, "[role=alertdialog] button", "Remove").click();
+    await page.locator("[role=dialog] input[name=password]").fill(newPassword);
+    await c(page, "[role=dialog] button", "Remove").click();
     await expect(page.getByTestId("passkey")).toHaveCount(0);
     await page.context().clearCookies();
     await page.goto("/login");
     await c(page, "button", "Use a passkey or security key").click();
     await expect(page.getByText("The passkey was not accepted.")).toBeVisible();
+    expect((await page.request.post("/api/auth/login", { data: { name: admin, password: newPassword } })).status()).toBe(200);
   });
 
   test("switches the second factor on and logs in with a code", async ({ page }) => {
@@ -110,6 +123,7 @@ test.describe("account page", () => {
     await c(page, "[role=dialog] button", "Switch on").click();
     await expect(c(page, "[data-sonner-toast]", "Second factor switched on")).toBeVisible();
     await expect(c(page, "button", "Switch off")).toBeVisible();
+    await expect(c(page, "button", "Add passkey")).toHaveCount(0);
 
     await page.context().clearCookies();
     await page.goto("/login");

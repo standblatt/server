@@ -1,10 +1,9 @@
 # Mit Passkey oder Sicherheitsschlüssel anmelden
 
-Das brauchst du, wenn du dich ohne Passwort anmelden willst, mit einem
+Das brauchst du, wenn dir ein Passwort allein für dein Konto nicht reicht
+oder wenn du dich ohne Passwort anmelden willst: mit einem
 Sicherheitsschlüssel wie einem YubiKey oder mit deinem Handy oder
-Computer. Der Schlüssel prüft deine PIN, deinen Fingerabdruck oder dein
-Gesicht und ersetzt damit das Passwort und den [zweiten
-Faktor](two-factor.md). Er funktioniert nur unter der echten Adresse von
+Computer. Der Schlüssel funktioniert nur unter der echten Adresse von
 Standblatt, nie auf einer nachgemachten Anmeldeseite.
 
 ## Schlüssel hinzufügen {#add}
@@ -19,6 +18,10 @@ Standblatt, nie auf einer nachgemachten Anmeldeseite.
    ein und berühre ihn. Für einen Passkey auf dem Handy oder Computer nimmst
    du Fingerabdruck, Gesicht oder die PIN des Geräts.
 
+Ab jetzt reicht dein Passwort allein nicht mehr zum Anmelden. Ein Konto ist
+entweder mit Passkeys oder mit einer [Authenticator-App](two-factor.md)
+geschützt; verwendest du die App, schalte sie zuerst aus.
+
 Ein Sicherheitsschlüssel ohne PIN bekommt in diesem Schritt eine; dein
 Browser fragt danach.
 
@@ -30,23 +33,34 @@ auf, falls du den ersten verlierst.
 
 ## Anmelden {#login}
 
-Klicke auf der Anmeldeseite auf **Passkey oder Sicherheitsschlüssel
-verwenden** und folge deinem Browser. Einen Benutzernamen gibst du nicht
-ein, der Schlüssel kennt dein Konto. **90 Tage angemeldet bleiben**
-funktioniert auch hier.
+Auf der Anmeldeseite hast du zwei Möglichkeiten:
 
-Dein Passwort funktioniert weiterhin. Mit einem zweiten Faktor fragt die
-Anmeldung mit Passwort auch weiterhin nach dem Code.
+- **Nur Schlüssel**: Klicke auf **Passkey oder Sicherheitsschlüssel
+  verwenden** und folge deinem Browser. Einen Benutzernamen gibst du nicht
+  ein, der Schlüssel kennt dein Konto. Er fragt nach seiner PIN, deinem
+  Fingerabdruck oder deinem Gesicht.
+- **Passwort und Schlüssel**: Gib Benutzername und Passwort ein und klicke
+  auf **Anmelden**; danach fragt dein Browser nach dem Schlüssel.
 
 ## Schlüssel entfernen {#remove}
 
 Klicke unter **Passkeys und Sicherheitsschlüssel** auf den Papierkorb neben
-dem Schlüssel. Mach das sofort, wenn du einen verlierst: Deine anderen
-Geräte werden dabei auch abgemeldet. Setzt du über den Link von **Passwort
-vergessen?** ein neues Passwort oder setzt der Betreiber eines, werden alle
-deine Schlüssel entfernt; füge sie danach wieder hinzu.
+dem Schlüssel und gib dein Passwort ein. Deine anderen Geräte werden dabei
+auch abgemeldet. Ohne Schlüssel reicht wieder dein Passwort allein.
+
+## Schlüssel verloren {#lost}
+
+Hast du einen zweiten Schlüssel, melde dich damit an und entferne den
+verlorenen sofort.
+
+Sonst klicke auf der Anmeldeseite auf **Passwort vergessen?**: Setzt du ein
+neues Passwort, werden alle deine Schlüssel entfernt. Ohne bestätigte
+E-Mail-Adresse bittest du den Betreiber, den zweiten Faktor im Admin-Panel
+zurückzusetzen. Melde dich danach mit dem Passwort an und füge einen neuen
+Schlüssel hinzu.
 
 ## Der Knopf fehlt {#missing}
 
 Passkeys brauchen einen aktuellen Browser und eine Adresse mit
-HTTPS. Aktualisiere deinen Browser oder melde dich mit deinem Passwort an.
+HTTPS. Aktualisiere deinen Browser. Fehlt der Knopf zum Hinzufügen, schützt
+eine Authenticator-App dein Konto.

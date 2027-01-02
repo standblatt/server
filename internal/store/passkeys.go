@@ -52,12 +52,13 @@ func (s *Store) DeleteUserPasskeys(ctx context.Context, userID int64) error {
 	return err
 }
 
-// PasskeyOwner finds the user and the credential record of a credential ID; ErrNotFound when nobody has it.
-func (s *Store) PasskeyOwner(ctx context.Context, credentialID []byte) (u User, credential []byte, err error) {
-	err = s.pool.QueryRow(ctx, `SELECT u.id, u.name, u.locale, u.created_at, p.credential
+// PasskeyOwner finds the user of a credential ID; ErrNotFound when nobody has it.
+func (s *Store) PasskeyOwner(ctx context.Context, credentialID []byte) (User, error) {
+	var u User
+	err := s.pool.QueryRow(ctx, `SELECT u.id, u.name, u.locale, u.created_at
 		FROM passkeys p JOIN users u ON u.id = p.user_id WHERE p.credential_id = $1`, credentialID).
-		Scan(&u.ID, &u.Name, &u.Locale, &u.CreatedAt, &credential)
-	return u, credential, mapErr(err)
+		Scan(&u.ID, &u.Name, &u.Locale, &u.CreatedAt)
+	return u, mapErr(err)
 }
 
 // UsePasskey records a login with a passkey and its new credential record. ErrNotFound when the passkey was removed or

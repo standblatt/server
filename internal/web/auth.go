@@ -214,7 +214,7 @@ type LoginInput struct {
 	Body struct {
 		Name     string `json:"name" minLength:"1"`
 		Password string `json:"password" minLength:"1"`
-		Code     string `json:"code,omitempty" required:"false" maxLength:"8" doc:"Authenticator code; the login answers 428 when it is needed"`
+		Code     string `json:"code,omitempty" required:"false" maxLength:"8" doc:"Authenticator code; the login answers 428 when it is needed. A user with passkeys gets 428 with the options for the browser in errors[0].value (location passkey) and finishes with POST /api/auth/passkey"`
 		Remember bool   `json:"remember,omitempty" required:"false" doc:"Stay logged in for 90 days instead of 7 days of inactivity (30 at most)"`
 	}
 }
@@ -335,6 +335,9 @@ func (s *Server) login(ctx context.Context, in *LoginInput) (*LoginOutput, error
 		s.Log.Warn("login failed", "user", name, "remote", ip)
 		return nil, unauthorized("Wrong user name or password.")
 	}
+	if err := s.askPasskey(ctx, u); err != nil {
+		return nil, err
+	}
 	if required, err := s.checkTOTP(ctx, u.ID, in.Body.Code); err != nil {
 		if required && in.Body.Code != "" {
 			failed()
@@ -350,7 +353,7 @@ func (s *Server) login(ctx context.Context, in *LoginInput) (*LoginOutput, error
 func (s *Server) checkMaintenance(ctx context.Context) error {
 	on, err := s.Store.Maintenance(ctx)
 	if err == nil && on {
-		err = &apiError{http.StatusServiceUnavailable, []domain.Problem{domain.Problemf("Maintenance: logging in is not possible right now.")}}
+		err = &apiError{status: http.StatusServiceUnavailable, parts: []domain.Problem{domain.Problemf("Maintenance: logging in is not possible right now.")}}
 	}
 	return err
 }

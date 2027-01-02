@@ -10,10 +10,12 @@
 	import FormError from './FormError.svelte';
 	import FormField from './FormField.svelte';
 	import { authOptionsQuery, meKey, meQuery } from './me';
+	import { passkeysQuery } from './passkey';
 
 	const queryClient = useQueryClient();
 	const me = meQuery();
 	const options = authOptionsQuery();
+	const passkeys = passkeysQuery();
 	const on = $derived(!!me.data?.totp);
 
 	let setup = $state<{ secret: string; url: string; qr: string }>();
@@ -62,7 +64,11 @@
 			<div>
 				<h2 class="flex items-center gap-2 font-semibold"><ShieldCheck class="size-4" />{$t`Second factor`}</h2>
 				<p class="text-sm text-muted-foreground">
-					{on ? $t`Logging in asks for a code from your authenticator app.` : $t`Protect your login with a code from an authenticator app (TOTP).`}
+					{on
+						? $t`Logging in asks for a code from your authenticator app.`
+						: passkeys.data?.length
+							? $t`Your passkeys already protect your login. Remove them first to use an authenticator app instead.`
+							: $t`Protect your login with a code from an authenticator app (TOTP).`}
 				</p>
 			</div>
 			{#if on}
@@ -70,7 +76,7 @@
 						error = '';
 						offOpen = true;
 					}}>{$t`Switch off`}</Button>
-			{:else}
+			{:else if !passkeys.data?.length}
 				<Button size="sm" onclick={start}>{$t`Set up`}</Button>
 			{/if}
 		</div>

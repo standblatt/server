@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: standblatt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 17:51+0100\n"
+"POT-Creation-Date: 2027-01-02 18:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1261,6 +1261,14 @@ msgid "Unknown pairing"
 msgstr ""
 
 #: internal/web/passkeys.go
+msgid "An authenticator app already protects the login; switch it off first"
+msgstr ""
+
+#: internal/web/passkeys.go
+msgid "Confirm the login with your passkey."
+msgstr ""
+
+#: internal/web/passkeys.go
 msgid "New passkey in your Standblatt account"
 msgstr ""
 
@@ -1281,7 +1289,7 @@ msgid "The passkey could not be added"
 msgstr ""
 
 #: internal/web/passkeys.go
-msgid "The passkey was not accepted. Try again or log in with your password."
+msgid "The passkey was not accepted. Try again."
 msgstr ""
 
 #: internal/web/passkeys.go
@@ -2268,4 +2276,8 @@ msgstr ""
 
 #: internal/web/totp.go
 msgid "Wrong code."
+msgstr ""
+
+#: internal/web/totp.go
+msgid "Your passkeys already protect the login; remove them first"
 msgstr ""

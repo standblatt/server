@@ -25,7 +25,7 @@ If your account has a confirmed email address, use **Forgot your password?** on 
 - **Login**: your user name (it cannot be changed) and your email address. **Add** or **Change** asks for your password and sends a confirmation link; until you confirm, the address counts as *not confirmed* and **Send again** sends a new link. A confirmed address lets you reset a forgotten password yourself.
 - **Password**: enter the current and the new password (at least 10 characters). Other devices are logged out, the one you are on stays.
 - **Language and theme**: the interface language of your account and light or dark mode.
-- **Passkeys and security keys**: log in without a password, see below.
+- **Passkeys and security keys**: log in with a key instead of or after the password, see below.
 - **Second factor**: see below.
 - **API tokens**: see below.
 - **Delete account**: only for accounts that belong to no club; the training log, goals and settings are deleted for good. Club accounts are removed by the club admin.
@@ -46,7 +46,7 @@ The token (`sb_…`) is shown only once; copy it right away. It may do what you 
 
 ## Passkeys and security keys {#passkeys}
 
-A security key such as a YubiKey, or a passkey on your phone or computer, logs you in without a password and without a code; see [Log in with a passkey or security key](../how-to/passkey.md).
+A security key such as a YubiKey, or a passkey on your phone or computer, logs you in without a password, or confirms the login after it. With a passkey in your account, the password alone is no longer enough, and there is no authenticator app next to it; see [Log in with a passkey or security key](../how-to/passkey.md).
 
 ## Second factor {#totp}
 
