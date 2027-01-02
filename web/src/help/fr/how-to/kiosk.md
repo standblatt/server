@@ -52,6 +52,16 @@ toutes les tailles d’écran :
 - *Repliés sur mobile*, *Toujours repliés* ou *Jamais repliés*
 - *Recherche sur mobile*, *Toujours la recherche* ou *Sans recherche*
 
+## Faire défiler les classements entiers {#scroll}
+
+Un écran dans la halle montre de chaque classement ce qui tient à
+l’écran. Pour un lien que les gens ouvrent eux-mêmes, p. ex. une page
+publique en direct sur le site de la société, choisis *Faire défiler les
+classements entiers* au lieu de *Adapter à l’écran* sous **Créer un lien
+kiosque** : la page montre alors chaque ligne de chaque classement et défile
+aussi sur les grands écrans. Pour modifier un lien existant, ajoute
+`&scroll=on` à son adresse.
+
 ## Arrêter un écran {#revoke}
 
 Clique sur **révoquer** à côté de l’écran dans la liste sous **Affichages

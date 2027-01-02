@@ -154,14 +154,20 @@ type KioskAuth struct {
 	Authorization string `header:"Authorization" doc:"Bearer <kiosk token>"`
 }
 
-// KioskRankings is a kiosk's request for rankings; it gets the first kioskRanks lines of each.
+// KioskRankings is a kiosk's request for rankings; it gets the first kioskRanks lines of each, or all of them.
 type KioskRankings struct {
 	KioskAuth
-	Q string `query:"q" maxLength:"100" doc:"Only lines whose first name, last name or club contain every word"`
+	Q   string `query:"q" maxLength:"100" doc:"Only lines whose first name, last name or club contain every word"`
+	All bool   `query:"all" doc:"All lines, for scrollable displays; otherwise the first 50 of each ranking"`
 }
 
 // view returns the lines the kiosk shows.
-func (k KioskRankings) view() RankingView { return RankingView{Q: k.Q, Limit: kioskRanks} }
+func (k KioskRankings) view() RankingView {
+	if k.All {
+		return RankingView{Q: k.Q}
+	}
+	return RankingView{Q: k.Q, Limit: kioskRanks}
+}
 
 // registerRankings registers the ranking, kiosk token and kiosk endpoints.
 func (s *Server) registerRankings(api huma.API) {
@@ -199,7 +205,7 @@ func (s *Server) registerRankings(api huma.API) {
 		EventPath
 		Body struct {
 			Name   string `json:"name" minLength:"1" maxLength:"100" doc:"Where the display hangs, e.g. Hall 1"`
-			Params string `json:"params,omitempty" maxLength:"200" doc:"Display options as a query string (theme, language, range, collapse, search); other keys are dropped"`
+			Params string `json:"params,omitempty" maxLength:"200" doc:"Display options as a query string (theme, language, range, collapse, search, scroll); other keys are dropped"`
 		}
 	}
 	type createOut struct {
@@ -328,7 +334,7 @@ func (s *Server) kioskTokenInfo(ctx context.Context, k store.KioskToken) (KioskT
 func kioskParams(raw string) string {
 	q, _ := url.ParseQuery(raw)
 	out := url.Values{}
-	for _, k := range []string{"theme", "language", "range", "collapse", "search"} {
+	for _, k := range []string{"theme", "language", "range", "collapse", "search", "scroll"} {
 		if v := strings.TrimSpace(q.Get(k)); v != "" {
 			out.Set(k, v)
 		}

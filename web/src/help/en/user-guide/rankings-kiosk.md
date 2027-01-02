@@ -24,7 +24,7 @@ A kiosk link shows the rankings of one event on a screen in the hall, without lo
 ![Kiosk screen](../images/screenshots/kiosk.png){ .screenshot }
 
 - The kiosk shows only programmes and classifications with *Show on kiosk displays* switched on, and, with the module *Lane assignment*, the lane status if *Show lane status on the rankings* is on **Kiosk displays**.
-- Each ranking shows its first 50 lines; the search field of the kiosk finds everyone.
+- Each ranking shows its first 50 lines; the search field of the kiosk finds everyone. A link with *Scroll whole rankings* shows all lines (see [Scroll through whole rankings](../how-to/kiosk.md#scroll)).
 - The link sets theme, language and range (see [URL parameters](../reference/links.md#parameters)).
 - The **Fullscreen** button at the top right switches the screen to full screen.
 - The screen updates live, at most every two seconds, and reconnects by itself after a network interruption. When a new version of Standblatt is released, it reloads by itself.

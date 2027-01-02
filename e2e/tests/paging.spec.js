@@ -84,5 +84,15 @@ test.describe("long lists are paged", () => {
     await page.getByLabel("Filter rankings").fill("page54");
     await expect(ranking.locator("tbody tr")).toHaveCount(1);
     await expect(ranking.locator("tbody tr")).toContainText("55");
+
+    await page.goto(`/kiosk/${kiosk.secret}?scroll=on`);
+    await expect(ranking.locator("tbody tr")).toHaveCount(N);
+    await expect(ranking.getByRole("navigation", { name: "Pages" })).toHaveCount(0);
+    const last = ranking.locator("tbody tr").last();
+    await expect(last).not.toBeInViewport();
+    await page.mouse.move(600, 400);
+    await page.mouse.wheel(0, 100000);
+    await expect(last).toBeInViewport();
+    await expect(page.locator("header")).toBeInViewport();
   });
 });

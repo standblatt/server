@@ -43,8 +43,10 @@ classements sur un écran dans la halle](../how-to/kiosk.md).
   *Afficher sur les écrans kiosque* activé et, avec le module *Attribution
   des cibles*, l’état des cibles si *Afficher l’état des cibles sur les
   classements* est activé sous **Affichages kiosque**.
-- Chaque classement affiche ses 50 premières lignes ; le champ de recherche
-  du kiosque trouve tout le monde.
+- Chaque classement montre ses 50 premières lignes ; le champ de recherche
+  du kiosque trouve tout le monde. Un lien avec *Faire défiler les
+  classements entiers* montre toutes les lignes (voir [Faire défiler les
+  classements entiers](../how-to/kiosk.md#scroll)).
 - Le lien fixe le thème, la langue et le stand (voir [Paramètres
   d’URL](../reference/links.md#parameters)).
 - Le bouton **Plein écran** en haut à droite passe l’écran en plein écran.

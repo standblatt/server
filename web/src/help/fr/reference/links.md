@@ -31,6 +31,7 @@ kiosque** (sauf les liens créés avant la version 0.31).
 | `?range=<id>` | kiosque | pour une manifestation sur plusieurs stands : seulement les cibles de ce stand, ses programmes et les programmes sans stand |
 | `?collapse=on`, `?collapse=off` | kiosque | classements d’abord repliés sur tous les écrans, ou jamais ; sans ce paramètre, repliés sur téléphone et tablette s’il y en a plus de deux |
 | `?search=on`, `?search=off` | kiosque | champ de recherche sur tous les écrans, ou aucun ; sans ce paramètre, seulement sur téléphone et tablette |
+| `?scroll=on` | kiosque | la page montre les classements entiers et défile sur chaque écran ; sans ce paramètre, un grand écran montre ce qui tient, et chaque classement s’arrête après 50 lignes |
 | `?code=` | connect | le code à confirmer, rempli par l’application |
 
-**Créer un lien kiosque** inscrit dans le lien le thème, la langue, le stand, le repliage et la recherche qui y ont été choisis.
+**Créer un lien kiosque** inscrit dans le lien le thème, la langue, le stand, le repliage, la recherche et le défilement qui y ont été choisis.

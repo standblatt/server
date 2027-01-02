@@ -30,6 +30,7 @@ unter **Kiosk-Anzeigen** wieder kopieren (Links von vor Version 0.31 nicht).
 | `?range=<id>` | Kiosk | bei einem Anlass mit mehreren Schiessständen: nur die Scheiben dieses Schiessstands, seine Programme und die Programme ohne Schiessstand |
 | `?collapse=on`, `?collapse=off` | Kiosk | Ranglisten auf jedem Bildschirm zuerst eingeklappt, oder nie; ohne den Parameter auf Handy und Tablet eingeklappt, wenn es mehr als zwei sind |
 | `?search=on`, `?search=off` | Kiosk | Suchfeld auf jedem Bildschirm, oder keines; ohne den Parameter nur auf Handy und Tablet |
+| `?scroll=on` | Kiosk | die Seite zeigt die ganzen Ranglisten und scrollt auf jedem Bildschirm; ohne zeigt ein grosser Bildschirm, was Platz hat, und jede Rangliste endet nach 50 Zeilen |
 | `?code=` | Verbinden | der zu bestätigende Code, von der App ausgefüllt |
 
-**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache, den Schiessstand, das Einklappen und die Suche in den Link.
+**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache, den Schiessstand, das Einklappen, die Suche und das Scrollen in den Link.

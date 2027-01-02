@@ -25,6 +25,10 @@ The kiosk link also works on a phone, e.g. on a QR code at the range. On phones 
 - *Collapsed on phones*, *Always collapsed* or *Never collapsed*
 - *Search on phones*, *Search always* or *No search*
 
+## Scroll through whole rankings {#scroll}
+
+A screen in the hall shows as much of each ranking as fits. For a link that people open themselves, e.g. a public live page on the club's website, choose *Scroll whole rankings* instead of *Fit the screen* on **Create kiosk link**: the page then shows every line of every ranking and scrolls on large screens too. To change an existing link, add `&scroll=on` to its address.
+
 ## Stop a screen {#revoke}
 
 Click **revoke** next to the screen in the list on **Kiosk displays**: the link stops working immediately. *last seen* tells when a screen last fetched data. The parts of the link are listed in [Links](../reference/links.md).

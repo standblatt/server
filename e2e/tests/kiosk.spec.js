@@ -62,10 +62,12 @@ test.describe("rankings and kiosk", () => {
     await page.goto(`/t/${ids.tenant}/events/${ids.event}/config/kiosk`);
     await page.locator("input[aria-label='Display name']").fill("Hall 1");
     await page.locator("select[aria-label='Collapse rankings']").selectOption("on");
+    await page.locator("select[aria-label='Scrolling']").selectOption("on");
     await c(page, "button", "Create kiosk link").click();
     const url = new URL(await page.locator("[data-testid=kiosk-url]").innerText());
     expect(url.searchParams.get("theme")).toBe("dark");
     expect(url.searchParams.get("collapse")).toBe("on");
+    expect(url.searchParams.get("scroll")).toBe("on");
     expect(url.searchParams.get("search")).toBeNull();
     await expect(page.locator("[role=dialog] img[alt='QR code of the kiosk link']")).toBeVisible();
     await page.keyboard.press("Escape");

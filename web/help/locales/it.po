@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 20:34+0000\n"
+"POT-Creation-Date: 2027-01-02 20:41+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3664,11 +3664,33 @@ msgstr "*Ricerca su cellulare*, *Ricerca sempre* o *Senza ricerca*"
 #. type: Title ##
 #: ../src/help/en/how-to/kiosk.md:28
 #, no-wrap
+msgid "Scroll through whole rankings {#scroll}"
+msgstr "Scorrere le classifiche intere {#scroll}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/kiosk.md:31
+msgid ""
+"A screen in the hall shows as much of each ranking as fits. For a link that "
+"people open themselves, e.g. a public live page on the club's website, "
+"choose *Scroll whole rankings* instead of *Fit the screen* on **Create kiosk "
+"link**: the page then shows every line of every ranking and scrolls on large "
+"screens too. To change an existing link, add `&scroll=on` to its address."
+msgstr ""
+"Uno schermo nella sala mostra di ogni classifica quanto ci sta. Per un link "
+"che le persone aprono da sole, p. es. una pagina pubblica in diretta sul "
+"sito della società, scegli *Scorri le classifiche intere* invece di *Adatta "
+"allo schermo* in **Crea link chiosco**: la pagina mostra allora ogni riga di "
+"ogni classifica e scorre anche sugli schermi grandi. Per modificare un link "
+"esistente, aggiungi `&scroll=on` al suo indirizzo."
+
+#. type: Title ##
+#: ../src/help/en/how-to/kiosk.md:32
+#, no-wrap
 msgid "Stop a screen {#revoke}"
 msgstr "Fermare uno schermo {#revoke}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/kiosk.md:30
+#: ../src/help/en/how-to/kiosk.md:34
 msgid ""
 "Click **revoke** next to the screen in the list on **Kiosk displays**: the "
 "link stops working immediately. *last seen* tells when a screen last fetched "
@@ -6917,7 +6939,7 @@ msgid "URL parameters {#parameters}"
 msgstr "Parametri dell’URL {#parameters}"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:29
+#: ../src/help/en/reference/links.md:30
 #, no-wrap
 msgid ""
 "| Parameter | Link | Effect |\n"
@@ -6927,6 +6949,7 @@ msgid ""
 "| `?range=<id>` | kiosk | on an event with several ranges: only that range's lanes, its programmes and the programmes without a range |\n"
 "| `?collapse=on`, `?collapse=off` | kiosk | rankings start collapsed on every screen, or never; without it they are collapsed on phones and tablets when there are more than two |\n"
 "| `?search=on`, `?search=off` | kiosk | search field on every screen, or none; without it only on phones and tablets |\n"
+"| `?scroll=on` | kiosk | the page shows the whole rankings and scrolls on every screen; without it a large screen shows what fits, and every ranking ends after 50 lines |\n"
 "| `?code=` | connect | the code to confirm, filled in by the app |\n"
 msgstr ""
 "| Parametro | Link | Effetto |\n"
@@ -6936,13 +6959,14 @@ msgstr ""
 "| `?range=<id>` | chiosco | in una manifestazione con più stand: solo i bersagli di quello stand, i suoi programmi e i programmi senza stand |\n"
 "| `?collapse=on`, `?collapse=off` | chiosco | classifiche compresse all’inizio su ogni schermo, o mai; senza il parametro compresse su cellulare e tablet se sono più di due |\n"
 "| `?search=on`, `?search=off` | chiosco | campo di ricerca su ogni schermo, o nessuno; senza il parametro solo su cellulare e tablet |\n"
+"| `?scroll=on` | chiosco | la pagina mostra le classifiche intere e scorre su ogni schermo; senza, uno schermo grande mostra quello che ci sta, e ogni classifica finisce dopo 50 righe |\n"
 "| `?code=` | collegamento | il codice da confermare, compilato dall’app |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:30
+#: ../src/help/en/reference/links.md:31
 #, no-wrap
-msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing and the search chosen there into the link.\n"
-msgstr "**Crea link chiosco** scrive nel link il tema, la lingua, lo stand, la compressione e la ricerca scelti lì.\n"
+msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing, the search and the scrolling chosen there into the link.\n"
+msgstr "**Crea link chiosco** scrive nel link il tema, la lingua, lo stand, la compressione, la ricerca e lo scorrimento scelti lì.\n"
 
 #. type: Title #
 #: ../src/help/en/reference/modules.md:1
@@ -11036,10 +11060,12 @@ msgstr ""
 #: ../src/help/en/user-guide/rankings-kiosk.md:31
 msgid ""
 "Each ranking shows its first 50 lines; the search field of the kiosk finds "
-"everyone."
+"everyone. A link with *Scroll whole rankings* shows all lines (see [Scroll "
+"through whole rankings](../how-to/kiosk.md#scroll))."
 msgstr ""
-"Ogni classifica mostra le sue prime 50 righe; il campo di ricerca del "
-"chiosco trova tutti."
+"Ogni classifica mostra le prime 50 righe; il campo di ricerca del chiosco "
+"trova tutti. Un link con *Scorri le classifiche intere* mostra tutte le "
+"righe (vedi [Scorrere le classifiche intere](../how-to/kiosk.md#scroll))."
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/rankings-kiosk.md:31
@@ -12130,6 +12156,13 @@ msgstr ""
 "explanation/data.md#accounts)): un account viene eliminato dal gestore della "
 "piattaforma nel pannello di amministrazione. Per una password dimenticata "
 "vedi [Password dimenticata](login-language.md#password)."
+
+#~ msgid ""
+#~ "Each ranking shows its first 50 lines; the search field of the kiosk "
+#~ "finds everyone."
+#~ msgstr ""
+#~ "Ogni classifica mostra le sue prime 50 righe; il campo di ricerca del "
+#~ "chiosco trova tutti."
 
 #
 #~ msgid ""

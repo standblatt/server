@@ -33,10 +33,11 @@
 	let rangeId = $state(0);
 	let collapse = $state('auto');
 	let search = $state('auto');
+	let scroll = $state('off');
 	let shown = $state<KioskToken>();
 	let error = $state('');
 
-	/** Creates a kiosk token with theme, language, range, collapsing and search in its link, then shows the link. */
+	/** Creates a kiosk token with theme, language, range, collapsing, search and scrolling in its link, then shows the link. */
 	async function create(e: SubmitEvent) {
 		e.preventDefault();
 		error = '';
@@ -45,6 +46,7 @@
 		if (rangeId) params.set('range', String(rangeId));
 		if (collapse !== 'auto') params.set('collapse', collapse);
 		if (search !== 'auto') params.set('search', search);
+		if (scroll === 'on') params.set('scroll', scroll);
 		try {
 			const r = await call(api.POST('/api/tenants/{tenantId}/events/{eventId}/kiosk-tokens', { params: { path: { tenantId, eventId } }, body: { name, params: params.toString() } }));
 			shown = r.token;
@@ -119,6 +121,10 @@
 			<NativeSelect.Option value="auto">{$t`Search on phones`}</NativeSelect.Option>
 			<NativeSelect.Option value="on">{$t`Search always`}</NativeSelect.Option>
 			<NativeSelect.Option value="off">{$t`No search`}</NativeSelect.Option>
+		</NativeSelect.Root>
+		<NativeSelect.Root class="w-56 shrink-0" bind:value={scroll} aria-label={$t`Scrolling`}>
+			<NativeSelect.Option value="off">{$t`Fit the screen`}</NativeSelect.Option>
+			<NativeSelect.Option value="on">{$t`Scroll whole rankings`}</NativeSelect.Option>
 		</NativeSelect.Root>
 		<Button type="submit" variant="outline">{$t`Create kiosk link`}</Button>
 	</form>

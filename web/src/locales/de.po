@@ -2518,6 +2518,10 @@ msgstr "Vorname"
 msgid "First name of shooter {0}"
 msgstr "Vorname von Schütze {0}"
 
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Fit the screen"
+msgstr "An Bildschirm anpassen"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Fit to page"
 msgstr "An Seite anpassen"
@@ -5213,6 +5217,14 @@ msgstr "Warner, Munitionsausgabe und Resultaterfassung arbeiten über einen Link
 #: src/lib/ApiTokens.svelte
 msgid "Scripts using this token stop working at once."
 msgstr "Skripte mit diesem Token funktionieren ab sofort nicht mehr."
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Scroll whole rankings"
+msgstr "Ganze Ranglisten scrollen"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Scrolling"
+msgstr "Scrollen"
 
 #: src/lib/modules/kiosk/KioskTokens.svelte
 msgid "Search"

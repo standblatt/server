@@ -42,7 +42,8 @@ Bildschirm in der Halle zeigen](../how-to/kiosk.md).
   Scheibenstatus, wenn *Scheibenstatus auf den Ranglisten zeigen* unter
   **Kiosk-Anzeigen** an ist.
 - Jede Rangliste zeigt ihre ersten 50 Zeilen; das Suchfeld des Kiosks findet
-  alle.
+  alle. Ein Link mit *Ganze Ranglisten scrollen* zeigt alle Zeilen (siehe
+  [Ganze Ranglisten durchscrollen](../how-to/kiosk.md#scroll)).
 - Der Link legt Design, Sprache und Schiessstand fest (siehe
   [URL-Parameter](../reference/links.md#parameters)).
 - Der Knopf **Vollbild** oben rechts schaltet den Bildschirm ins Vollbild.

@@ -31,6 +31,7 @@ della versione 0.31).
 | `?range=<id>` | chiosco | in una manifestazione con più stand: solo i bersagli di quello stand, i suoi programmi e i programmi senza stand |
 | `?collapse=on`, `?collapse=off` | chiosco | classifiche compresse all’inizio su ogni schermo, o mai; senza il parametro compresse su cellulare e tablet se sono più di due |
 | `?search=on`, `?search=off` | chiosco | campo di ricerca su ogni schermo, o nessuno; senza il parametro solo su cellulare e tablet |
+| `?scroll=on` | chiosco | la pagina mostra le classifiche intere e scorre su ogni schermo; senza, uno schermo grande mostra quello che ci sta, e ogni classifica finisce dopo 50 righe |
 | `?code=` | collegamento | il codice da confermare, compilato dall’app |
 
-**Crea link chiosco** scrive nel link il tema, la lingua, lo stand, la compressione e la ricerca scelti lì.
+**Crea link chiosco** scrive nel link il tema, la lingua, lo stand, la compressione, la ricerca e lo scorrimento scelti lì.

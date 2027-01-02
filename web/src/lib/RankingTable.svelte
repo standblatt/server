@@ -12,6 +12,7 @@
 	let {
 		ranking,
 		large = false,
+		paged = true,
 		filter = '',
 		collapsible = false,
 		own = [],
@@ -21,6 +22,8 @@
 		/** All matching lines, which the table pages itself, or the page of them that the server returned. */
 		ranking: ProgrammeRanking;
 		large?: boolean;
+		/** Off to show every line on one page. */
+		paged?: boolean;
 		/** The search the lines match already; opens a collapsed ranking. */
 		filter?: string;
 		collapsible?: boolean;
@@ -28,7 +31,7 @@
 		page?: number;
 		actions?: Snippet;
 	} = $props();
-	const lines = $derived(ranking.lines.length === ranking.matches ? pageOf(ranking.lines, page, rankingPage) : ranking.lines);
+	const lines = $derived(paged && ranking.lines.length === ranking.matches ? pageOf(ranking.lines, page, rankingPage) : ranking.lines);
 	const years = $derived(ranking.lines.some((l) => l.birthYear));
 	let open = $state(false);
 	const toggle = $derived(collapsible && !filter);
@@ -85,6 +88,6 @@
 			{/each}
 		</Table.Body>
 	</Table.Root>
-	<Pager bind:page total={ranking.matches} size={rankingPage} controls={!large} />
+	{#if paged}<Pager bind:page total={ranking.matches} size={rankingPage} controls={!large} />{/if}
 	{/if}
 </section>

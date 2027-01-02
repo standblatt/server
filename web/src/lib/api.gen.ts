@@ -2984,7 +2984,7 @@ export interface components {
         CreateInBody: {
             /** @description Where the display hangs, e.g. Hall 1 */
             name: string;
-            /** @description Display options as a query string (theme, language, range, collapse, search); other keys are dropped */
+            /** @description Display options as a query string (theme, language, range, collapse, search, scroll); other keys are dropped */
             params?: string;
         };
         CreateInBody1: {
@@ -5503,6 +5503,8 @@ export interface operations {
             query?: {
                 /** @description Only lines whose first name, last name or club contain every word */
                 q?: string;
+                /** @description All lines, for scrollable displays; otherwise the first 50 of each ranking */
+                all?: boolean;
             };
             header?: {
                 /** @description Bearer <kiosk token> */
@@ -5602,6 +5604,8 @@ export interface operations {
             query?: {
                 /** @description Only lines whose first name, last name or club contain every word */
                 q?: string;
+                /** @description All lines, for scrollable displays; otherwise the first 50 of each ranking */
+                all?: boolean;
             };
             header?: {
                 /** @description Bearer <kiosk token> */

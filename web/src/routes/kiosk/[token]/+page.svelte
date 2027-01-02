@@ -36,6 +36,8 @@
 	};
 	const collapseOption = option('collapse');
 	const searchOption = option('search');
+	/** The page scrolls through the whole rankings on every screen, instead of fitting their first lines on a large one. */
+	const scroll = option('scroll') === 'on';
 	const small = new IsMobile(1024);
 	let search = $state('');
 	const searchOn = $derived(searchOption === 'on' || (searchOption === 'auto' && small.current));
@@ -61,13 +63,13 @@
 	let live = $state<Live>();
 	const rankings = createQuery(() => ({
 		queryKey: ['kiosk', token, 'rankings', q],
-		queryFn: () => call(kiosk.GET('/api/kiosk/rankings', { params: { query: { q } } })),
+		queryFn: () => call(kiosk.GET('/api/kiosk/rankings', { params: { query: { q, all: scroll } } })),
 		placeholderData: keepPreviousData,
 		enabled: !!live?.settled
 	}));
 	const classifications = createQuery(() => ({
 		queryKey: ['kiosk', token, 'classifications', q],
-		queryFn: () => call(kiosk.GET('/api/kiosk/classifications', { params: { query: { q } } })),
+		queryFn: () => call(kiosk.GET('/api/kiosk/classifications', { params: { query: { q, all: scroll } } })),
 		placeholderData: keepPreviousData,
 		enabled: !!live?.settled
 	}));
@@ -111,6 +113,9 @@
 
 	const laneClass: Record<string, string> = { free: 'lane-free', occupied: 'lane-occupied', reserved: 'lane-reserved', disabled: 'lane-disabled' };
 
+	/** Shares the height of a large screen among the rankings; scrolling ones are as high as they need. */
+	const fit = scroll ? 'items-start' : 'lg:min-h-0 lg:flex-1 lg:auto-rows-[minmax(0,1fr)] lg:*:min-h-0';
+
 	/** Columns of the lane tiles: one row up to max lanes, else rows of equal length, so the tiles fill the width. */
 	const laneColumns = (n: number, max: number) => `repeat(${Math.ceil(n / Math.ceil(n / max))}, minmax(0, 1fr))`;
 
@@ -127,11 +132,11 @@
 
 <svelte:head><title>{event.data ? $t`${event.data.name} – Rankings` : $t`Rankings`}</title></svelte:head>
 
-<main class="flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
+<main class="flex min-h-svh flex-col {scroll ? '' : 'lg:h-svh lg:overflow-hidden'}">
 	{#if event.error}
 		<p class="p-10 text-xl text-destructive" role="alert">{$t`This kiosk link is not valid (anymore).`}</p>
 	{:else if event.data}
-		<header class="z-10 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 bg-sidebar px-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 sm:gap-x-6 sm:px-6 sm:pt-[calc(1rem+env(safe-area-inset-top))] sm:pb-4 text-sidebar-foreground">
+		<header class="{scroll ? 'lg:sticky lg:top-0' : ''} z-10 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 bg-sidebar px-3 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 sm:gap-x-6 sm:px-6 sm:pt-[calc(1rem+env(safe-area-inset-top))] sm:pb-4 text-sidebar-foreground">
 			<Logo class="size-8 shrink-0 text-sidebar-primary sm:size-11" />
 			<div class="min-w-0 flex-1">
 				<h1 class="truncate text-xl sm:text-3xl font-semibold text-white">{event.data.name}</h1>
@@ -147,7 +152,7 @@
 			</div>
 		</header>
 
-		<div class="flex flex-1 flex-col gap-4 p-3 sm:gap-6 sm:p-6 lg:min-h-0">
+		<div class="flex flex-1 flex-col gap-4 p-3 sm:gap-6 sm:p-6 {scroll ? '' : 'lg:min-h-0'}">
 			{#if searchOn}
 				<div class="relative w-full shrink-0 sm:max-w-sm">
 					<Search class="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -174,16 +179,16 @@
 
 			{#each rankingGroups as g (g.name)}
 				{#if g.name}<h2 class="shrink-0 text-xl font-semibold">{g.name}</h2>{/if}
-				<div class="grid gap-4 *:min-w-0 sm:gap-6 lg:min-h-0 lg:flex-1 lg:auto-rows-[minmax(0,1fr)] lg:*:min-h-0 2xl:grid-cols-2">
+				<div class="grid gap-4 *:min-w-0 sm:gap-6 {fit} 2xl:grid-cols-2">
 					{#each g.items as r (r.programmeId)}
-						<RankingTable ranking={r} large filter={q} {collapsible} />
+						<RankingTable ranking={r} large paged={!scroll} filter={q} {collapsible} />
 					{/each}
 				</div>
 			{/each}
 			{#if shownClassifications.length}
-				<div class="grid gap-4 *:min-w-0 sm:gap-6 lg:min-h-0 lg:flex-1 lg:auto-rows-[minmax(0,1fr)] lg:*:min-h-0 2xl:grid-cols-2">
+				<div class="grid gap-4 *:min-w-0 sm:gap-6 {fit} 2xl:grid-cols-2">
 					{#each shownClassifications as { c, cl } (`${c.id}|${cl.name}`)}
-						<ClassificationTable ranking={c} {cl} large filter={q} {collapsible} />
+						<ClassificationTable ranking={c} {cl} large paged={!scroll} filter={q} {collapsible} />
 					{/each}
 				</div>
 			{/if}

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 20:34+0000\n"
+"POT-Creation-Date: 2027-01-02 20:41+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3679,11 +3679,34 @@ msgstr "*Suche am Handy*, *Immer Suche* oder *Keine Suche*"
 #. type: Title ##
 #: ../src/help/en/how-to/kiosk.md:28
 #, no-wrap
+msgid "Scroll through whole rankings {#scroll}"
+msgstr "Ganze Ranglisten durchscrollen {#scroll}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/kiosk.md:31
+msgid ""
+"A screen in the hall shows as much of each ranking as fits. For a link that "
+"people open themselves, e.g. a public live page on the club's website, "
+"choose *Scroll whole rankings* instead of *Fit the screen* on **Create kiosk "
+"link**: the page then shows every line of every ranking and scrolls on large "
+"screens too. To change an existing link, add `&scroll=on` to its address."
+msgstr ""
+"Ein Bildschirm in der Halle zeigt von jeder Rangliste so viel, wie Platz "
+"hat. Für einen Link, den die Leute selber öffnen, z. B. eine öffentliche "
+"Live-Seite auf der Website des Vereins, wähle bei **Kiosk-Link erstellen** "
+"statt *An Bildschirm anpassen* die Option *Ganze Ranglisten scrollen*: Die "
+"Seite zeigt dann jede Zeile jeder Rangliste und lässt sich auch auf grossen "
+"Bildschirmen scrollen. Um einen bestehenden Link zu ändern, hänge "
+"`&scroll=on` an seine Adresse an."
+
+#. type: Title ##
+#: ../src/help/en/how-to/kiosk.md:32
+#, no-wrap
 msgid "Stop a screen {#revoke}"
 msgstr "Einen Bildschirm stoppen {#revoke}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/kiosk.md:30
+#: ../src/help/en/how-to/kiosk.md:34
 msgid ""
 "Click **revoke** next to the screen in the list on **Kiosk displays**: the "
 "link stops working immediately. *last seen* tells when a screen last fetched "
@@ -6941,7 +6964,7 @@ msgid "URL parameters {#parameters}"
 msgstr "URL-Parameter {#parameters}"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:29
+#: ../src/help/en/reference/links.md:30
 #, no-wrap
 msgid ""
 "| Parameter | Link | Effect |\n"
@@ -6951,6 +6974,7 @@ msgid ""
 "| `?range=<id>` | kiosk | on an event with several ranges: only that range's lanes, its programmes and the programmes without a range |\n"
 "| `?collapse=on`, `?collapse=off` | kiosk | rankings start collapsed on every screen, or never; without it they are collapsed on phones and tablets when there are more than two |\n"
 "| `?search=on`, `?search=off` | kiosk | search field on every screen, or none; without it only on phones and tablets |\n"
+"| `?scroll=on` | kiosk | the page shows the whole rankings and scrolls on every screen; without it a large screen shows what fits, and every ranking ends after 50 lines |\n"
 "| `?code=` | connect | the code to confirm, filled in by the app |\n"
 msgstr ""
 "| Parameter | Link | Wirkung |\n"
@@ -6960,13 +6984,14 @@ msgstr ""
 "| `?range=<id>` | Kiosk | bei einem Anlass mit mehreren Schiessständen: nur die Scheiben dieses Schiessstands, seine Programme und die Programme ohne Schiessstand |\n"
 "| `?collapse=on`, `?collapse=off` | Kiosk | Ranglisten auf jedem Bildschirm zuerst eingeklappt, oder nie; ohne den Parameter auf Handy und Tablet eingeklappt, wenn es mehr als zwei sind |\n"
 "| `?search=on`, `?search=off` | Kiosk | Suchfeld auf jedem Bildschirm, oder keines; ohne den Parameter nur auf Handy und Tablet |\n"
+"| `?scroll=on` | Kiosk | die Seite zeigt die ganzen Ranglisten und scrollt auf jedem Bildschirm; ohne zeigt ein grosser Bildschirm, was Platz hat, und jede Rangliste endet nach 50 Zeilen |\n"
 "| `?code=` | Verbinden | der zu bestätigende Code, von der App ausgefüllt |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:30
+#: ../src/help/en/reference/links.md:31
 #, no-wrap
-msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing and the search chosen there into the link.\n"
-msgstr "**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache, den Schiessstand, das Einklappen und die Suche in den Link.\n"
+msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing, the search and the scrolling chosen there into the link.\n"
+msgstr "**Kiosk-Link erstellen** schreibt das dort gewählte Design, die Sprache, den Schiessstand, das Einklappen, die Suche und das Scrollen in den Link.\n"
 
 #. type: Title #
 #: ../src/help/en/reference/modules.md:1
@@ -11055,10 +11080,12 @@ msgstr ""
 #: ../src/help/en/user-guide/rankings-kiosk.md:31
 msgid ""
 "Each ranking shows its first 50 lines; the search field of the kiosk finds "
-"everyone."
+"everyone. A link with *Scroll whole rankings* shows all lines (see [Scroll "
+"through whole rankings](../how-to/kiosk.md#scroll))."
 msgstr ""
 "Jede Rangliste zeigt ihre ersten 50 Zeilen; das Suchfeld des Kiosks findet "
-"alle."
+"alle. Ein Link mit *Ganze Ranglisten scrollen* zeigt alle Zeilen (siehe "
+"[Ganze Ranglisten durchscrollen](../how-to/kiosk.md#scroll))."
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/rankings-kiosk.md:31
@@ -12154,6 +12181,13 @@ msgstr ""
 "data.md#accounts)): Ein Konto löscht der Plattformbetreiber im Admin-Panel. "
 "Für ein vergessenes Passwort siehe [Passwort vergessen](login-"
 "language.md#password)."
+
+#~ msgid ""
+#~ "Each ranking shows its first 50 lines; the search field of the kiosk "
+#~ "finds everyone."
+#~ msgstr ""
+#~ "Jede Rangliste zeigt ihre ersten 50 Zeilen; das Suchfeld des Kiosks "
+#~ "findet alle."
 
 #
 #~ msgid ""

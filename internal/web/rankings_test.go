@@ -97,14 +97,14 @@ func TestRankingsAndKiosk(t *testing.T) {
 	tokensPath := fmt.Sprintf("/api/tenants/%d/events/%d/kiosk-tokens", tid, ev)
 	code, b = e.do(staff, "POST", tokensPath, map[string]any{"name": "Hall"})
 	expect(t, "staff creates kiosk token", code, 403, b)
-	code, b = e.do(admin, "POST", tokensPath, map[string]any{"name": "Hall", "params": "theme=light&evil=x&collapse=on"})
+	code, b = e.do(admin, "POST", tokensPath, map[string]any{"name": "Hall", "params": "theme=light&evil=x&collapse=on&scroll=on"})
 	expect(t, "create kiosk token", code, 201, b)
 	var created struct {
 		Token  web.KioskTokenInfo `json:"token"`
 		Secret string             `json:"secret"`
 	}
 	json.Unmarshal(b, &created)
-	if !strings.HasSuffix(created.Token.Link, "/kiosk/"+created.Secret+"?collapse=on&theme=light") || !strings.HasPrefix(created.Token.QR, "data:image/png;base64,") {
+	if !strings.HasSuffix(created.Token.Link, "/kiosk/"+created.Secret+"?collapse=on&scroll=on&theme=light") || !strings.HasPrefix(created.Token.QR, "data:image/png;base64,") {
 		t.Fatalf("kiosk link with known options only and QR code: %+v", created.Token)
 	}
 

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 20:34+0000\n"
+"POT-Creation-Date: 2027-01-02 20:41+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -3723,11 +3723,34 @@ msgstr "*Recherche sur mobile*, *Toujours la recherche* ou *Sans recherche*"
 #. type: Title ##
 #: ../src/help/en/how-to/kiosk.md:28
 #, no-wrap
+msgid "Scroll through whole rankings {#scroll}"
+msgstr "Faire défiler les classements entiers {#scroll}"
+
+#. type: Plain text
+#: ../src/help/en/how-to/kiosk.md:31
+msgid ""
+"A screen in the hall shows as much of each ranking as fits. For a link that "
+"people open themselves, e.g. a public live page on the club's website, "
+"choose *Scroll whole rankings* instead of *Fit the screen* on **Create kiosk "
+"link**: the page then shows every line of every ranking and scrolls on large "
+"screens too. To change an existing link, add `&scroll=on` to its address."
+msgstr ""
+"Un écran dans la halle montre de chaque classement ce qui tient à l’écran. "
+"Pour un lien que les gens ouvrent eux-mêmes, p. ex. une page publique en "
+"direct sur le site de la société, choisis *Faire défiler les classements "
+"entiers* au lieu de *Adapter à l’écran* sous **Créer un lien kiosque** : la "
+"page montre alors chaque ligne de chaque classement et défile aussi sur les "
+"grands écrans. Pour modifier un lien existant, ajoute `&scroll=on` à son "
+"adresse."
+
+#. type: Title ##
+#: ../src/help/en/how-to/kiosk.md:32
+#, no-wrap
 msgid "Stop a screen {#revoke}"
 msgstr "Arrêter un écran {#revoke}"
 
 #. type: Plain text
-#: ../src/help/en/how-to/kiosk.md:30
+#: ../src/help/en/how-to/kiosk.md:34
 msgid ""
 "Click **revoke** next to the screen in the list on **Kiosk displays**: the "
 "link stops working immediately. *last seen* tells when a screen last fetched "
@@ -7009,7 +7032,7 @@ msgid "URL parameters {#parameters}"
 msgstr "Paramètres d’URL {#parameters}"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:29
+#: ../src/help/en/reference/links.md:30
 #, no-wrap
 msgid ""
 "| Parameter | Link | Effect |\n"
@@ -7019,6 +7042,7 @@ msgid ""
 "| `?range=<id>` | kiosk | on an event with several ranges: only that range's lanes, its programmes and the programmes without a range |\n"
 "| `?collapse=on`, `?collapse=off` | kiosk | rankings start collapsed on every screen, or never; without it they are collapsed on phones and tablets when there are more than two |\n"
 "| `?search=on`, `?search=off` | kiosk | search field on every screen, or none; without it only on phones and tablets |\n"
+"| `?scroll=on` | kiosk | the page shows the whole rankings and scrolls on every screen; without it a large screen shows what fits, and every ranking ends after 50 lines |\n"
 "| `?code=` | connect | the code to confirm, filled in by the app |\n"
 msgstr ""
 "| Paramètre | Lien | Effet |\n"
@@ -7028,13 +7052,14 @@ msgstr ""
 "| `?range=<id>` | kiosque | pour une manifestation sur plusieurs stands : seulement les cibles de ce stand, ses programmes et les programmes sans stand |\n"
 "| `?collapse=on`, `?collapse=off` | kiosque | classements d’abord repliés sur tous les écrans, ou jamais ; sans ce paramètre, repliés sur téléphone et tablette s’il y en a plus de deux |\n"
 "| `?search=on`, `?search=off` | kiosque | champ de recherche sur tous les écrans, ou aucun ; sans ce paramètre, seulement sur téléphone et tablette |\n"
+"| `?scroll=on` | kiosque | la page montre les classements entiers et défile sur chaque écran ; sans ce paramètre, un grand écran montre ce qui tient, et chaque classement s’arrête après 50 lignes |\n"
 "| `?code=` | connect | le code à confirmer, rempli par l’application |\n"
 
 #. type: Plain text
-#: ../src/help/en/reference/links.md:30
+#: ../src/help/en/reference/links.md:31
 #, no-wrap
-msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing and the search chosen there into the link.\n"
-msgstr "**Créer un lien kiosque** inscrit dans le lien le thème, la langue, le stand, le repliage et la recherche qui y ont été choisis.\n"
+msgid "**Create kiosk link** writes the theme, the language, the range, the collapsing, the search and the scrolling chosen there into the link.\n"
+msgstr "**Créer un lien kiosque** inscrit dans le lien le thème, la langue, le stand, le repliage, la recherche et le défilement qui y ont été choisis.\n"
 
 #. type: Title #
 #: ../src/help/en/reference/modules.md:1
@@ -11160,10 +11185,13 @@ msgstr ""
 #: ../src/help/en/user-guide/rankings-kiosk.md:31
 msgid ""
 "Each ranking shows its first 50 lines; the search field of the kiosk finds "
-"everyone."
+"everyone. A link with *Scroll whole rankings* shows all lines (see [Scroll "
+"through whole rankings](../how-to/kiosk.md#scroll))."
 msgstr ""
-"Chaque classement affiche ses 50 premières lignes ; le champ de recherche du "
-"kiosque trouve tout le monde."
+"Chaque classement montre ses 50 premières lignes ; le champ de recherche du "
+"kiosque trouve tout le monde. Un lien avec *Faire défiler les classements "
+"entiers* montre toutes les lignes (voir [Faire défiler les classements "
+"entiers](../how-to/kiosk.md#scroll))."
 
 #. type: Bullet: '- '
 #: ../src/help/en/user-guide/rankings-kiosk.md:31
@@ -12263,6 +12291,13 @@ msgstr ""
 "explanation/data.md#accounts)) : un compte est supprimé par l’exploitant de "
 "la plateforme dans le panneau d’administration. Pour un mot de passe oublié, "
 "voir [Mot de passe oublié](login-language.md#password)."
+
+#~ msgid ""
+#~ "Each ranking shows its first 50 lines; the search field of the kiosk "
+#~ "finds everyone."
+#~ msgstr ""
+#~ "Chaque classement affiche ses 50 premières lignes ; le champ de recherche "
+#~ "du kiosque trouve tout le monde."
 
 #
 #~ msgid ""

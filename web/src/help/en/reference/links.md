@@ -25,6 +25,7 @@ The secret part of helper, manage and invitation links is shown or mailed once a
 | `?range=<id>` | kiosk | on an event with several ranges: only that range's lanes, its programmes and the programmes without a range |
 | `?collapse=on`, `?collapse=off` | kiosk | rankings start collapsed on every screen, or never; without it they are collapsed on phones and tablets when there are more than two |
 | `?search=on`, `?search=off` | kiosk | search field on every screen, or none; without it only on phones and tablets |
+| `?scroll=on` | kiosk | the page shows the whole rankings and scrolls on every screen; without it a large screen shows what fits, and every ranking ends after 50 lines |
 | `?code=` | connect | the code to confirm, filled in by the app |
 
-**Create kiosk link** writes the theme, the language, the range, the collapsing and the search chosen there into the link.
+**Create kiosk link** writes the theme, the language, the range, the collapsing, the search and the scrolling chosen there into the link.

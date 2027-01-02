@@ -13,6 +13,7 @@
 		ranking,
 		cl,
 		large = false,
+		paged = true,
 		filter = '',
 		collapsible = false,
 		own,
@@ -23,6 +24,8 @@
 		/** The class shown: all its matching lines, which the table pages itself, or the page of them that the server returned. */
 		cl: ClassificationRanking['classes'][number];
 		large?: boolean;
+		/** Off to show every line on one page. */
+		paged?: boolean;
 		/** The search the lines match already; opens a collapsed ranking. */
 		filter?: string;
 		collapsible?: boolean;
@@ -31,7 +34,7 @@
 		actions?: Snippet;
 	} = $props();
 	const all = $derived([...cl.lines, ...cl.unranked]);
-	const lines = $derived(all.length === cl.matches ? pageOf(all, page, rankingPage) : all);
+	const lines = $derived(paged && all.length === cl.matches ? pageOf(all, page, rankingPage) : all);
 	const years = $derived(all.some((l) => l.birthYear));
 	let open = $state(false);
 	const toggle = $derived(collapsible && !filter);
@@ -85,6 +88,6 @@
 			{/each}
 		</Table.Body>
 	</Table.Root>
-	<Pager bind:page total={cl.matches} size={rankingPage} controls={!large} />
+	{#if paged}<Pager bind:page total={cl.matches} size={rankingPage} controls={!large} />{/if}
 	{/if}
 </section>

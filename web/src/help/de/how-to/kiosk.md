@@ -49,6 +49,16 @@ Auswahlen bei **Kiosk-Link erstellen** ändern das für jede Bildschirmgrösse:
 - *Am Handy eingeklappt*, *Immer eingeklappt* oder *Nie eingeklappt*
 - *Suche am Handy*, *Immer Suche* oder *Keine Suche*
 
+## Ganze Ranglisten durchscrollen {#scroll}
+
+Ein Bildschirm in der Halle zeigt von jeder Rangliste so viel, wie Platz
+hat. Für einen Link, den die Leute selber öffnen, z. B. eine öffentliche
+Live-Seite auf der Website des Vereins, wähle bei **Kiosk-Link erstellen**
+statt *An Bildschirm anpassen* die Option *Ganze Ranglisten scrollen*: Die
+Seite zeigt dann jede Zeile jeder Rangliste und lässt sich auch auf grossen
+Bildschirmen scrollen. Um einen bestehenden Link zu ändern, hänge
+`&scroll=on` an seine Adresse an.
+
 ## Einen Bildschirm stoppen {#revoke}
 
 Klicke in der Liste unter **Kiosk-Anzeigen** neben dem Bildschirm auf

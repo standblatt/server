@@ -2517,6 +2517,10 @@ msgstr "First name"
 msgid "First name of shooter {0}"
 msgstr "First name of shooter {0}"
 
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Fit the screen"
+msgstr "Fit the screen"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Fit to page"
 msgstr "Fit to page"
@@ -5212,6 +5216,14 @@ msgstr "Scorers, ammunition desk and results clerk work through a link without a
 #: src/lib/ApiTokens.svelte
 msgid "Scripts using this token stop working at once."
 msgstr "Scripts using this token stop working at once."
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Scroll whole rankings"
+msgstr "Scroll whole rankings"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Scrolling"
+msgstr "Scrolling"
 
 #: src/lib/modules/kiosk/KioskTokens.svelte
 msgid "Search"

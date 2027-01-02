@@ -49,6 +49,15 @@ grande tutto resta aperto e non c’è il campo di ricerca. Due scelte in
 - *Compresse su cellulare*, *Sempre compresse* o *Mai compresse*
 - *Ricerca su cellulare*, *Ricerca sempre* o *Senza ricerca*
 
+## Scorrere le classifiche intere {#scroll}
+
+Uno schermo nella sala mostra di ogni classifica quanto ci sta. Per un link
+che le persone aprono da sole, p. es. una pagina pubblica in diretta sul
+sito della società, scegli *Scorri le classifiche intere* invece di *Adatta
+allo schermo* in **Crea link chiosco**: la pagina mostra allora ogni riga di
+ogni classifica e scorre anche sugli schermi grandi. Per modificare un link
+esistente, aggiungi `&scroll=on` al suo indirizzo.
+
 ## Fermare uno schermo {#revoke}
 
 Clicca **revoca** accanto allo schermo nell’elenco in **Display chiosco**:

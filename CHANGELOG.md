@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Kiosk links: *Scroll whole rankings* shows all lines instead of the first 50 and lets large screens scroll, e.g. for a public live page; for existing links add `&scroll=on` (by @HB9HIL)
+
 ### Fixed
 - A class of a classification without an age category, whose ranking stays empty, is refused when the classification is saved (by @HB9HIL)
 

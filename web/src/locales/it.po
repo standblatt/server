@@ -2518,6 +2518,10 @@ msgstr "Nome"
 msgid "First name of shooter {0}"
 msgstr "Nome del tiratore {0}"
 
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Fit the screen"
+msgstr "Adatta allo schermo"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Fit to page"
 msgstr "Adatta alla pagina"
@@ -5213,6 +5217,14 @@ msgstr "Marcatori, distribuzione munizioni e registrazione risultati lavorano tr
 #: src/lib/ApiTokens.svelte
 msgid "Scripts using this token stop working at once."
 msgstr "Gli script che usano questo token smettono subito di funzionare."
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Scroll whole rankings"
+msgstr "Scorri le classifiche intere"
+
+#: src/lib/modules/kiosk/KioskTokens.svelte
+msgid "Scrolling"
+msgstr "Scorrimento"
 
 #: src/lib/modules/kiosk/KioskTokens.svelte
 msgid "Search"

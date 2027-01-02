@@ -42,8 +42,9 @@ schermo nella sala](../how-to/kiosk.md).
   sugli schermi chiosco* attivo, e, con il modulo *Assegnazione dei
   bersagli*, lo stato dei bersagli se *Mostra lo stato dei bersagli sulle
   classifiche* è attivo in **Display chiosco**.
-- Ogni classifica mostra le sue prime 50 righe; il campo di ricerca del
-  chiosco trova tutti.
+- Ogni classifica mostra le prime 50 righe; il campo di ricerca del chiosco
+  trova tutti. Un link con *Scorri le classifiche intere* mostra tutte le
+  righe (vedi [Scorrere le classifiche intere](../how-to/kiosk.md#scroll)).
 - Il link imposta tema, lingua e stand (vedi [Parametri
   dell’URL](../reference/links.md#parameters)).
 - Il pulsante **Schermo intero** in alto a destra porta lo schermo a schermo
