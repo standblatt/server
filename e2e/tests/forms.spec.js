@@ -171,7 +171,7 @@ test.describe("print forms", () => {
     await expect(page.getByLabel("Prints")).toHaveValue("results");
 
     await page.goto(`/t/${ids.tenant}/events/${ids.event}/config`);
-    await page.locator("[data-sidebar=sidebar]").getByRole("link", { name: "Print forms" }).first().click();
+    await page.locator("[data-sidebar=sidebar] a[href$='/config/forms']").click();
     await page.waitForURL(/\/config\/forms$/);
     await page.getByLabel("Wreath card").selectOption({ label: "Wreath card" });
     await expect(c(page, "[data-sonner-toast]", "Event saved")).toBeVisible();
