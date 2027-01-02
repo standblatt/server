@@ -1,7 +1,8 @@
 import { msg } from '@lingui/core/macro';
 import { toast } from 'svelte-sonner';
 import { api, call, fetchFile, helperCode } from './api';
-import { i18n } from './locale.svelte';
+import { ask } from './confirm.svelte';
+import { i18n, intlLocale } from './locale.svelte';
 
 /** Certificates: one page per ranked shooter of a programme or classification (class) in ranks from to to. */
 export type CertificatesTarget = {
@@ -35,9 +36,20 @@ export function pdfUrl(tenantId: number, t: PrintTarget): string {
 	return `/api/tenants/${tenantId}/registrations/${t.registrationId}/documents/${t.document}`;
 }
 
-/** printDocument sends a document to the range's printer; without a printer or agent it opens the PDF instead. */
-export async function printDocument(tenantId: number, t: PrintTarget): Promise<'queued' | 'opened'> {
-	const r = await call(api.POST('/api/tenants/{tenantId}/print', { params: { path: { tenantId } }, body: t }));
+const printedTitle = msg`Print the wreath card again?`;
+const printAgain = msg`Print again`;
+
+/** printDocument sends a document to the range's printer; without a printer or agent it opens the PDF instead. A wreath card that was printed before asks first. */
+export async function printDocument(tenantId: number, t: PrintTarget): Promise<'queued' | 'opened' | 'cancelled'> {
+	/** Sends the print request; again prints a wreath card another time. */
+	const send = (again?: boolean) => call(api.POST('/api/tenants/{tenantId}/print', { params: { path: { tenantId } }, body: { ...t, again } }));
+	let r = await send();
+	if (r.printedAt) {
+		const time = new Date(r.printedAt).toLocaleString(intlLocale(), { dateStyle: 'medium', timeStyle: 'short' });
+		const description = i18n._(msg`This card was already sent to the printer: ${time}.`);
+		if (!(await ask({ title: i18n._(printedTitle), description, action: i18n._(printAgain) }))) return 'cancelled';
+		r = await send(true);
+	}
 	if (r.queued) return 'queued';
 	await openPdf(pdfUrl(tenantId, t));
 	return 'opened';

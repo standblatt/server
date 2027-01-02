@@ -90,6 +90,31 @@ test.describe("documents and printing", () => {
     await expect(c(page, "tr", "Test page Office_A5")).toContainText("done");
   });
 
+  test("asks before a wreath card prints a second time", async ({ page }) => {
+    await login(page, admin);
+    const base = `/api/tenants/${ids.tenant}`;
+    const { secret } = await api(page, "POST", `${base}/ranges/${ids.range}/print-agents`, { name: "Cards" });
+    const agent = { Authorization: `Bearer ${secret}` };
+    await page.request.post("/api/agent/hello", { headers: agent, data: { printers: [{ name: "Cards_A6", options: [] }], version: "v0.1.0", os: "linux" } });
+    await api(page, "PUT", `${base}/ranges/${ids.range}/print-settings`, { document: "wreath_card", printer: "Cards_A6", options: {} });
+    await api(page, "PUT", `${base}/entries/${ids.entry}/results`, { series: [{ points: 95 }] });
+    const queued = async () => (await api(page, "GET", `${base}/ranges/${ids.range}/print-jobs`)).filter((j) => j.document === "wreath_card").length;
+
+    await page.goto(`/t/${ids.tenant}/events/${ids.event}?results=${ids.reg}`);
+    const print = c(page, "button", "Print wreath card");
+    await print.click();
+    await expect(c(page, "[data-sonner-toast]", "Wreath card sent to printer")).toBeVisible();
+    await print.click();
+    const dialog = c(page, "[role=alertdialog]", "Print the wreath card again?");
+    await expect(dialog).toContainText("already sent to the printer");
+    await c(dialog, "button", "Cancel").click();
+    await expect(dialog).toHaveCount(0);
+    expect(await queued()).toBe(1);
+    await print.click();
+    await c(dialog, "button", "Print again").click();
+    await expect.poll(queued).toBe(2);
+  });
+
   test("shows the options of a Windows agent in plain words", async ({ page }) => {
     await login(page, admin);
     const { secret } = await api(page, "POST", `/api/tenants/${ids.tenant}/ranges/${ids.range}/print-agents`, { name: "Laptop" });

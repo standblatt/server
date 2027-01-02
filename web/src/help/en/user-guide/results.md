@@ -22,6 +22,8 @@ When every programme has results, the registration is completed and its lane is 
 
 Once a programme is complete, the awards the total reaches in the shooter's age category are listed, the most valuable first; of several wreath cards (or several prizes in kind) only the most valuable one reached is offered. Saving the results already gives the most valuable one; picking another one saves it at once. For a wreath card, **Print wreath card** prints the shooter's data onto a pre-printed A6 card; the value is printed only if the event setting *Print the award value on wreath cards* is on (in figures and in words).
 
+A wreath card that already went to the printer does not print a second time by accident: Standblatt tells when it was printed and asks before it prints again. A card opened as PDF does not count as printed.
+
 ## Handing out awards {#handout}
 
 **Awards handed out** in the results dialog records the handout; the registration then shows a green *awards handed out* badge, until then *awards to hand out*. **Take back** undoes it. Steps and the report of open awards: [Hand out awards and cash prizes](../how-to/hand-out-awards.md).

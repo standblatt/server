@@ -280,6 +280,7 @@ type PrintRequest struct {
 	RegistrationID int64  `json:"registrationId,omitempty" required:"false"`
 	EntryID        int64  `json:"entryId,omitempty" required:"false"`
 	EventID        int64  `json:"eventId,omitempty" required:"false"`
+	Again          bool   `json:"again,omitempty" required:"false" doc:"Print a wreath card although it was printed before"`
 	Certificates
 }
 
@@ -287,6 +288,8 @@ type PrintRequest struct {
 type PrintResult struct {
 	Queued bool  `json:"queued"`
 	JobID  int64 `json:"jobId,omitempty"`
+	// PrintedAt is set when a wreath card was printed before and was not queued for that reason.
+	PrintedAt *time.Time `json:"printedAt,omitempty" doc:"The wreath card went to the printer at this time and was not queued; send again to print another one"`
 }
 
 // registerDocuments registers the PDF endpoints and the print endpoint.
@@ -354,12 +357,21 @@ func (s *Server) registerDocuments(api huma.API) {
 		if err != nil {
 			return nil, err
 		}
-		id, err := s.Store.EnqueuePrint(ctx, in.TenantID, r.rangeID, &r.eventID, r.document, r.title, r.pdf)
+		var id int64
+		var printedAt *time.Time
+		if r.document == store.DocWreathCard {
+			id, printedAt, err = s.Store.EnqueueWreathCard(ctx, in.TenantID, r.rangeID, &r.eventID, in.Body.EntryID, r.title, r.pdf, in.Body.Again)
+		} else {
+			id, err = s.Store.EnqueuePrint(ctx, in.TenantID, r.rangeID, &r.eventID, r.document, r.title, r.pdf)
+		}
 		if errors.Is(err, store.ErrNoPrinter) {
 			return &printOut{Body: PrintResult{}}, nil
 		}
 		if err != nil {
 			return nil, err
+		}
+		if printedAt != nil {
+			return &printOut{Body: PrintResult{PrintedAt: printedAt}}, nil
 		}
 		s.notify(ctx, in.TenantID, r.eventID, realtime.TopicPrint)
 		return &printOut{Body: PrintResult{Queued: true, JobID: id}}, nil

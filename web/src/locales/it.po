@@ -4138,6 +4138,10 @@ msgstr "Prezzi"
 msgid "Prices (CHF)"
 msgstr "Prezzi (CHF)"
 
+#: src/lib/print.ts
+msgid "Print again"
+msgstr "Stampa di nuovo"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Print agent added"
 msgstr "Agente di stampa aggiunto"
@@ -4202,6 +4206,10 @@ msgstr "Stampa foglio dei risultati"
 #: src/lib/modules/awards/Settings.svelte
 msgid "Print the award value on wreath cards"
 msgstr "Stampa il valore della distinzione sulle carte corona"
+
+#: src/lib/print.ts
+msgid "Print the wreath card again?"
+msgstr "Stampare di nuovo la carta corona?"
 
 #: src/lib/PrintButton.svelte
 msgid "Print wreath card"
@@ -5887,6 +5895,10 @@ msgstr "Vengono rimosse da questo dispositivo e non possono più essere caricate
 #: src/routes/b/[code]/+page.svelte
 msgid "This booking link is not valid. Ask the organizer for a new one."
 msgstr "Questo link di prenotazione non è valido. Chiedine uno nuovo all’organizzatore."
+
+#: src/lib/print.ts
+msgid "This card was already sent to the printer: {time}."
+msgstr "Questa carta è già stata inviata alla stampante: {time}."
 
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "This event has no active programmes yet."

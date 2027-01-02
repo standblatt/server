@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- A wreath card that already went to the printer asks before it prints again and tells when it was printed, also on another device (by @HB9HIL)
+
+### Fixed
+- A double click on a print button no longer prints twice (by @HB9HIL)
+
 ## [0.38.2] - 2027-01-02
 
 ### Changed

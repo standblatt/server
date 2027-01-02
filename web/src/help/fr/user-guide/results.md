@@ -42,6 +42,11 @@ imprimée que si le réglage *Imprimer la valeur de la distinction sur les
 cartes-couronnes* de la manifestation est activé (en chiffres et en
 lettres).
 
+Une carte-couronne déjà envoyée à l’imprimante ne s’imprime pas une deuxième
+fois par erreur : Standblatt indique quand elle a été imprimée et demande
+confirmation avant de la réimprimer. Une carte ouverte en PDF ne compte pas
+comme imprimée.
+
 ## Remettre les distinctions {#handout}
 
 **Distinctions remises** dans le dialogue des résultats enregistre la remise ; l’inscription affiche alors un badge vert *distinctions remises*, jusque-là *distinctions à remettre*. **Reprendre** l’annule. Étapes et rapport des distinctions ouvertes : [Remettre les distinctions et les prix en espèces](../how-to/hand-out-awards.md).

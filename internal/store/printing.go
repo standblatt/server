@@ -191,8 +191,34 @@ var ErrNoPrinter = errors.New("store: no printer configured or no print agent on
 
 // EnqueuePrint queues a PDF on the printer configured for the document, if an agent of the range is online.
 func (s *Store) EnqueuePrint(ctx context.Context, tenantID, rangeID int64, eventID *int64, document, title string, pdf []byte) (int64, error) {
+	return enqueuePrint(ctx, s.pool, tenantID, rangeID, eventID, document, title, pdf)
+}
+
+// EnqueueWreathCard queues the wreath card of an entry like EnqueuePrint and remembers when. A card that went to a
+// printer before is not queued: the time of that print is returned instead, unless again is set.
+func (s *Store) EnqueueWreathCard(ctx context.Context, tenantID, rangeID int64, eventID *int64, entryID int64, title string, pdf []byte, again bool) (int64, *time.Time, error) {
 	var id int64
-	err := s.pool.QueryRow(ctx, `INSERT INTO print_jobs (tenant_id, range_id, event_id, document, title, pdf, printer, options)
+	var printedAt *time.Time
+	err := pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
+		tag, err := tx.Exec(ctx, `INSERT INTO wreath_card_prints (entry_id) SELECT id FROM entries WHERE tenant_id = $1 AND id = $2
+			ON CONFLICT (entry_id) DO UPDATE SET printed_at = now() WHERE $3`, tenantID, entryID, again)
+		if err != nil {
+			return err
+		}
+		if tag.RowsAffected() == 0 {
+			return tx.QueryRow(ctx, `SELECT p.printed_at FROM wreath_card_prints p JOIN entries e ON e.id = p.entry_id
+				WHERE e.tenant_id = $1 AND e.id = $2`, tenantID, entryID).Scan(&printedAt)
+		}
+		id, err = enqueuePrint(ctx, tx, tenantID, rangeID, eventID, DocWreathCard, title, pdf)
+		return err
+	})
+	return id, printedAt, err
+}
+
+// enqueuePrint is EnqueuePrint on a pool or in a transaction.
+func enqueuePrint(ctx context.Context, q querier, tenantID, rangeID int64, eventID *int64, document, title string, pdf []byte) (int64, error) {
+	var id int64
+	err := q.QueryRow(ctx, `INSERT INTO print_jobs (tenant_id, range_id, event_id, document, title, pdf, printer, options)
 		SELECT $1, $2, $3, $4, $5, $6, ps.printer, ps.options FROM print_settings ps
 		WHERE ps.tenant_id = $1 AND ps.range_id = $2 AND ps.document = $4
 			AND EXISTS (SELECT 1 FROM print_agents a WHERE a.range_id = $2 AND a.last_seen_at > now() - $7::interval)

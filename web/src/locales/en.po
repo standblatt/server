@@ -4137,6 +4137,10 @@ msgstr "Prices"
 msgid "Prices (CHF)"
 msgstr "Prices (CHF)"
 
+#: src/lib/print.ts
+msgid "Print again"
+msgstr "Print again"
+
 #: src/routes/t/[tenantId]/ranges/[rangeId]/printing/+page.svelte
 msgid "Print agent added"
 msgstr "Print agent added"
@@ -4201,6 +4205,10 @@ msgstr "Print result sheet"
 #: src/lib/modules/awards/Settings.svelte
 msgid "Print the award value on wreath cards"
 msgstr "Print the award value on wreath cards"
+
+#: src/lib/print.ts
+msgid "Print the wreath card again?"
+msgstr "Print the wreath card again?"
 
 #: src/lib/PrintButton.svelte
 msgid "Print wreath card"
@@ -5886,6 +5894,10 @@ msgstr "They are removed from this device and cannot be uploaded anymore."
 #: src/routes/b/[code]/+page.svelte
 msgid "This booking link is not valid. Ask the organizer for a new one."
 msgstr "This booking link is not valid. Ask the organizer for a new one."
+
+#: src/lib/print.ts
+msgid "This card was already sent to the printer: {time}."
+msgstr "This card was already sent to the printer: {time}."
 
 #: src/routes/t/[tenantId]/events/[eventId]/entry/+page.svelte
 msgid "This event has no active programmes yet."

@@ -181,6 +181,54 @@ func TestPrinting(t *testing.T) {
 		t.Fatalf("jobs: %s", b)
 	}
 
+	card, err := e.st.CreateProgramme(ctx, f.tenant, f.event, domain.ProgrammeDefinition{
+		Name: "Card", Series: []domain.Series{{Shots: 10, MaxPoints: 100}}, Prices: []domain.Price{{AgeCategory: domain.Elite, Price: 5}},
+		Awards: []domain.AwardTier{{Name: "Wreath", Kind: domain.AwardCard, Value: 10, Limits: []domain.AwardLimit{{AgeCategory: domain.Elite, Points: 50}}}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, b = e.do(staff, "POST", fmt.Sprintf("/api/tenants/%d/events/%d/registrations", f.tenant, f.event),
+		web.RegistrationInput{ShooterID: f.shooter, Programmes: []domain.ProgrammeChoice{{ProgrammeID: card}}})
+	expect(t, "register for the card", code, 201, b)
+	var cardReg store.Registration
+	json.Unmarshal(b, &cardReg)
+	entry := cardReg.Entries[0].ID
+	code, b = e.do(staff, "PUT", fmt.Sprintf("/api/tenants/%d/entries/%d/results", f.tenant, entry), map[string]any{"series": []map[string]any{{"points": 90}}})
+	expect(t, "results of the card", code, 200, b)
+	printCard := func(name string, again bool) web.PrintResult {
+		t.Helper()
+		code, b := e.do(staff, "POST", fmt.Sprintf("/api/tenants/%d/print", f.tenant), map[string]any{"document": "wreath_card", "entryId": entry, "again": again})
+		expect(t, name, code, 200, b)
+		var r web.PrintResult
+		json.Unmarshal(b, &r)
+		return r
+	}
+	for range 2 {
+		if r := printCard("wreath card without a printer", false); r.Queued || r.PrintedAt != nil {
+			t.Fatalf("a card without a printer counts as printed: %+v", r)
+		}
+	}
+	code, b = e.do(admin, "PUT", rangePath+"/print-settings", map[string]any{"document": "wreath_card", "printer": "Office_A5", "options": map[string]string{}})
+	expect(t, "route wreath card", code, 204, b)
+	if r := printCard("first wreath card", false); !r.Queued || r.PrintedAt != nil {
+		t.Fatalf("first wreath card: %+v", r)
+	}
+	code, b = e.do(admin, "PUT", fmt.Sprintf("/api/tenants/%d/events/%d/archived", f.tenant, f.event), map[string]any{"archived": true})
+	expect(t, "close the event", code, 204, b)
+	if r := printCard("second wreath card", false); r.Queued || r.PrintedAt == nil {
+		t.Fatalf("second wreath card: %+v", r)
+	}
+	if r := printCard("wreath card again", true); !r.Queued || r.PrintedAt != nil {
+		t.Fatalf("wreath card again: %+v", r)
+	}
+	for range 2 {
+		finish(next().ID)
+	}
+	if j := next(); j != nil {
+		t.Fatalf("a third wreath card was queued: %+v", j)
+	}
+
 	code, b = agentDo("wrong", "POST", "/api/agent/hello", cupsHello)
 	expect(t, "wrong agent token", code, 401, b)
 

@@ -3656,6 +3656,8 @@ export interface components {
             title: string;
         };
         PrintRequest: {
+            /** @description Print a wreath card although it was printed before */
+            again?: boolean;
             /** @description Only this class of the classification */
             class?: string;
             /** Format: int64 */
@@ -3689,6 +3691,11 @@ export interface components {
         PrintResult: {
             /** Format: int64 */
             jobId?: number;
+            /**
+             * Format: date-time
+             * @description The wreath card went to the printer at this time and was not queued; send again to print another one
+             */
+            printedAt?: string;
             queued: boolean;
         };
         PrintSetting: {

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: standblatt-docs\n"
-"POT-Creation-Date: 2027-01-02 08:35+0000\n"
+"POT-Creation-Date: 2027-01-02 09:55+0000\n"
 "PO-Revision-Date: 2026-10-15 16:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
@@ -11418,14 +11418,26 @@ msgstr ""
 "imprimée que si le réglage *Imprimer la valeur de la distinction sur les "
 "cartes-couronnes* de la manifestation est activé (en chiffres et en lettres)."
 
+#. type: Plain text
+#: ../src/help/en/user-guide/results.md:26
+msgid ""
+"A wreath card that already went to the printer does not print a second time "
+"by accident: Standblatt tells when it was printed and asks before it prints "
+"again. A card opened as PDF does not count as printed."
+msgstr ""
+"Une carte-couronne déjà envoyée à l’imprimante ne s’imprime pas une deuxième "
+"fois par erreur : Standblatt indique quand elle a été imprimée et demande "
+"confirmation avant de la réimprimer. Une carte ouverte en PDF ne compte pas "
+"comme imprimée."
+
 #. type: Title ##
-#: ../src/help/en/user-guide/results.md:25
+#: ../src/help/en/user-guide/results.md:27
 #, no-wrap
 msgid "Handing out awards {#handout}"
 msgstr "Remettre les distinctions {#handout}"
 
 #. type: Plain text
-#: ../src/help/en/user-guide/results.md:27
+#: ../src/help/en/user-guide/results.md:29
 #, no-wrap
 msgid "**Awards handed out** in the results dialog records the handout; the registration then shows a green *awards handed out* badge, until then *awards to hand out*. **Take back** undoes it. Steps and the report of open awards: [Hand out awards and cash prizes](../how-to/hand-out-awards.md).\n"
 msgstr "**Distinctions remises** dans le dialogue des résultats enregistre la remise ; l’inscription affiche alors un badge vert *distinctions remises*, jusque-là *distinctions à remettre*. **Reprendre** l’annule. Étapes et rapport des distinctions ouvertes : [Remettre les distinctions et les prix en espèces](../how-to/hand-out-awards.md).\n"

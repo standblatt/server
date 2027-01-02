@@ -40,6 +40,11 @@ prestampata; il valore viene stampato solo se l’impostazione *Stampa il
 valore della distinzione sulle carte corona* della manifestazione è attiva
 (in cifre e in lettere).
 
+Una carta corona già inviata alla stampante non viene stampata una seconda
+volta per sbaglio: Standblatt indica quando è stata stampata e chiede
+conferma prima di ristamparla. Una carta aperta come PDF non conta come
+stampata.
+
 ## Consegnare le distinzioni {#handout}
 
 **Distinzioni consegnate** nel dialogo dei risultati registra la consegna; l’iscrizione mostra poi un badge verde *distinzioni consegnate*, fino ad allora *distinzioni da consegnare*. **Annulla** la annulla. Passi e il rapporto delle distinzioni aperte: [Consegnare distinzioni e premi in denaro](../how-to/hand-out-awards.md).

@@ -19,17 +19,23 @@
 		}[target.document]
 	);
 
-	/** Sends the document to the printer (toast when queued) or opens the PDF. */
+	let busy = $state(false);
+
+	/** Sends the document to the printer (toast when queued) or opens the PDF; a second click meanwhile does nothing. */
 	async function print() {
+		if (busy) return;
+		busy = true;
 		try {
 			if ((await printDocument(tenantId, target)) === 'queued') toast.success(text[1]);
 		} catch (err) {
 			toast.error((err as Error).message);
+		} finally {
+			busy = false;
 		}
 	}
 </script>
 
 <span class="inline-flex items-center">
-	<Button size="sm" variant="outline" class="rounded-r-none" onclick={print}><Printer />{label ?? text[0]}</Button>
+	<Button size="sm" variant="outline" class="rounded-r-none" disabled={busy} onclick={print}><Printer />{label ?? text[0]}</Button>
 	<Button size="sm" variant="outline" class="-ml-px rounded-l-none" href={pdfUrl(tenantId, target)} target="_blank" onclick={pdfClick} title={$t`Open as PDF`}><FileText />PDF</Button>
 </span>

@@ -41,6 +41,11 @@ eine vorgedruckte A6-Karte; der Wert wird nur gedruckt, wenn die Einstellung
 *Wert der Auszeichnung auf Kranzkarten drucken* des Anlasses an ist (in
 Ziffern und in Worten).
 
+Eine Kranzkarte, die schon an den Drucker ging, wird nicht versehentlich ein
+zweites Mal gedruckt: Standblatt sagt, wann sie gedruckt wurde, und fragt
+vor dem erneuten Druck nach. Eine als PDF geöffnete Karte gilt nicht als
+gedruckt.
+
 ## Auszeichnungen abgeben {#handout}
 
 **Auszeichnungen abgegeben** im Resultatdialog hält die Abgabe fest; die Anmeldung zeigt dann ein grünes Abzeichen *Auszeichnungen abgegeben*, bis dahin *Auszeichnungen abzugeben*. **Zurücknehmen** macht es rückgängig. Schritte und der Bericht der offenen Auszeichnungen: [Auszeichnungen und Geldpreise abgeben](../how-to/hand-out-awards.md).
